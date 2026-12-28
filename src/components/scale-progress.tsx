@@ -3,7 +3,7 @@ import { AnimatePresence, m } from "motion/react";
 import {
   I484_EASE_GLIDE,
   I484_SPRING_GLIDE,
-  I484_SPRING_POP,
+  I484_SPRING_SETTLE,
   I484_VARIANTS,
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -98,8 +98,8 @@ export function ScaleProgress({
                 exit="exit"
                 initial="initial"
                 key="done"
-                transition={I484_SPRING_POP}
-                variants={I484_VARIANTS.popSnap}
+                transition={I484_SPRING_SETTLE}
+                variants={I484_VARIANTS.settleSnap}
               >
                 <svg
                   aria-hidden="true"

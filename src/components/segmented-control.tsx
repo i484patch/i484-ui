@@ -2,7 +2,7 @@ import { m } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useId, useRef } from "react";
 
-import { I484_SPRING_PURUN } from "../tokens/motion.ts";
+import { I484_SPRING_SETTLE } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 
@@ -103,7 +103,7 @@ export function SegmentedControl<T extends string = string>({
                 aria-hidden="true"
                 className={styles.activeGrain}
                 layoutId={`i484-seg-${groupId}`}
-                transition={I484_SPRING_PURUN}
+                transition={I484_SPRING_SETTLE}
               />
             ) : null}
             <span className={styles.content}>

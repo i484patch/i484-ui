@@ -1,16 +1,8 @@
 /* ============================================================================
  * i484-ui Catalog — monochrome component showcase
  * Palette: white / ink / neutral grays. Component previews carry color themes.
- * Font: i484 Catalog Sans JP (OFL 1.1; renamed subset derived from Source Han Sans JP).
+ * Font: Source Han Sans JP Heavy heading / YuGothic body / M PLUS Rounded 1c numeric.
  * ========================================================================== */
-
-@font-face {
-  font-family: "i484 Catalog Sans JP";
-  font-style: normal;
-  font-weight: 200 900;
-  font-display: swap;
-  src: url("./fonts/i484CatalogSansJP.woff2") format("woff2");
-}
 
 :root {
   --docs-bg: rgb(255 255 255);
@@ -31,14 +23,17 @@
   --docs-radius-sm: 4px;
   --docs-shadow-pop: 0 10px 30px rgb(0 0 0 / 10%);
   --docs-font:
-    "i484 Catalog Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+    "YuGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    sans-serif;
+  --docs-display:
+    "Source Han Sans JP Heavy", "YuGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Noto Sans JP", sans-serif;
   --docs-mono:
-    ui-monospace, "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "i484 Catalog Sans JP",
-    monospace;
+    "M PLUS Rounded 1c", "YuGothic", "Yu Gothic", ui-monospace, "SFMono-Regular", "Menlo", monospace;
 
-  /* Catalog-wide typography override; the package tokens themselves remain MOBO. */
+  /* Catalog-wide typography override mirrors the package v2 font stack. */
   --i484-font-sans: var(--docs-font);
-  --i484-font-heading: var(--docs-font);
+  --i484-font-heading: var(--docs-display);
   --i484-font-mono: var(--docs-mono);
   --i484-weight-extralight: 300;
   --i484-weight-body: 400;
@@ -96,7 +91,7 @@ body {
 
 ::selection {
   color: var(--docs-fg);
-  background: color-mix(in oklch, var(--docs-fg) 18%, transparent);
+  background: color-mix(in srgb, var(--docs-fg) 18%, transparent);
 }
 
 :focus-visible {
@@ -162,9 +157,8 @@ summary {
   top: 0;
   z-index: 60;
   height: var(--docs-header-h);
-  background: color-mix(in srgb, var(--docs-bg) 94%, transparent);
+  background: var(--docs-bg);
   border-block-end: 1px solid var(--docs-line);
-  backdrop-filter: blur(10px);
 }
 
 .docs-headerInner {
@@ -228,6 +222,7 @@ summary {
 
 .docs-brandMeta {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
   letter-spacing: 0.02em;
@@ -281,6 +276,7 @@ summary {
   padding: 3px 5px;
   margin-inline-start: auto;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   line-height: 1;
   color: var(--docs-muted);
@@ -423,6 +419,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   max-width: 62%;
   overflow: hidden;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
   text-overflow: ellipsis;
@@ -503,22 +500,12 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-swatchMono {
   color: var(--docs-bg);
-  background: linear-gradient(135deg, var(--docs-fg) 0 50%, var(--docs-bg) 50% 100%);
+  background: var(--docs-fg);
   border-color: var(--docs-fg);
 }
 
 .docs-swatchMono svg {
   mix-blend-mode: difference;
-}
-
-.docs-tintGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-inline-size: 0;
-  padding: 0;
-  margin: 0;
-  border: 0;
 }
 
 .docs-chipBtn {
@@ -593,6 +580,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-navSectionTitle {
   margin: 0 10px 6px;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 600;
   color: var(--docs-muted);
@@ -643,6 +631,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-navCount {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 400;
   color: var(--docs-faint);
@@ -803,6 +792,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-pageEyebrow {
   margin: 0 0 8px;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 600;
   color: var(--docs-faint);
@@ -833,6 +823,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-pageSubtitle {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--docs-faint);
 }
@@ -963,6 +954,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-homeGroupCount {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 400;
   color: var(--docs-faint);
@@ -1087,6 +1079,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-inlineCode {
   padding: 1px 5px;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.9em;
   color: var(--docs-fg);
   background: var(--docs-soft);
@@ -1097,6 +1090,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-codeBlock {
   overflow: clip;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--docs-fg);
   background: var(--docs-code-bg);
@@ -1114,6 +1108,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-codeFile {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-faint);
   letter-spacing: 0.02em;
@@ -1140,6 +1135,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   height: 28px;
   padding: 0 7px;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
   cursor: pointer;
@@ -1168,6 +1164,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   margin: 0;
   overflow-x: auto;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.65;
   color: var(--docs-fg);
@@ -1258,6 +1255,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   content: "+";
   margin-inline-start: 0;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 14px;
   font-weight: 400;
   color: var(--docs-muted);
@@ -1270,6 +1268,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-foldCount {
   margin-inline-start: auto;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 400;
   color: var(--docs-faint);
@@ -1304,6 +1303,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-propsTable th {
   padding: 8px 12px;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: 600;
   color: var(--docs-muted);
@@ -1345,6 +1345,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-propName {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -1353,6 +1354,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-propType {
   display: inline-block;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.6;
   color: var(--docs-fg-soft);
@@ -1361,6 +1363,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-propDefault {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--docs-muted);
   white-space: nowrap;
@@ -1482,7 +1485,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-themeSwatchMono {
   color: var(--docs-bg);
-  background: linear-gradient(135deg, var(--docs-fg) 0 50%, var(--docs-bg) 50% 100%);
+  background: var(--docs-fg);
   border-color: var(--docs-fg);
 }
 
@@ -1493,6 +1496,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 .docs-themeCurrent {
   margin: 0;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--docs-muted);
 }
@@ -1529,6 +1533,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   gap: 5px;
   align-items: center;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
 }
@@ -1553,6 +1558,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   padding-top: 18px;
   margin: 56px auto 0;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-faint);
   border-block-start: 1px solid var(--docs-line);
@@ -1815,6 +1821,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 
 .docs-navArrow {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--docs-faint);
 }
@@ -1848,6 +1855,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 
 .docs-homeGroupLink span {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
 }
@@ -1875,6 +1883,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 
 .docs-galleryCount {
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--docs-muted);
   letter-spacing: 0.04em;
@@ -1944,6 +1953,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 .docs-galleryArrow {
   flex: none;
   font-family: var(--docs-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 400;
   color: var(--docs-muted);
@@ -2043,7 +2053,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   width: 24px;
   pointer-events: none;
   content: "";
-  background: linear-gradient(to left, var(--docs-bg), transparent);
+  background: var(--docs-bg);
   border-start-end-radius: var(--docs-radius);
   border-end-end-radius: var(--docs-radius);
   opacity: 0;

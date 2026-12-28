@@ -3,7 +3,7 @@
  * GPU-composited (transform / opacity / CSS Grid 0fr-1fr) & 44px touch targets
  * ============================================================================ */
 
-@keyframes sigKyupon {
+@keyframes sigKachi {
   0% {
     transform: scale(1);
   }
@@ -18,7 +18,7 @@
   }
 }
 
-@keyframes sigPororonIn {
+@keyframes sigCascadeIn {
   0% {
     opacity: 0;
     transform: translate3d(0, -10px, 0) scale(0.9);
@@ -33,7 +33,7 @@
   }
 }
 
-@keyframes sigPororonDrop {
+@keyframes sigCascadeDrop {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -105,7 +105,7 @@
 }
 
 /* ============================================================================
- * 1. HoldConfirmButton (ぐーっ -> きゅぽんっ)
+ * 1. HoldConfirmButton (ぐーっ -> かちっ)
  * ============================================================================ */
 .holdBtn {
   position: relative;
@@ -129,7 +129,7 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     color var(--i484-dur-fast) ease,
     background-color var(--i484-dur-fast) ease;
 }
@@ -158,7 +158,7 @@
 .holdBtnConfirmed {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .holdBtnDanger.holdBtnConfirmed {
@@ -213,7 +213,7 @@
 }
 
 /* ============================================================================
- * 2. KyuponReaction (むにっ -> きゅぽんっ + 4 sparks + rolling count)
+ * 2. KachiReaction (ぐにっ -> かちっ + 4 sparks + rolling count)
  * ============================================================================ */
 .reactionBtn {
   position: relative;
@@ -235,7 +235,7 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
+    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
 }
@@ -253,7 +253,7 @@
 .reactionBtnActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .reactionIconWrap {
@@ -275,7 +275,7 @@
 }
 
 /* ============================================================================
- * 3. PororonRating (ポロロン -> きゅぽんっ)
+ * 3. KororoRating (ころっ -> かちっ)
  * ============================================================================ */
 .ratingGroup {
   display: inline-flex;
@@ -310,17 +310,17 @@
 .ratingBtnLit {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+  animation: sigCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
 .ratingBtnLead {
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide) both;
-  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide) both;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
 /* ============================================================================
- * 4. DetentSlider (カチッ -> ぷるん)
+ * 4. DetentSlider (カチッ -> すとんっ)
  * ============================================================================ */
 .detentWrap {
   display: flex;
@@ -371,7 +371,7 @@
   background-color: var(--i484-accent);
   border-radius: 2px;
   transform-origin: left center;
-  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 :global([dir="rtl"]) .detentFill {
@@ -412,7 +412,7 @@
   border-radius: var(--i484-radius-sm);
   box-shadow: var(--i484-control-shadow);
   transform: translateY(-50%) scale(1);
-  transition: inset-inline-start var(--i484-dur-purun) var(--i484-ease-purun);
+  transition: inset-inline-start var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .detentTrackDragging .detentFill,
@@ -426,6 +426,7 @@
   left: 50%;
   padding: 2px 7px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);
@@ -452,7 +453,7 @@
 }
 
 /* ============================================================================
- * 5. KineticCounter (すーっ + ぷるん, zero width shift)
+ * 5. KineticCounter (すーっ + すとんっ, zero width shift)
  * ============================================================================ */
 .counterWrap {
   display: inline-flex;
@@ -473,7 +474,7 @@
 .counterDigitTrack {
   display: flex;
   flex-direction: column;
-  transition: transform var(--i484-dur-purun) var(--i484-ease-purun);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .counterDigitCell {
@@ -488,34 +489,34 @@
 }
 
 /* ============================================================================
- * 6. PororonStack (すーっ -> ポロロン / 下向きポロロン)
+ * 6. KororoStack (すーっ -> ころっ / 下向きころっ)
  * ============================================================================ */
-.pororonStack {
+.kororoStack {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.pororonStackColumn {
+.kororoStackColumn {
   flex-direction: column;
   flex-wrap: nowrap;
 }
 
-.pororonStackItem {
-  animation: sigPororonIn var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-step));
+.kororoStackItem {
+  animation: sigCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
-.pororonStackDropping {
+.kororoStackDropping {
   pointer-events: none;
-  animation: sigPororonDrop 160ms var(--i484-ease-glide) both;
+  animation: sigCascadeDrop 160ms var(--i484-ease-glide) both;
   animation-delay: calc(
-    min(var(--i484-i, 0), var(--i484-pororon-max)) * var(--i484-pororon-drop-step)
+    min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-drop-step)
   );
 }
 
 /* ============================================================================
- * 7. FlipGrainCard (むにっ -> くるん -> ぷるん)
+ * 7. FlipGrainCard (ぐにっ -> くるん -> すとんっ)
  * ============================================================================ */
 .flipScene {
   width: 100%;
@@ -537,7 +538,7 @@
   background: transparent;
   border: 0;
   transform-style: preserve-3d;
-  transition: transform 420ms var(--i484-ease-purun);
+  transition: transform 420ms var(--i484-ease-settle);
 }
 
 .flipCardBtn:focus-visible {
@@ -578,7 +579,7 @@
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (むにっ -> すーっ -> きゅぽんっ -> すーっ / キャンセル: ぷるん)
+ * 8. SwipeDismissCard (ぐにっ -> すーっ -> かちっ -> すーっ / キャンセル: すとんっ)
  * ============================================================================ */
 .swipeSlot {
   width: 100%;
@@ -613,6 +614,7 @@
   align-items: center;
   padding: 5px 10px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
@@ -629,7 +631,7 @@
 .swipeConfirmPillArmed {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide) both;
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide) both;
 }
 
 .swipeCard {
@@ -701,7 +703,7 @@
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (むにっ -> ポロロン -> きゅぽんっ)
+ * 9. ThumbBloomAction (ぐにっ -> ころっ -> かちっ)
  * ============================================================================ */
 .bloomAnchor {
   position: relative;
@@ -728,7 +730,7 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-control-shadow);
-  transition: transform var(--i484-dur-kyupon) var(--i484-ease-kyupon);
+  transition: transform var(--i484-dur-confirm) var(--i484-ease-confirm);
 }
 
 .bloomTrigger:active {
@@ -738,7 +740,7 @@
 
 .bloomTriggerIcon {
   display: inline-flex;
-  transition: transform var(--i484-dur-base) var(--i484-ease-purun);
+  transition: transform var(--i484-dur-base) var(--i484-ease-settle);
 }
 
 .bloomTriggerOpen .bloomTriggerIcon {
@@ -764,7 +766,7 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-float-shadow);
   animation: sigBloomItem var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(var(--i484-i, 0) * var(--i484-pororon-step));
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
 .bloomPetal:active {
@@ -833,6 +835,7 @@
   min-width: 32px;
   height: 32px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);
@@ -842,7 +845,7 @@
 }
 
 /* ============================================================================
- * 11. ConfirmSwapButton (むにっ -> ぷるん / 2-step safe confirm)
+ * 11. ConfirmSwapButton (ぐにっ -> すとんっ / 2-step safe confirm)
  * ============================================================================ */
 .confirmSwapWrap {
   display: inline-flex;
@@ -868,7 +871,7 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    transform var(--i484-dur-purun) var(--i484-ease-purun),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease;
 }
@@ -881,7 +884,7 @@
 .confirmSwapArmed {
   color: var(--i484-status-ink);
   background-color: var(--i484-danger);
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .confirmCancelCol {
@@ -918,7 +921,7 @@
 }
 
 /* ============================================================================
- * 12. StatusPill (すーっ + ぷるん / expanding dynamic status grain)
+ * 12. StatusPill (すーっ + すとんっ / expanding dynamic status grain)
  * ============================================================================ */
 .statusPill {
   display: inline-flex;
@@ -942,7 +945,7 @@
 .statusPillDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
-  animation: sigKyupon var(--i484-dur-kyupon) var(--i484-ease-glide);
+  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .statusPillError {
@@ -1165,8 +1168,8 @@
   .reactionSpark,
   .ratingBtnLit,
   .ratingBtnLead,
-  .pororonStackItem,
-  .pororonStackDropping,
+  .kororoStackItem,
+  .kororoStackDropping,
   .bloomPetal,
   .confirmSwapArmed,
   .statusPillDone,

@@ -8,7 +8,7 @@ import { useI484Direction, useI484T } from "./i18n.tsx";
 import styles from "./signature-grains.module.css";
 
 /* ============================================================================
- * 1. KineticCounter (すーっ + ぷるん, zero width shift)
+ * 1. KineticCounter (すーっ + すとんっ, zero width shift)
  * ============================================================================ */
 export interface KineticCounterProps {
   className?: string;
@@ -56,7 +56,7 @@ export function KineticCounter({ value, prefix, suffix, className }: KineticCoun
 }
 
 /* ============================================================================
- * 2. HoldConfirmButton (ぐーっ -> きゅぽんっ)
+ * 2. HoldConfirmButton (ぐーっ -> かちっ)
  * ============================================================================ */
 export interface HoldConfirmButtonProps {
   className?: string;
@@ -197,9 +197,9 @@ export function HoldConfirmButton({
 }
 
 /* ============================================================================
- * 3. KyuponReaction (むにっ -> きゅぽんっ + 4 sparks + KineticCounter)
+ * 3. KachiReaction (ぐにっ -> かちっ + 4 sparks + KineticCounter)
  * ============================================================================ */
-export interface KyuponReactionProps {
+export interface KachiReactionProps {
   active?: boolean;
   className?: string;
   count?: number;
@@ -216,7 +216,7 @@ const SPARKS = [
   { id: "br", sx: "12px", sy: "12px" },
 ] as const;
 
-export function KyuponReaction({
+export function KachiReaction({
   active: controlledActive,
   defaultActive = false,
   count,
@@ -224,7 +224,7 @@ export function KyuponReaction({
   icon,
   onActiveChange,
   className,
-}: KyuponReactionProps) {
+}: KachiReactionProps) {
   const t = useI484T();
   const resolvedLabel = label ?? t("reactionLike", "いいね");
   const resolvedAriaLabel =
@@ -274,9 +274,9 @@ export function KyuponReaction({
 }
 
 /* ============================================================================
- * 4. PororonRating (ポロロン -> きゅぽんっ)
+ * 4. KororoRating (ころっ -> かちっ)
  * ============================================================================ */
-export interface PororonRatingProps {
+export interface KororoRatingProps {
   ariaLabel?: string;
   className?: string;
   defaultValue?: number;
@@ -329,14 +329,14 @@ function playRatingWave(buttons: readonly (HTMLButtonElement | null)[], resolved
   }
 }
 
-export function PororonRating({
+export function KororoRating({
   value: controlledValue,
   defaultValue = 0,
   max = 5,
   ariaLabel,
   onValueChange,
   className,
-}: PororonRatingProps) {
+}: KororoRatingProps) {
   const t = useI484T();
   const resolvedAriaLabel = ariaLabel ?? t("ratingLabel", "評価");
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
@@ -387,7 +387,7 @@ export function PororonRating({
 }
 
 /* ============================================================================
- * 5. DetentSlider (すーっ -> ぷるん, continuous magnetic drag + elastic settle)
+ * 5. DetentSlider (すーっ -> すとんっ, continuous magnetic drag + elastic settle)
  * ============================================================================ */
 export interface DetentSliderProps {
   className?: string;
@@ -408,7 +408,7 @@ function magneticDetentPct(rawRatio: number, tickCount: number): number {
   return Math.min(100, Math.max(0, (pulled / segments) * 100));
 }
 
-function playThumbPurun(el: HTMLDivElement | null, strong: boolean) {
+function playThumbSettle(el: HTMLDivElement | null, strong: boolean) {
   if (!el || typeof el.animate !== "function") {
     return;
   }
@@ -465,7 +465,7 @@ export function DetentSlider({
   const ticks = Array.from({ length: tickCount }, (_, i) => i);
 
   const commitValue = useCallback(
-    (next: number, strongPurun = true) => {
+    (next: number, strongSettle = true) => {
       const snapped = Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step + min;
       if (snapped === current) {
         return;
@@ -473,7 +473,7 @@ export function DetentSlider({
       if (controlledValue === undefined) {
         setUncontrolled(snapped);
       }
-      playThumbPurun(thumbRef.current, strongPurun);
+      playThumbSettle(thumbRef.current, strongSettle);
       onValueChange?.(snapped);
     },
     [controlledValue, current, max, min, onValueChange, step],
@@ -516,7 +516,7 @@ export function DetentSlider({
     draggingRef.current = false;
     setDragging(false);
     applyVisualPct(pct);
-    playThumbPurun(thumbRef.current, true);
+    playThumbSettle(thumbRef.current, true);
   }, [applyVisualPct, pct]);
 
   return (
@@ -606,7 +606,7 @@ export function DetentSlider({
 }
 
 /* ============================================================================
- * 11. ConfirmSwapButton (むにっ -> ぷるん / 2-step safe confirm)
+ * 11. ConfirmSwapButton (ぐにっ -> すとんっ / 2-step safe confirm)
  * ============================================================================ */
 export interface ConfirmSwapButtonProps {
   autoResetMs?: number;
@@ -696,7 +696,7 @@ export function ConfirmSwapButton({
 }
 
 /* ============================================================================
- * 12. StatusPill (すーっ + ぷるん / expanding dynamic status grain)
+ * 12. StatusPill (すーっ + すとんっ / expanding dynamic status grain)
  * ============================================================================ */
 export type StatusPillTone = "idle" | "active" | "done" | "error";
 

@@ -25,7 +25,7 @@ interface GridRow {
 }
 
 const GRID_ROWS: readonly GridRow[] = [
-  { id: "purun", name: "ぷるんグラス", kind: "食器", score: 92, stock: 18 },
+  { id: "suton", name: "すとんっグラス", kind: "食器", score: 92, stock: 18 },
   { id: "nata", name: "ナタデココ", kind: "食品", score: 87, stock: 42 },
   { id: "mikan", name: "みかんゼリー", kind: "食品", score: 95, stock: 7 },
   { id: "shiratama", name: "白玉", kind: "食品", score: 78, stock: 24 },
@@ -106,7 +106,7 @@ function TableDemo() {
         </thead>
         <tbody>
           <tr>
-            <td>ぷるんグラス</td>
+            <td>すとんっグラス</td>
             <td>食器</td>
             <td>18</td>
           </tr>
@@ -147,7 +147,7 @@ function DescriptionsDemo() {
           {
             key: "theme",
             label: "テーマ構成",
-            value: "2 土台テーマ × 和顔料 24 色 × 色寄せ 5 段階",
+            value: "2 土台テーマ × 和顔料 12 色",
             span: 2,
           },
         ]}
@@ -201,7 +201,7 @@ function TimelineDemo() {
           {
             id: "design",
             title: "Design tokens 確定",
-            description: "和顔料 24 色と 2 土台テーマを確定。",
+            description: "和顔料 12 色と 2 土台テーマを確定。",
             tone: "success",
             timestamp: new Date("2026-02-10T10:30:00+09:00"),
           },
@@ -445,7 +445,7 @@ function SpecListDemo() {
         items={[
           { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
           { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-          { key: "tokens", label: "トークン", value: "24 和顔料 × 2 土台テーマ" },
+          { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
           { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
         ]}
       />
@@ -760,7 +760,7 @@ const columns: DataGridColumn<Row>[] = [
   </thead>
   <tbody>
     <tr>
-      <td>ぷるんグラス</td>
+      <td>すとんっグラス</td>
       <td>食器</td>
       <td>18</td>
     </tr>
@@ -815,7 +815,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       key: "theme",
       label: "テーマ構成",
-      value: "2 土台テーマ × 和顔料 24 色 × 色寄せ 5 段階",
+      value: "2 土台テーマ × 和顔料 12 色",
       span: 2,
     },
   ]}
@@ -982,7 +982,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       id: "design",
       title: "Design tokens 確定",
-      description: "和顔料 24 色と 2 土台テーマを確定。",
+      description: "和顔料 12 色と 2 土台テーマを確定。",
       tone: "success",
       timestamp: new Date("2026-02-10T10:30:00+09:00"),
     },
@@ -1473,7 +1473,7 @@ const columns: DataGridColumn<Row>[] = [
   items={[
     { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
     { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-    { key: "tokens", label: "トークン", value: "24 和顔料 × 2 土台テーマ" },
+    { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
     { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
   ]}
 />`,

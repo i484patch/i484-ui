@@ -5,7 +5,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Popover } from "../../src/components/overlays.tsx";
 import { I484Provider } from "../../src/components/provider.tsx";
 import type { CommandItem } from "../../src/components/utilities.tsx";
-import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../src/tokens/palette.ts";
+import type { I484AccentId, I484ThemeId } from "../../src/tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES, isI484AccentId } from "../../src/tokens/palette.ts";
 import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
 import { HomePage } from "./HomePage.tsx";
@@ -21,16 +21,8 @@ const CommandPalette = lazy(() =>
 type PreviewDirection = "ltr" | "rtl";
 type AccentChoice = "mono" | I484AccentId | `#${string}`;
 
-const MONO_LIGHT = "#17181a";
-const MONO_DARK = "#e8e8e8";
-
-const TINT_OPTIONS: ReadonlyArray<{ label: string; value: I484TintStrength }> = [
-  { label: "ミニマル", value: "minimal" },
-  { label: "スタンダード", value: "standard" },
-  { label: "ディープ", value: "deep" },
-  { label: "色画用紙", value: "rich" },
-  { label: "フル", value: "full" },
-];
+const MONO_LIGHT = "#121212";
+const MONO_DARK = "#f5f5f5";
 
 const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
   "#/foundations/colors": I484_PALETTE.flatMap((item) => [item.id, item.name, item.hex]),
@@ -39,12 +31,9 @@ const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
 const STORAGE_KEYS = {
   theme: "i484-catalog-v2-theme",
   accent: "i484-catalog-v2-accent",
-  tint: "i484-catalog-v2-tint",
   direction: "i484-catalog-v2-direction",
   recent: "i484-catalog-v2-recent",
 } as const;
-
-const TINTS: readonly I484TintStrength[] = ["minimal", "standard", "deep", "rich", "full"];
 
 function readStorage(key: string): string | null {
   if (typeof window === "undefined") {
@@ -73,13 +62,6 @@ function readInitialAccent(): AccentChoice {
     return stored as `#${string}`;
   }
   return "mono";
-}
-
-function readInitialTint(): I484TintStrength {
-  const stored = readStorage(STORAGE_KEYS.tint);
-  return stored && (TINTS as readonly string[]).includes(stored)
-    ? (stored as I484TintStrength)
-    : "standard";
 }
 
 function readInitialDirection(): PreviewDirection {
@@ -365,7 +347,6 @@ function SiteFooter() {
 export function CatalogApp() {
   const [theme, setTheme] = useState<I484ThemeId>(readInitialTheme);
   const [accent, setAccent] = useState<AccentChoice>(readInitialAccent);
-  const [tint, setTint] = useState<I484TintStrength>(readInitialTint);
   const [previewDir, setPreviewDir] = useState<PreviewDirection>(readInitialDirection);
   const route = useHashRoute();
   const [groupOpen, setGroupOpen] = useState<Record<string, boolean>>({});
@@ -472,16 +453,14 @@ export function CatalogApp() {
         dir={previewDir}
         onAccentChange={handleAccentChange}
         onThemeChange={setTheme}
-        onTintChange={setTint}
         printMode="paper-safe"
         syncDocument={false}
         theme={theme}
-        tint={tint}
       >
         {content}
       </I484Provider>
     ),
-    [handleAccentChange, previewDir, resolvedAccent, theme, tint],
+    [handleAccentChange, previewDir, resolvedAccent, theme],
   );
 
   useEffect(() => {
@@ -721,13 +700,12 @@ export function CatalogApp() {
     try {
       window.localStorage.setItem(STORAGE_KEYS.theme, theme);
       window.localStorage.setItem(STORAGE_KEYS.accent, accent);
-      window.localStorage.setItem(STORAGE_KEYS.tint, tint);
       window.localStorage.setItem(STORAGE_KEYS.direction, previewDir);
       window.localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recentPaths));
     } catch {
       // Storage can be disabled (private mode / sandbox); persistence is best-effort.
     }
-  }, [theme, accent, tint, previewDir, recentPaths]);
+  }, [theme, accent, previewDir, recentPaths]);
 
   const searchItems = useMemo<CommandItem[]>(() => {
     const orderedPages = [...ALL_PAGES].toSorted(
@@ -908,23 +886,6 @@ export function CatalogApp() {
               </div>
 
               <div className="docs-settingsBlock">
-                <p className="docs-settingsLabel">濃度</p>
-                <fieldset aria-label="シロップ濃度" className="docs-tintGrid">
-                  {TINT_OPTIONS.map((option) => (
-                    <button
-                      aria-pressed={tint === option.value}
-                      className="docs-chipBtn"
-                      key={option.value}
-                      onClick={() => setTint(option.value)}
-                      type="button"
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </fieldset>
-              </div>
-
-              <div className="docs-settingsBlock">
                 <p className="docs-settingsLabel">デモの方向</p>
                 <fieldset aria-label="デモの方向" className="docs-seg">
                   <button
@@ -1019,10 +980,8 @@ export function CatalogApp() {
       accent={resolvedAccent}
       onAccentChange={handleAccentChange}
       onThemeChange={setTheme}
-      onTintChange={setTint}
       printMode="paper-safe"
       theme={theme}
-      tint={tint}
     >
       <div className="docs-app">
         <a

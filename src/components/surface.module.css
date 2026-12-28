@@ -11,7 +11,7 @@
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-grain-shadow);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
 }
@@ -41,12 +41,13 @@
   box-shadow: none;
 }
 
-.cardTinted {
-  background-color: var(--i484-grain-selected);
+.cardSubtle {
+  background-color: var(--i484-well);
 }
 
-.cardSurfaceTint {
-  background-color: var(--i484-surface-bg, var(--i484-grain));
+.cardSurfaceSubtle {
+  color: var(--i484-ink);
+  background-color: var(--i484-surface-bg, var(--i484-well));
 }
 
 .cardSurfaceSolid {
@@ -80,7 +81,7 @@
   cursor: pointer;
 }
 
-/* むにっ: uniform 0.98x press */
+/* ぐにっ: uniform 0.98x press */
 .cardInteractive:active {
   box-shadow: 0 1px 1px rgba(16, 18, 22, 0.05);
   transform: scale(var(--i484-press-scale));
@@ -111,7 +112,7 @@
   }
 }
 
-/* Selected state: soft pigment soak + subtle purun swell */
+/* Selected state: soft pigment soak + subtle settle swell */
 .cardSelected {
   background-color: var(--i484-grain-selected);
   box-shadow: var(--i484-grain-shadow-selected);
@@ -124,11 +125,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .cardSelected.cardInteractive:hover {
-    background-color: color-mix(
-      in oklch,
-      var(--i484-grain-selected),
-      var(--i484-hover-lift-target) 24%
-    );
+    background-color: var(--i484-base-selected);
   }
 }
 
@@ -375,7 +372,7 @@
 }
 
 .cardSkelBand {
-  background-color: var(--i484-accent-soft);
+  background-color: var(--i484-well);
   border-bottom: 1px solid var(--i484-stock-line);
 }
 
@@ -444,7 +441,7 @@
 
 .badge_soft {
   color: var(--i484-accent-ui);
-  background-color: var(--i484-accent-soft);
+  background-color: var(--i484-well);
   border-color: transparent;
 }
 
@@ -461,24 +458,24 @@
 .badge_success {
   color: var(--i484-success-fg);
   background-color: var(--i484-success-bg);
-  border-color: color-mix(in oklch, var(--i484-success-fg) 38%, transparent);
+  border-color: color-mix(in srgb, var(--i484-success-fg) 38%, transparent);
 }
 
 .badge_warning {
   color: var(--i484-warning-fg);
   background-color: var(--i484-warning-bg);
-  border-color: color-mix(in oklch, var(--i484-warning-fg) 38%, transparent);
+  border-color: color-mix(in srgb, var(--i484-warning-fg) 38%, transparent);
 }
 
 .badge_danger {
   color: var(--i484-danger-fg);
   background-color: var(--i484-danger-bg);
-  border-color: color-mix(in oklch, var(--i484-danger-fg) 38%, transparent);
+  border-color: color-mix(in srgb, var(--i484-danger-fg) 38%, transparent);
 }
 
 /* --- Skeleton --- */
 .skeleton {
-  background-color: color-mix(in oklch, var(--i484-border) 55%, var(--i484-bg));
+  background-color: color-mix(in srgb, var(--i484-border) 55%, var(--i484-bg));
   border-radius: var(--i484-radius-inner);
   animation: i484-pulse 1.6s ease-in-out infinite;
 }
@@ -520,6 +517,7 @@
   grid-template-columns: var(--i484-cell-w-slim) 1fr;
   height: var(--i484-band-h-slim);
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
@@ -675,6 +673,7 @@
 
 .table th {
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-accent-ink);

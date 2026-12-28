@@ -1,5 +1,5 @@
 /* ============================================================================
- * i484-ui / bridges/slides.css (i484-slides Token Bridge)
+ * i484-ui / bridges/slides.css (i484-slides Token Bridge — Hard Nata v2)
  * Usage: @import "@ishibashi/i484-ui/bridges/slides.css";
  * ============================================================================ */
 
@@ -8,14 +8,14 @@
 [data-i484-accent] {
   --slide-bg: var(--i484-bg);
   --slide-surface: var(--i484-surface);
-  --slide-surface-subtle: var(--i484-foot-bg);
+  --slide-surface-subtle: var(--i484-subtle);
   --slide-fg: var(--i484-ink);
   --slide-fg-muted: var(--i484-muted);
   --slide-accent: var(--i484-accent);
-  --slide-accent-soft: var(--i484-accent-soft);
+  --slide-accent-soft: var(--i484-subtle);
   --slide-accent-contrast: var(--i484-accent-ink);
-  --slide-border: var(--i484-stock-line);
-  --slide-border-strong: var(--i484-stock-line-strong);
+  --slide-border: var(--i484-hairline);
+  --slide-border-strong: var(--i484-hairline-strong);
   --slide-success: var(--i484-success);
   --slide-warning: var(--i484-warning);
   --slide-danger: var(--i484-danger);

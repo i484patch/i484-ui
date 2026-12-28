@@ -35,9 +35,9 @@ copyFile("src/tokens/print.css", "dist/print.css");
 copyFile("src/bridges/svg-art.css", "dist/bridges/svg-art.css");
 copyFile("src/bridges/slides.css", "dist/bridges/slides.css");
 copyFile("src/fonts/fonts.css", "dist/fonts/fonts.css");
-copyFile("src/fonts/OFL-MOBO.txt", "dist/fonts/OFL-MOBO.txt");
-copyFile("src/fonts/OFL-RECURSIVE.txt", "dist/fonts/OFL-RECURSIVE.txt");
-copyDirFiles("src/fonts/mobo", "dist/fonts/mobo", [".woff2"]);
-copyDirFiles("src/fonts/mono", "dist/fonts/mono", [".woff2"]);
+copyFile("src/fonts/README.md", "dist/fonts/README.md");
+copyFile("src/fonts/SourceHanSans-LICENSE.txt", "dist/fonts/SourceHanSans-LICENSE.txt");
+copyFile("src/fonts/OFL-MPLUSRounded1c.txt", "dist/fonts/OFL-MPLUSRounded1c.txt");
+copyDirFiles("src/fonts", "dist/fonts", [".woff2"]);
 
 console.log(`[i484 copy] copied tokens, bridges and fonts into ${path.relative(root, dist)}`);

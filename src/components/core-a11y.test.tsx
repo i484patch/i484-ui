@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { expectNoAxeViolations } from "../test/axe.ts";
-import { Button, IconButton, PororonLoader, StatusButton } from "./button.tsx";
+import { Button, IconButton, KororoLoader, StatusButton } from "./button.tsx";
 import { CardDeck } from "./card-deck.tsx";
 import { Accordion, Progress, Tabs } from "./navigation.tsx";
 import { ScaleProgress } from "./scale-progress.tsx";
@@ -24,7 +24,7 @@ import {
 } from "./surface.tsx";
 import { Alert, Avatar, CopyButton, Kbd, Pagination, type PaginationProps } from "./utilities.tsx";
 
-describe("Button, IconButton and PororonLoader", () => {
+describe("Button, IconButton and KororoLoader", () => {
   it("renders all button variants with native button semantics and honors disabled", async () => {
     const onClick = vi.fn();
     const variants = ["primary", "secondary", "soft", "ghost", "danger", "ink-wipe"] as const;
@@ -63,11 +63,11 @@ describe("Button, IconButton and PororonLoader", () => {
     expect(button).toHaveTextContent("×");
   });
 
-  it("announces PororonLoader as status only when labeled and hides decorative grains", async () => {
+  it("announces KororoLoader as status only when labeled and hides decorative grains", async () => {
     const { container } = render(
       <>
-        <PororonLoader label="読み込み中" size="sm" />
-        <PororonLoader />
+        <KororoLoader label="読み込み中" size="sm" />
+        <KororoLoader />
       </>,
     );
     const status = screen.getByRole("status", { name: "読み込み中" });

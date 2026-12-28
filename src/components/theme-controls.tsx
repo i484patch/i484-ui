@@ -4,9 +4,10 @@ import type { CSSProperties } from "react";
 import { useId } from "react";
 
 import { I484_MOTION, I484_SPRING_GLIDE, I484_VARIANTS } from "../tokens/motion.ts";
-import type { I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
+import type { I484ThemeId } from "../tokens/palette.ts";
 import {
   getRelativeLuminance,
+  I484_DEFAULT_ACCENT,
   I484_PALETTE,
   I484_THEMES,
   isI484AccentId,
@@ -17,14 +18,6 @@ import type { I484AccentValue } from "./provider.tsx";
 import { useOptionalI484Theme } from "./provider.tsx";
 
 import styles from "./theme-controls.module.css";
-
-const TINT_PRESETS: Array<{ id: I484TintStrength; key: string; fallback: string }> = [
-  { id: "minimal", key: "tintMinimal", fallback: "ミニマル" },
-  { id: "standard", key: "tintStandard", fallback: "スタンダード" },
-  { id: "deep", key: "tintDeep", fallback: "ディープ" },
-  { id: "rich", key: "tintRich", fallback: "色画用紙" },
-  { id: "full", key: "tintFull", fallback: "フル" },
-];
 
 function runWithViewTransition(enabled: boolean, update: () => void) {
   if (!enabled || typeof document === "undefined" || typeof window === "undefined") {
@@ -44,7 +37,7 @@ function runWithViewTransition(enabled: boolean, update: () => void) {
   update();
 }
 
-/* --- PigmentPicker (24 Japanese Matte Pigments with Glide Ring + Pop Check 2-Beat) --- */
+/* --- PigmentPicker (12 Japanese Matte Pigments with Glide Ring + Confirm Check 2-Beat) --- */
 export interface PigmentPickerProps {
   /** Allow picking an arbitrary custom #RRGGBB color */
   allowCustom?: boolean;
@@ -67,7 +60,7 @@ export function PigmentPicker({
   const t = useI484T();
   const ctx = useOptionalI484Theme();
   const ringId = useId();
-  const activeAccent = value ?? ctx?.accent ?? "ai";
+  const activeAccent = value ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
   const handleSelect = onChange ?? ctx?.setAccent;
   const isCustomActive = !isI484AccentId(activeAccent);
   let customBorderColor: string | undefined;
@@ -122,7 +115,7 @@ export function PigmentPicker({
                   initial="initial"
                   key={`check-${swatch.id}`}
                   transition={I484_MOTION.combo.accent()}
-                  variants={I484_VARIANTS.popSnap}
+                  variants={I484_VARIANTS.settleSnap}
                 >
                   <Check size={12} weight="bold" />
                 </m.span>
@@ -175,7 +168,7 @@ export function PigmentPicker({
   );
 }
 
-/* --- ThemeBar (Compact Single-Bar Theme + Pigment + Tint Controller with View Transitions) --- */
+/* --- ThemeBar (Compact Single-Bar Theme + Pigment Controller with View Transitions) --- */
 export interface ThemeBarProps {
   accent?: I484AccentValue;
   allowCustomAccent?: boolean;
@@ -184,11 +177,7 @@ export interface ThemeBarProps {
   className?: string;
   onAccentChange?: (accent: I484AccentValue) => void;
   onThemeChange?: (theme: I484ThemeId) => void;
-  onTintChange?: (tint: I484TintStrength) => void;
-  /** Show tint density selector (default: true) */
-  showTint?: boolean;
   theme?: I484ThemeId;
-  tint?: I484TintStrength;
   /** Use document.startViewTransition() when supported (default: true) */
   useViewTransition?: boolean;
 }
@@ -196,13 +185,10 @@ export interface ThemeBarProps {
 export function ThemeBar({
   theme,
   accent,
-  tint,
   ariaLabel,
   onThemeChange,
   onAccentChange,
-  onTintChange,
   allowCustomAccent = false,
-  showTint = true,
   useViewTransition = true,
   className,
 }: ThemeBarProps) {
@@ -211,8 +197,7 @@ export function ThemeBar({
   const railId = useId();
 
   const currentTheme = theme ?? ctx?.theme ?? "light";
-  const currentAccent = accent ?? ctx?.accent ?? "ai";
-  const currentTint = tint ?? ctx?.tint ?? "standard";
+  const currentAccent = accent ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
 
   const applyTheme = (next: I484ThemeId, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onThemeChange ?? ctx?.setTheme)?.(next);
@@ -227,15 +212,6 @@ export function ThemeBar({
     const update = () => (onAccentChange ?? ctx?.setAccent)?.(next);
     if (useViewTransition && ctx) {
       ctx.startTransition("pigment", update, origin);
-      return;
-    }
-    runWithViewTransition(useViewTransition, update);
-  };
-
-  const applyTint = (next: I484TintStrength, origin?: { clientX: number; clientY: number }) => {
-    const update = () => (onTintChange ?? ctx?.setTint)?.(next);
-    if (useViewTransition && ctx) {
-      ctx.startTransition("tint", update, origin);
       return;
     }
     runWithViewTransition(useViewTransition, update);
@@ -289,44 +265,6 @@ export function ThemeBar({
           value={currentAccent}
         />
       </div>
-
-      {showTint ? (
-        <>
-          <span aria-hidden="true" className={styles.barDivider} />
-          <div className={styles.barGroup}>
-            <span className={styles.barLabel}>{t("tint", "色寄せ")}</span>
-            <fieldset aria-label={t("tintAria", "色寄せ濃度")} className={styles.segmentRail}>
-              {TINT_PRESETS.map((preset) => {
-                const active = currentTint === preset.id;
-                return (
-                  <button
-                    aria-pressed={active}
-                    className={cn(styles.segmentBtn, active && styles.segmentBtnActive)}
-                    key={preset.id}
-                    onClick={(e) =>
-                      applyTint(preset.id, {
-                        clientX: e.clientX,
-                        clientY: e.clientY,
-                      })
-                    }
-                    type="button"
-                  >
-                    {active ? (
-                      <m.span
-                        aria-hidden="true"
-                        className={styles.segmentBg}
-                        layoutId={`tint-rail-${railId}`}
-                        transition={I484_SPRING_GLIDE}
-                      />
-                    ) : null}
-                    <span className={styles.segmentLabel}>{t(preset.key, preset.fallback)}</span>
-                  </button>
-                );
-              })}
-            </fieldset>
-          </div>
-        </>
-      ) : null}
     </section>
   );
 }

@@ -1,94 +1,34 @@
 /* ============================================================================
- * i484-ui / bridges/svg-art.css (240-Combination i484-svg-art Bridge)
+ * i484-ui / bridges/svg-art.css (i484-svg-art Token Bridge — Hard Nata v2)
  * Usage: @import "@ishibashi/i484-ui/bridges/svg-art.css";
  * ============================================================================ */
 
 .i484-art-slot {
-  --art-bg: var(--i484-stock-bg);
+  --art-bg: var(--i484-bg);
   --art-light: var(--i484-surface);
   --art-2: var(--i484-accent);
-  --art-1: color-mix(in oklch, var(--i484-accent) 52%, var(--i484-surface));
-  --art-3: color-mix(in oklch, var(--i484-accent) 68%, #f5e6c8);
-  --art-4: color-mix(in oklch, var(--i484-accent) 44%, var(--i484-base-muted));
-  --art-5: color-mix(in oklch, var(--i484-accent) 72%, var(--i484-base-ink));
-  --art-shade-ink: color-mix(in oklch, var(--i484-accent) 32%, #121212);
-  --art-haze-opacity: 0.18;
+  --art-1: color-mix(in srgb, var(--i484-accent) 30%, var(--i484-surface));
+  --art-3: color-mix(in srgb, var(--i484-accent) 58%, var(--i484-hairline-strong));
+  --art-4: color-mix(in srgb, var(--i484-accent) 46%, var(--i484-muted));
+  --art-5: color-mix(in srgb, var(--i484-accent) 66%, var(--i484-ink));
+  --art-shade-ink: color-mix(in srgb, var(--i484-accent) 30%, var(--i484-ink));
+  --art-haze-opacity: 0.16;
   --art-grain-opacity: 0.04;
   --art-grain-blend: multiply;
 }
 
-/* Fallback dark anchor & haze/grain base before @supports override */
 [data-i484-theme="dark"] .i484-art-slot,
 .i484-tone-invert .i484-art-slot {
-  --art-5: color-mix(in oklch, var(--i484-accent) 22%, #080807);
-  --art-shade-ink: color-mix(in oklch, var(--i484-accent) 16%, #050504);
+  --art-5: color-mix(in srgb, var(--i484-accent) 36%, var(--i484-base-bg));
+  --art-shade-ink: color-mix(in srgb, var(--i484-accent) 24%, var(--i484-base-bg));
   --art-haze-opacity: 0.1;
   --art-grain-blend: soft-light;
 }
 
-@supports (color: oklch(from red l c h)) {
-  .i484-art-slot {
-    --art-1: oklch(from var(--i484-accent) calc(l + 0.16) calc(c * 0.72) calc(h - 24));
-    --art-3: oklch(
-      from var(--i484-accent) clamp(0.68, calc(l + 0.12), 0.84) calc(c * 0.85) calc(h + 38)
-    );
-    --art-4: oklch(from var(--i484-accent) clamp(0.56, l, 0.74) calc(c * 0.52) calc(h + 150));
-    --art-5: oklch(from var(--i484-accent) max(0.3, calc(l - 0.16)) calc(c * 0.75) calc(h + 175));
-    --art-shade-ink: oklch(from var(--i484-accent) 0.22 calc(c * 0.65) calc(h + 12));
-  }
-
-  [data-i484-theme="dark"] .i484-art-slot,
-  .i484-tone-invert .i484-art-slot {
-    --art-5: oklch(from var(--i484-accent) 0.1 calc(c * 0.45) calc(h + 175));
-    --art-shade-ink: oklch(from var(--i484-accent) 0.06 calc(c * 0.25) calc(h + 12));
-  }
-
-  [data-i484-theme="dark"] [data-i484-theme="light"] .i484-art-slot {
-    --art-5: oklch(from var(--i484-accent) max(0.3, calc(l - 0.16)) calc(c * 0.75) calc(h + 175));
-    --art-shade-ink: oklch(from var(--i484-accent) 0.22 calc(c * 0.65) calc(h + 12));
-  }
-}
-
-/* 2 Base Themes × 5 Tint Densities = 10-Cell Haze & Grain Matrix */
-
-[data-i484-theme="light"][data-i484-tint="minimal"] .i484-art-slot {
-  --art-haze-opacity: 0.12;
-}
-
-[data-i484-theme="light"][data-i484-tint="standard"] .i484-art-slot {
-  --art-haze-opacity: 0.18;
-}
-
-[data-i484-theme="light"][data-i484-tint="deep"] .i484-art-slot {
-  --art-haze-opacity: 0.24;
-}
-
-[data-i484-theme="light"][data-i484-tint="rich"] .i484-art-slot {
-  --art-haze-opacity: 0.3;
-}
-
-[data-i484-theme="light"][data-i484-tint="full"] .i484-art-slot {
-  --art-haze-opacity: 0.36;
-}
-
-[data-i484-theme="dark"][data-i484-tint="minimal"] .i484-art-slot {
-  --art-haze-opacity: 0.06;
-}
-
-[data-i484-theme="dark"][data-i484-tint="standard"] .i484-art-slot {
-  --art-haze-opacity: 0.1;
-}
-
-[data-i484-theme="dark"][data-i484-tint="deep"] .i484-art-slot {
-  --art-haze-opacity: 0.14;
-}
-
-[data-i484-theme="dark"][data-i484-tint="rich"] .i484-art-slot {
-  --art-haze-opacity: 0.18;
-}
-
-[data-i484-theme="dark"][data-i484-tint="full"] .i484-art-slot {
-  --art-haze-opacity: 0.22;
+[data-i484-theme="dark"] [data-i484-theme="light"] .i484-art-slot {
+  --art-5: color-mix(in srgb, var(--i484-accent) 66%, var(--i484-ink));
+  --art-shade-ink: color-mix(in srgb, var(--i484-accent) 30%, var(--i484-ink));
+  --art-grain-blend: multiply;
 }
 
 @media print {

@@ -4,7 +4,7 @@
 
 ### 粒立ちで分ける。同じ構造に、色で違う顔を。
 
-澄んだ淡色シロップ、角の取れた純白の一粒、`1px` の輪郭線、密度のある弾力。<br>
+マットなニュートラル 4 層、12 色の和顔料、角の取れた一粒、`1px` のヘアライン、硬質な弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
 **[▶ コンポーネントカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[はじめかた](https://i484-c.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484-c.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484-c.github.io/i484-ui/#/components/field)**
@@ -24,17 +24,17 @@
 
 ## 主な特長
 
-### 01. 2土台 × 24和顔料 × 5段階シロップ ＋ 局所多色・ベタ面表現
+### 01. 2 ニュートラル土台 × 12 和顔料 ＋ マットな 4 層サーフェス
 
-ベースとなる **ライト / ダーク** の 2 土台に、WCAG AA（4.55:1 以上）で定量検証した **24 色のマットな和顔料** と **5 段階の OKLCH シロップ濃度**（`minimal` / `standard` / `deep` / `rich` / `full`）を掛け合わせられます。複数色を使いたい場合は、カードやバッジ単位の局所 `accent` とベタ面（`surface="accent" surfaceFill="solid"`）で自在に構成します。
+ベースとなる **ライト / ダーク** の 2 ニュートラル土台に、WCAG AA（4.5:1 以上）で定量検証した **12 色のマットな和顔料**（朱 / 紅梅 / 柿 / 黄土 / 黄蘗 / 若草 / 深緑 / 青磁 / 浅葱 / 藍 / 藤墨 / 灰茶）を組み合わせます。既定のアクセントはインク `#121212` のモノクロで、顔料はベタ面（`surface="accent" surfaceFill="solid"`）として使います。淡いシロップ濃度の量産は廃止し、Base / Grain / Well / Float の 4 層をニュートラルな密度差で設計します。
 
-高輝度の顔料（`kihada` / `suna` など）には自動で墨文字と明度クランプが適用され、`rich` / `full` でも白飛びしません。WCAG 検証は `pnpm check:contrast` で常時実行できます。
+高輝度の顔料（`oudo` / `kihada`）には墨文字と `--i484-accent-ui` のコントラスト調整が入ります。4 層の考え方とガードレールは [docs/surface-density.md](./docs/surface-density.md)、WCAG 検証は `pnpm check:contrast` で常時実行できます。
 
 ![i484-ui ダーク × 黄蘗（Card コンポーネント）](./docs/assets/03-dark-kihada.webp)
 
-### 02. 5語彙の弾力モーション＆シグネチャー＋豊富なライブラリ部品
+### 02. 5 語彙のマットモーション＆シグネチャー＋豊富なライブラリ部品
 
-ナタデココのような密度のある弾力を、短い時間・最大1回の跳ね・GPU 合成優先で引き締めた 5 語彙体系（むにっ / すーっ / ぷるん / きゅぽんっ / ポロロン ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `PororonLoader` で待機を表します。シグネチャー 18 種（`#/components/signature` のギャラリーで一覧表示。`BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
+硬質なナタデココのような密度を、短い時間・小さな収まり・GPU 合成優先で引き締めた 5 語彙体系（ぐにっ / すーっ / すとんっ / かちっ / ころっ ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `KororoLoader` で待機を表します。シグネチャー 18 種（`#/components/signature` のギャラリーで一覧表示。`BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
 ![i484-ui シグネチャーギャラリー](./docs/assets/02-motion-catalog.webp)
 
@@ -54,7 +54,7 @@
 
 ---
 
-- **カタログのフォント**：カタログは Source Han Sans JP を改変・改名した **`i484 Catalog Sans JP`**（SIL OFL 1.1、`playground/catalog/fonts/SourceHanSans-LICENSE.txt`）をサブセット同梱しています。パッケージ既定トークンのフォントは従来の `MOBO Patched` / `Recursive Patched` のままです。
+- **フォント**：見出しに **Source Han Sans JP Heavy**、本文に YuGothic 系システムフォント、数値・データに **M PLUS Rounded 1c**（いずれも SIL OFL 1.1、`src/fonts/` に同梱・ライセンスノート付き）を使います。
 
 ## インストールと使い方
 
@@ -73,7 +73,7 @@ import { Button, Card, CardBody, CardWell, I484Provider } from "@ishibashi/i484-
 
 export function App() {
   return (
-    <I484Provider accent="ai" locale="ja" theme="light" tint="standard">
+    <I484Provider locale="ja" theme="light">
       <Card>
         <CardBody>
           <CardWell>枠線なしのウェルで、粒の中をやさしく整えます。</CardWell>
@@ -91,29 +91,30 @@ export function App() {
 ### Token-Only Mode（HTML / Astro / Vue / Svelte / Slidev）
 
 ```html
-<html lang="ja" data-i484-theme="light" data-i484-accent="ai" data-i484-tint="standard">
+<html lang="ja" data-i484-theme="light">
   <head>
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
     <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/fonts/fonts.css" />
   </head>
   <body class="i484-root">
-    <!-- var(--i484-syrup), var(--i484-grain), var(--i484-well), var(--i484-accent) がそのまま使えます -->
+    <!-- var(--i484-bg), var(--i484-surface), var(--i484-subtle), var(--i484-ink), var(--i484-accent) がそのまま使えます -->
   </body>
 </html>
 ```
 
 ### ドキュメント
 
-| ガイド                                                                        | 内容                                                             |
-| :---------------------------------------------------------------------------- | :--------------------------------------------------------------- |
-| [Getting Started](./docs/getting-started.md)                                  | インストール、2 モード、エントリポイント、はじめての利用         |
-| [Theming](./docs/theming.md)                                                  | 2 土台 × 24 顔料 × 5 濃度、トークン一覧、印刷、DTCG / Figma 出力 |
-| [i18n & RTL](./docs/i18n-rtl.md)                                              | locale / dir / messages、Intl フォーマット、論理 CSS ルール      |
-| [Accessibility](./docs/accessibility.md)                                      | フォーム配線、オーバーレイ、キーボード、検証方法                 |
-| [Security](./docs/security.md)                                                | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン            |
-| [Browser Support](./docs/browser-support.md)                                  | 対象ブラウザ、プログレッシブエンハンスメント、フォント           |
-| [Component Catalog](./docs/components.md)                                     | 全コンポーネントの分類・Props・キーボード仕様                    |
-| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス                             |
+| ガイド                                                                        | 内容                                                        |
+| :---------------------------------------------------------------------------- | :---------------------------------------------------------- |
+| [Getting Started](./docs/getting-started.md)                                  | インストール、2 モード、エントリポイント、はじめての利用    |
+| [Theming](./docs/theming.md)                                                  | 2 土台 × 12 顔料、トークン一覧、印刷、DTCG / Figma 出力     |
+| [Surface Density](./docs/surface-density.md)                                  | 4 層サーフェスの定性的ガイド、色・マット・WCAG ガードレール |
+| [i18n & RTL](./docs/i18n-rtl.md)                                              | locale / dir / messages、Intl フォーマット、論理 CSS ルール |
+| [Accessibility](./docs/accessibility.md)                                      | フォーム配線、オーバーレイ、キーボード、検証方法            |
+| [Security](./docs/security.md)                                                | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン       |
+| [Browser Support](./docs/browser-support.md)                                  | 対象ブラウザ、プログレッシブエンハンスメント、フォント      |
+| [Component Catalog](./docs/components.md)                                     | 全コンポーネントの分類・Props・キーボード仕様               |
+| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス                        |
 
 開発者向けの設計文法は [skills/i484-ui/](./skills/i484-ui/SKILL.md) と [references/](./skills/i484-ui/references/) にあります。
 
@@ -123,13 +124,13 @@ export function App() {
 
 - **土台・レイアウト**：`I484Provider`, `Container`, `Stack` / `HStack` / `VStack`, `Grid`, `VisuallyHidden`, `Card` 一式, `CardDeck`, `SplitHero`, `ResizableSplit`, `ScrollArea`, `Separator`
 - **タイポグラフィ**：`Heading`, `Text`, `Link`, `Code`, `Kbd`
-- **アクション・状態**：`Button`, `IconButton`, `StatusButton`, `PororonLoader`, `CopyButton`, `ToggleGroup`, `SegmentedControl`, `BackTop`, `Result`
+- **アクション・状態**：`Button`, `IconButton`, `StatusButton`, `KororoLoader`, `CopyButton`, `ToggleGroup`, `SegmentedControl`, `BackTop`, `Result`
 - **フォーム・入力**：`Field`, `Input`, `Textarea`, `SearchInput`, `NumberInput`, `Select`, `Combobox`, `MultiSelect`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `RangeSlider`, `ColorPicker`, `FilterChip`, `FileDropzone`, `TagInput`, `Mentions`, `Transfer`
 - **日付・時刻**：`Calendar`, `DatePicker`, `TimePicker`
 - **データ表示**：`DataGrid`, `Table`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Badge`, `Avatar`, `Stamp`, `Alert`, `EmptyState`, `Skeleton`, `CardSkeleton`, `Progress`, `ScaleProgress`, `RollingValue`, `SpecGrid`, `SpecRow`, `SpecList`
 - **ナビゲーション**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Menu`, `CommandPalette`
 - **オーバーレイ・フィードバック**：`Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `BottomSheet`, `ThumbSnapSheet`, `Popover`, `Tooltip`, `ToastProvider` / `useToast` / `ToastBanner`, `ImagePreview`, `Tour`
-- **シグネチャー（カタログ 18 種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `StatusPill`, `PororonStack`, `KyuponReaction`, `PororonRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `AutoHeightGrain`（`BottomSheet` / `ThumbSnapSheet` はオーバーレイ系として掲載）
+- **シグネチャー（カタログ 18 種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `StatusPill`, `KororoStack`, `KachiReaction`, `KororoRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `AutoHeightGrain`（`BottomSheet` / `ThumbSnapSheet` はオーバーレイ系として掲載）
 - **テーマ・プレゼン**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Watermark`, `Carousel`, `ToastProvider`
 
 ---
@@ -142,8 +143,8 @@ export function App() {
 | ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                 |
 | 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
 | エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
-| デザイントークン | 227 変数・2 土台 × 24 顔料 × 5 濃度・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                               |
-| モーション       | 5 語彙 + `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                                                                         |
+| デザイントークン | ニュートラル 4 層 + 12 顔料・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                                       |
+| モーション       | 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                          |
 | テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
 | 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                               |
 

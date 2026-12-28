@@ -10,15 +10,15 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 
 ## 1. Provider, i18n, hooks & tokens
 
-| Export                                                            | Purpose                                                                                                                       | Key API                                                                                                                       |
-| :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| `I484Provider`                                                    | Root provider: theme/accent/tint state, `LazyMotion(domMax)`, `MotionConfig`, View Transitions, document sync, i18n/direction | `theme`, `accent`, `tint`, `default*`, `on*Change`, `reducedMotion`, `printMode`, `syncDocument`, `locale`, `dir`, `messages` |
-| `useI484Theme` / `useOptionalI484Theme`                           | Theme state & `startTransition(kind, updater, origin?)`                                                                       | `{ theme, accent, tint, setTheme, setAccent, setTint, setReducedMotion, startTransition }`                                    |
-| `useI484I18n` / `useI484T` / `useI484Locale` / `useI484Direction` | Locale, messages, formatters (`formatNumber`, `formatDate`), resolved direction                                               | `createI484I18n(locale, dir?, messages?)` also exported                                                                       |
-| `I484_PALETTE` / `I484_THEMES` / `I484_PIGMENT_GROUPS`            | 24 pigments, 2 base themes, pigment groups                                                                                    | `isI484AccentId`, `getI484AccentDef`, `getContrastRatio`, `getRelativeLuminance` from `@ishibashi/i484-ui/tokens`             |
-| `I484_MOTION`, springs, easings, durations                        | 5-vocabulary motion constants                                                                                                 | also `@ishibashi/i484-ui/motion`                                                                                              |
-| `useDeckNavigation`                                               | 2D keyboard navigation for custom decks                                                                                       | container ref + enabled option                                                                                                |
-| `prepareI484ArtSvg`                                               | DOMPurify-based SVG sanitizer + ID namespacing                                                                                | client-side; returns `""` outside DOM                                                                                         |
+| Export                                                                         | Purpose                                                                                                                  | Key API                                                                                                               |
+| :----------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| `I484Provider`                                                                 | Root provider: theme/accent state, `LazyMotion(domMax)`, `MotionConfig`, View Transitions, document sync, i18n/direction | `theme`, `accent`, `default*`, `on*Change`, `reducedMotion`, `printMode`, `syncDocument`, `locale`, `dir`, `messages` |
+| `useI484Theme` / `useOptionalI484Theme`                                        | Theme state & `startTransition(kind, updater, origin?)`                                                                  | `{ theme, accent, setTheme, setAccent, setReducedMotion, startTransition }`                                           |
+| `useI484I18n` / `useI484T` / `useI484Locale` / `useI484Direction`              | Locale, messages, formatters (`formatNumber`, `formatDate`), resolved direction                                          | `createI484I18n(locale, dir?, messages?)` also exported                                                               |
+| `I484_DEFAULT_ACCENT` / `I484_PALETTE` / `I484_THEMES` / `I484_PIGMENT_GROUPS` | 12 pigments, 2 base themes, pigment groups                                                                               | `isI484AccentId`, `getI484AccentDef`, `getContrastRatio`, `getRelativeLuminance` from `@ishibashi/i484-ui/tokens`     |
+| `I484_MOTION`, springs, easings, durations                                     | 5-vocabulary motion constants                                                                                            | also `@ishibashi/i484-ui/motion`                                                                                      |
+| `useDeckNavigation`                                                            | 2D keyboard navigation for custom decks                                                                                  | container ref + enabled option                                                                                        |
+| `prepareI484ArtSvg`                                                            | DOMPurify-based SVG sanitizer + ID namespacing                                                                           | client-side; returns `""` outside DOM                                                                                 |
 
 ## 2. Layout & typography
 
@@ -46,7 +46,7 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Button`                                     | Grain action button (5 visual variants)    | `variant: "primary" \| "secondary" \| "soft" \| "ghost" \| "danger"` (+ legacy `"ink-wipe"`), `size`                     |
 | `IconButton`                                 | Icon-only button (requires `aria-label`)   | `variant`, `size`                                                                                                        |
 | `StatusButton`                               | Width-locked idle/loading/done action      | `status`, `idleLabel`, `loadingLabel`, `doneLabel`, `onClick`; disables while loading                                    |
-| `PororonLoader`                              | 3-grain cascade loader (replaces spinners) | `size`, optional `label` (`<output>`)                                                                                    |
+| `KororoLoader`                               | 3-grain cascade loader (replaces spinners) | `size`, optional `label` (`<output>`)                                                                                    |
 | `CopyButton`                                 | Copy to clipboard with check feedback      | `value`, `label`, `copiedLabel`, `onCopied`, `size`                                                                      |
 | `Alert`                                      | Inline callout                             | `tone: "neutral" \| "accent" \| "success" \| "warning" \| "danger"`, `title`, `description`, `action`                    |
 | `ToastProvider` / `useToast` / `ToastBanner` | Stacked band notifications (live region)   | `toast(input)`, `dismiss(id)`, `dismissAll()`; `tone`, `duration`, `max`                                                 |
@@ -142,8 +142,8 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 ## 9. Signature grains (カタログ分類 18 / ライブラリ分類 20)
 
 `HoldConfirmButton` (press-and-hold confirm, keyboard Space/Enter hold), `ConfirmSwapButton`
-(two-stage confirm), `CollapseGrain` (grid 0fr↔1fr), `StatusPill`, `PororonStack`,
-`KyuponReaction`, `PororonRating`, `DetentSlider` (`role="slider"`, arrow keys),
+(two-stage confirm), `CollapseGrain` (grid 0fr↔1fr), `StatusPill`, `KororoStack`,
+`KachiReaction`, `KororoRating`, `DetentSlider` (`role="slider"`, arrow keys),
 `FlipGrainCard`, `SwipeDismissCard` (pointer swipe + dismiss button), `KineticCounter`,
 `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`
 (`role="slider"`, arrow/Home/End), `ElasticOtpInput` (single input + visual slots, one-time-code),

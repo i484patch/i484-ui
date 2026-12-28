@@ -7,13 +7,13 @@ import {
   DetentSlider,
   HoldConfirmButton,
   KineticCounter,
-  KyuponReaction,
-  PororonRating,
+  KachiReaction,
+  KororoRating,
   StatusPill,
 } from "../../../src/components/signature-controls.tsx";
 import type { StatusPillTone } from "../../../src/components/signature-controls.tsx";
 import { ElasticOtpInput, UndoToastGrain } from "../../../src/components/signature-phase-b.tsx";
-import { PororonStack } from "../../../src/components/signature-surfaces.tsx";
+import { KororoStack } from "../../../src/components/signature-surfaces.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoRow } from "../ui.tsx";
 
@@ -204,23 +204,23 @@ function StatusPillToneDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* PororonStack demos                                                         */
+/* KororoStack demos                                                         */
 /* -------------------------------------------------------------------------- */
 
-function PororonStackItemsDemo() {
+function KororoStackItemsDemo() {
   const [items, setItems] = useState(["粒 1", "粒 2", "粒 3"]);
   const [triggerKey, setTriggerKey] = useState(0);
   const [direction, setDirection] = useState<"row" | "column">("row");
 
   return (
     <DemoCol>
-      <PororonStack direction={direction} triggerKey={triggerKey}>
+      <KororoStack direction={direction} triggerKey={triggerKey}>
         {items.map((item) => (
           <span key={item} style={CHIP_STYLE}>
             {item}
           </span>
         ))}
-      </PororonStack>
+      </KororoStack>
       <DemoRow>
         <Button
           disabled={items.length >= 8}
@@ -254,13 +254,13 @@ function PororonStackItemsDemo() {
       </DemoRow>
       <span style={HINT_STYLE}>
         要素を追加すると新しい粒が時間差で入り、triggerKey
-        を変えると全体がもう一度「ポロロン」と並びます。方向は row / column を切り替えられます。
+        を変えると全体がもう一度「ころっ」と並びます。方向は row / column を切り替えられます。
       </span>
     </DemoCol>
   );
 }
 
-export function PororonStackGalleryDemo(): ReactNode {
+export function KororoStackGalleryDemo(): ReactNode {
   const [items, setItems] = useState(["粒 1", "粒 2", "粒 3"]);
   const [triggerKey, setTriggerKey] = useState(0);
 
@@ -273,13 +273,13 @@ export function PororonStackGalleryDemo(): ReactNode {
 
   return (
     <DemoCol style={{ width: "100%", maxWidth: 240, gap: 8 }}>
-      <PororonStack triggerKey={triggerKey}>
+      <KororoStack triggerKey={triggerKey}>
         {items.map((item) => (
           <span key={item} style={CHIP_STYLE}>
             {item}
           </span>
         ))}
-      </PororonStack>
+      </KororoStack>
       <DemoRow style={{ gap: 8 }}>
         <Button onClick={addOrReset} size="sm" variant="secondary">
           {items.length >= 5 ? "最初から" : "追加"}
@@ -292,7 +292,7 @@ export function PororonStackGalleryDemo(): ReactNode {
   );
 }
 
-function PororonStackDroppingDemo() {
+function KororoStackDroppingDemo() {
   const [dropping, setDropping] = useState(false);
   const [triggerKey, setTriggerKey] = useState(0);
 
@@ -303,13 +303,13 @@ function PororonStackDroppingDemo() {
 
   return (
     <DemoCol>
-      <PororonStack direction="column" dropping={dropping} triggerKey={triggerKey}>
-        {["下向きポロロン 1", "下向きポロロン 2", "下向きポロロン 3"].map((item) => (
+      <KororoStack direction="column" dropping={dropping} triggerKey={triggerKey}>
+        {["下向きころっ 1", "下向きころっ 2", "下向きころっ 3"].map((item) => (
           <span key={item} style={CHIP_STYLE}>
             {item}
           </span>
         ))}
-      </PororonStack>
+      </KororoStack>
       <DemoRow>
         <Button onClick={() => replay(false)} size="sm" variant="secondary">
           下向きに入る
@@ -334,17 +334,17 @@ function PororonStackDroppingDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* KyuponReaction demos                                                       */
+/* KachiReaction demos                                                       */
 /* -------------------------------------------------------------------------- */
 
-function KyuponReactionDemo() {
+function KachiReactionDemo() {
   const [active, setActive] = useState(false);
   const [count, setCount] = useState(24);
 
   return (
     <DemoCol>
       <DemoRow>
-        <KyuponReaction
+        <KachiReaction
           active={active}
           count={count}
           label="いいね"
@@ -358,21 +358,20 @@ function KyuponReactionDemo() {
         </span>
       </DemoRow>
       <span style={HINT_STYLE}>
-        押すと「きゅぽんっ」と弾み、4 粒のスパークが散ります。選択を解除するとカウントが 1
-        減ります。
+        押すと「かちっ」と弾み、4 粒のスパークが散ります。選択を解除するとカウントが 1 減ります。
       </span>
     </DemoCol>
   );
 }
 
-function KyuponReactionCustomDemo() {
+function KachiReactionCustomDemo() {
   const [active, setActive] = useState(false);
   const [log, setLog] = useState("未操作");
 
   return (
     <DemoCol>
       <DemoRow>
-        <KyuponReaction
+        <KachiReaction
           active={active}
           count={active ? 128 : 127}
           icon={<span aria-hidden="true">★</span>}
@@ -382,7 +381,7 @@ function KyuponReactionCustomDemo() {
             setLog(next ? "お気に入りに追加しました" : "お気に入りを解除しました");
           }}
         />
-        <KyuponReaction
+        <KachiReaction
           defaultActive
           label="ブックマーク"
           onActiveChange={(next) => setLog(next ? "ブックマーク済み" : "ブックマーク解除")}
@@ -400,16 +399,16 @@ function KyuponReactionCustomDemo() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* PororonRating demos                                                        */
+/* KororoRating demos                                                        */
 /* -------------------------------------------------------------------------- */
 
-function PororonRatingDemo() {
+function KororoRatingDemo() {
   const [value, setValue] = useState(3);
 
   return (
     <DemoCol>
       <DemoRow>
-        <PororonRating ariaLabel="満足度" max={5} onValueChange={setValue} value={value} />
+        <KororoRating ariaLabel="満足度" max={5} onValueChange={setValue} value={value} />
         <span aria-live="polite" style={READOUT_STYLE}>
           value: {value} / 5
         </span>
@@ -418,20 +417,20 @@ function PororonRatingDemo() {
         </Button>
       </DemoRow>
       <span style={HINT_STYLE}>
-        星を押すと選んだ星まで「ポロロン」と点灯します。点灯済みの同じ星をもう一度押すと 0
+        星を押すと選んだ星まで「ころっ」と点灯します。点灯済みの同じ星をもう一度押すと 0
         に戻ります。
       </span>
     </DemoCol>
   );
 }
 
-function PororonRatingMaxDemo() {
+function KororoRatingMaxDemo() {
   const [value, setValue] = useState(2);
 
   return (
     <DemoCol>
       <DemoRow>
-        <PororonRating ariaLabel="7 段階の評価" max={7} onValueChange={setValue} value={value} />
+        <KororoRating ariaLabel="7 段階の評価" max={7} onValueChange={setValue} value={value} />
         <span aria-live="polite" style={READOUT_STYLE}>
           value: {value} / 7
         </span>
@@ -979,7 +978,7 @@ export const signatureAPages: CatalogPage[] = [
     notes: [
       "1 回目の押下では onConfirm は呼ばれません。autoResetMs の既定は 4000ms です。",
       "ボタン幅は idleLabel と confirmLabel の広い方に固定され、ラベル切替で横に揺れません。",
-      "armed 時のきゅぽんっアニメーションとキャンセル列の展開は prefers-reduced-motion で抑制されます。",
+      "armed 時のかちっアニメーションとキャンセル列の展開は prefers-reduced-motion で抑制されます。",
     ],
     related: ["hold-confirm-button", "undo-toast-grain"],
   },
@@ -989,7 +988,7 @@ export const signatureAPages: CatalogPage[] = [
     subtitle: "状態ピル",
     group: "signature",
     description:
-      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のきゅぽんっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
+      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のかちっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
     components: ["StatusPill"],
     keywords: ["status", "pill", "状態", "進捗", "完了", "エラー", "tone", "detail", "aria-live"],
     examples: [
@@ -1093,19 +1092,19 @@ function StatusPillToneDemo() {
     related: ["hold-confirm-button", "kinetic-counter"],
   },
   {
-    slug: "pororon-stack",
-    title: "PororonStack",
-    subtitle: "ポロロン積み重ね",
+    slug: "kororo-stack",
+    title: "KororoStack",
+    subtitle: "ころっ積み重ね",
     group: "signature",
     description:
-      "子要素を順番に「ポロロン」と時間差で表示するスタックです。triggerKey を変えるとカスケードを再生し、dropping を true にすると逆順で下へこぼれる退場アニメーションになります。",
-    components: ["PororonStack"],
+      "子要素を順番に「ころっ」と時間差で表示するスタックです。triggerKey を変えるとカスケードを再生し、dropping を true にすると逆順で下へこぼれる退場アニメーションになります。",
+    components: ["KororoStack"],
     keywords: [
-      "pororon",
+      "kororo",
       "stack",
       "cascade",
       "stagger",
-      "ポロロン",
+      "ころっ",
       "積み重ね",
       "triggerKey",
       "dropping",
@@ -1117,18 +1116,18 @@ function StatusPillToneDemo() {
         title: "追加・削除とカスケード再生",
         description:
           "粒を追加・削除し、triggerKey で全体のカスケードを再生できます。向きは row / column を切り替えられます。",
-        code: `function PororonStackItemsDemo() {
+        code: `function KororoStackItemsDemo() {
   const [items, setItems] = useState(["粒 1", "粒 2", "粒 3"]);
   const [triggerKey, setTriggerKey] = useState(0);
   const [direction, setDirection] = useState("row");
 
   return (
     <DemoCol>
-      <PororonStack triggerKey={triggerKey} direction={direction}>
+      <KororoStack triggerKey={triggerKey} direction={direction}>
         {items.map((item) => (
           <span key={item}>{item}</span>
         ))}
-      </PororonStack>
+      </KororoStack>
       <DemoRow>
         <Button
           size="sm"
@@ -1167,14 +1166,14 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <PororonStackItemsDemo />,
+        render: () => <KororoStackItemsDemo />,
       },
       {
         id: "dropping",
         title: "column と dropping の退場",
         description:
           "dropping=true にすると、添字の大きい粒から順に下へこぼれて透過します。要素は削除されず DOM に残ります。",
-        code: `function PororonStackDroppingDemo() {
+        code: `function KororoStackDroppingDemo() {
   const [dropping, setDropping] = useState(false);
   const [triggerKey, setTriggerKey] = useState(0);
 
@@ -1185,11 +1184,11 @@ function StatusPillToneDemo() {
 
   return (
     <DemoCol>
-      <PororonStack direction="column" dropping={dropping} triggerKey={triggerKey}>
-        {["下向きポロロン 1", "下向きポロロン 2", "下向きポロロン 3"].map((item) => (
+      <KororoStack direction="column" dropping={dropping} triggerKey={triggerKey}>
+        {["下向きころっ 1", "下向きころっ 2", "下向きころっ 3"].map((item) => (
           <span key={item}>{item}</span>
         ))}
-      </PororonStack>
+      </KororoStack>
       <DemoRow>
         <Button size="sm" variant="secondary" onClick={() => replay(false)}>
           下向きに入る
@@ -1204,7 +1203,7 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <PororonStackDroppingDemo />,
+        render: () => <KororoStackDroppingDemo />,
       },
     ],
     props: [
@@ -1243,23 +1242,23 @@ function StatusPillToneDemo() {
       "キーボード操作やジェスチャーは持ちません。子要素にフォーカス可能な要素を入れた場合も Tab 順は DOM 順のままです。",
       "triggerKey を変更するとラッパーが再マウントされるため、子要素の入力値やフォーカス、開閉状態もリセットされます。実行前に利用者の入力状態を保存してください。",
       "dropping=true は pointer-events: none を適用し、退場アニメーション後の要素は透過したまま DOM に残ります。操作可能な要素は dropping 中に押せなくなるため、必ずアンマウントしてから使います。",
-      "prefers-reduced-motion ではポロロン / ドロップのアニメーションが無効になります。遅延は最大 6 粒（index 0〜5）までで、150ms 前後に収まります。",
+      "prefers-reduced-motion ではころっ / ドロップのアニメーションが無効になります。遅延は最大 6 粒（index 0〜5）までで、150ms 前後に収まります。",
     ],
     notes: [
       'direction="row" が既定で flex-wrap: wrap、direction="column" は縦一列です。',
       "children は Children.toArray で展開され、要素の key がそのまま React の key に使われます。動的に追加・削除する場合は安定した key を指定してください。",
       "dropping は退場専用の見た目で、子要素の削除は行いません。",
     ],
-    related: ["pororon-rating", "status-pill"],
+    related: ["kororo-rating", "status-pill"],
   },
   {
-    slug: "kyupon-reaction",
-    title: "KyuponReaction",
-    subtitle: "きゅぽんっリアクション",
+    slug: "kachi-reaction",
+    title: "KachiReaction",
+    subtitle: "かちっリアクション",
     group: "signature",
     description:
-      "「いいね」などのリアクションを切り替えるボタンです。押すと「きゅぽんっ」と弾み、4 粒のスパークが散って、count を渡すと KineticCounter で件数がくるっと切り替わります。",
-    components: ["KyuponReaction"],
+      "「いいね」などのリアクションを切り替えるボタンです。押すと「かちっ」と弾み、4 粒のスパークが散って、count を渡すと KineticCounter で件数がくるっと切り替わります。",
+    components: ["KachiReaction"],
     keywords: [
       "reaction",
       "like",
@@ -1276,14 +1275,14 @@ function StatusPillToneDemo() {
         title: "リアクションとカウンター",
         description:
           "押すと選択状態が切り替わり、カウントが 1 ずつ増減します。onActiveChange で親の state を更新しています。",
-        code: `function KyuponReactionDemo() {
+        code: `function KachiReactionDemo() {
   const [active, setActive] = useState(false);
   const [count, setCount] = useState(24);
 
   return (
     <DemoCol>
       <DemoRow>
-        <KyuponReaction
+        <KachiReaction
           active={active}
           count={count}
           label="いいね"
@@ -1299,21 +1298,21 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <KyuponReactionDemo />,
+        render: () => <KachiReactionDemo />,
       },
       {
         id: "custom",
         title: "カスタム icon と未制御状態",
         description:
           "icon を差し替える例と、active を渡さず defaultActive から始める未制御の例です。",
-        code: `function KyuponReactionCustomDemo() {
+        code: `function KachiReactionCustomDemo() {
   const [active, setActive] = useState(false);
   const [log, setLog] = useState("未操作");
 
   return (
     <DemoCol>
       <DemoRow>
-        <KyuponReaction
+        <KachiReaction
           active={active}
           count={active ? 128 : 127}
           label="お気に入りに追加"
@@ -1323,7 +1322,7 @@ function StatusPillToneDemo() {
             setLog(next ? "お気に入りに追加しました" : "お気に入りを解除しました");
           }}
         />
-        <KyuponReaction
+        <KachiReaction
           defaultActive
           label="ブックマーク"
           onActiveChange={(next) => setLog(next ? "ブックマーク済み" : "ブックマーク解除")}
@@ -1335,7 +1334,7 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <KyuponReactionCustomDemo />,
+        render: () => <KachiReactionCustomDemo />,
       },
     ],
     props: [
@@ -1382,23 +1381,23 @@ function StatusPillToneDemo() {
       "アクセシブル名は label（既定は i18n の「いいね」）で、aria-label として設定されます。スパークは aria-hidden の装飾です。",
       "count の数字は aria-label に含まれず、KineticCounter も aria-live ではないため読み上げられません。件数を伝える必要がある場合はボタン外に aria-live のテキストを置いてください。",
       'カスタム icon を渡す場合は装飾として aria-hidden="true" を付けてください。既定のハートは装飾として描画されます。',
-      "44px 以上のタップ領域と touch-action: manipulation を確保し、きゅぽんっ・スパークは prefers-reduced-motion で無効になります。",
+      "44px 以上のタップ領域と touch-action: manipulation を確保し、かちっ・スパークは prefers-reduced-motion で無効になります。",
     ],
     notes: [
       "active を渡すと制御コンポーネント、defaultActive は未制御時の初期値になります。",
       "count は表示専用です。押下に合わせて増減させるには、親で active と count の state を更新し onActiveChange で受け取ります。",
       "スパークは active になった瞬間に再生されます。active のまま count だけ変えてもスパークは出ません。",
     ],
-    related: ["kinetic-counter", "pororon-rating"],
+    related: ["kinetic-counter", "kororo-rating"],
   },
   {
-    slug: "pororon-rating",
-    title: "PororonRating",
-    subtitle: "ポロロン評価",
+    slug: "kororo-rating",
+    title: "KororoRating",
+    subtitle: "ころっ評価",
     group: "signature",
     description:
-      "星を押して 1〜max の評価を選ぶ評価コンポーネントです。選んだ星までが「ポロロン」と時間差で点灯し、同じ星をもう一度押すと 0 に戻ります。",
-    components: ["PororonRating"],
+      "星を押して 1〜max の評価を選ぶ評価コンポーネントです。選んだ星までが「ころっ」と時間差で点灯し、同じ星をもう一度押すと 0 に戻ります。",
+    components: ["KororoRating"],
     keywords: ["rating", "star", "評価", "星", "スター", "max", "aria-pressed", "fieldset"],
     examples: [
       {
@@ -1406,13 +1405,13 @@ function StatusPillToneDemo() {
         title: "制御値と読み取り",
         description:
           "value を親の state で制御しています。星を押すと value が更新され、リセットボタンで 0 に戻せます。",
-        code: `function PororonRatingDemo() {
+        code: `function KororoRatingDemo() {
   const [value, setValue] = useState(3);
 
   return (
     <DemoCol>
       <DemoRow>
-        <PororonRating
+        <KororoRating
           ariaLabel="満足度"
           max={5}
           value={value}
@@ -1428,19 +1427,19 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <PororonRatingDemo />,
+        render: () => <KororoRatingDemo />,
       },
       {
         id: "max-seven",
         title: "max=7 の 7 段階評価",
         description: "max を増やすと星の数と各ボタンの aria-label が「n / 7」に変わります。",
-        code: `function PororonRatingMaxDemo() {
+        code: `function KororoRatingMaxDemo() {
   const [value, setValue] = useState(2);
 
   return (
     <DemoCol>
       <DemoRow>
-        <PororonRating
+        <KororoRating
           ariaLabel="7 段階の評価"
           max={7}
           value={value}
@@ -1453,7 +1452,7 @@ function StatusPillToneDemo() {
     </DemoCol>
   );
 }`,
-        render: () => <PororonRatingMaxDemo />,
+        render: () => <KororoRatingMaxDemo />,
       },
     ],
     props: [
@@ -1503,7 +1502,7 @@ function StatusPillToneDemo() {
       "点灯ウェーブは先頭の星が 210ms、後続が 200ms で 30ms ずつ遅延します。max が大きいと遅延も増えます。",
       "星の見た目は Phosphor の Star アイコン（点灯時 fill）です。",
     ],
-    related: ["kyupon-reaction", "pororon-stack"],
+    related: ["kachi-reaction", "kororo-stack"],
   },
   {
     slug: "detent-slider",
@@ -1511,7 +1510,7 @@ function StatusPillToneDemo() {
     subtitle: "刻みスライダー",
     group: "signature",
     description:
-      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は磁石のように連続追従し、離すと最も近い step へ「すーっ」と収まって「ぷるん」と着地します。",
+      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は磁石のように連続追従し、離すと最も近い step へ「すーっ」と収まって「すとんっ」と着地します。",
     components: ["DetentSlider"],
     keywords: [
       "slider",
@@ -1761,7 +1760,7 @@ function StatusPillToneDemo() {
       "prefix / suffix は前後に付加する文字列です。桁区切りや通貨記号の整形は呼び出し側で行います。",
       "同じ桁数の範囲では横幅が変わらず、数字だけが切り替わります。",
     ],
-    related: ["status-pill", "kyupon-reaction"],
+    related: ["status-pill", "kachi-reaction"],
   },
   {
     slug: "undo-toast-grain",
@@ -1933,7 +1932,7 @@ function StatusPillToneDemo() {
     subtitle: "伸縮 OTP 入力",
     group: "signature",
     description:
-      "1 つのネイティブ入力に文字を集約し、見た目は桁ごとのセルで表示する OTP 入力です。全角数字を半角へ正規化し、桁がそろうと「ポロロン」と完了表示になって onComplete が呼ばれます。",
+      "1 つのネイティブ入力に文字を集約し、見た目は桁ごとのセルで表示する OTP 入力です。全角数字を半角へ正規化し、桁がそろうと「ころっ」と完了表示になって onComplete が呼ばれます。",
     components: ["ElasticOtpInput"],
     keywords: [
       "otp",

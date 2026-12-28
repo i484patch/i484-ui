@@ -1,7 +1,7 @@
 {
   "name": "@ishibashi/i484-ui",
   "version": "0.1.0",
-  "description": "粒立ちで分ける。澄んだ淡色シロップ、角の取れた一粒と1px輪郭線、密度のある弾力でつくる個人用UIコンポーネントライブラリ。",
+  "description": "Hard Nata de Coco v2: 12 matte Japanese pigments, neutral 4-layer surfaces, matte motion, and 1px hairline UI components.",
   "homepage": "https://i484-c.github.io/i484-ui/",
   "bugs": {
     "url": "https://github.com/i484-c/i484-ui/issues"
@@ -76,7 +76,6 @@
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
     "@changesets/cli": "^2.29.4",
-    "@fontsource-variable/recursive": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@playwright/test": "^1.52.0",
     "@testing-library/dom": "^10.4.0",

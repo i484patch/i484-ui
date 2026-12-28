@@ -67,8 +67,8 @@ const tokensPath = path.join(root, "dist/tokens.json");
 if (fs.existsSync(tokensPath)) {
   const dtcg = JSON.parse(fs.readFileSync(tokensPath, "utf8"));
   const pigmentCount = Object.keys(dtcg.color?.pigment ?? {}).length;
-  if (pigmentCount !== 24) {
-    errors.push(`dist/tokens.json expected 24 pigments, found ${pigmentCount}`);
+  if (pigmentCount !== 12) {
+    errors.push(`dist/tokens.json expected 12 pigments, found ${pigmentCount}`);
   }
   const figmaPath = path.join(root, "dist/tokens.figma.json");
   if (!fs.existsSync(figmaPath)) {

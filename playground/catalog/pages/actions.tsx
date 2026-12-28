@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { BackTop } from "../../../src/components/back-top.tsx";
-import {
-  Button,
-  IconButton,
-  PororonLoader,
-  StatusButton,
-} from "../../../src/components/button.tsx";
+import { Button, IconButton, KororoLoader, StatusButton } from "../../../src/components/button.tsx";
 import type { StatusButtonState } from "../../../src/components/button.tsx";
 import { CopyButton } from "../../../src/components/copy-button.tsx";
 import { Result } from "../../../src/components/result.tsx";
@@ -345,11 +340,11 @@ export const actionsPages: CatalogPage[] = [
         id: "disabled",
         title: "無効状態とローディング",
         description:
-          "Button 自体に loading プロパティはありません。処理中は disabled と PororonLoader を組み合わせるか、StatusButton を使います。",
+          "Button 自体に loading プロパティはありません。処理中は disabled と KororoLoader を組み合わせるか、StatusButton を使います。",
         code: `<DemoRow>
   <Button disabled>無効なボタン</Button>
   <Button aria-busy="true" disabled>
-    <PororonLoader size="sm" />
+    <KororoLoader size="sm" />
     処理中...
   </Button>
 </DemoRow>`,
@@ -357,7 +352,7 @@ export const actionsPages: CatalogPage[] = [
           <DemoRow>
             <Button disabled>無効なボタン</Button>
             <Button aria-busy="true" disabled>
-              <PororonLoader size="sm" />
+              <KororoLoader size="sm" />
               処理中...
             </Button>
           </DemoRow>
@@ -664,7 +659,7 @@ export const actionsPages: CatalogPage[] = [
       "状態遷移（タイマーや API 呼び出し）は利用側で管理し、status を切り替えてください。",
       "done 状態では成功色の背景（--i484-success）に切り替わります。",
     ],
-    related: ["button", "pororon-loader", "copy-button"],
+    related: ["button", "kororo-loader", "copy-button"],
   },
   {
     slug: "copy-button",
@@ -756,14 +751,14 @@ export const actionsPages: CatalogPage[] = [
     related: ["button", "status-button"],
   },
   {
-    slug: "pororon-loader",
-    title: "PororonLoader",
+    slug: "kororo-loader",
+    title: "KororoLoader",
     subtitle: "ローディングインジケーター",
     group: "actions",
     description:
-      "回転スピナーの代わりに 3 粒の立方体がポロロンと連鎖するローディング表示です。label を渡すと output 要素として読み上げ対象になります。",
-    components: ["PororonLoader"],
-    keywords: ["loader", "loading", "spinner", "ローダー", "読み込み中", "ポロロン", "output"],
+      "回転スピナーの代わりに 3 粒の立方体がころっと連鎖するローディング表示です。label を渡すと output 要素として読み上げ対象になります。",
+    components: ["KororoLoader"],
+    keywords: ["loader", "loading", "spinner", "ローダー", "読み込み中", "ころっ", "output"],
     examples: [
       {
         id: "sizes",
@@ -771,15 +766,15 @@ export const actionsPages: CatalogPage[] = [
         description:
           "label を指定すると <output aria-label> として描画されます。ラベルは視覚的には表示されません。",
         code: `<DemoRow>
-  <PororonLoader size="sm" label="読み込み中 (sm)" />
-  <PororonLoader size="md" label="読み込み中 (md)" />
-  <PororonLoader size="lg" label="読み込み中 (lg)" />
+  <KororoLoader size="sm" label="読み込み中 (sm)" />
+  <KororoLoader size="md" label="読み込み中 (md)" />
+  <KororoLoader size="lg" label="読み込み中 (lg)" />
 </DemoRow>`,
         render: () => (
           <DemoRow>
             {(["sm", "md", "lg"] as const).map((size) => (
               <DemoCol key={size} style={{ width: "auto", alignItems: "center", gap: 6 }}>
-                <PororonLoader label={`読み込み中 (${size})`} size={size} />
+                <KororoLoader label={`読み込み中 (${size})`} size={size} />
                 <span style={{ fontSize: "0.6875rem", color: "var(--i484-muted)" }}>{size}</span>
               </DemoCol>
             ))}
@@ -792,12 +787,12 @@ export const actionsPages: CatalogPage[] = [
         description:
           'label を省略すると aria-hidden="true" の span になり、隣のテキストで状態を伝えます。',
         code: `<DemoRow>
-  <PororonLoader />
+  <KororoLoader />
   <span>読み込み中...</span>
 </DemoRow>`,
         render: () => (
           <DemoRow>
-            <PororonLoader />
+            <KororoLoader />
             <span style={{ fontSize: "0.8125rem", color: "var(--i484-muted)" }}>読み込み中...</span>
           </DemoRow>
         ),
@@ -828,7 +823,7 @@ export const actionsPages: CatalogPage[] = [
       "prefers-reduced-motion: reduce では粒のアニメーションが停止します。",
     ],
     notes: [
-      "回転スピナーは使わず、3 粒が 0→1→2 の順に跳ねるポロロン語彙で表現します。",
+      "回転スピナーは使わず、3 粒が 0→1→2 の順に跳ねるころっ語彙で表現します。",
       "label は aria-label であり、可視テキストではありません。必要なら隣にテキストを置いてください。",
     ],
     related: ["status-button", "button"],
@@ -839,7 +834,7 @@ export const actionsPages: CatalogPage[] = [
     subtitle: "セグメント選択",
     group: "actions",
     description:
-      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がぷるんと移動し、矢印キーで選択とフォーカスを移動できます。",
+      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がすとんっと移動し、矢印キーで選択とフォーカスを移動できます。",
     components: ["SegmentedControl"],
     keywords: [
       "segmented",
@@ -948,7 +943,7 @@ export const actionsPages: CatalogPage[] = [
     ],
     notes: [
       "制御コンポーネントです。value と onValueChange の両方が必須です。",
-      "選択中項目は粒の移動に layout animation（ぷるん）を使います。",
+      "選択中項目は粒の移動に layout animation（すとんっ）を使います。",
     ],
     related: ["toggle-group", "button"],
   },

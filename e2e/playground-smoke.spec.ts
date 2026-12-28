@@ -74,7 +74,7 @@ test.describe("i484-ui catalog", () => {
       overflow: document.documentElement.scrollWidth - window.innerWidth,
     }));
     expect(shell.accent).toBeNull();
-    expect(shell.font).toContain("i484 Catalog Sans JP");
+    expect(shell.font).toContain("YuGothic");
     expect(shell.background).toBe("rgb(255, 255, 255)");
     expect(shell.overflow).toBeLessThanOrEqual(1);
     expect(errors).toEqual([]);
@@ -216,23 +216,19 @@ test.describe("i484-ui catalog", () => {
     expect(metrics.sw).toBeLessThanOrEqual(metrics.iw + 1);
   });
 
-  test("theme, pigment, tint and RTL controls update document and preview state", async ({
-    page,
-  }) => {
+  test("theme, pigment and RTL controls update document and preview state", async ({ page }) => {
     await page.goto("/#/components/button", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     const popover = page.locator(".docs-settingsPopover");
     await expect(popover).toBeVisible();
     await popover.getByRole("button", { name: "ダーク", exact: true }).click();
     await popover.getByRole("button", { name: /朱/u }).click();
-    await popover.getByRole("button", { name: "色画用紙", exact: true }).click();
     await popover.getByRole("button", { name: "RTL", exact: true }).click();
     await expect
       .poll(() =>
         page.evaluate(() => ({
           theme: document.documentElement.dataset.i484Theme,
           accent: document.documentElement.dataset.i484Accent,
-          tint: document.documentElement.dataset.i484Tint,
           htmlDir: document.documentElement.dir,
           previewDir: document.querySelector(".docs-preview")?.getAttribute("dir"),
           scopeDir: document.querySelector(".docs-previewScope")?.getAttribute("dir"),
@@ -244,7 +240,6 @@ test.describe("i484-ui catalog", () => {
       .toEqual({
         theme: "dark",
         accent: "shu",
-        tint: "rich",
         htmlDir: "ltr",
         previewDir: "rtl",
         scopeDir: "rtl",
@@ -519,7 +514,7 @@ test.describe("i484-ui catalog", () => {
     ).toBeLessThanOrEqual(1);
   });
 
-  test("representative pages pass axe in monochrome, full tint, dark and RTL preview states", async ({
+  test("representative pages pass axe in monochrome, dark kihada and RTL preview states", async ({
     page,
   }) => {
     await page.goto("/#/components/button", { waitUntil: "networkidle" });
@@ -528,12 +523,11 @@ test.describe("i484-ui catalog", () => {
 
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     const popover = page.locator(".docs-settingsPopover");
-    await popover.getByRole("button", { name: "フル", exact: true }).click();
+    await popover.getByRole("button", { name: /朱/u }).click();
     await page.keyboard.press("Escape");
-    await expect(page.locator("html")).toHaveAttribute("data-i484-tint", "full");
     await expect(page.locator(".docs-settingsPopover")).toHaveCount(0);
     await page.waitForTimeout(500);
-    expect(await runAxe(page), "button light full mono axe").toEqual([]);
+    expect(await runAxe(page), "button light shu axe").toEqual([]);
 
     await page.getByRole("button", { name: "テーマ", exact: true }).click();
     await popover.getByRole("button", { name: "ダーク", exact: true }).click();
@@ -542,16 +536,16 @@ test.describe("i484-ui catalog", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator(".docs-settingsPopover")).toHaveCount(0);
     await page.waitForTimeout(500);
-    expect(await runAxe(page), "button dark full kihada rtl axe").toEqual([]);
+    expect(await runAxe(page), "button dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/foundations/colors", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("テーマと色");
-    expect(await runAxe(page), "theme page dark full kihada rtl axe").toEqual([]);
+    expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
     await page.waitForTimeout(500);
-    expect(await runAxe(page), "signature gallery dark full kihada rtl axe").toEqual([]);
+    expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
     const holdButton = page.locator(".docs-galleryCard").first().locator("button").first();
     const holdBox = await holdButton.boundingBox();

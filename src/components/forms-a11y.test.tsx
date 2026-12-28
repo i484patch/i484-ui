@@ -102,24 +102,14 @@ describe("Field & form controls accessibility", () => {
 });
 
 describe("ThemeControls", () => {
-  it("exposes all five tint densities and labels the 24-pigment picker", async () => {
-    const onTintChange = vi.fn();
+  it("labels the 12-pigment picker and exposes theme switching without density controls", async () => {
     render(
-      <ThemeControls
-        accent="ai"
-        onAccentChange={vi.fn()}
-        onThemeChange={vi.fn()}
-        onTintChange={onTintChange}
-        theme="light"
-        tint="standard"
-      />,
+      <ThemeControls accent="ai" onAccentChange={vi.fn()} onThemeChange={vi.fn()} theme="light" />,
     );
-    expect(screen.getByRole("group", { name: "和顔料24色" })).toBeInTheDocument();
-    for (const label of ["ミニマル", "スタンダード", "ディープ", "色画用紙", "フル"]) {
-      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-    }
-    await userEvent.click(screen.getByRole("button", { name: "色画用紙" }));
-    expect(onTintChange).toHaveBeenCalledWith("rich");
+    expect(screen.getByRole("group", { name: "和顔料12色" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(14);
+    expect(screen.queryByRole("button", { name: "色画用紙" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "ダーク" }));
   });
 });
 

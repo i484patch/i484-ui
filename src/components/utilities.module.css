@@ -116,9 +116,10 @@
   justify-content: center;
   overflow: hidden;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ui);
-  background-color: var(--i484-accent-soft);
+  background-color: var(--i484-well);
   border-color: transparent;
   border-style: solid;
   border-width: var(--i484-border-width);
@@ -205,6 +206,7 @@
   width: var(--i484-ctrl-h-sm);
   height: var(--i484-ctrl-h-sm);
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--i484-text-xs);
   color: var(--i484-stock-muted);
 }
@@ -275,13 +277,13 @@
   border-radius: var(--i484-radius-outer);
   transition:
     border-color var(--i484-dur-fast) ease,
-    box-shadow var(--i484-dur-pop) var(--i484-ease-pop);
+    box-shadow var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .comboInput:focus {
   background-color: var(--i484-surface);
   border-color: var(--i484-accent);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
 .comboTrigger {
@@ -318,7 +320,7 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-pop) var(--i484-ease-pop),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -464,6 +466,7 @@
 .cmdGroupBand {
   padding: 5px 10px 4px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-stock-muted);

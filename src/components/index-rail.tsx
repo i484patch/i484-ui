@@ -1,7 +1,7 @@
 import { m } from "motion/react";
 import { useId } from "react";
 
-import { I484_SPRING_GLIDE, I484_SPRING_POP } from "../tokens/motion.ts";
+import { I484_SPRING_GLIDE, I484_SPRING_SETTLE } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
@@ -64,7 +64,7 @@ export function IndexRail({
               animate={active ? { scale: [0.88, 1] } : { scale: 1 }}
               className={styles.itemCode}
               key={`${item.id}-${active ? "on" : "off"}`}
-              transition={I484_SPRING_POP}
+              transition={I484_SPRING_SETTLE}
             >
               {code}
             </m.span>

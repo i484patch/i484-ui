@@ -11,7 +11,7 @@ import { useEffect, useId, useState } from "react";
 import {
   I484_MOTION,
   I484_SPRING_GLIDE,
-  I484_SPRING_POP,
+  I484_SPRING_SETTLE,
   I484_TRANSITION_EXIT,
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -164,7 +164,7 @@ export function AlertDialog({
 
 /* --- Drawer (Base UI Dialog styled as P3 right-edge slide panel + fixed-frame ←/→ deck flipping) --- */
 export interface DrawerProps {
-  /** Local pigment accent synced to both Drawer band/stock and backdrop tint */
+  /** Local pigment accent synced to both Drawer band/stock and backdrop scrim */
   accent?: I484AccentId;
   /** Optional 2-char left index cell code in the 44px top band (default: "DR") */
   bandCode?: string;
@@ -537,7 +537,7 @@ export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps)
             }}
             initial={{ opacity: 0, y: 14, scale: 0.94 }}
             key={message}
-            transition={I484_SPRING_POP}
+            transition={I484_SPRING_SETTLE}
           >
             <span aria-hidden="true" className={styles.toastCell}>
               <m.span

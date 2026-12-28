@@ -1,7 +1,7 @@
 import { m } from "motion/react";
 import type { ReactNode } from "react";
 
-import { I484_SPRING_POP } from "../tokens/motion.ts";
+import { I484_SPRING_SETTLE } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 
@@ -45,7 +45,7 @@ export function Stamp({
       data-i484-accent={accent}
       initial={animate ? { opacity: 0, rotate, scale: 1.35 } : false}
       key={animate ? keyVal : undefined}
-      transition={I484_SPRING_POP}
+      transition={I484_SPRING_SETTLE}
     >
       <span className={styles.inner}>
         {code ? <span className={styles.code}>{code}</span> : null}

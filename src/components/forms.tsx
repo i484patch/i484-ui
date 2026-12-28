@@ -10,7 +10,7 @@ import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { createContext, useContext, useId, useState } from "react";
 
-import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_FAST } from "../tokens/motion.ts";
+import { I484_EASE_GLIDE, I484_SPRING_SETTLE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
 
@@ -109,7 +109,7 @@ export function Field({
               exit={{ opacity: 0, scale: 0.6 }}
               initial={{ opacity: 0, scale: 0.6 }}
               key="valid"
-              transition={I484_SPRING_POP}
+              transition={I484_SPRING_SETTLE}
             >
               <svg aria-hidden="true" fill="none" height="13" viewBox="0 0 14 14" width="13">
                 <m.path

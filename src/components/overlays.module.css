@@ -4,12 +4,12 @@
   z-index: 50;
   background-color: var(--i484-backdrop);
   transition:
-    opacity var(--i484-dur-pop) ease,
+    opacity var(--i484-dur-settle) ease,
     background-color var(--i484-dur-base) var(--i484-ease);
 }
 
 .drawerBackdrop {
-  background-color: color-mix(in oklch, var(--i484-backdrop) 88%, var(--i484-accent) 12%);
+  background-color: color-mix(in srgb, var(--i484-backdrop) 88%, var(--i484-accent) 12%);
 }
 
 .backdrop[data-starting-style],
@@ -39,7 +39,7 @@
   box-shadow: var(--i484-float-shadow);
   transform: translate(-50%, -50%) scale(1);
   transition:
-    transform var(--i484-dur-pop-modal) var(--i484-ease-pop-modal),
+    transform var(--i484-dur-modal) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -144,6 +144,7 @@
   height: 28px;
   padding: 0 7px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);
@@ -195,11 +196,11 @@
   padding: 0;
   color: var(--i484-muted);
   cursor: pointer;
-  background-color: color-mix(in oklch, var(--i484-well) 65%, transparent);
+  background-color: color-mix(in srgb, var(--i484-well) 65%, transparent);
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -319,7 +320,7 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-pop) var(--i484-ease-pop),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -400,7 +401,7 @@
     opacity var(--i484-dur-fade) ease;
 }
 
-@keyframes menuPororonIn {
+@keyframes menuCascadeIn {
   0% {
     opacity: 0;
     transform: translate3d(0, -22px, 0) scale(0.86);
@@ -432,9 +433,9 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuPororonIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation: menuCascadeIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) * var(--i484-dur-scale)
+    (20ms + min(var(--i484-i, 0), var(--i484-cascade-max)) * 55ms) * var(--i484-dur-scale)
   );
 }
 
@@ -464,6 +465,7 @@
 
 .menuShortcut {
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--i484-text-xs);
   color: var(--i484-muted);
 }
@@ -556,6 +558,7 @@
   width: 28px;
   height: 28px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: var(--i484-weight-bold);
   color: var(--i484-accent-ink);

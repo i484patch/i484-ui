@@ -49,7 +49,7 @@ interface CardDeckLayoutProps {
 
 export interface CardDeckDataProps<T extends CardDeckItemBase>
   extends Omit<HTMLAttributes<HTMLDivElement>, "onSelect">, CardDeckLayoutProps {
-  /** Auto-assign 24 Japanese pigments cyclically by category */
+  /** Auto-assign 12 Japanese pigments cyclically by category */
   autoAccentByCategory?: boolean;
   children?: never;
   items: readonly T[];
@@ -287,7 +287,7 @@ function CardDeckData<T extends CardDeckItemBase>({
                 y: I484_SPRING_GLIDE,
                 scale: I484_SPRING_GLIDE,
               }}
-              variants={I484_VARIANTS.popFloat}
+              variants={I484_VARIANTS.settleFloat}
             >
               {renderCard(item, {
                 index,

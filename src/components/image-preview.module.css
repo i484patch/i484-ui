@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 70;
   background-color: var(--i484-backdrop);
-  transition: opacity var(--i484-dur-pop) var(--i484-ease-glide);
+  transition: opacity var(--i484-dur-settle) var(--i484-ease-glide);
 }
 
 .backdrop[data-starting-style],
@@ -36,7 +36,7 @@
   transform: scale(1);
   transform-origin: center;
   transition:
-    transform var(--i484-dur-pop-modal) var(--i484-ease-pop-modal),
+    transform var(--i484-dur-modal) var(--i484-ease-glide),
     opacity var(--i484-dur-fade) var(--i484-ease-glide);
 }
 
@@ -90,7 +90,7 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -207,7 +207,7 @@
   border: 0;
   border-radius: var(--i484-radius-control);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -258,7 +258,7 @@
   border: 1px dashed var(--i484-well-dash);
   border-radius: var(--i484-radius-control);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide);
 }

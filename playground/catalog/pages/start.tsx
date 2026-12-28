@@ -8,8 +8,8 @@ import { CodeBlock, DocSection } from "../ui.tsx";
 const INSTALL_COMMAND =
   "pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom";
 
-const MONO_LIGHT = "#17181a";
-const MONO_DARK = "#e8e8e8";
+const MONO_LIGHT = "#121212";
+const MONO_DARK = "#f5f5f5";
 
 function StartBody() {
   return (
@@ -24,12 +24,13 @@ function StartBody() {
           tokens.css のみで CSS 変数とデータ属性を利用する構成（React 非依存）です。
         </p>
         <p>
-          このカタログの文字は独自サブセット i484 Catalog Sans JP（Source Han Sans JP ベース、SIL
-          OFL 1.1）で表示しています。パッケージ既定のトークンとフォントは MOBO のままです。
+          このカタログの見出しは Source Han Sans JP Heavy、本文は YuGothic
+          系システムフォント、数値・データは M PLUS Rounded 1c（SIL OFL 1.1）で表示しています。
         </p>
         <p>
-          テーマ（ライト / ダーク）、24 種の和顔料のアクセントカラー、5
-          段階の色寄せ濃度を組み合わせて配色を調整できます。詳しくは「テーマと色」を参照してください。
+          テーマ（ライト / ダーク）と 12
+          種の和顔料のアクセントカラーを組み合わせて配色を調整できます。 既定のアクセントはインク
+          #121212 のモノクロです。詳しくは「テーマと色」を参照してください。
         </p>
       </DocSection>
       <DocSection title="インストール">
@@ -45,7 +46,7 @@ import { Button, I484Provider } from "@ishibashi/i484-ui";
 
 export function App() {
   return (
-    <I484Provider theme="light" tint="standard">
+    <I484Provider theme="light">
       <Button variant="primary">保存する</Button>
     </I484Provider>
   );
@@ -71,11 +72,11 @@ function ThemeBody() {
   return (
     <div className="docs-themePage">
       <p style={{ margin: 0 }}>
-        既定のアクセントカラーはモノクロです。右上の「テーマ」からライト / ダーク、24 種の和顔料、5
-        段階の色寄せ濃度を選択できます。
+        既定のアクセントカラーはインク #121212 のモノクロです。右上の「テーマ」からライト / ダーク、
+        12 種の和顔料を選択できます。
       </p>
       <p style={{ margin: 0 }}>
-        下の 24 色の和顔料スウォッチをクリックすると、アクセントカラーをその場で試せます。RTL
+        下の 12 色の和顔料スウォッチをクリックすると、アクセントカラーをその場で試せます。RTL
         表示はコンポーネントのデモにのみ適用され、このページ自体は LTR のままです。
       </p>
       <fieldset aria-label="アクセントカラー" className="docs-themeSwatches">
@@ -128,7 +129,7 @@ export const startPages: CatalogPage[] = [
     title: "テーマと色",
     subtitle: "Themes & Pigments",
     group: "foundations",
-    description: "24 種の和顔料からアクセントカラーを試せます。",
+    description: "12 種の和顔料からアクセントカラーを試せます。",
     keywords: ["theme", "color", "テーマ", "色", "palette", "pigment", "顔料"],
     components: ["I484_PALETTE", "I484Provider"],
     body: () => <ThemeBody />,

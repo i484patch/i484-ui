@@ -25,7 +25,7 @@
   transition:
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
-    box-shadow var(--i484-dur-pop) var(--i484-ease-pop);
+    box-shadow var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .textarea::placeholder {
@@ -36,7 +36,7 @@
 .textarea:focus-visible {
   background-color: var(--i484-surface);
   border-color: var(--i484-accent-ui);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
   outline: none;
 }
 

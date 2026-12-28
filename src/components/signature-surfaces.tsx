@@ -9,9 +9,9 @@ import { useI484Direction, useI484T } from "./i18n.tsx";
 import styles from "./signature-grains.module.css";
 
 /* ============================================================================
- * 6. PororonStack (すーっ -> ポロロン / 下向きポロロン)
+ * 6. KororoStack (すーっ -> ころっ / 下向きころっ)
  * ============================================================================ */
-export interface PororonStackProps {
+export interface KororoStackProps {
   children: ReactNode;
   className?: string;
   direction?: "row" | "column";
@@ -20,20 +20,20 @@ export interface PororonStackProps {
   triggerKey?: number | string;
 }
 
-export function PororonStack({
+export function KororoStack({
   children,
   direction = "row",
   dropping = false,
   triggerKey = 0,
   className,
-}: PororonStackProps) {
+}: KororoStackProps) {
   const nodes = Children.toArray(children);
 
   return (
     <div
       className={cn(
-        styles.pororonStack,
-        direction === "column" && styles.pororonStackColumn,
+        styles.kororoStack,
+        direction === "column" && styles.kororoStackColumn,
         className,
       )}
       key={triggerKey}
@@ -43,7 +43,7 @@ export function PororonStack({
           isValidElement(child) && child.key !== null ? String(child.key) : `slot-${String(child)}`;
         return (
           <div
-            className={dropping ? styles.pororonStackDropping : styles.pororonStackItem}
+            className={dropping ? styles.kororoStackDropping : styles.kororoStackItem}
             key={itemKey}
             style={{
               ["--i484-i" as string]: dropping
@@ -60,7 +60,7 @@ export function PororonStack({
 }
 
 /* ============================================================================
- * 7. FlipGrainCard (むにっ -> くるん -> ぷるん)
+ * 7. FlipGrainCard (ぐにっ -> くるん -> すとんっ)
  * ============================================================================ */
 export interface FlipGrainCardProps {
   ariaLabel?: string;
@@ -121,7 +121,7 @@ export function FlipGrainCard({
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (むにっ -> すーっ -> きゅぽんっ -> すーっ / キャンセル: ぷるん)
+ * 8. SwipeDismissCard (ぐにっ -> すーっ -> かちっ -> すーっ / キャンセル: すとんっ)
  * ============================================================================ */
 export interface SwipeDismissCardProps {
   children: ReactNode;
@@ -220,7 +220,7 @@ export function SwipeDismissCard({
     [directionFactor, thresholdPx],
   );
 
-  const settleBackPurun = useCallback(
+  const settleBack = useCallback(
     (fromX: number) => {
       const cardEl = cardRef.current;
       const pillEl = pillRef.current;
@@ -285,7 +285,7 @@ export function SwipeDismissCard({
       const startX = dragRef.current.offsetX;
       const exitX = via === "swipe" ? startX - 44 * directionFactor : 0;
 
-      // Phase 1: きゅぽんっ -> すーっ (粒が静かに抜ける)
+      // Phase 1: かちっ -> すーっ (粒が静かに抜ける)
       cardEl.animate(
         [
           {
@@ -419,7 +419,7 @@ export function SwipeDismissCard({
       const fromX = d.offsetX;
       d.offsetX = 0;
       setArmed(false);
-      settleBackPurun(fromX);
+      settleBack(fromX);
     }
   }
 
@@ -463,7 +463,7 @@ export function SwipeDismissCard({
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (むにっ -> ポロロン -> きゅぽんっ)
+ * 9. ThumbBloomAction (ぐにっ -> ころっ -> かちっ)
  * ============================================================================ */
 export interface ThumbBloomItem {
   icon: ReactNode;

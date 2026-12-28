@@ -334,8 +334,7 @@ function CodeTokensDemo() {
     <DemoBox>
       <Text as="div" size="sm" style={{ display: "grid", gap: 8 }}>
         <span>
-          テーマは <Code>data-i484-theme="light"</Code> と <Code>data-i484-tint="standard"</Code>{" "}
-          で切り替わります。
+          テーマは <Code>data-i484-theme="light"</Code> で切り替わります。
         </span>
         <span>
           アクセントは <Code>data-i484-accent="ai"</Code> のように指定します。
@@ -883,8 +882,7 @@ export const typographyPages: CatalogPage[] = [
         code: `<DemoBox>
   <Text as="div" size="sm" style={{ display: "grid", gap: 8 }}>
     <span>
-      テーマは <Code>data-i484-theme="light"</Code> と <Code>data-i484-tint="standard"</Code>{" "}
-      で切り替わります。
+      テーマは <Code>data-i484-theme="light"</Code> で切り替わります。
     </span>
     <span>
       アクセントは <Code>data-i484-accent="ai"</Code> のように指定します。

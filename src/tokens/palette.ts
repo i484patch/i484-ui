@@ -1,38 +1,25 @@
 export type I484ThemeId = "light" | "dark";
-export type I484TintStrength = "minimal" | "standard" | "deep" | "rich" | "full";
 export type I484PigmentGroup = "warm" | "earth" | "green" | "blue" | "purple" | "neutral";
 export type I484SemanticProximity = "danger" | "warning" | "success";
 
 export type I484AccentId =
   | "shu"
-  | "enji"
-  | "kaki"
   | "koubai"
-  | "toki"
-  | "sango"
+  | "kaki"
   | "oudo"
   | "kihada"
   | "wakakusa"
-  | "moegi"
-  | "wakatake"
   | "fukamidori"
   | "seiji"
-  | "nando"
   | "asagi"
-  | "byakugun"
-  | "tsuyukusa"
   | "ai"
   | "fujizumi"
-  | "ebizome"
-  | "fuji"
-  | "haicha"
-  | "suna"
-  | "nibi";
+  | "haicha";
 
 export interface I484AccentDef {
   group: I484PigmentGroup;
   hex: string;
-  /** True for all pigments with ink === "#161616" (contrast vs white < 4.5:1) */
+  /** True for pigments with ink === "#161616" (contrast vs white < 4.5:1) */
   highLightness: boolean;
   id: I484AccentId;
   ink: "#FFFFFF" | "#161616";
@@ -45,6 +32,9 @@ export interface I484ThemeDef {
   mode: "light" | "dark";
   name: string;
 }
+
+/** Default accent is neutral ink, not a decorative pigment. */
+export const I484_DEFAULT_ACCENT = "#121212" as const;
 
 export const I484_THEMES: readonly I484ThemeDef[] = [
   { id: "light", name: "ライト", mode: "light" },
@@ -64,7 +54,7 @@ export const I484_PIGMENT_GROUPS: readonly {
 ] as const;
 
 /**
- * 24 Clarified Japanese & Architectural Matte Pigments.
+ * 12 Japanese matte pigments.
  * Every pigment meets WCAG AA (>= 4.5:1) against its paired `ink`.
  */
 export const I484_PALETTE: readonly I484AccentDef[] = [
@@ -78,9 +68,9 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     semanticProximity: "danger",
   },
   {
-    id: "enji",
-    name: "臙脂",
-    hex: "#B0334B",
+    id: "koubai",
+    name: "紅梅",
+    hex: "#D13267",
     ink: "#FFFFFF",
     highLightness: false,
     group: "warm",
@@ -167,121 +157,17 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
     highLightness: false,
     group: "neutral",
   },
-  {
-    id: "suna",
-    name: "砂",
-    hex: "#C7B698",
-    ink: "#161616",
-    highLightness: true,
-    group: "neutral",
-  },
-  {
-    id: "nibi",
-    name: "鈍",
-    hex: "#525860",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "neutral",
-  },
-  {
-    id: "tsuyukusa",
-    name: "露草",
-    hex: "#1E5FD9",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "blue",
-  },
-  {
-    id: "koubai",
-    name: "紅梅",
-    hex: "#D13267",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "warm",
-  },
-  {
-    id: "toki",
-    name: "鴇",
-    hex: "#C44E63",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "warm",
-  },
-  {
-    id: "sango",
-    name: "珊瑚",
-    hex: "#C84C36",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "warm",
-  },
-  {
-    id: "moegi",
-    name: "萌黄",
-    hex: "#8CB33E",
-    ink: "#161616",
-    highLightness: true,
-    group: "green",
-  },
-  {
-    id: "wakatake",
-    name: "若竹",
-    hex: "#0E8568",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "green",
-  },
-  {
-    id: "nando",
-    name: "納戸",
-    hex: "#164B5E",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "blue",
-  },
-  {
-    id: "byakugun",
-    name: "白群",
-    hex: "#327D9E",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "blue",
-  },
-  {
-    id: "ebizome",
-    name: "葡萄",
-    hex: "#7A3E65",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "purple",
-  },
-  {
-    id: "fuji",
-    name: "藤",
-    hex: "#7D69B8",
-    ink: "#FFFFFF",
-    highLightness: false,
-    group: "purple",
-  },
 ] as const;
 
 const ACCENT_MAP = new Map<string, I484AccentDef>(I484_PALETTE.map((item) => [item.id, item]));
-
-const DEFAULT_ACCENT_DEF: I484AccentDef = {
-  id: "ai",
-  name: "藍",
-  hex: "#255091",
-  ink: "#FFFFFF",
-  highLightness: false,
-  group: "blue",
-};
+const FALLBACK_ACCENT_DEF: I484AccentDef = I484_PALETTE[0] as I484AccentDef;
 
 export function isI484AccentId(value: string): value is I484AccentId {
   return ACCENT_MAP.has(value);
 }
 
 export function getI484AccentDef(id: I484AccentId): I484AccentDef {
-  return ACCENT_MAP.get(id) ?? DEFAULT_ACCENT_DEF;
+  return ACCENT_MAP.get(id) ?? FALLBACK_ACCENT_DEF;
 }
 
 function linearize(channel255: number): number {

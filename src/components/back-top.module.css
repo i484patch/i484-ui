@@ -24,11 +24,11 @@
   touch-action: manipulation;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  animation: i484BackTopIn calc(var(--i484-dur-pop) * var(--i484-dur-scale)) var(--i484-ease-kyupon)
-    both;
+  animation: i484BackTopIn calc(var(--i484-dur-settle) * var(--i484-dur-scale))
+    var(--i484-ease-confirm) both;
   transition:
     opacity calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide),
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun);
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle);
 }
 
 @supports (corner-shape: squircle) {

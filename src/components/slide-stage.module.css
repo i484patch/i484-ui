@@ -126,6 +126,7 @@
   min-width: 112px;
   padding: 0 14px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-ink);
@@ -177,7 +178,6 @@
 }
 
 .dotGrid {
-  background-image: radial-gradient(circle, var(--i484-stock-line) 1px, transparent 1px);
   background-position: 12px 12px;
   background-size: 24px 24px;
 }
@@ -219,6 +219,7 @@
   padding-inline: 0 4px;
   overflow: hidden;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--i484-stock-ink);
   background-color: var(--i484-surface);
@@ -280,7 +281,7 @@
   border-radius: var(--i484-radius-inner);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease),
-    transform var(--i484-dur-pop) var(--i484-ease-pop);
+    transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .hudDotActive::before {

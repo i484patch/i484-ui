@@ -563,8 +563,7 @@ function SplitHeroControlsDemo() {
               placeItems: "center",
               width: "100%",
               minHeight: 180,
-              background:
-                "repeating-linear-gradient(135deg, transparent 0 14px, var(--i484-stock-line) 14px 15px)",
+              background: "var(--i484-well)",
             }}
           >
             <div
@@ -1511,8 +1510,7 @@ function ScrollAreaListDemo() {
             placeItems: "center",
             width: "100%",
             minHeight: 180,
-            background:
-              "repeating-linear-gradient(135deg, transparent 0 14px, var(--i484-stock-line) 14px 15px)",
+            background: "var(--i484-well)",
           }}>
             <div style={{
               display: "grid",

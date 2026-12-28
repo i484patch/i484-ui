@@ -45,8 +45,8 @@
   transform-origin: center;
   transform-box: fill-box;
   transition:
-    opacity var(--i484-dur-pop) var(--i484-ease-pop),
-    transform var(--i484-dur-pop) var(--i484-ease-pop);
+    opacity var(--i484-dur-settle) var(--i484-ease-settle),
+    transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 [data-i484-theme="dark"] .artFrame :global(.art-mood-night-only) {

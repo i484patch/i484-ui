@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Automated WCAG AA & Token Integrity Verification for i484-ui (24 Pigments + 8 Trios).
+ * Automated WCAG AA & Token Integrity Verification for i484-ui v2.
  * Checks:
- *  1. Every pigment's paired ink meets WCAG AA (>= 4.5:1).
- *  2. `highLightness` flag matches `ink === "#161616"` (contrast vs white < 4.5:1).
- *  3. Dedicated semantic signal colors meet WCAG AA on both light (#FFFFFF) and dark (#22252D) grains.
- *  4. Every Trio preset references valid 24-pigment IDs.
- *  5. tokens.css defines catalog + accent/ground/spark role slots for all 24 pigments.
+ *  1. Exactly 12 matte pigments; every pigment's paired ink meets WCAG AA (>= 4.5:1).
+ *  2. `highLightness` flag matches `ink === "#161616"`.
+ *  3. Neutral light/dark ink and muted text meet WCAG AA (>= 4.5:1) on bg/surface/subtle.
+ *  4. Dedicated semantic signal colors meet WCAG AA on light (#FFFFFF) and dark (#1C1C1C) surfaces.
+ *  5. tokens.css defines all 12 pigment tokens + accent roles, neutral v2 tokens, and no legacy
+ *     tint / removed-pigment selectors.
+ *  6. Accent-UI text (45% pigment + 55% base ink) meets WCAG AA on light/dark surfaces.
  */
 
 import { readFileSync } from "node:fs";
@@ -15,6 +17,21 @@ import { resolve } from "node:path";
 const rootDir = resolve(import.meta.dirname, "..");
 const paletteSrc = readFileSync(resolve(rootDir, "src/tokens/palette.ts"), "utf8");
 const tokensCss = readFileSync(resolve(rootDir, "src/tokens/tokens.css"), "utf8");
+
+const EXPECTED_IDS = [
+  "shu",
+  "koubai",
+  "kaki",
+  "oudo",
+  "kihada",
+  "wakakusa",
+  "fukamidori",
+  "seiji",
+  "asagi",
+  "ai",
+  "fujizumi",
+  "haicha",
+];
 
 function linearize(channel255) {
   const s = channel255 / 255;
@@ -35,7 +52,20 @@ function contrastRatio(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-// Parse I484_PALETTE entries from palette.ts
+function parseHexRgb(hex) {
+  return [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+}
+
+function mixHex(hexA, hexB, pctA) {
+  const a = parseHexRgb(hexA);
+  const b = parseHexRgb(hexB);
+  const t = pctA / 100;
+  return `#${a
+    .map((channel, i) => Math.round(channel * t + b[i] * (1 - t)))
+    .map((channel) => channel.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
 const paletteBlock = paletteSrc.match(
   /export const I484_PALETTE[\s\S]*?=\s*\[([\s\S]*?)\]\s*as const;/,
 );
@@ -59,8 +89,19 @@ for (const m of paletteBlock[1].matchAll(entryRegex)) {
 
 const failures = [];
 
-if (pigments.length !== 24) {
-  failures.push(`Expected 24 pigments in I484_PALETTE, found ${pigments.length}`);
+if (pigments.length !== 12) {
+  failures.push(`Expected 12 pigments in I484_PALETTE, found ${pigments.length}`);
+}
+const foundIds = pigments.map((p) => p.id);
+for (const id of EXPECTED_IDS) {
+  if (!foundIds.includes(id)) {
+    failures.push(`Missing expected pigment id "${id}" in I484_PALETTE`);
+  }
+}
+for (const id of foundIds) {
+  if (!EXPECTED_IDS.includes(id)) {
+    failures.push(`Unexpected pigment id "${id}" in I484_PALETTE`);
+  }
 }
 
 for (const p of pigments) {
@@ -77,24 +118,52 @@ for (const p of pigments) {
       `Pigment ${p.id}: highLightness=${p.highLightness}, expected ${expectedHL} (ink=${p.ink}, vs white=${ratioWhite.toFixed(2)}:1)`,
     );
   }
-  // Check tokens.css presence
   for (const needle of [`--i484-pigment-${p.id}:`, `[data-i484-accent="${p.id}"]`]) {
     if (!tokensCss.includes(needle)) {
       failures.push(`tokens.css missing selector/token: ${needle}`);
     }
   }
+  const accentUiLight = mixHex(p.hex, "#121212", 45);
+  const accentUiDark = mixHex(p.hex, "#F5F5F5", 45);
+  for (const [label, fg, bg] of [
+    [`${p.id} accent-ui light bg`, accentUiLight, "#FFFFFF"],
+    [`${p.id} accent-ui light subtle`, accentUiLight, "#F7F7F7"],
+    [`${p.id} accent-ui dark surface`, accentUiDark, "#1C1C1C"],
+    [`${p.id} accent-ui dark subtle`, accentUiDark, "#141414"],
+  ]) {
+    const ratio = contrastRatio(fg, bg);
+    if (ratio < 4.5) {
+      failures.push(`${label} (${fg} on ${bg}): ${ratio.toFixed(2)}:1 < 4.5:1`);
+    }
+  }
 }
 
-// Semantic signal colors check
+const neutralPairs = [
+  { label: "light ink on bg", fg: "#121212", bg: "#FFFFFF" },
+  { label: "light muted on bg", fg: "#595959", bg: "#FFFFFF" },
+  { label: "light muted on subtle", fg: "#595959", bg: "#F7F7F7" },
+  { label: "dark ink on bg", fg: "#F5F5F5", bg: "#121212" },
+  { label: "dark ink on surface", fg: "#F5F5F5", bg: "#1C1C1C" },
+  { label: "dark muted on surface", fg: "#A3A3A3", bg: "#1C1C1C" },
+  { label: "dark muted on subtle", fg: "#A3A3A3", bg: "#141414" },
+];
+for (const pair of neutralPairs) {
+  const ratio = contrastRatio(pair.fg, pair.bg);
+  if (ratio < 4.5) {
+    failures.push(
+      `Neutral ${pair.label} (${pair.fg} on ${pair.bg}): ${ratio.toFixed(2)}:1 < 4.5:1`,
+    );
+  }
+}
+
 const semanticPairs = [
   { label: "light success-fg vs white", fg: "#166E43", bg: "#FFFFFF" },
   { label: "light warning-fg vs white", fg: "#9A5B00", bg: "#FFFFFF" },
   { label: "light danger-fg vs white", fg: "#C8232C", bg: "#FFFFFF" },
-  { label: "dark success-fg vs dark grain", fg: "#5EC996", bg: "#22252D" },
-  { label: "dark warning-fg vs dark grain", fg: "#F0B94D", bg: "#22252D" },
-  { label: "dark danger-fg vs dark grain", fg: "#F0786C", bg: "#22252D" },
+  { label: "dark success-fg vs dark surface", fg: "#5EC996", bg: "#1C1C1C" },
+  { label: "dark warning-fg vs dark surface", fg: "#F0B94D", bg: "#1C1C1C" },
+  { label: "dark danger-fg vs dark surface", fg: "#F0786C", bg: "#1C1C1C" },
 ];
-
 for (const pair of semanticPairs) {
   const ratio = contrastRatio(pair.fg, pair.bg);
   if (ratio < 4.5) {
@@ -104,73 +173,55 @@ for (const pair of semanticPairs) {
   }
 }
 
-function hexToRgb(hex) {
-  const clean = hex.replace("#", "");
-  return [
-    Number.parseInt(clean.slice(0, 2), 16),
-    Number.parseInt(clean.slice(2, 4), 16),
-    Number.parseInt(clean.slice(4, 6), 16),
-  ];
-}
-
-function rgbToOklab([r, g, b]) {
-  const lr = linearize(r);
-  const lg = linearize(g);
-  const lb = linearize(b);
-  const l = Math.cbrt(0.412_221_470_8 * lr + 0.536_332_536_3 * lg + 0.051_445_992_9 * lb);
-  const m = Math.cbrt(0.211_903_498_2 * lr + 0.680_699_545_1 * lg + 0.107_396_956_6 * lb);
-  const s = Math.cbrt(0.088_302_461_9 * lr + 0.281_718_837_6 * lg + 0.629_978_700_5 * lb);
-  return [
-    0.210_454_255_3 * l + 0.793_617_785 * m - 0.004_072_046_8 * s,
-    1.977_998_495_1 * l - 2.428_592_205 * m + 0.450_593_709_9 * s,
-    0.025_904_037_1 * l + 0.782_771_766_2 * m - 0.808_675_766 * s,
-  ];
-}
-
-function mixOklabLuminance(baseHex, pigmentHex, pct) {
-  const a = rgbToOklab(hexToRgb(baseHex));
-  const b = rgbToOklab(hexToRgb(pigmentHex));
-  const t = pct / 100;
-  const L = a[0] * (1 - t) + b[0] * t;
-  const A = a[1] * (1 - t) + b[1] * t;
-  const B = a[2] * (1 - t) + b[2] * t;
-  const l = (L + 0.396_337_777_4 * A + 0.215_803_757_3 * B) ** 3;
-  const m = (L - 0.105_561_345_8 * A - 0.063_854_172_8 * B) ** 3;
-  const s = (L - 0.089_484_177_5 * A - 1.291_485_548 * B) ** 3;
-  const lr = Math.max(
-    0,
-    Math.min(1, 4.076_741_662_1 * l - 3.307_711_591_3 * m + 0.230_969_929_2 * s),
-  );
-  const lg = Math.max(
-    0,
-    Math.min(1, -1.268_438_004_6 * l + 2.609_757_401_1 * m - 0.341_319_396_5 * s),
-  );
-  const lb = Math.max(
-    0,
-    Math.min(1, -0.004_196_086_3 * l - 0.703_418_614_7 * m + 1.707_614_701 * s),
-  );
-  return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
-}
-
-function contrastFromLuminance(la, lb) {
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
-
-// Verify rich (46% light / 22% dark) and full (100% light / 48% dark) syrup ink contrast
-const lumDarkInk = luminance("#161616");
-const lumWhiteInk = luminance("#FFFFFF");
-for (const p of pigments) {
-  const richLightRatio = contrastFromLuminance(mixOklabLuminance("#FFFFFF", p.hex, 46), lumDarkInk);
-  if (richLightRatio < 4.5) {
-    failures.push(`Rich light syrup ${p.id} vs #161616: ${richLightRatio.toFixed(2)}:1 < 4.5:1`);
+for (const token of [
+  "--i484-base-bg: #ffffff;",
+  "--i484-base-surface: #ffffff;",
+  "--i484-base-subtle: #f7f7f7;",
+  "--i484-base-ink: #121212;",
+  "--i484-base-muted: #595959;",
+  "--i484-base-hairline: #e5e5e5;",
+  "--i484-base-hairline-strong: #d4d4d4;",
+]) {
+  if (!tokensCss.includes(token)) {
+    failures.push(`tokens.css missing light neutral token: ${token}`);
   }
-  const richDarkRatio = contrastFromLuminance(mixOklabLuminance("#0E1014", p.hex, 22), lumWhiteInk);
-  if (richDarkRatio < 4.5) {
-    failures.push(`Rich dark syrup ${p.id} vs #FFFFFF: ${richDarkRatio.toFixed(2)}:1 < 4.5:1`);
+}
+
+const removedIds = [
+  "enji",
+  "suna",
+  "nibi",
+  "tsuyukusa",
+  "toki",
+  "sango",
+  "moegi",
+  "wakatake",
+  "nando",
+  "byakugun",
+  "ebizome",
+  "fuji",
+];
+for (const id of removedIds) {
+  for (const needle of [`--i484-pigment-${id}:`, `[data-i484-accent="${id}"]`]) {
+    if (tokensCss.includes(needle)) {
+      failures.push(`tokens.css still defines removed pigment selector/token: ${needle}`);
+    }
   }
-  const fullDarkRatio = contrastFromLuminance(mixOklabLuminance("#0E1014", p.hex, 48), lumWhiteInk);
-  if (fullDarkRatio < 4.5) {
-    failures.push(`Full dark syrup ${p.id} vs #FFFFFF: ${fullDarkRatio.toFixed(2)}:1 < 4.5:1`);
+}
+for (const legacy of [
+  "data-i484-tint",
+  "--i484-tint-",
+  "minimal",
+  "standard",
+  "deep",
+  "rich",
+  "full",
+]) {
+  if (
+    tokensCss.includes(legacy) &&
+    (legacy === "data-i484-tint" || legacy.startsWith("--i484-tint-"))
+  ) {
+    failures.push(`tokens.css still contains legacy tint token: ${legacy}`);
   }
 }
 
@@ -184,5 +235,5 @@ if (failures.length > 0) {
 
 const minPigmentRatio = Math.min(...pigments.map((p) => contrastRatio(p.hex, p.ink)));
 console.log(
-  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 6 semantic pairs, rich/full syrup ink, and tokens.css DAG verified.`,
+  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 7 neutral pairs, 6 semantic pairs, accent-ui and neutral tokens.css verified.`,
 );

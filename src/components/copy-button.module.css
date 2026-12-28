@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 
-@keyframes copyKyupon {
+@keyframes copyKachi {
   0% {
     transform: scale(0.94);
   }
@@ -36,7 +36,7 @@
   }
 }
 
-@keyframes copyReturnPurun {
+@keyframes copyReturnSettle {
   0% {
     transform: scale(0.95);
   }
@@ -52,11 +52,11 @@
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
   border-color: var(--i484-success);
-  animation: copyKyupon calc(var(--i484-dur-kyupon) * var(--i484-dur-scale)) var(--i484-ease-glide);
+  animation: copyKachi calc(var(--i484-dur-confirm) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .copyBtnReturn {
-  animation: copyReturnPurun calc(var(--i484-dur-purun) * var(--i484-dur-scale))
+  animation: copyReturnSettle calc(var(--i484-dur-settle) * var(--i484-dur-scale))
     var(--i484-ease-glide);
 }
 

@@ -8,7 +8,7 @@ import { AccentPicker, ThemeControls } from "../../../src/components/structure.t
 import { SwatchStrip } from "../../../src/components/swatch-strip.tsx";
 import { PigmentPicker, ThemeBar } from "../../../src/components/theme-controls.tsx";
 import { isI484AccentId } from "../../../src/tokens/palette.ts";
-import type { I484AccentId, I484ThemeId, I484TintStrength } from "../../../src/tokens/palette.ts";
+import type { I484AccentId, I484ThemeId } from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol } from "../ui.tsx";
 
@@ -26,17 +26,14 @@ function ThemeBarContextDemo() {
       ariaLabel="カタログ全体のテーマバー"
       onAccentChange={ctx.setAccent}
       onThemeChange={ctx.setTheme}
-      onTintChange={ctx.setTint}
       theme={ctx.theme}
-      tint={ctx.tint}
     />
   );
 }
 
 function ThemeBarLocalDemo() {
   const [theme, setTheme] = useState<I484ThemeId>("light");
-  const [accent, setAccent] = useState<I484AccentValue>("ai");
-  const [tint, setTint] = useState<I484TintStrength>("standard");
+  const [accent, setAccent] = useState<I484AccentValue>("#121212");
   return (
     <DemoCol>
       <ThemeBar
@@ -45,13 +42,10 @@ function ThemeBarLocalDemo() {
         ariaLabel="ローカル状態のテーマバー"
         onAccentChange={setAccent}
         onThemeChange={setTheme}
-        onTintChange={setTint}
-        showTint={false}
         theme={theme}
-        tint={tint}
       />
       <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
-        ローカル状態: theme={theme} / accent={accent} / tint={tint}
+        ローカル状態: theme={theme} / accent={accent}
       </span>
     </DemoCol>
   );
@@ -64,9 +58,7 @@ function ThemeControlsContextDemo() {
       accent={presetAccent(ctx.accent)}
       onAccentChange={ctx.setAccent}
       onThemeChange={ctx.setTheme}
-      onTintChange={ctx.setTint}
       theme={ctx.theme}
-      tint={ctx.tint}
     />
   );
 }
@@ -121,7 +113,7 @@ function SwatchStripSubsetDemo() {
   const ctx = useI484Theme();
   return (
     <SwatchStrip
-      accents={["shu", "oudo", "fukamidori", "seiji", "ai", "fuji"]}
+      accents={["shu", "oudo", "fukamidori", "seiji", "ai", "fujizumi"]}
       onValueChange={ctx.setAccent}
       showActiveName={false}
       size="sm"
@@ -140,7 +132,7 @@ const CAMERA_STOPS: readonly CameraStop[] = [
 const CAMERA_PANELS = [
   { code: "01", title: "余白", body: "余白は情報の呼吸をつくる。" },
   { code: "02", title: "粒立ち", body: "4〜8px の角丸と粒の陰影。" },
-  { code: "03", title: "配色", body: "和顔料 24 色と 2 つの土台。" },
+  { code: "03", title: "配色", body: "和顔料 12 色と 2 つの土台。" },
 ] as const;
 
 function CameraStageDemo() {
@@ -205,15 +197,15 @@ export const themingPages: CatalogPage[] = [
     subtitle: "テーマバー",
     group: "theming",
     description:
-      "土台テーマ・和顔料・色寄せ濃度を 1 本のバーにまとめたコンパクトなテーマ操作 UI です。View Transitions と連携してカタログ全体のテーマを切り替えます。",
+      "土台テーマと 12 色の和顔料を 1 本のバーにまとめたコンパクトなテーマ操作 UI です。View Transitions と連携してカタログ全体のテーマを切り替えます。",
     components: ["ThemeBar"],
-    keywords: ["theme", "bar", "accent", "tint", "テーマ", "和顔料", "色寄せ", "view transition"],
+    keywords: ["theme", "bar", "accent", "テーマ", "和顔料", "view transition"],
     examples: [
       {
         id: "context",
         title: "I484Provider と連携",
         description:
-          "デモはカタログの I484Provider に接続しているため、操作するとページ全体のテーマ・アクセント・色寄せが変わります。",
+          "デモはカタログの I484Provider に接続しているため、操作するとページ全体のテーマ・アクセントが変わります。",
         code: `function ThemeBarDemo() {
   const ctx = useI484Theme();
   return (
@@ -221,10 +213,8 @@ export const themingPages: CatalogPage[] = [
       ariaLabel="カタログ全体のテーマバー"
       theme={ctx.theme}
       accent={ctx.accent}
-      tint={ctx.tint}
       onThemeChange={ctx.setTheme}
       onAccentChange={ctx.setAccent}
-      onTintChange={ctx.setTint}
     />
   );
 }`,
@@ -233,22 +223,17 @@ export const themingPages: CatalogPage[] = [
       {
         id: "local",
         title: "ローカル状態 + カスタムアクセント",
-        description:
-          "showTint={false} で色寄せを隠し、allowCustomAccent で任意の #RRGGBB を選べます。ここではローカル state に接続しているため、カタログ全体のトークンは変わりません。",
+
         code: `function LocalThemeBar() {
   const [theme, setTheme] = useState("light");
-  const [accent, setAccent] = useState("ai");
-  const [tint, setTint] = useState("standard");
+  const [accent, setAccent] = useState("#121212");
   return (
     <ThemeBar
       ariaLabel="ローカル状態のテーマバー"
       theme={theme}
       accent={accent}
-      tint={tint}
       onThemeChange={setTheme}
       onAccentChange={setAccent}
-      onTintChange={setTint}
-      showTint={false}
       allowCustomAccent
     />
   );
@@ -266,7 +251,7 @@ export const themingPages: CatalogPage[] = [
       {
         name: "accent",
         type: "I484AccentValue",
-        defaultValue: 'ctx.accent ?? "ai"',
+        defaultValue: 'ctx.accent ?? "#121212"',
         description: "和顔料 ID またはカスタム #RRGGBB。省略時は Provider の値に従います。",
       },
       {
@@ -274,12 +259,6 @@ export const themingPages: CatalogPage[] = [
         type: "string",
         defaultValue: "i484 テーマ・和顔料コントロール",
         description: "バー全体のアクセシブル名。複数の ThemeBar を置く場合は固有の名前を渡します。",
-      },
-      {
-        name: "tint",
-        type: "I484TintStrength",
-        defaultValue: 'ctx.tint ?? "standard"',
-        description: "色寄せ濃度（minimal / standard / deep / rich / full）。",
       },
       {
         name: "onThemeChange",
@@ -290,17 +269,6 @@ export const themingPages: CatalogPage[] = [
         name: "onAccentChange",
         type: "(accent: I484AccentValue) => void",
         description: "アクセント変更時のコールバック。省略時は Provider の setAccent を呼びます。",
-      },
-      {
-        name: "onTintChange",
-        type: "(tint: I484TintStrength) => void",
-        description: "色寄せ変更時のコールバック。省略時は Provider の setTint を呼びます。",
-      },
-      {
-        name: "showTint",
-        type: "boolean",
-        defaultValue: "true",
-        description: "色寄せの選択 UI を表示するか。",
       },
       {
         name: "allowCustomAccent",
@@ -323,7 +291,7 @@ export const themingPages: CatalogPage[] = [
     ],
     a11y: [
       "section に aria-label（既定「i484 テーマ・和顔料コントロール」）が付きます。",
-      "土台と色寄せは fieldset のボタンで、aria-pressed により選択状態を通知します。",
+      "土台は fieldset のボタンで、aria-pressed により選択状態を通知します。",
       "和顔料は PigmentPicker のボタンで、名前と hex を含む aria-label と aria-pressed を持ちます。",
       "View Transition は prefers-reduced-motion と data-i484-reduced-motion を尊重します。",
     ],
@@ -340,15 +308,14 @@ export const themingPages: CatalogPage[] = [
     subtitle: "テーマ操作パネル",
     group: "theming",
     description:
-      "土台テーマの切り替え、色寄せ濃度（任意）、和顔料 24 色の選択をまとめたテーマ操作パネルです。制御コンポーネントとして値を渡します。",
+      "土台テーマの切り替えと 12 色の和顔料選択をまとめたテーマ操作パネルです。制御コンポーネントとして値を渡します。",
     components: ["ThemeControls"],
-    keywords: ["theme", "controls", "accent", "tint", "テーマ", "色寄せ", "和顔料", "設定"],
+    keywords: ["theme", "controls", "accent", "テーマ", "和顔料", "設定"],
     examples: [
       {
         id: "context",
-        title: "色寄せ付き（Provider 連携）",
-        description:
-          "tint と onTintChange を渡すと色寄せの 5 段階が表示されます。操作するとカタログ全体のテーマが更新されます。",
+        title: "Provider 連携",
+        description: "操作するとカタログ全体のテーマが更新されます。",
         code: `function ThemeControlsDemo() {
   const ctx = useI484Theme();
   const accent = isI484AccentId(ctx.accent) ? ctx.accent : "ai";
@@ -356,10 +323,8 @@ export const themingPages: CatalogPage[] = [
     <ThemeControls
       theme={ctx.theme}
       accent={accent}
-      tint={ctx.tint}
       onThemeChange={ctx.setTheme}
       onAccentChange={ctx.setAccent}
-      onTintChange={ctx.setTint}
     />
   );
 }`,
@@ -367,9 +332,8 @@ export const themingPages: CatalogPage[] = [
       },
       {
         id: "hex",
-        title: "hex 表示・色寄せなし",
-        description:
-          "showHex で和顔料の hex を表示します。tint と onTintChange を省略すると色寄せ UI は表示されません。",
+        title: "hex 表示",
+        description: "showHex で和顔料の hex を表示します。",
         code: `<ThemeControls
   theme={ctx.theme}
   accent={accent}
@@ -389,7 +353,7 @@ export const themingPages: CatalogPage[] = [
       {
         name: "accent",
         type: "I484AccentId",
-        description: "必須。現在の和顔料 ID（プリセット 24 色のみ）。",
+        description: "必須。現在の和顔料 ID（プリセット 12 色のみ）。",
       },
       {
         name: "onThemeChange",
@@ -400,16 +364,6 @@ export const themingPages: CatalogPage[] = [
         name: "onAccentChange",
         type: "(accent: I484AccentId) => void",
         description: "必須。和顔料変更時に呼ばれます。",
-      },
-      {
-        name: "tint",
-        type: "I484TintStrength",
-        description: "色寄せ濃度。onTintChange と両方指定したときだけ色寄せ UI を表示します。",
-      },
-      {
-        name: "onTintChange",
-        type: "(tint: I484TintStrength) => void",
-        description: "色寄せ変更時に呼ばれます。",
       },
       {
         name: "showHex",
@@ -424,8 +378,8 @@ export const themingPages: CatalogPage[] = [
       },
     ],
     a11y: [
-      "土台・色寄せの各グループはテキストラベル付きで、ボタンは aria-pressed で選択状態を通知します。",
-      "和顔料は fieldset（aria-label「和顔料24色」）内の button で、aria-pressed と title に名前・hex を持ちます。",
+      "土台のグループはテキストラベル付きで、ボタンは aria-pressed で選択状態を通知します。",
+      "和顔料は fieldset（aria-label「和顔料12色」）内の button で、aria-pressed と title に名前・hex を持ちます。",
       "和顔料グリッドは全ボタンが Tab 順に並びます（矢印キーのロービングはありません）。",
     ],
     notes: [
@@ -440,9 +394,9 @@ export const themingPages: CatalogPage[] = [
     subtitle: "和顔料ピッカー",
     group: "theming",
     description:
-      "24 色の和顔料を選ぶピッカーです。value / onChange を省略すると I484Provider のアクセントへ自動接続し、選択リングのすーっ移動とチェックの 2 拍アニメーションでフィードバックします。",
+      "12 色の和顔料を選ぶピッカーです。value / onChange を省略すると I484Provider のアクセントへ自動接続し、選択リングのすーっ移動とチェックの 2 拍アニメーションでフィードバックします。",
     components: ["PigmentPicker"],
-    keywords: ["pigment", "picker", "accent", "palette", "和顔料", "カラー", "24色", "custom"],
+    keywords: ["pigment", "picker", "accent", "palette", "和顔料", "カラー", "12色", "custom"],
     examples: [
       {
         id: "context-auto",
@@ -465,7 +419,7 @@ export const themingPages: CatalogPage[] = [
       {
         name: "value",
         type: "I484AccentValue",
-        defaultValue: 'ctx.accent ?? "ai"',
+        defaultValue: 'ctx.accent ?? "#121212"',
         description: "選択中のアクセント。省略時は Provider の値を使用します。",
       },
       {
@@ -512,12 +466,12 @@ export const themingPages: CatalogPage[] = [
   {
     slug: "accent-picker",
     title: "AccentPicker",
-    subtitle: "和顔料 24 色ピッカー",
+    subtitle: "和顔料 12 色ピッカー",
     group: "theming",
     description:
-      "和顔料 24 色を名前付きボタンで一覧選択するピッカーです。value と onValueChange で制御し、compact でコンパクト表示にできます。",
+      "和顔料 12 色を名前付きボタンで一覧選択するピッカーです。value と onValueChange で制御し、compact でコンパクト表示にできます。",
     components: ["AccentPicker"],
-    keywords: ["accent", "picker", "pigment", "和顔料", "アクセント", "24色", "compact"],
+    keywords: ["accent", "picker", "pigment", "和顔料", "アクセント", "12色", "compact"],
     examples: [
       {
         id: "compact",
@@ -579,7 +533,7 @@ export const themingPages: CatalogPage[] = [
       },
     ],
     a11y: [
-      "fieldset の aria-label は既定で「和顔料24色」です。",
+      "fieldset の aria-label は既定で「和顔料12色」です。",
       "各ボタンは aria-pressed で選択状態を通知し、title に「名前 (hex)」を持ちます。",
       "スウォッチは aria-hidden の装飾要素で、色名テキストがボタン内に表示されます。",
     ],
@@ -601,8 +555,8 @@ export const themingPages: CatalogPage[] = [
     examples: [
       {
         id: "full",
-        title: "全 24 色（Provider 連携）",
-        description: "accents を省略すると和顔料 24 色すべてを表示します。",
+        title: "全 12 色（Provider 連携）",
+        description: "accents を省略すると和顔料 12 色すべてを表示します。",
         code: `function SwatchStripDemo() {
   const ctx = useI484Theme();
   const accent = isI484AccentId(ctx.accent) ? ctx.accent : "ai";
@@ -618,7 +572,7 @@ export const themingPages: CatalogPage[] = [
         description:
           'accents で表示する色を絞り、size="sm" と showActiveName={false} でコンパクトにできます。',
         code: `<SwatchStrip
-  accents={["shu", "oudo", "fukamidori", "seiji", "ai", "fuji"]}
+  accents={["shu", "oudo", "fukamidori", "seiji", "ai", "fujizumi"]}
   value={accent}
   onValueChange={ctx.setAccent}
   size="sm"
@@ -641,7 +595,7 @@ export const themingPages: CatalogPage[] = [
       {
         name: "accents",
         type: "readonly I484AccentId[]",
-        description: "表示する和顔料の配列。省略時は I484_PALETTE の全 24 色。",
+        description: "表示する和顔料の配列。省略時は I484_PALETTE の全 12 色。",
       },
       {
         name: "showActiveName",

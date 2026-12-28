@@ -52,8 +52,7 @@ const mediaBlockStyle: CSSProperties = {
   height: "100%",
   minHeight: 96,
   overflow: "hidden",
-  background:
-    "linear-gradient(135deg, var(--i484-accent-soft) 0%, var(--i484-accent) 58%, var(--i484-well) 100%)",
+  background: "var(--i484-well)",
 };
 
 const mediaSquareStyle: CSSProperties = {
@@ -176,16 +175,16 @@ function CardPackageDemo() {
 function CardAccentSolidDemo() {
   return (
     <DemoGrid>
-      <Card accent="ai" surface="accent">
+      <Card accent="ai" surface="accent" surfaceFill="subtle">
         <CardHeader>
-          <strong>tint 面</strong>
+          <strong>subtle 面</strong>
           <Badge accent="ai" tone="soft">
-            tint
+            subtle
           </Badge>
         </CardHeader>
         <CardBody>
           <p style={{ margin: 0, ...mutedTextStyle }}>
-            surface="accent" の既定は淡いアクセントティント面です。
+            surfaceFill="subtle" は中立のウェル面です。
           </p>
         </CardBody>
       </Card>
@@ -416,14 +415,14 @@ const cardPage: CatalogPage = {
       id: "accent-solid",
       title: "アクセント面とソリッド面",
       description:
-        'surface="accent" の tint 面と、surfaceFill="solid" のマット顔料面（自動コントラスト反転）を並べます。',
-      code: `<Card accent="ai" surface="accent">
+        'surfaceFill="subtle" の中立面と、surfaceFill="solid" のマット顔料面（自動コントラスト反転）を並べます。',
+      code: `<Card accent="ai" surface="accent" surfaceFill="subtle">
   <CardHeader>
-    <strong>tint 面</strong>
-    <Badge accent="ai" tone="soft">tint</Badge>
+    <strong>subtle 面</strong>
+    <Badge accent="ai" tone="soft">subtle</Badge>
   </CardHeader>
   <CardBody>
-    <p>surface="accent" の既定は淡いアクセントティント面です。</p>
+    <p>surfaceFill="subtle" は中立のウェル面です。</p>
   </CardBody>
 </Card>
 
@@ -498,14 +497,14 @@ const cardPage: CatalogPage = {
     },
     {
       name: "surfaceFill",
-      type: '"tint" | "solid"',
-      defaultValue: '"tint"',
+      type: '"solid" | "subtle"',
+      defaultValue: '"solid"',
       description:
-        'variant="plain" かつ surface="accent" 時の濃度。solid はマット顔料面＋自動インク反転',
+        'variant="plain" かつ surface="accent" 時の面。solid はマット顔料面＋自動インク反転、subtle は中立ウェル',
     },
     {
       name: "tone",
-      type: '"surface" | "bg" | "tinted"',
+      type: '"surface" | "bg" | "subtle"',
       defaultValue: '"surface"',
       description: "variant が plain のときの背景トーン（surface / well / selected 相当）",
     },
@@ -599,7 +598,7 @@ const cardPage: CatalogPage = {
     "CardBand の選択時チェック（selectedIndex）は aria-hidden の装飾です。選択状態はテキストや aria 属性でも伝える必要があります。",
     "CardSpecFooter.action はボタンではなくテキストです。操作が必要なら CardFooter に Button を置くか、親 Card にロールとキーボード操作を設定してください。",
     "CardMedia 内の装飾ブロックには aria-hidden を付け、画像には alt を渡します。CardBand → CardBody → Footer の DOM 順がそのまま読み上げ順になります。",
-    "interactive な Card の focus-visible は 2px のアクセントアウトラインで表示され、押下時は scale の「むにっ」が付きます。",
+    "interactive な Card の focus-visible は 2px のアクセントアウトラインで表示され、押下時は scale の「ぐにっ」が付きます。",
   ],
   notes: [
     'variant="package" は padding 0 です。本文の余白は CardBody、フッターは CardSpecFooter が担当します。',
@@ -651,7 +650,7 @@ const DECK_DEMO_ITEMS: readonly DeckDemoItem[] = [
     id: "forms",
     category: "フォーム",
     code: "F-04",
-    accent: "toki",
+    accent: "koubai",
     title: "フォーム",
     summary: "入力と検証の部品。",
   },
@@ -914,7 +913,7 @@ const [density, setDensity] = useState<"airy" | "compact">("airy");
       name: "autoAccentByCategory",
       type: "boolean",
       defaultValue: "false",
-      description: "data モードで category ごとに 24 顔料を循環割り当てする",
+      description: "data モードで category ごとに 12 顔料を循環割り当てする",
     },
     {
       name: "columns",
@@ -2073,7 +2072,7 @@ const stampPage: CatalogPage = {
   subtitle: "判子風のスタンプバッジ",
   group: "cards",
   description:
-    "Stamp は 1.5px の二重枠を持つ判子風のスタンプバッジです。tone で色を切り替え、code と label を横並びにでき、マウント時に 1.35 → 1 の「ぷるん」としたポップ着地を再生します。",
+    "Stamp は 1.5px の二重枠を持つ判子風のスタンプバッジです。tone で色を切り替え、code と label を横並びにでき、マウント時に 1.35 → 1 の「すとんっ」とした着地を再生します。",
   components: ["Stamp"],
   keywords: [
     "stamp",

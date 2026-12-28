@@ -4,8 +4,8 @@ import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import {
-  I484_SPRING_KYUPON,
-  I484_SPRING_POP,
+  I484_SPRING_CONFIRM,
+  I484_SPRING_SETTLE,
   I484_TRANSITION_EXIT,
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
@@ -65,27 +65,27 @@ export function IconButton({
   );
 }
 
-export interface PororonLoaderProps {
+export interface KororoLoaderProps {
   className?: string;
   label?: string;
   size?: "sm" | "md" | "lg";
 }
 
 /**
- * 3 rounded-cube grains cascading in a crisp ポロロン wave (replaces generic spinners).
+ * 3 rounded-cube grains cascading in a crisp ころっ wave (replaces generic spinners).
  */
-export function PororonLoader({ size = "md", label, className }: PororonLoaderProps) {
+export function KororoLoader({ size = "md", label, className }: KororoLoaderProps) {
   const loaderClass = cn(
-    styles.pororonLoader,
-    size === "sm" && styles.pororonLoaderSm,
-    size === "lg" && styles.pororonLoaderLg,
+    styles.kororoLoader,
+    size === "sm" && styles.kororoLoaderSm,
+    size === "lg" && styles.kororoLoaderLg,
     className,
   );
   const grains = (
     <>
-      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 0 }} />
-      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 1 }} />
-      <span className={styles.pororonGrain} style={{ ["--i484-i" as string]: 2 }} />
+      <span className={styles.kororoGrain} style={{ ["--i484-i" as string]: 0 }} />
+      <span className={styles.kororoGrain} style={{ ["--i484-i" as string]: 1 }} />
+      <span className={styles.kororoGrain} style={{ ["--i484-i" as string]: 2 }} />
     </>
   );
 
@@ -141,7 +141,7 @@ export function StatusButton({
   if (status === "loading") {
     activeContent = (
       <span className={styles.statusInner}>
-        <PororonLoader size="sm" />
+        <KororoLoader size="sm" />
         {resolvedLoadingLabel}
       </span>
     );
@@ -153,7 +153,7 @@ export function StatusButton({
           aria-hidden="true"
           className={styles.checkWrap}
           initial={{ opacity: 0, scale: 0.64 }}
-          transition={I484_SPRING_KYUPON}
+          transition={I484_SPRING_CONFIRM}
         >
           <Check size={14} weight="bold" />
         </m.span>
@@ -164,9 +164,9 @@ export function StatusButton({
 
   let statusTransition: Transition = I484_TRANSITION_FAST;
   if (status === "done") {
-    statusTransition = I484_SPRING_KYUPON;
+    statusTransition = I484_SPRING_CONFIRM;
   } else if (status === "idle") {
-    statusTransition = I484_SPRING_POP;
+    statusTransition = I484_SPRING_SETTLE;
   }
 
   return (
@@ -190,7 +190,7 @@ export function StatusButton({
         </span>
         <span aria-hidden="true" className={styles.statusSizer}>
           <span className={styles.statusInner}>
-            <PororonLoader size="sm" />
+            <KororoLoader size="sm" />
             {resolvedLoadingLabel}
           </span>
         </span>

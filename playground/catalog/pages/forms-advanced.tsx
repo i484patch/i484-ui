@@ -168,10 +168,10 @@ function NumberInputDecimalDemo() {
   );
 }
 
-const COLOR_PRESETS = ["#d94f3d", "#3b82f6", "#2f9e6f", "#e0a020", "#7a5bd6"] as const;
+const COLOR_PRESETS = ["#C23B2B", "#255091", "#537D25", "#D6941E", "#5F518A"] as const;
 
 function ColorPickerDemo() {
-  const [color, setColor] = useState("#3b82f6");
+  const [color, setColor] = useState("#255091");
   return (
     <DemoCol style={{ width: "min(100%, 320px)" }}>
       <ColorPicker
@@ -192,7 +192,7 @@ function ColorPickerSwatchesDemo() {
     <DemoCol style={{ width: "min(100%, 320px)" }}>
       <ColorPicker
         ariaLabel="背景色"
-        defaultValue="#e0a020"
+        defaultValue="#D6941E"
         name="backgroundColor"
         presets={COLOR_PRESETS}
         showHex={false}
@@ -735,8 +735,8 @@ const options = [
         id: "controlled",
         title: "制御された色とプリセット",
         description: "プリセットのスウォッチと HEX 入力を表示します。",
-        code: `const [color, setColor] = useState("#3b82f6");
-const presets = ["#d94f3d", "#3b82f6", "#2f9e6f", "#e0a020", "#7a5bd6"];
+        code: `const [color, setColor] = useState("#255091");
+const presets = ["#C23B2B", "#255091", "#537D25", "#D6941E", "#5F518A"];
 
 <ColorPicker
   ariaLabel="ブランドカラー"
@@ -754,7 +754,7 @@ const presets = ["#d94f3d", "#3b82f6", "#2f9e6f", "#e0a020", "#7a5bd6"];
         description: "showHex={false} でネイティブの色選択とプリセットだけを表示します。",
         code: `<ColorPicker
   ariaLabel="背景色"
-  defaultValue="#e0a020"
+  defaultValue="#D6941E"
   name="backgroundColor"
   presets={presets}
   showHex={false}

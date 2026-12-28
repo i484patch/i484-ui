@@ -175,13 +175,13 @@
 .trend_up {
   color: var(--i484-success-fg);
   background-color: var(--i484-success-bg);
-  border-color: color-mix(in oklch, var(--i484-success-fg) 28%, transparent);
+  border-color: color-mix(in srgb, var(--i484-success-fg) 28%, transparent);
 }
 
 .trend_down {
   color: var(--i484-danger-fg);
   background-color: var(--i484-danger-bg);
-  border-color: color-mix(in oklch, var(--i484-danger-fg) 28%, transparent);
+  border-color: color-mix(in srgb, var(--i484-danger-fg) 28%, transparent);
 }
 
 .statTrendText {

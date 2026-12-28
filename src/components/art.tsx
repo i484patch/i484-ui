@@ -2,7 +2,7 @@ import { m } from "motion/react";
 import type { CSSProperties } from "react";
 import { useId, useMemo, useSyncExternalStore } from "react";
 
-import { I484_EASE_GLIDE, I484_SPRING_POP, I484_TRANSITION_BASE } from "../tokens/motion.ts";
+import { I484_EASE_GLIDE, I484_SPRING_SETTLE, I484_TRANSITION_BASE } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import { prepareI484ArtSvg } from "../utils/svg-sanitizer.ts";
 
@@ -52,7 +52,7 @@ function drawTransition(delay = 0) {
 }
 
 const ACCENT_POP_TRANSITION = {
-  ...I484_SPRING_POP,
+  ...I484_SPRING_SETTLE,
   delay: 0.24,
 } as const;
 
@@ -110,7 +110,7 @@ function BuiltInVariantArt({ variant }: { variant: I484ArtVariant }) {
             animate={{ opacity: 1, scale: 1 }}
             cx="54"
             cy="40"
-            fill="var(--i484-accent-soft)"
+            fill="var(--i484-well)"
             initial={{ opacity: 0, scale: 0.6 }}
             r="14"
             style={POP_STYLE}

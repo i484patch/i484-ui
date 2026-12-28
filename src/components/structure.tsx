@@ -11,8 +11,8 @@ import {
   useState,
 } from "react";
 
-import { I484_SPRING_PURUN, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
-import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
+import { I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
+import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
@@ -226,7 +226,7 @@ export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProvi
               initial={{ opacity: 0, y: 12, scale: 0.96 }}
               key={item.id}
               layout
-              transition={I484_SPRING_PURUN}
+              transition={I484_SPRING_SETTLE}
             >
               <span
                 aria-hidden="true"
@@ -259,7 +259,7 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-/* --- AccentPicker (24 Clarified Japanese Pigments Selector) --- */
+/* --- AccentPicker (12 Japanese Matte Pigments Selector) --- */
 export interface AccentPickerProps {
   className?: string;
   compact?: boolean;
@@ -278,7 +278,7 @@ export function AccentPicker({
   const t = useI484T();
   return (
     <fieldset
-      aria-label={t("pigmentsAria", "和顔料24色")}
+      aria-label={t("pigmentsAria", "和顔料12色")}
       className={cn(styles.accentGrid, compact && styles.accentGridCompact, className)}
     >
       {I484_PALETTE.map((item) => {
@@ -311,33 +311,21 @@ export function AccentPicker({
   );
 }
 
-/* --- ThemeControls (3 Base Themes + Optional Tint + 12 Pigments) --- */
+/* --- ThemeControls (2 Base Themes + 12 Pigments) --- */
 export interface ThemeControlsProps {
   accent: I484AccentId;
   className?: string;
   onAccentChange: (accent: I484AccentId) => void;
   onThemeChange: (theme: I484ThemeId) => void;
-  onTintChange?: (tint: I484TintStrength) => void;
   showHex?: boolean;
   theme: I484ThemeId;
-  tint?: I484TintStrength;
 }
-
-const TINT_OPTIONS: { id: I484TintStrength; key: string; fallback: string }[] = [
-  { id: "minimal", key: "tintMinimal", fallback: "ミニマル" },
-  { id: "standard", key: "tintStandard", fallback: "スタンダード" },
-  { id: "deep", key: "tintDeep", fallback: "ディープ" },
-  { id: "rich", key: "tintRich", fallback: "色画用紙" },
-  { id: "full", key: "tintFull", fallback: "フル" },
-];
 
 export function ThemeControls({
   theme,
   onThemeChange,
   accent,
   onAccentChange,
-  tint,
-  onTintChange,
   showHex = false,
   className,
 }: ThemeControlsProps) {
@@ -364,28 +352,6 @@ export function ThemeControls({
             })}
           </div>
         </div>
-
-        {tint && onTintChange ? (
-          <div className={styles.themeGroup}>
-            <span className={styles.themeGroupLabel}>{t("tint", "色寄せ")}</span>
-            <div className={styles.railGroup}>
-              {TINT_OPTIONS.map((item) => {
-                const active = item.id === tint;
-                return (
-                  <button
-                    aria-pressed={active}
-                    className={cn(styles.railBtn, active && styles.railBtnActive)}
-                    key={item.id}
-                    onClick={() => onTintChange(item.id)}
-                    type="button"
-                  >
-                    {t(item.key, item.fallback)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
       </div>
 
       <AccentPicker onValueChange={onAccentChange} showHex={showHex} value={accent} />

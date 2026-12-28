@@ -149,7 +149,7 @@ function AccordionBasicDemo() {
             title: "モーションの5語彙",
             content: (
               <p style={mutedTextStyle}>
-                むにっ / すーっ / ぷるん / きゅぽんっ / ポロロンの5語彙を使い分けます。
+                ぐにっ / すーっ / すとんっ / かちっ / ころっの5語彙を使い分けます。
               </p>
             ),
           },
@@ -319,7 +319,7 @@ const railItems = [
   { id: "overview", label: "概要", code: "01", accent: "ai" },
   { id: "tokens", label: "トークン", code: "02", accent: "asagi" },
   { id: "motion", label: "モーション", code: "03", accent: "wakakusa" },
-  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fuji" },
+  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fujizumi" },
 ] as const;
 
 function IndexRailHorizontalDemo() {
@@ -854,7 +854,7 @@ export function Example() {
         {
           value: "motion",
           title: "モーションの5語彙",
-          content: <p>むにっ / すーっ / ぷるん / きゅぽんっ / ポロロンの5語彙を使い分けます。</p>,
+          content: <p>ぐにっ / すーっ / すとんっ / かちっ / ころっの5語彙を使い分けます。</p>,
         },
       ]}
       multiple
@@ -1219,7 +1219,7 @@ const items = [
   { id: "overview", label: "概要", code: "01", accent: "ai" },
   { id: "tokens", label: "トークン", code: "02", accent: "asagi" },
   { id: "motion", label: "モーション", code: "03", accent: "wakakusa" },
-  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fuji" },
+  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fujizumi" },
 ] as const;
 
 export function Example() {
@@ -1241,7 +1241,7 @@ const items = [
   { id: "overview", label: "概要", code: "01", accent: "ai" },
   { id: "tokens", label: "トークン", code: "02", accent: "asagi" },
   { id: "motion", label: "モーション", code: "03", accent: "wakakusa" },
-  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fuji" },
+  { id: "a11y", label: "アクセシビリティ", code: "04", accent: "fujizumi" },
 ] as const;
 
 export function Example() {

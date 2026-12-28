@@ -121,10 +121,10 @@ function classify(name, rawValue) {
     }
     return { path: ["dimension", camel(name)], type: "dimension", value };
   }
-  if (/^[a-z-]*(?:dur|step)-[a-z-]+$/u.test(name) && /^\d+(?:\.\d+)?ms$/u.test(value)) {
+  if (/(?:^|-)(?:dur|step)(?:-|$)/u.test(name) && /^\d+(?:\.\d+)?ms$/u.test(value)) {
     return { path: ["motion", "duration", camel(name)], type: "duration", value };
   }
-  if (name === "pororon-drop-step" && /^\d+(?:\.\d+)?ms$/u.test(value)) {
+  if (name === "cascade-drop-step" && /^\d+(?:\.\d+)?ms$/u.test(value)) {
     return { path: ["motion", "duration", camel(name)], type: "duration", value };
   }
   if (value.startsWith("cubic-bezier(")) {
@@ -140,7 +140,7 @@ function classify(name, rawValue) {
   if (name.startsWith("font-") && (value.includes(",") || value.includes('"'))) {
     return { path: ["typography", "fontFamily", camel(name.slice(5))], type: "fontFamily", value };
   }
-  if ((name === "pororon-max" || name === "press-scale") && /^\d+(?:\.\d+)?$/u.test(value)) {
+  if ((name === "cascade-max" || name === "press-scale") && /^\d+(?:\.\d+)?$/u.test(value)) {
     return { path: ["motion", "number", camel(name)], type: "number", value: Number(value) };
   }
   return null;
@@ -156,14 +156,18 @@ function buildDTCG(palette, motion) {
   const vars = parseRootVariables(extractFirstRootBlock(css));
   const doc = {
     $description:
-      "@ishibashi/i484-ui design tokens (W3C DTCG format). Colors use the 2 base themes × 24 pigments × 5 tint model; theme-dependent surface tokens live in tokens.css.",
+      "@ishibashi/i484-ui design tokens (W3C DTCG format). Colors use the 2 neutral base themes × 12 matte pigments model; theme-dependent surface tokens live in tokens.css.",
     $extensions: {
       "com.i484": {
         generator: "scripts/build-tokens.mjs",
         source: "src/tokens/tokens.css + src/tokens/palette.ts + src/tokens/motion.ts",
         themes: palette.I484_THEMES,
-        tints: ["minimal", "standard", "deep", "rich", "full"],
-        springs: motion.I484_SPRING,
+        defaultAccent: palette.I484_DEFAULT_ACCENT,
+        springs: {
+          glide: motion.I484_SPRING_GLIDE,
+          settle: motion.I484_SPRING_SETTLE,
+          confirm: motion.I484_SPRING_CONFIRM,
+        },
       },
     },
   };

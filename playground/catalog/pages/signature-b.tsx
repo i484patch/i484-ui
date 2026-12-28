@@ -136,7 +136,7 @@ function FlipGrainCardUncontrolledDemo() {
               FRONT / GRAIN
             </span>
             <strong style={TITLE_STYLE}>タップして裏面を見る</strong>
-            <span style={HINT_STYLE}>むにっ → くるん → ぷるん</span>
+            <span style={HINT_STYLE}>ぐにっ → くるん → すとんっ</span>
           </span>
         }
         back={
@@ -402,7 +402,7 @@ function PeelRevealCardDemo() {
               SECRET TOKEN
             </span>
             <strong style={{ ...TITLE_STYLE, fontFamily: "var(--i484-font-mono)" }}>
-              --i484-pororon-step: 30ms
+              --i484-cascade-step: 30ms
             </strong>
             <span style={HINT_STYLE}>スワイプでカバーを戻せます</span>
           </span>
@@ -925,7 +925,7 @@ export const signatureBPages: CatalogPage[] = [
   front={
     <span>
       <strong>タップして裏面を見る</strong>
-      <span>むにっ → くるん → ぷるん</span>
+      <span>ぐにっ → くるん → すとんっ</span>
     </span>
   }
   back={
@@ -1125,7 +1125,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "ドラッグ中は React を再描画せず ref 経由で transform を直接更新。prefers-reduced-motion: reduce では復帰・縮小アニメーションを省略して即座に onDismiss を呼びます。",
     ],
     notes: [
-      "確定すると 150ms のフェード（きゅぽんっ）に続き、実測 height と margin-bottom を 210ms で 0px に縮めてから onDismiss を呼びます。リスト側で即座に state から除去しても高さの跳ねは出ません。",
+      "確定すると 150ms のフェード（かちっ）に続き、実測 height と margin-bottom を 210ms で 0px に縮めてから onDismiss を呼びます。リスト側で即座に state から除去しても高さの跳ねは出ません。",
       "カード本体には user-select: none・-webkit-touch-callout: none・tap highlight 透明が適用されます。",
       "onDismiss 後は呼び出し側でリストから除去するか、key を変えて再マウントしてください。",
     ],
@@ -1137,7 +1137,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     subtitle: "親指扇 bloom アクション",
     group: "signature",
     description:
-      "＋ トリガーをタップすると、登録したアクション粒が扇状にポロロンと展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
+      "＋ トリガーをタップすると、登録したアクション粒が扇状にころっと展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
     components: ["ThumbBloomAction"],
     keywords: [
       "thumb",
@@ -1280,7 +1280,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   }
   reveal={
     <span>
-      <strong>--i484-pororon-step: 30ms</strong>
+      <strong>--i484-cascade-step: 30ms</strong>
       <span>スワイプでカバーを戻せます</span>
     </span>
   }
@@ -1485,7 +1485,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     a11y: [
       'ノブは role="slider"・tabIndex={0}・aria-valuemin={4}・aria-valuemax={96}・aria-valuenow={split} を持ち、aria-label 既定は「2面比較スライダー」です。',
       "キーボードは ArrowLeft / ArrowRight で 5% ずつ（RTL では物理方向が反転）、Home で 10、End で 90 に移動します。",
-      "ポインター操作は setPointerCapture で 1:1 追従し、ドラッグ中はきゅぽんっ系の沈み込みを表示。touch-action: pan-y で縦スクロールを妨げません。",
+      "ポインター操作は setPointerCapture で 1:1 追従し、ドラッグ中はかちっ系の沈み込みを表示。touch-action: pan-y で縦スクロールを妨げません。",
       'before 面は aria-hidden="true" の重ね層なので、読み上げでは after 面の内容とラベルが対象になります。aria-valuetext は未設定で、値は 4–96 の数値として読み上げられます。',
     ],
     notes: [
@@ -1634,7 +1634,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "件数は KineticCounter でロール表示されますが、aria-live は持たないため、件数変化を読み上げたい場合は呼び出し側で status 領域を併設してください。",
     ],
     notes: [
-      "開閉は grid-template-rows の 0fr ↔ 1fr と opacity、操作ボタンは --i484-i によるポロロン風の時間差で現れます。",
+      "開閉は grid-template-rows の 0fr ↔ 1fr と opacity、操作ボタンは --i484-i によるころっ風の時間差で現れます。",
       "操作ボタンの最小高は 36px、クリアボタンはアイコンのみです。モバイルで押しやすくしたい場合はボタン数を絞ってください。",
       "prefers-reduced-motion: reduce では操作ボタンの animation が none、シェルの transition-duration が 0.01ms になります。",
     ],

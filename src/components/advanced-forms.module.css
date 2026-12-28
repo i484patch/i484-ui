@@ -225,7 +225,7 @@
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
-    transform var(--i484-dur-pop) var(--i484-ease-pop);
+    transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .checkboxInput:checked + .checkboxBox {
@@ -276,7 +276,7 @@
 
 .tagInput:focus-within {
   border-color: var(--i484-accent-ui);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
 .tagInput:has(.tagInputField[aria-invalid="true"]) {
@@ -543,6 +543,7 @@
   block-size: var(--i484-ctrl-h-md);
   padding-inline: 12px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--i484-text-md);
   color: var(--i484-ink);
   outline: none;
@@ -562,7 +563,7 @@
 
 .hexInput:focus-visible {
   border-color: var(--i484-accent-ui);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
 .hexInputInvalid {

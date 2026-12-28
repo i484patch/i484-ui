@@ -2,18 +2,36 @@
 
 ## Model
 
-- **2 base themes**: `light` / `dark` (`data-i484-theme`)
-- **24 Japanese matte pigments**: e.g. `ai`（藍・default）, `kihada`, `shu`, `fukamidori`, `fuji`… (`data-i484-accent` / `accent` prop)
-- **5 OKLCH syrup tint densities**: `minimal` / `standard` / `deep` / `rich` / `full` (`data-i484-tint`)
+- **2 neutral base themes**: `light` / `dark` (`data-i484-theme`)
+- **12 Japanese matte pigments**: `shu` 朱, `koubai` 紅梅, `kaki` 柿, `oudo` 黄土, `kihada` 黄蘗,
+  `wakakusa` 若草, `fukamidori` 深緑, `seiji` 青磁, `asagi` 浅葱, `ai` 藍, `fujizumi` 藤墨,
+  `haicha` 灰茶 (`data-i484-accent` / `accent` prop)
+- **Default accent**: neutral ink `#121212` (monochrome). Pigments are solid matte, never pastel
+  surface tints. v2 uses neutral surfaces only; the legacy five-step density presets are removed.
 
-All 24 pigments are verified to meet WCAG AA (≥ 4.55:1) against their paired ink with
-`pnpm check:contrast`. High-lightness pigments (`kihada`, `suna`, `sango`-family, etc.)
-automatically switch to dark ink, including in `rich` / `full` tints.
+All 12 pigments are verified to meet WCAG AA (≥ 4.5:1) against their paired ink with
+`pnpm check:contrast`. High-lightness pigments (`oudo`, `kihada`) use `#161616` ink and a
+contrast-safe `--i484-accent-ui`.
+
+Neutral defaults:
+
+| Token                    | Light     | Dark      |
+| :----------------------- | :-------- | :-------- |
+| `--i484-bg`              | `#FFFFFF` | `#121212` |
+| `--i484-surface`         | `#FFFFFF` | `#1C1C1C` |
+| `--i484-subtle`          | `#F7F7F7` | `#141414` |
+| `--i484-ink`             | `#121212` | `#F5F5F5` |
+| `--i484-muted`           | `#595959` | `#A3A3A3` |
+| `--i484-hairline`        | `#E5E5E5` | `#2E2E2E` |
+| `--i484-hairline-strong` | `#D4D4D4` | `#3F3F3F` |
+
+The qualitative 4-layer surface guide and guardrails live in
+[surface-density.md](./surface-density.md).
 
 ## React
 
 ```tsx
-<I484Provider theme="dark" accent="kihada" tint="deep">
+<I484Provider theme="dark" accent="kihada">
   …
 </I484Provider>
 ```
@@ -22,50 +40,63 @@ Controlled usage:
 
 ```tsx
 const [theme, setTheme] = useState<I484ThemeId>("light");
-const [accent, setAccent] = useState<I484AccentValue>("ai");
-const [tint, setTint] = useState<I484TintStrength>("standard");
+const [accent, setAccent] = useState<I484AccentValue>("#121212");
 
-<I484Provider
-  accent={accent}
-  onAccentChange={setAccent}
-  onThemeChange={setTheme}
-  onTintChange={setTint}
-  theme={theme}
-  tint={tint}
->
+<I484Provider accent={accent} onAccentChange={setAccent} onThemeChange={setTheme} theme={theme}>
   …
 </I484Provider>;
 ```
 
-Custom `#RRGGBB` accents are supported; luminance decides the ink color automatically. Prefer
-local `data-i484-accent` / `<Card accent="…">` overrides for multi-colour layouts (one card =
-one pigment).
+Omit `accent` (or use `#121212`) for the neutral ink default. Custom `#RRGGBB` accents are
+supported; luminance decides the ink color automatically. Prefer local `data-i484-accent` /
+`<Card accent="…">` overrides for multi-colour layouts (one card = one pigment, max 2 pigment
+families per screen area-weighted). Solid matte accent surfaces use
+`surface="accent" surfaceFill="solid"`.
 
 ## Token-Only CSS
 
-Set the three data attributes on `<html>` (or any ancestor) and use the variables directly:
+Set the theme (and optional accent) data attributes on `<html>` (or any ancestor) and use the
+variables directly:
+
+```html
+<html lang="ja" data-i484-theme="light">
+  <!-- default accent is neutral ink #121212; add data-i484-accent="ai" for 藍 -->
+</html>
+```
 
 ```css
 .panel {
-  background: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
+  background: var(--i484-surface);
+  border: 1px solid var(--i484-hairline);
   border-radius: var(--i484-radius-card);
   color: var(--i484-ink);
   padding: var(--i484-space-5);
 }
 ```
 
-Key variable families (227 tokens in total):
+Key variable families:
 
-- Surfaces: `--i484-syrup`, `--i484-grain`, `--i484-well`, `--i484-float`
-- Ink / lines: `--i484-ink`, `--i484-muted`, `--i484-grain-outline`, `--i484-stock-line`
+- Surfaces: `--i484-bg`, `--i484-surface`, `--i484-subtle`, `--i484-float`
+  (role aliases: `--i484-syrup`, `--i484-grain`, `--i484-well`)
+- Ink / lines: `--i484-ink`, `--i484-muted`, `--i484-hairline`, `--i484-hairline-strong`,
+  `--i484-grain-outline`
 - Accent: `--i484-accent`, `--i484-accent-ui` (contrast-safe accent for UI controls),
-  `--i484-accent-soft`, `--i484-accent-ink`
-- Semantic signals: `--i484-success-*`, `--i484-warning-*`, `--i484-danger-*`
+  `--i484-accent-ink`; `--i484-accent-soft` resolves to neutral subtle
+- Semantic signals (state-only): `--i484-success-*`, `--i484-warning-*`, `--i484-danger-*`
 - Shape: `--i484-radius-sm` (4px), `--i484-radius-control` (6px), `--i484-radius-card` (8px)
 - Spacing / type / motion: `--i484-space-*`, `--i484-text-*`, `--i484-dur-*`, `--i484-ease-*`
+- Fonts: `--i484-font-heading` (`Source Han Sans JP Heavy`), `--i484-font-sans` (YuGothic stack),
+  `--i484-font-mono` (`M PLUS Rounded 1c`, tabular numerals)
 
 Full definitions live in `src/tokens/tokens.css`.
+
+## Motion tokens
+
+- ぐにっ (`--i484-press-scale: 0.98`, `--i484-dur-press: 80ms`)
+- すーっ (`--i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1)`, bounce 0)
+- すとんっ (`--i484-ease-settle`, bounce 0.07–0.14 max)
+- かちっ (`--i484-ease-confirm`, crisp lock, bounce <= 0.14)
+- ころっ (`--i484-cascade-step: 30ms`, max 6 grains)
 
 ## Print
 
@@ -77,9 +108,9 @@ Full definitions live in `src/tokens/tokens.css`.
 
 `pnpm build` generates machine-readable exports:
 
-- `dist/tokens.json` — W3C Design Tokens Community Group format (colours with pigment metadata,
-  semantic colours, typography, spacing, radii, sizing, motion durations/easings; springs in
-  `$extensions.com.i484.springs`).
+- `dist/tokens.json` — W3C Design Tokens Community Group format (12 pigments with metadata,
+  neutral/semantic colours, typography, spacing, radii, sizing, motion durations/easings; v2
+  springs in `$extensions.com.i484.springs`).
 - `dist/tokens.figma.json` — Tokens Studio (Figma plugin) single-set (`global`) format.
 
 Import `dist/tokens.figma.json` in Tokens Studio / Figma Variables tooling when you need the

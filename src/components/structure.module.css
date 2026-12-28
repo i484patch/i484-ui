@@ -186,6 +186,7 @@
   width: 28px;
   height: 28px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: var(--i484-weight-bold);
   border-radius: var(--i484-radius-sm);
@@ -232,7 +233,7 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform calc(var(--i484-dur-purun) * var(--i484-dur-scale)) var(--i484-ease-purun),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
 }
@@ -412,6 +413,7 @@
 
 .accentHex {
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 10.5px;
   font-weight: var(--i484-weight-body);
   color: var(--i484-stock-muted);

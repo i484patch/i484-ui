@@ -10,7 +10,7 @@ import { KineticCounter } from "./signature-controls.tsx";
 import styles from "./signature-phase-b.module.css";
 
 /* ============================================================================
- * 1. UndoToastGrain (ぷるん + すーっ WAAPI gauge -> むにっ -> きゅぽんっ)
+ * 1. UndoToastGrain (すとんっ + すーっ WAAPI gauge -> ぐにっ -> かちっ)
  * ============================================================================ */
 export interface UndoToastGrainProps {
   className?: string;
@@ -100,7 +100,7 @@ export function UndoToastGrain({
 }
 
 /* ============================================================================
- * 2. CompareCurtain (すーっ + むにっ -> ぷるん + 0ms arrow keys)
+ * 2. CompareCurtain (すーっ + ぐにっ -> すとんっ + 0ms arrow keys)
  * ============================================================================ */
 export interface CompareCurtainProps {
   after: ReactNode;
@@ -213,7 +213,7 @@ export function CompareCurtain({
 }
 
 /* ============================================================================
- * 3. ElasticOtpInput (むにっ -> きゅぽんっ -> ポロロン 6粒完了)
+ * 3. ElasticOtpInput (ぐにっ -> かちっ -> ころっ 6粒完了)
  * ============================================================================ */
 export interface ElasticOtpInputProps {
   ariaLabel?: string;
@@ -317,7 +317,7 @@ export function ElasticOtpInput({
 }
 
 /* ============================================================================
- * 4. BatchActionTray (きゅぽんっ -> ポロロン -> むにっ -> すーっ)
+ * 4. BatchActionTray (かちっ -> ころっ -> ぐにっ -> すーっ)
  * ============================================================================ */
 export interface BatchActionItem {
   danger?: boolean;
@@ -401,13 +401,13 @@ export function BatchActionTray({
 }
 
 /* ============================================================================
- * 5. ThumbSnapSheet (すーっ -> ぷるん 2-detent half/full -> ポロロン)
+ * 5. ThumbSnapSheet (すーっ -> すとんっ 2-detent half/full -> ころっ)
  * ============================================================================ */
 export type SnapDetent = "half" | "full";
 
 export interface ThumbSnapSheetProps {
   children: ReactNode;
-  /** Extra content revealed with ポロロン only when snapped to "full" */
+  /** Extra content revealed with ころっ only when snapped to "full" */
   fullContent?: ReactNode;
   onOpenChange?: (open: boolean) => void;
   open?: boolean;

@@ -13,7 +13,7 @@ import { PigmentPicker, ThemeBar } from "./theme-controls.tsx";
 
 const shu = I484_PALETTE.find((item) => item.id === "shu")!;
 const ai = I484_PALETTE.find((item) => item.id === "ai")!;
-const fuji = I484_PALETTE.find((item) => item.id === "fuji")!;
+const haicha = I484_PALETTE.find((item) => item.id === "haicha")!;
 
 const initialRoot = {
   dataset: { ...document.documentElement.dataset },
@@ -28,7 +28,6 @@ const syncedDatasetKeys = [
   "i484ReducedMotion",
   "i484Soaking",
   "i484Theme",
-  "i484Tint",
   "i484Transition",
 ];
 
@@ -67,18 +66,15 @@ afterEach(() => {
 });
 
 function ThemeProbe() {
-  const { accent, setAccent, setTheme, setTint, theme, tint } = useI484Theme();
+  const { accent, setAccent, setTheme, theme } = useI484Theme();
   return (
     <div>
-      <output data-testid="theme-probe">{`${theme}:${accent}:${tint}`}</output>
+      <output data-testid="theme-probe">{`${theme}:${accent}`}</output>
       <button onClick={() => setTheme(theme === "light" ? "dark" : "light")} type="button">
         テーマ切替
       </button>
       <button onClick={() => setAccent("shu")} type="button">
         朱へ
-      </button>
-      <button onClick={() => setTint("full")} type="button">
-        フルへ
       </button>
       <button onClick={() => setAccent("#FF0000")} type="button">
         カスタムへ
@@ -88,48 +84,39 @@ function ThemeProbe() {
 }
 
 describe("I484Provider theme context", () => {
-  it("updates uncontrolled theme, accent and tint and mirrors them to documentElement", async () => {
+  it("defaults to neutral ink accent and mirrors uncontrolled theme/accent to documentElement", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
-    const onTintChange = vi.fn();
     const { container } = render(
       <I484Provider
-        defaultAccent="ai"
         defaultTheme="light"
-        defaultTint="standard"
         onAccentChange={onAccentChange}
         onThemeChange={onThemeChange}
-        onTintChange={onTintChange}
       >
         <ThemeProbe />
       </I484Provider>,
     );
     const root = document.documentElement;
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:ai:standard");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:#121212");
     expect(root).toHaveAttribute("lang", "ja");
     expect(root).toHaveAttribute("dir", "ltr");
     expect(root.dataset.i484Theme).toBe("light");
-    expect(root.dataset.i484Accent).toBe("ai");
-    expect(root.dataset.i484Tint).toBe("standard");
+    expect(root.dataset.i484Accent).toBeUndefined();
+    expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("#121212");
 
     await user.click(screen.getByRole("button", { name: "テーマ切替" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:ai:standard");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#121212");
     expect(onThemeChange).toHaveBeenLastCalledWith("dark");
     expect(root.dataset.i484Theme).toBe("dark");
 
     await user.click(screen.getByRole("button", { name: "朱へ" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:shu:standard");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:shu");
     expect(onAccentChange).toHaveBeenLastCalledWith("shu");
     expect(root.dataset.i484Accent).toBe("shu");
 
-    await user.click(screen.getByRole("button", { name: "フルへ" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:shu:full");
-    expect(onTintChange).toHaveBeenLastCalledWith("full");
-    expect(root.dataset.i484Tint).toBe("full");
-
     await user.click(screen.getByRole("button", { name: "カスタムへ" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#FF0000:full");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#FF0000");
     expect(root.dataset.i484Accent).toBeUndefined();
     expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("#FF0000");
     await expectNoAxeViolations(container);
@@ -139,49 +126,40 @@ describe("I484Provider theme context", () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
-    const onTintChange = vi.fn();
     const { rerender } = render(
       <I484Provider
         accent="ai"
         onAccentChange={onAccentChange}
         onThemeChange={onThemeChange}
-        onTintChange={onTintChange}
         theme="light"
-        tint="deep"
       >
         <ThemeProbe />
       </I484Provider>,
     );
     const root = document.documentElement;
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:ai:deep");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:ai");
 
     await user.click(screen.getByRole("button", { name: "テーマ切替" }));
     await user.click(screen.getByRole("button", { name: "朱へ" }));
-    await user.click(screen.getByRole("button", { name: "フルへ" }));
     expect(onThemeChange).toHaveBeenLastCalledWith("dark");
     expect(onAccentChange).toHaveBeenLastCalledWith("shu");
-    expect(onTintChange).toHaveBeenLastCalledWith("full");
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:ai:deep");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:ai");
     expect(root.dataset.i484Theme).toBe("light");
     expect(root.dataset.i484Accent).toBe("ai");
-    expect(root.dataset.i484Tint).toBe("deep");
 
     rerender(
       <I484Provider
         accent="shu"
         onAccentChange={onAccentChange}
         onThemeChange={onThemeChange}
-        onTintChange={onTintChange}
         theme="dark"
-        tint="full"
       >
         <ThemeProbe />
       </I484Provider>,
     );
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:shu:full");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:shu");
     expect(root.dataset.i484Theme).toBe("dark");
     expect(root.dataset.i484Accent).toBe("shu");
-    expect(root.dataset.i484Tint).toBe("full");
   });
 
   it("syncs locale and direction and can opt out with syncDocument=false", () => {
@@ -196,16 +174,17 @@ describe("I484Provider theme context", () => {
     expect(providerRoot).toHaveAttribute("lang", "en");
     expect(providerRoot).toHaveAttribute("dir", "ltr");
     expect(providerRoot).toHaveAttribute("data-i484-theme", "dark");
+    expect(providerRoot?.getAttributeNames().some((name) => name.includes("tint"))).toBe(false);
   });
 });
 
 describe("AccentPicker and PigmentPicker", () => {
-  it("AccentPicker renders 24 pigments with aria-pressed and click selection", async () => {
+  it("AccentPicker renders 12 pigments with aria-pressed and click selection", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     const { container } = render(<AccentPicker onValueChange={onValueChange} showHex value="ai" />);
-    const group = screen.getByRole("group", { name: "和顔料24色" });
-    expect(within(group).getAllByRole("button")).toHaveLength(24);
+    const group = screen.getByRole("group", { name: "和顔料12色" });
+    expect(within(group).getAllByRole("button")).toHaveLength(12);
     expect(within(group).getByRole("button", { name: new RegExp(`^${ai.name}`) })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -226,7 +205,7 @@ describe("AccentPicker and PigmentPicker", () => {
       <PigmentPicker allowCustom ariaLabel="アクセント" onChange={onChange} value="ai" />,
     );
     const group = screen.getByRole("group", { name: "アクセント" });
-    expect(within(group).getAllByRole("button")).toHaveLength(24);
+    expect(within(group).getAllByRole("button")).toHaveLength(12);
     expect(within(group).getByRole("button", { name: `${ai.name}（${ai.hex}）` })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -246,19 +225,16 @@ describe("AccentPicker and PigmentPicker", () => {
 });
 
 describe("ThemeBar and ThemeControls", () => {
-  it("ThemeBar exposes theme, 24 pigments and five tint densities", async () => {
+  it("ThemeBar exposes theme and 12 pigments without a density control", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
-    const onTintChange = vi.fn();
     const { container } = render(
       <ThemeBar
         accent="ai"
         onAccentChange={onAccentChange}
         onThemeChange={onThemeChange}
-        onTintChange={onTintChange}
         theme="light"
-        tint="standard"
       />,
     );
     expect(
@@ -271,16 +247,10 @@ describe("ThemeBar and ThemeControls", () => {
     );
     await user.click(within(themeGroup).getByRole("button", { name: "ダーク" }));
     expect(onThemeChange).toHaveBeenCalledWith("dark");
-
-    const tintGroup = screen.getByRole("group", { name: "色寄せ濃度" });
-    for (const label of ["ミニマル", "スタンダード", "ディープ", "色画用紙", "フル"]) {
-      expect(within(tintGroup).getByRole("button", { name: label })).toBeInTheDocument();
-    }
-    await user.click(within(tintGroup).getByRole("button", { name: "色画用紙" }));
-    expect(onTintChange).toHaveBeenCalledWith("rich");
+    expect(screen.queryByRole("group", { name: "色寄せ濃度" })).not.toBeInTheDocument();
 
     const pigmentGroup = screen.getByRole("group", { name: "和顔料アクセント選択" });
-    expect(within(pigmentGroup).getAllByRole("button")).toHaveLength(24);
+    expect(within(pigmentGroup).getAllByRole("button")).toHaveLength(12);
     await user.click(
       within(pigmentGroup).getByRole("button", { name: `${shu.name}（${shu.hex}）` }),
     );
@@ -295,40 +265,26 @@ describe("ThemeBar and ThemeControls", () => {
         ariaLabel="カスタムテーマ操作"
         onAccentChange={vi.fn()}
         onThemeChange={vi.fn()}
-        onTintChange={vi.fn()}
         theme="light"
-        tint="standard"
       />,
     );
     expect(screen.getByRole("region", { name: "カスタムテーマ操作" })).toBeInTheDocument();
   });
 
-  it("ThemeControls switches theme, tint (5 options) and accent", async () => {
+  it("ThemeControls switches theme and accent", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
-    const onTintChange = vi.fn();
     const { container } = render(
       <ThemeControls
         accent="ai"
         onAccentChange={onAccentChange}
         onThemeChange={onThemeChange}
-        onTintChange={onTintChange}
         theme="light"
-        tint="deep"
       />,
-    );
-    for (const label of ["ミニマル", "スタンダード", "ディープ", "色画用紙", "フル"]) {
-      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-    }
-    expect(screen.getByRole("button", { name: "ディープ" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
     );
     await user.click(screen.getByRole("button", { name: "ダーク" }));
     expect(onThemeChange).toHaveBeenCalledWith("dark");
-    await user.click(screen.getByRole("button", { name: "色画用紙" }));
-    expect(onTintChange).toHaveBeenCalledWith("rich");
     await user.click(screen.getByRole("button", { name: shu.name }));
     expect(onAccentChange).toHaveBeenCalledWith("shu");
     await expectNoAxeViolations(container);
@@ -339,7 +295,7 @@ describe("SwatchStrip", () => {
   it("supports click selection and roving arrow-key navigation", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    const accents = ["shu", "ai", "fuji"] as const;
+    const accents = ["shu", "ai", "haicha"] as const;
     const { container } = render(
       <SwatchStrip accents={accents} onValueChange={onValueChange} value="ai" />,
     );
@@ -349,7 +305,9 @@ describe("SwatchStrip", () => {
     expect(buttons[0]).toHaveClass("swatch");
     const aiButton = within(group).getByRole("button", { name: `${ai.name} (${ai.hex})` });
     const shuButton = within(group).getByRole("button", { name: `${shu.name} (${shu.hex})` });
-    const fujiButton = within(group).getByRole("button", { name: `${fuji.name} (${fuji.hex})` });
+    const haichaButton = within(group).getByRole("button", {
+      name: `${haicha.name} (${haicha.hex})`,
+    });
     expect(aiButton).toHaveAttribute("aria-pressed", "true");
     expect(aiButton).toHaveAttribute("tabindex", "0");
     expect(shuButton).toHaveAttribute("tabindex", "-1");
@@ -357,13 +315,13 @@ describe("SwatchStrip", () => {
 
     aiButton.focus();
     await user.keyboard("{ArrowRight}");
-    expect(onValueChange).toHaveBeenLastCalledWith("fuji");
-    expect(fujiButton).toHaveFocus();
+    expect(onValueChange).toHaveBeenLastCalledWith("haicha");
+    expect(haichaButton).toHaveFocus();
     await user.keyboard("{ArrowRight}");
     expect(onValueChange).toHaveBeenLastCalledWith("shu");
     expect(shuButton).toHaveFocus();
     await user.keyboard("{ArrowLeft}");
-    expect(onValueChange).toHaveBeenLastCalledWith("fuji");
+    expect(onValueChange).toHaveBeenLastCalledWith("haicha");
 
     await user.click(shuButton);
     expect(onValueChange).toHaveBeenLastCalledWith("shu", expect.anything());

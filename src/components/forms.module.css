@@ -79,7 +79,7 @@
   transition:
     border-color var(--i484-dur-fast) ease,
     background-color var(--i484-dur-fast) ease,
-    box-shadow var(--i484-dur-pop) var(--i484-ease-pop);
+    box-shadow var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .textarea {
@@ -98,7 +98,7 @@
 .textarea:focus {
   background-color: var(--i484-surface);
   border-color: var(--i484-accent-ui);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
 .input_sm {
@@ -184,7 +184,7 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
   transition:
-    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
+    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
     background-color var(--i484-dur-fast) ease,
     border-color var(--i484-dur-fast) ease;
 }
@@ -210,7 +210,7 @@
   align-items: center;
   justify-content: center;
   transform: scale(0.86);
-  transition: transform var(--i484-dur-pop) var(--i484-ease-pop);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .checkboxRoot[data-checked] .checkboxIndicator,
@@ -233,7 +233,7 @@
   stroke-dashoffset: 0;
 }
 
-/* Switch: GPU-only むにっ -> きゅぽんっ tactile block sliding on a rail */
+/* Switch: GPU-only ぐにっ -> かちっ tactile block sliding on a rail */
 .switchRoot {
   position: relative;
   display: inline-flex;
@@ -269,7 +269,7 @@
   border-radius: var(--i484-radius-inner);
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
+    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
     background-color var(--i484-dur-fast) ease;
 }
 
@@ -339,7 +339,7 @@
   height: 10px;
   background-color: var(--i484-accent);
   border-radius: 3px;
-  animation: i484-radio-pop var(--i484-dur-pop) var(--i484-ease-pop);
+  animation: i484-radio-pop var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 @keyframes i484-radio-pop {
@@ -443,7 +443,7 @@
 .selectIcon {
   display: inline-flex;
   color: var(--i484-muted);
-  transition: transform var(--i484-dur-pop) var(--i484-ease-pop);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .selectTrigger[data-popup-open] .selectIcon {
@@ -485,7 +485,7 @@
     opacity var(--i484-dur-fade) ease;
 }
 
-@keyframes selectPororonIn {
+@keyframes selectCascadeIn {
   0% {
     opacity: 0;
     transform: translate3d(0, -22px, 0) scale(0.86);
@@ -519,9 +519,9 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
-  animation: selectPororonIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation: selectCascadeIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-pororon-max)) * 55ms) * var(--i484-dur-scale)
+    (20ms + min(var(--i484-i, 0), var(--i484-cascade-max)) * 55ms) * var(--i484-dur-scale)
   );
 }
 

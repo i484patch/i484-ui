@@ -13,8 +13,8 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
-import type { I484AccentId, I484ThemeId, I484TintStrength } from "../tokens/palette.ts";
-import { getRelativeLuminance, isI484AccentId } from "../tokens/palette.ts";
+import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
+import { getRelativeLuminance, I484_DEFAULT_ACCENT, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import type { I484Direction, I484Messages } from "./i18n.tsx";
 import { I484I18nContext, useI484I18nValue } from "./i18n.tsx";
@@ -22,7 +22,7 @@ import { I484I18nContext, useI484I18nValue } from "./i18n.tsx";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export type I484AccentValue = I484AccentId | `#${string}`;
-export type I484TransitionKind = "pigment" | "base" | "tint";
+export type I484TransitionKind = "pigment" | "base";
 
 export interface I484TransitionOrigin {
   clientX: number;
@@ -35,14 +35,12 @@ export interface I484ThemeContextValue {
   setAccent: (accent: I484AccentValue) => void;
   setReducedMotion: (reduced: boolean) => void;
   setTheme: (theme: I484ThemeId) => void;
-  setTint: (tint: I484TintStrength) => void;
   startTransition: (
     kind: I484TransitionKind,
     updater: () => void,
     origin?: I484TransitionOrigin,
   ) => void;
   theme: I484ThemeId;
-  tint: I484TintStrength;
 }
 
 const I484ThemeContext = createContext<I484ThemeContextValue | null>(null);
@@ -60,31 +58,26 @@ export function useOptionalI484Theme(): I484ThemeContextValue | null {
 }
 
 export interface I484ProviderProps {
-  /** Controlled 24 Matte Pigment preset id (e.g. "ai", "fukamidori", "shu") or custom #RRGGBB hex */
+  /** Controlled 12 Matte Pigment preset id (e.g. "ai", "fukamidori", "shu") or custom #RRGGBB hex */
   accent?: I484AccentValue;
   children: ReactNode;
   className?: string;
-  /** Uncontrolled initial accent (default: "ai") */
+  /** Uncontrolled initial accent (default: neutral ink "#121212") */
   defaultAccent?: I484AccentValue;
   /** Uncontrolled initial theme (default: "light") */
   defaultTheme?: I484ThemeId;
-  /** Uncontrolled initial tint density (default: "standard") */
-  defaultTint?: I484TintStrength;
   onAccentChange?: (accent: I484AccentValue) => void;
   onReducedMotionChange?: (reduced: boolean) => void;
   onThemeChange?: (theme: I484ThemeId) => void;
-  onTintChange?: (tint: I484TintStrength) => void;
   /** Optional print mode ("paper-safe" forces light theme during printing) */
   printMode?: "default" | "paper-safe";
   /** Force reduced motion across CSS tokens & Motion components (default: false -> respects OS preference) */
   reducedMotion?: boolean;
   style?: CSSProperties;
-  /** Mirror theme/accent/tint onto <html> so portaled Dialog/Popover/Select inherit tokens (default: true) */
+  /** Mirror theme/accent onto <html> so portaled Dialog/Popover/Select inherit tokens (default: true) */
   syncDocument?: boolean;
   /** Controlled base theme preset: light | dark */
   theme?: I484ThemeId;
-  /** Controlled OKLCH tint density: minimal | standard | deep | rich | full */
-  tint?: I484TintStrength;
   /** BCP 47 locale used for Intl formatting and built-in messages (default: "ja") */
   locale?: string;
   /** Text direction: "ltr" | "rtl" | "auto" (auto resolves from locale) */
@@ -176,14 +169,11 @@ function runRootTransition(
 export function I484Provider({
   theme: controlledTheme,
   accent: controlledAccent,
-  tint: controlledTint,
   reducedMotion: controlledReducedMotion,
   defaultTheme = "light",
-  defaultAccent = "ai",
-  defaultTint = "standard",
+  defaultAccent = I484_DEFAULT_ACCENT,
   onThemeChange,
   onAccentChange,
-  onTintChange,
   onReducedMotionChange,
   printMode = "default",
   syncDocument = true,
@@ -197,13 +187,11 @@ export function I484Provider({
   const i18n = useI484I18nValue(locale, dir, messages);
   const [internalTheme, setInternalTheme] = useState<I484ThemeId>(defaultTheme);
   const [internalAccent, setInternalAccent] = useState<I484AccentValue>(defaultAccent);
-  const [internalTint, setInternalTint] = useState<I484TintStrength>(defaultTint);
   const [internalReducedMotion, setInternalReducedMotion] = useState(false);
   const soakTimerRef = useRef<number | null>(null);
 
   const theme = controlledTheme ?? internalTheme;
   const accent = controlledAccent ?? internalAccent;
-  const tint = controlledTint ?? internalTint;
   const reducedMotion = controlledReducedMotion ?? internalReducedMotion;
 
   const setTheme = useCallback(
@@ -224,16 +212,6 @@ export function I484Provider({
       onAccentChange?.(next);
     },
     [controlledAccent, onAccentChange],
-  );
-
-  const setTint = useCallback(
-    (next: I484TintStrength) => {
-      if (controlledTint === undefined) {
-        setInternalTint(next);
-      }
-      onTintChange?.(next);
-    },
-    [controlledTint, onTintChange],
   );
 
   const setReducedMotion = useCallback(
@@ -271,7 +249,6 @@ export function I484Provider({
     root.lang = locale;
     root.dir = i18n.dir;
     root.dataset.i484Theme = theme;
-    root.dataset.i484Tint = tint;
     if (printMode === "paper-safe") {
       root.dataset.i484Print = "paper-safe";
     } else {
@@ -303,7 +280,6 @@ export function I484Provider({
     syncDocument,
     theme,
     accent,
-    tint,
     printMode,
     reducedMotion,
     isPreset,
@@ -316,25 +292,13 @@ export function I484Provider({
     () => ({
       theme,
       accent,
-      tint,
       reducedMotion,
       setTheme,
       setAccent,
-      setTint,
       setReducedMotion,
       startTransition,
     }),
-    [
-      theme,
-      accent,
-      tint,
-      reducedMotion,
-      setTheme,
-      setAccent,
-      setTint,
-      setReducedMotion,
-      startTransition,
-    ],
+    [theme, accent, reducedMotion, setTheme, setAccent, setReducedMotion, startTransition],
   );
 
   return (
@@ -354,7 +318,6 @@ export function I484Provider({
                 }
                 data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
                 data-i484-theme={syncDocument ? undefined : theme}
-                data-i484-tint={syncDocument ? undefined : tint}
                 dir={i18n.dir}
                 lang={locale}
                 style={syncDocument ? undefined : customStyle}

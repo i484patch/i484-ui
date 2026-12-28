@@ -14,7 +14,7 @@
   border: 0;
   border-radius: var(--i484-radius-outer);
   transition:
-    transform var(--i484-dur-kyupon) var(--i484-ease-kyupon),
+    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease,
     box-shadow var(--i484-dur-fast) ease;
@@ -197,7 +197,7 @@
 
 .searchWrap:focus-within {
   border-color: var(--i484-accent);
-  box-shadow: 0 0 0 2px var(--i484-accent-soft);
+  box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
 .searchDisabled {
@@ -288,6 +288,7 @@
   padding: 0 6px;
   margin-inline-end: 8px;
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
@@ -343,6 +344,7 @@
   grid-template-columns: var(--i484-cell-w-slim) 1fr;
   height: var(--i484-band-h-slim);
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
@@ -607,6 +609,7 @@
 
 .numUnit {
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--i484-stock-muted);
 }

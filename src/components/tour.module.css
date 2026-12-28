@@ -33,7 +33,7 @@
   box-shadow: var(--i484-float-shadow);
   transition:
     opacity var(--i484-dur-fade) var(--i484-ease-glide),
-    transform var(--i484-dur-pop) var(--i484-ease-pop);
+    transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .card:focus {

@@ -54,6 +54,7 @@
 
 .headerCell {
   font-family: var(--i484-font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: var(--i484-weight-medium);
   color: var(--i484-accent-ink);

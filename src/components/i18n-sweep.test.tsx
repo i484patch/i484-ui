@@ -8,8 +8,8 @@ import {
   ConfirmSwapButton,
   DetentSlider,
   HoldConfirmButton,
-  KyuponReaction,
-  PororonRating,
+  KachiReaction,
+  KororoRating,
 } from "./signature-controls.tsx";
 import {
   BatchActionTray,
@@ -68,8 +68,8 @@ describe("signature components in English", () => {
   it("renders English defaults for the remaining signature controls", async () => {
     const { container } = render(
       <I484Provider locale="en">
-        <KyuponReaction />
-        <PororonRating />
+        <KachiReaction />
+        <KororoRating />
         <DetentSlider />
         <ConfirmSwapButton idleLabel="Erase" onConfirm={noop} />
         <BatchActionTray
@@ -137,7 +137,7 @@ describe("signature component Japanese defaults", () => {
   it("includes visible count and face content in accessible names", () => {
     render(
       <>
-        <KyuponReaction count={12} label="いいね" />
+        <KachiReaction count={12} label="いいね" />
         <FlipGrainCard back={<span>裏</span>} front={<span>表</span>} />
       </>,
     );
@@ -154,8 +154,8 @@ describe("signature component Japanese defaults", () => {
         <SwipeDismissCard onDismiss={noop}>お知らせ</SwipeDismissCard>
         <ElasticOtpInput />
         <CompareCurtain after={<span>後</span>} before={<span>前</span>} />
-        <KyuponReaction />
-        <PororonRating />
+        <KachiReaction />
+        <KororoRating />
         <DetentSlider />
         <ConfirmSwapButton idleLabel="消去" onConfirm={noop} />
         <BatchActionTray
@@ -238,9 +238,9 @@ describe("signature component explicit prop overrides", () => {
           ariaLabel="Clip divider"
           before={<span>Before</span>}
         />
-        <PororonRating ariaLabel="Stars" />
+        <KororoRating ariaLabel="Stars" />
         <DetentSlider label="Volume" />
-        <KyuponReaction label="Favorite" />
+        <KachiReaction label="Favorite" />
         <FlipGrainCard ariaLabel="Turn card" back={<span>Back</span>} front={<span>Front</span>} />
         <ThumbBloomAction ariaLabel="More actions" items={[]} />
         <PeelRevealCard cover={<span>Cover</span>} reveal={<span>Reveal</span>} tabLabel="Open" />

@@ -80,7 +80,7 @@
 
 .result[data-status="info"] .icon {
   color: var(--i484-accent-ui);
-  background-color: var(--i484-accent-tint);
+  background-color: var(--i484-well);
 }
 
 .result[data-status="404"] .icon,

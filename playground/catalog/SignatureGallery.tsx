@@ -2,7 +2,7 @@ import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import { PororonStackGalleryDemo, signatureAPages } from "./pages/signature-a.tsx";
+import { KororoStackGalleryDemo, signatureAPages } from "./pages/signature-a.tsx";
 import { signatureBPages } from "./pages/signature-b.tsx";
 import { pagePath } from "./registry.ts";
 import type { CatalogPage, ExampleDef } from "./types.ts";
@@ -20,7 +20,7 @@ const GALLERY_ITEMS: readonly GalleryItem[] = [...signatureAPages, ...signatureB
 );
 
 const GALLERY_OVERRIDES: Readonly<Record<string, () => ReactNode>> = {
-  "pororon-stack": PororonStackGalleryDemo,
+  "kororo-stack": KororoStackGalleryDemo,
 };
 
 function GalleryCard({

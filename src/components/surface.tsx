@@ -10,10 +10,10 @@ import styles from "./surface.module.css";
 
 /* --- Card --- */
 export type CardSurface = "grain" | "accent";
-export type CardSurfaceFill = "tint" | "solid";
+export type CardSurfaceFill = "solid" | "subtle";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Local pigment override (freely mix any of the 24 pigments per card/section) */
+  /** Local pigment override (freely mix any of the 12 pigments per card/section) */
   accent?: I484AccentId;
   /** Add a crisp 3px left geometric accent bar (for plain cards) */
   accentEdge?: boolean;
@@ -24,21 +24,21 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   selected?: boolean;
   /** Column span inside CardDeck (2 = 2:1 wide featured plate) */
   span?: 1 | 2;
-  /** Surface mode: "grain" (default white/charcoal grain) or "accent" (tinted or solid pigment) */
+  /** Surface mode: "grain" (default neutral surface) or "accent" (solid matte pigment) */
   surface?: CardSurface;
-  /** Surface fill density when surface="accent": "tint" (default) or "solid" (matte pigment with auto contrast inversion) */
+  /** Surface fill when surface="accent": "solid" (default matte pigment with auto contrast inversion) or "subtle" (neutral well) */
   surfaceFill?: CardSurfaceFill;
-  tone?: "surface" | "bg" | "tinted";
+  tone?: "surface" | "bg" | "subtle";
   /** Optional View Transitions pull-out identifier (sets view-transition-name: i484-card-${id}) */
   transitionId?: string;
-  /** "package" = P3 Two-Tone Tinted Stock (15% stock + 2-tier 1px diagram lines + 5% footer); "plain" = neutral surface */
+  /** "package" = P3 Two-Tone Stock (2-tier 1px diagram lines + footer); "plain" = neutral surface */
   variant?: "plain" | "package";
 }
 
 export function Card({
   accent,
   surface = "grain",
-  surfaceFill = "tint",
+  surfaceFill = "solid",
   variant = "plain",
   tone = "surface",
   accentEdge = false,
@@ -68,8 +68,8 @@ export function Card({
         styles.card,
         variant === "package" && styles.cardPackage,
         variant === "plain" && tone === "bg" && styles.cardBg,
-        variant === "plain" && tone === "tinted" && styles.cardTinted,
-        variant === "plain" && isRoleSurface && !isSolidSurface && styles.cardSurfaceTint,
+        variant === "plain" && tone === "subtle" && styles.cardSubtle,
+        variant === "plain" && isRoleSurface && !isSolidSurface && styles.cardSurfaceSubtle,
         variant === "plain" && isSolidSurface && styles.cardSurfaceSolid,
         variant === "plain" && accentEdge && styles.cardAccentEdge,
         elevated && styles.cardElevated,
