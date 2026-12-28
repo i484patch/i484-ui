@@ -1,3 +1,7 @@
+---
+name: i484-ui
+description: Build clean, modular React or framework-agnostic UIs using @ishibashi/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
+---
 # i484-ui
 
 `@ishibashi/i484-ui` を用いて、**Hard Nata de Coco v2**（マットな 12 和顔料 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
