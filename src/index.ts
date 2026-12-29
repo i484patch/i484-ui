@@ -1,11 +1,6 @@
 import "./tokens/tokens.css";
 
-export {
-  I484Art,
-  type I484ArtProps,
-  type I484ArtVariant,
-  prepareI484ArtSvg,
-} from "./components/art.tsx";
+export { I484Art, type I484ArtProps, prepareI484ArtSvg } from "./components/art.tsx";
 export {
   ArtFrame,
   type ArtFrameFocus,

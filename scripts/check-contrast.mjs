@@ -112,6 +112,14 @@ for (const p of pigments) {
       `Pigment ${p.id} (${p.name} ${p.hex}) vs ink ${p.ink}: ${ratioInk.toFixed(2)}:1 < 4.5:1`,
     );
   }
+  const hoverTarget = p.ink.toUpperCase() === "#161616" ? "#FFFFFF" : "#121212";
+  const hoverBg = mixHex(p.hex, hoverTarget, 88);
+  const ratioHover = contrastRatio(hoverBg, p.ink);
+  if (ratioHover < 4.5) {
+    failures.push(
+      `Pigment ${p.id} primary hover (${hoverBg}) vs ink ${p.ink}: ${ratioHover.toFixed(2)}:1 < 4.5:1`,
+    );
+  }
   const expectedHL = p.ink.toUpperCase() === "#161616";
   if (p.highLightness !== expectedHL) {
     failures.push(

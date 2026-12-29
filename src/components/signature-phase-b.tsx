@@ -44,7 +44,7 @@ export function UndoToastGrain({
   }, [onDismiss]);
 
   useEffect(() => {
-    if (!open) {
+    if (!open || typeof message !== "string") {
       animRef.current?.cancel();
       animRef.current = null;
       return;
@@ -71,7 +71,7 @@ export function UndoToastGrain({
       anim.cancel();
       animRef.current = null;
     };
-  }, [durationMs, open]);
+  }, [durationMs, message, open]);
 
   if (!open) {
     return null;
@@ -132,7 +132,19 @@ export function CompareCurtain({
   const [uncontrolled, setUncontrolled] = useState(defaultSplit);
   const [dragging, setDragging] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const dragRectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const pendingXRef = useRef<number | null>(null);
   const current = controlledSplit ?? uncontrolled;
+
+  useEffect(
+    () => () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    },
+    [],
+  );
 
   const commit = useCallback(
     (next: number) => {
@@ -145,16 +157,39 @@ export function CompareCurtain({
     [controlledSplit, onSplitChange],
   );
 
-  const updateFromPointer = useCallback(
-    (e: PointerEvent<HTMLElement>) => {
-      const rect = wrapRef.current?.getBoundingClientRect();
+  const applyClientX = useCallback(
+    (clientX: number, rectOverride?: DOMRect | null) => {
+      const rect = rectOverride ?? wrapRef.current?.getBoundingClientRect();
       if (!rect || rect.width <= 0) {
         return;
       }
-      const physicalRatio = (e.clientX - rect.left) / rect.width;
+      const physicalRatio = (clientX - rect.left) / rect.width;
       commit((isRtl ? 1 - physicalRatio : physicalRatio) * 100);
     },
     [commit, isRtl],
+  );
+
+  const updateFromPointer = useCallback(
+    (e: PointerEvent<HTMLElement>, immediate = false) => {
+      if (immediate) {
+        const rect = wrapRef.current?.getBoundingClientRect() ?? null;
+        dragRectRef.current = rect;
+        applyClientX(e.clientX, rect);
+        return;
+      }
+      pendingXRef.current = e.clientX;
+      if (rafRef.current !== null) {
+        return;
+      }
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        if (pendingXRef.current !== null) {
+          applyClientX(pendingXRef.current, dragRectRef.current);
+          pendingXRef.current = null;
+        }
+      });
+    },
+    [applyClientX],
   );
 
   return (
@@ -190,18 +225,24 @@ export function CompareCurtain({
             commit(90);
           }
         }}
-        onPointerCancel={() => setDragging(false)}
+        onPointerCancel={() => {
+          dragRectRef.current = null;
+          setDragging(false);
+        }}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           setDragging(true);
-          updateFromPointer(e);
+          updateFromPointer(e, true);
         }}
         onPointerMove={(e) => {
           if (dragging) {
-            updateFromPointer(e);
+            updateFromPointer(e, false);
           }
         }}
-        onPointerUp={() => setDragging(false)}
+        onPointerUp={() => {
+          dragRectRef.current = null;
+          setDragging(false);
+        }}
         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- custom pointer-capture compare curtain handle requires ARIA slider semantics
         role="slider"
         tabIndex={0}

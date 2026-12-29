@@ -36,7 +36,6 @@
   display: flex;
   min-width: 0;
   transition: transform calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide);
-  will-change: transform;
 }
 
 .slide {

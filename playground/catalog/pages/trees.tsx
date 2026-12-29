@@ -20,35 +20,35 @@ const TREE_NODES: readonly TreeNode[] = [
   {
     id: "products",
     label: "プロダクト",
-    icon: <Folder size={14} />,
+    icon: <Folder size={14} weight="bold" />,
     children: [
       {
         id: "design-system",
         label: "デザインシステム",
-        icon: <FolderOpen size={14} />,
+        icon: <FolderOpen size={14} weight="bold" />,
         children: [
-          { id: "tokens", label: "トークン", icon: <FileText size={14} /> },
-          { id: "components", label: "コンポーネント", icon: <FileText size={14} /> },
-          { id: "docs", label: "ドキュメント", icon: <FileText size={14} /> },
+          { id: "tokens", label: "トークン", icon: <FileText size={14} weight="bold" /> },
+          { id: "components", label: "コンポーネント", icon: <FileText size={14} weight="bold" /> },
+          { id: "docs", label: "ドキュメント", icon: <FileText size={14} weight="bold" /> },
         ],
       },
-      { id: "playground", label: "プレイグラウンド", icon: <FileText size={14} /> },
+      { id: "playground", label: "プレイグラウンド", icon: <FileText size={14} weight="bold" /> },
     ],
   },
   {
     id: "archive",
     label: "アーカイブ（閲覧不可）",
-    icon: <Folder size={14} />,
+    icon: <Folder size={14} weight="bold" />,
     disabled: true,
-    children: [{ id: "legacy", label: "旧デザイン", icon: <FileText size={14} /> }],
+    children: [{ id: "legacy", label: "旧デザイン", icon: <FileText size={14} weight="bold" /> }],
   },
   {
     id: "settings",
     label: "設定",
-    icon: <Folder size={14} />,
+    icon: <Folder size={14} weight="bold" />,
     children: [
-      { id: "account", label: "アカウント", icon: <FileText size={14} /> },
-      { id: "billing", label: "請求", icon: <FileText size={14} />, disabled: true },
+      { id: "account", label: "アカウント", icon: <FileText size={14} weight="bold" /> },
+      { id: "billing", label: "請求", icon: <FileText size={14} weight="bold" />, disabled: true },
     ],
   },
 ];
@@ -270,7 +270,7 @@ const nodes = [
   {
     id: "products",
     label: "プロダクト",
-    icon: <Folder size={14} />,
+    icon: <Folder size={14} weight="bold" />,
     children: [
       {
         id: "design-system",

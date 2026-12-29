@@ -87,7 +87,7 @@
   width: var(--i484-ctrl-h-lg);
 }
 
-/* Variants — zero borders, separated by surface lightness + top sheen */
+/* Variants — 1px hairline border + grounded hard shadow */
 .primary {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);

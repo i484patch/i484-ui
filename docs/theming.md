@@ -47,11 +47,11 @@ const [accent, setAccent] = useState<I484AccentValue>("#121212");
 </I484Provider>;
 ```
 
-Omit `accent` (or use `#121212`) for the neutral ink default. Custom `#RRGGBB` accents are
-supported; luminance decides the ink color automatically. Prefer local `data-i484-accent` /
-`<Card accent="…">` overrides for multi-colour layouts (one card = one pigment, max 2 pigment
-families per screen area-weighted). Solid matte accent surfaces use
-`surface="accent" surfaceFill="solid"`.
+Omit `accent` (or use `#121212`) for the neutral ink default. Only the 12 matte Japanese pigments
+and neutral ink default are accepted (arbitrary `#RRGGBB` values are rejected to preserve WCAG AA
+contrast guarantees). Prefer local `data-i484-accent` / `<Card accent="…">` overrides for
+multi-colour layouts (one card = one pigment, max 2 pigment families per screen area-weighted).
+Solid matte accent surfaces use `surface="accent" surfaceFill="solid"`.
 
 ## Token-Only CSS
 

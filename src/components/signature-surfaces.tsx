@@ -147,8 +147,18 @@ function mapSwipeOffset(rawDx: number, thresholdPx: number): number {
 }
 
 function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.i484ReducedMotion === "true"
+  ) {
+    return true;
+  }
   return (
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
@@ -777,6 +787,8 @@ export interface AutoHeightGrainProps {
 
 export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
   const innerRef = useRef<HTMLDivElement | null>(null);
+  const lastHeightRef = useRef<number | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
   const [height, setHeight] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   const [animating, setAnimating] = useState(false);
@@ -788,25 +800,57 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
     }
 
     let measuredOnce = false;
+    let rafId: number | null = null;
     const observer = new ResizeObserver(() => {
       const next = Math.ceil(el.getBoundingClientRect().height);
       if (!measuredOnce) {
         measuredOnce = true;
+        lastHeightRef.current = next;
         setHeight(next);
-        window.requestAnimationFrame(() => setReady(true));
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          setReady(true);
+        });
         return;
       }
-      setHeight((prev) => {
-        if (prev !== null && Math.abs(prev - next) < 1) {
-          return prev;
-        }
+      if (lastHeightRef.current !== null && Math.abs(lastHeightRef.current - next) < 1) {
+        return;
+      }
+      lastHeightRef.current = next;
+      setHeight(next);
+      if (!prefersReducedMotion()) {
         setAnimating(true);
-        return next;
-      });
+        if (fallbackTimerRef.current !== null) {
+          window.clearTimeout(fallbackTimerRef.current);
+        }
+        fallbackTimerRef.current = window.setTimeout(() => {
+          fallbackTimerRef.current = null;
+          setAnimating(false);
+        }, 320);
+      }
     });
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const clearAnimating = useCallback((propertyName: string) => {
+    if (propertyName === "height") {
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = null;
+      }
+      setAnimating(false);
+    }
   }, []);
 
   return (
@@ -817,11 +861,8 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
         animating && styles.autoHeightClip,
         className,
       )}
-      onTransitionEnd={(e) => {
-        if (e.propertyName === "height") {
-          setAnimating(false);
-        }
-      }}
+      onTransitionCancel={(e) => clearAnimating(e.propertyName)}
+      onTransitionEnd={(e) => clearAnimating(e.propertyName)}
       style={height === null ? undefined : { height: `${height}px` }}
     >
       <div className={styles.autoHeightInner} ref={innerRef}>

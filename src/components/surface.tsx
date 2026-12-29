@@ -322,7 +322,7 @@ export function CardSkeleton({ accent, slim = false, className }: CardSkeletonPr
 export interface EmptyStateProps {
   accent?: I484AccentId;
   action?: ReactNode;
-  /** Optional SVG art slot (e.g. <I484Art />) */
+  /** Optional icon or art slot (e.g. Phosphor icon with weight="bold", or <I484Art svg="..." />) */
   art?: ReactNode;
   bandLabel?: string;
   description?: string;

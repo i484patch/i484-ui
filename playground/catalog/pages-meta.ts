@@ -772,7 +772,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "I484Art",
     subtitle: "テーマ追従のインライン SVG アート",
     description:
-      "I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。5 種類の組み込みバリアント（box-empty / search-none / inbox-zero / folder-draft / error-broken）と、サニタイズされた独自 SVG 文字列の svg prop を持ちます。",
+      'I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。独自 SVG 文字列を DOMPurify でサニタイズ＆ID 名前空間化して Light DOM に展開します（空状態のアイコンには @phosphor-icons/react の weight="bold" を直接渡してください）。',
     group: "cards",
     components: ["I484Art", "prepareI484ArtSvg"],
     keywords: [
@@ -783,11 +783,6 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
       "inline svg",
       "アート",
       "イラスト",
-      "box-empty",
-      "search-none",
-      "inbox-zero",
-      "folder-draft",
-      "error-broken",
       "prepareI484ArtSvg",
       "sanitize",
     ],

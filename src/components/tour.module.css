@@ -1,19 +1,19 @@
 .highlight {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 90;
   box-sizing: border-box;
   pointer-events: none;
   border: 1px solid var(--i484-accent-ui);
   border-radius: var(--i484-radius-sm);
-  transition:
-    top var(--i484-dur-fast) var(--i484-ease-glide),
-    left var(--i484-dur-fast) var(--i484-ease-glide),
-    width var(--i484-dur-fast) var(--i484-ease-glide),
-    height var(--i484-dur-fast) var(--i484-ease-glide);
+  transition: transform var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .card {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 91;
   box-sizing: border-box;
   width: min(320px, calc(100vw - 24px));

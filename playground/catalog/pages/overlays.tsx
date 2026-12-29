@@ -434,7 +434,7 @@ function CommandPaletteDemo() {
       label: "新規ドキュメント",
       description: "空のページを作成する",
       group: COMMAND_GROUPS.create,
-      icon: <FileText aria-hidden="true" size={15} />,
+      icon: <FileText aria-hidden="true" size={15} weight="bold" />,
       keywords: "new document 新規 作成",
       shortcut: "⌘N",
       onSelect: () => setLastAction("新規ドキュメント"),
@@ -444,7 +444,7 @@ function CommandPaletteDemo() {
       label: "一覧を表示",
       description: "ドキュメントの一覧へ移動する",
       group: COMMAND_GROUPS.view,
-      icon: <List aria-hidden="true" size={15} />,
+      icon: <List aria-hidden="true" size={15} weight="bold" />,
       keywords: "list 一覧 移動",
       shortcut: "⌘L",
       onSelect: () => setLastAction("一覧を表示"),
@@ -454,7 +454,7 @@ function CommandPaletteDemo() {
       label: "表示設定",
       description: "テーマと密度を調整する",
       group: COMMAND_GROUPS.settings,
-      icon: <SlidersHorizontal aria-hidden="true" size={15} />,
+      icon: <SlidersHorizontal aria-hidden="true" size={15} weight="bold" />,
       keywords: "settings preferences 設定 テーマ",
       shortcut: "⌘,",
       onSelect: () => setLastAction("表示設定"),
@@ -464,7 +464,7 @@ function CommandPaletteDemo() {
       label: "ダークモード切替",
       description: "ライトとダークを入れ替える",
       group: COMMAND_GROUPS.view,
-      icon: <Moon aria-hidden="true" size={15} />,
+      icon: <Moon aria-hidden="true" size={15} weight="bold" />,
       keywords: "dark theme ダーク テーマ",
       shortcut: "⇧⌘D",
       onSelect: () => setLastAction("ダークモード切替"),
@@ -699,17 +699,17 @@ function TourDemo() {
       </DemoRow>
       <DemoGrid>
         <div id="catalog-tour-filters" style={TOUR_CARD_STYLE}>
-          <span style={TOUR_CARD_LABEL_STYLE}>FILTER</span>
+          <span style={TOUR_CARD_LABEL_STYLE}>絞り込み</span>
           <strong>絞り込み</strong>
           <span style={{ color: "var(--i484-muted)" }}>条件でカードを切り替え</span>
         </div>
         <div id="catalog-tour-search" style={TOUR_CARD_STYLE}>
-          <span style={TOUR_CARD_LABEL_STYLE}>SEARCH</span>
+          <span style={TOUR_CARD_LABEL_STYLE}>検索</span>
           <strong>検索</strong>
           <span style={{ color: "var(--i484-muted)" }}>キーワードで絞り込み</span>
         </div>
         <div id="catalog-tour-actions" style={TOUR_CARD_STYLE}>
-          <span style={TOUR_CARD_LABEL_STYLE}>ACTION</span>
+          <span style={TOUR_CARD_LABEL_STYLE}>操作</span>
           <strong>一括操作</strong>
           <span style={{ color: "var(--i484-muted)" }}>選択へまとめて実行</span>
         </div>
@@ -747,7 +747,7 @@ function TourWelcomeDemo() {
         </Button>
       </DemoRow>
       <div id="catalog-tour-welcome-card" style={TOUR_CARD_STYLE}>
-        <span style={TOUR_CARD_LABEL_STYLE}>START</span>
+        <span style={TOUR_CARD_LABEL_STYLE}>開始</span>
         <strong>ようこそ</strong>
         <span style={{ color: "var(--i484-muted)" }}>ここがツアーの対象要素です</span>
       </div>

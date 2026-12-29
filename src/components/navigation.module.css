@@ -254,7 +254,9 @@
 }
 
 .progressIndicator {
+  width: 100%;
   height: 100%;
   background-color: var(--i484-accent);
-  transition: width var(--i484-dur-base) var(--i484-ease);
+  transform-origin: left center;
+  transition: transform var(--i484-dur-base) var(--i484-ease);
 }

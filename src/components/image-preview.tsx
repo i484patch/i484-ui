@@ -244,7 +244,7 @@ export function ImagePreview({
                 className={styles.imageFallback}
                 role={activeImage.alt ? "img" : undefined}
               >
-                <ImageBroken aria-hidden="true" size={36} />
+                <ImageBroken aria-hidden="true" size={36} weight="bold" />
                 <span aria-hidden="true" className={styles.imageFallbackText}>
                   {activeImage.alt}
                 </span>

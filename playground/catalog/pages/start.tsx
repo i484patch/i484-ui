@@ -8,8 +8,8 @@ import { CodeBlock, DocSection } from "../ui.tsx";
 const INSTALL_COMMAND =
   "pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom";
 
-const MONO_LIGHT = "#121212";
-const MONO_DARK = "#f5f5f5";
+const MONO_LIGHT = "#121212" as const;
+const MONO_DARK = "#f5f5f5" as const;
 
 function StartBody() {
   return (
@@ -61,13 +61,9 @@ function ThemeBody() {
   const ctx = useI484Theme();
   const activeId = isI484AccentId(ctx.accent) ? ctx.accent : null;
   const selected = activeId ? I484_PALETTE.find((item) => item.id === activeId) : undefined;
-  const monoAccent = ctx.theme === "dark" ? MONO_DARK : MONO_LIGHT;
-  const isMono = activeId === null && ctx.accent.toLowerCase() === monoAccent;
-  const currentLabel = selected
-    ? `${selected.name} ${selected.hex}`
-    : isMono
-      ? `モノクロ ${monoAccent}`
-      : `カスタム ${ctx.accent}`;
+  const monoDisplayHex = ctx.theme === "dark" ? MONO_DARK : MONO_LIGHT;
+  const isMono = activeId === null;
+  const currentLabel = selected ? `${selected.name} ${selected.hex}` : `モノクロ ${monoDisplayHex}`;
 
   return (
     <div className="docs-themePage">
@@ -84,7 +80,7 @@ function ThemeBody() {
           aria-label="モノクロ"
           aria-pressed={isMono}
           className="docs-themeSwatch docs-themeSwatchMono"
-          onClick={() => ctx.startTransition("pigment", () => ctx.setAccent(monoAccent))}
+          onClick={() => ctx.startTransition("pigment", () => ctx.setAccent(MONO_LIGHT))}
           title="モノクロ"
           type="button"
         >

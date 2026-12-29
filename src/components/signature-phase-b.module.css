@@ -7,11 +7,11 @@
   0% {
     transform: scale(1);
   }
-  28% {
-    transform: scale(0.86);
+  35% {
+    transform: scale(0.96);
   }
-  68% {
-    transform: scale(1.08);
+  70% {
+    transform: scale(1.02);
   }
   100% {
     transform: scale(1);
@@ -453,7 +453,7 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
-  animation: pbCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: pbCascadeIn var(--i484-dur-base) var(--i484-ease-glide) backwards;
   animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
@@ -613,6 +613,7 @@
 @media (prefers-reduced-motion: reduce) {
   .undoToast,
   .otpWrapError,
+  .otpCaret,
   .otpCellFilled,
   .otpCellComplete,
   .batchTrayActionBtn,

@@ -5,42 +5,26 @@
  * ========================================================================== */
 
 :root {
-  --docs-bg: rgb(255 255 255);
-  --docs-fg: rgb(18 18 18);
-  --docs-fg-soft: rgb(68 68 68);
-  --docs-muted: rgb(107 107 107);
-  --docs-faint: rgb(105 105 105);
-  --docs-line: rgb(229 229 229);
-  --docs-line-strong: rgb(198 198 198);
-  --docs-soft: rgb(247 247 247);
-  --docs-soft-hover: rgb(239 239 239);
-  --docs-preview-bg: rgb(250 250 250);
-  --docs-code-bg: rgb(247 247 247);
+  --docs-bg: var(--i484-bg);
+  --docs-fg: var(--i484-ink);
+  --docs-fg-soft: var(--i484-muted);
+  --docs-muted: var(--i484-muted);
+  --docs-faint: var(--i484-muted);
+  --docs-line: var(--i484-hairline);
+  --docs-line-strong: var(--i484-hairline-strong);
+  --docs-soft: var(--i484-subtle);
+  --docs-soft-hover: var(--i484-base-subtle-hover);
+  --docs-preview-bg: var(--i484-subtle);
+  --docs-code-bg: var(--i484-subtle);
   --docs-header-h: 56px;
   --docs-sidebar-w: 248px;
   --docs-content-max: 1080px;
-  --docs-radius: 6px;
-  --docs-radius-sm: 4px;
-  --docs-shadow-pop: 0 10px 30px rgb(0 0 0 / 10%);
-  --docs-font:
-    "YuGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
-    sans-serif;
-  --docs-display:
-    "Source Han Sans JP Heavy", "YuGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans", "Noto Sans JP", sans-serif;
-  --docs-mono:
-    "M PLUS Rounded 1c", "YuGothic", "Yu Gothic", ui-monospace, "SFMono-Regular", "Menlo", monospace;
-
-  /* Catalog-wide typography override mirrors the package v2 font stack. */
-  --i484-font-sans: var(--docs-font);
-  --i484-font-heading: var(--docs-display);
-  --i484-font-mono: var(--docs-mono);
-  --i484-weight-extralight: 300;
-  --i484-weight-body: 400;
-  --i484-weight-medium: 500;
-  --i484-weight-semibold: 600;
-  --i484-weight-bold: 700;
-  --i484-backdrop: rgb(0 0 0 / 38%);
+  --docs-radius: var(--i484-radius-control);
+  --docs-radius-sm: var(--i484-radius-sm);
+  --docs-shadow-pop: var(--i484-float-shadow);
+  --docs-font: var(--i484-font-sans);
+  --docs-display: var(--i484-font-heading);
+  --docs-mono: var(--i484-font-mono);
 
   /* Legacy inline variables referenced by demo pages. */
   --docs-ink: var(--docs-fg);
@@ -51,18 +35,18 @@
 }
 
 html[data-i484-theme="dark"] {
-  --docs-bg: rgb(13 13 13);
-  --docs-fg: rgb(242 242 242);
-  --docs-fg-soft: rgb(209 209 209);
-  --docs-muted: rgb(164 164 164);
-  --docs-faint: rgb(145 145 145);
-  --docs-line: rgb(50 50 50);
-  --docs-line-strong: rgb(92 92 92);
-  --docs-soft: rgb(27 27 27);
-  --docs-soft-hover: rgb(36 36 36);
-  --docs-preview-bg: rgb(22 22 22);
-  --docs-code-bg: rgb(24 24 24);
-  --docs-shadow-pop: 0 12px 36px rgb(0 0 0 / 55%);
+  --docs-bg: var(--i484-bg);
+  --docs-fg: var(--i484-ink);
+  --docs-fg-soft: var(--i484-muted);
+  --docs-muted: var(--i484-muted);
+  --docs-faint: var(--i484-muted);
+  --docs-line: var(--i484-hairline);
+  --docs-line-strong: var(--i484-hairline-strong);
+  --docs-soft: var(--i484-surface);
+  --docs-soft-hover: var(--i484-base-hover);
+  --docs-preview-bg: var(--i484-subtle);
+  --docs-code-bg: var(--i484-subtle);
+  --docs-shadow-pop: var(--i484-float-shadow);
   color-scheme: dark;
 }
 
@@ -485,12 +469,14 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   font-size: 12px;
   cursor: pointer;
   border: 1px solid var(--docs-line-strong);
-  border-radius: 5px;
-  transition: transform 120ms ease;
+  border-radius: var(--i484-radius-sm);
+  transition: border-color 120ms ease;
 }
 
-.docs-swatch:hover {
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .docs-swatch:hover {
+    border-color: var(--docs-fg);
+  }
 }
 
 .docs-swatch[aria-pressed="true"] {
@@ -579,13 +565,11 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-navSectionTitle {
   margin: 0 10px 6px;
-  font-family: var(--docs-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 10px;
-  font-weight: 600;
+  font-family: var(--docs-font);
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
   color: var(--docs-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .docs-navGroup {
@@ -601,13 +585,13 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   min-height: 32px;
   padding: 6px 10px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--i484-weight-semibold);
   color: var(--docs-fg);
   text-align: start;
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--i484-radius-control);
   transition: background-color 120ms ease;
 }
 
@@ -664,7 +648,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   line-height: 1.35;
   color: var(--docs-muted);
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: var(--i484-radius-control);
   transition:
     background-color 120ms ease,
     color 120ms ease;
@@ -715,7 +699,7 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   border: 0;
   border-inline-end: 1px solid var(--docs-line);
   border-radius: 0;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 18%);
+  box-shadow: var(--i484-float-shadow);
 }
 
 .docs-mobilePanel:not([open]) {
@@ -791,13 +775,11 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 
 .docs-pageEyebrow {
   margin: 0 0 8px;
-  font-family: var(--docs-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 10px;
-  font-weight: 600;
+  font-family: var(--docs-font);
+  font-size: 11px;
+  font-weight: var(--i484-weight-semibold);
   color: var(--docs-faint);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .docs-pageTitleRow {
@@ -1471,11 +1453,13 @@ body .docs-settingsPopover [class*="popoverTitle"] {
   background: var(--docs-soft);
   border: 1px solid var(--docs-line-strong);
   border-radius: var(--docs-radius);
-  transition: transform 120ms ease;
+  transition: border-color 120ms ease;
 }
 
-.docs-themeSwatch:hover {
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .docs-themeSwatch:hover {
+    border-color: var(--docs-fg);
+  }
 }
 
 .docs-themeSwatch[aria-pressed="true"] {
@@ -1805,7 +1789,7 @@ body [role="dialog"][aria-label="コマンドパレット"] {
   font-weight: 600;
   color: var(--docs-fg);
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: var(--i484-radius-control);
   transition: background-color 120ms ease;
 }
 
@@ -1884,10 +1868,9 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 .docs-galleryCount {
   font-family: var(--docs-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--docs-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .docs-galleryReset {

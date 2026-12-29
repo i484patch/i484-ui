@@ -209,7 +209,10 @@ export function Progress({ value, max = 100, label, className }: ProgressProps) 
         </div>
       ) : null}
       <BaseProgress.Track className={styles.progressTrack}>
-        <BaseProgress.Indicator className={styles.progressIndicator} />
+        <BaseProgress.Indicator
+          className={styles.progressIndicator}
+          style={{ transform: `scaleX(${pct / 100})`, width: "100%" }}
+        />
       </BaseProgress.Track>
     </BaseProgress.Root>
   );

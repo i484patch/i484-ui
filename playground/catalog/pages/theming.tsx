@@ -38,7 +38,6 @@ function ThemeBarLocalDemo() {
     <DemoCol>
       <ThemeBar
         accent={accent}
-        allowCustomAccent
         ariaLabel="ローカル状態のテーマバー"
         onAccentChange={setAccent}
         onThemeChange={setTheme}
@@ -79,7 +78,7 @@ function ThemeControlsHexDemo() {
 function PigmentPickerAutoDemo() {
   return (
     <DemoCol>
-      <PigmentPicker allowCustom />
+      <PigmentPicker />
       <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
         value / onChange を省略すると I484Provider のアクセントを直接更新します。
       </span>
@@ -234,7 +233,6 @@ export const themingPages: CatalogPage[] = [
       accent={accent}
       onThemeChange={setTheme}
       onAccentChange={setAccent}
-      allowCustomAccent
     />
   );
 }`,
@@ -252,7 +250,7 @@ export const themingPages: CatalogPage[] = [
         name: "accent",
         type: "I484AccentValue",
         defaultValue: 'ctx.accent ?? "#121212"',
-        description: "和顔料 ID またはカスタム #RRGGBB。省略時は Provider の値に従います。",
+        description: "12 和顔料 ID または無彩墨（#121212）。省略時は Provider の値に従います。",
       },
       {
         name: "ariaLabel",
@@ -269,12 +267,6 @@ export const themingPages: CatalogPage[] = [
         name: "onAccentChange",
         type: "(accent: I484AccentValue) => void",
         description: "アクセント変更時のコールバック。省略時は Provider の setAccent を呼びます。",
-      },
-      {
-        name: "allowCustomAccent",
-        type: "boolean",
-        defaultValue: "false",
-        description: "PigmentPicker に任意のカスタム色入力を表示するか。",
       },
       {
         name: "useViewTransition",
@@ -400,10 +392,10 @@ export const themingPages: CatalogPage[] = [
     examples: [
       {
         id: "context-auto",
-        title: "Provider 自動接続 + カスタム色",
+        title: "Provider 自動接続",
         description:
-          "value / onChange を渡さない場合は Provider のアクセントを読み書きします。allowCustom でカラーピッカーを追加できます。",
-        code: `<PigmentPicker allowCustom />`,
+          "value / onChange を渡さない場合は Provider のアクセントを読み書きします（12 和顔料ガードレールに固定）。",
+        code: `<PigmentPicker />`,
         render: () => <PigmentPickerAutoDemo />,
       },
       {
@@ -435,12 +427,6 @@ export const themingPages: CatalogPage[] = [
         description: "横並び（折り返し）か 6 列グリッドか。",
       },
       {
-        name: "allowCustom",
-        type: "boolean",
-        defaultValue: "false",
-        description: "任意の色を選ぶカラーピッカーを末尾に表示します。",
-      },
-      {
         name: "ariaLabel",
         type: "string",
         defaultValue: '"和顔料アクセント選択"',
@@ -454,12 +440,11 @@ export const themingPages: CatalogPage[] = [
     ],
     a11y: [
       "fieldset に aria-label が付き、各スウォッチは「名前（#HEX）」の aria-label と aria-pressed を持ちます。",
-      'カスタム色入力は type="color" で aria-label「カスタムアクセントカラー」を持ちます。',
       "選択リングとチェックは装飾（aria-hidden）で、状態は aria-pressed で通知します。",
     ],
     notes: [
       "onChange の第 2 引数 origin を Provider の startTransition に渡すと、クリック位置から View Transition が広がります。",
-      "allowCustom で選んだカスタム色は I484AccentValue（#RRGGBB）として扱われ、スウォッチのリング枠色は輝度に応じて切り替わります。",
+      "v2 ではコントラスト保証のため、和顔料 12 色と無彩墨（#121212）のみを受け付けます。",
     ],
     related: ["accent-picker", "swatch-strip", "theme-bar", "theme-controls"],
   },

@@ -1493,7 +1493,7 @@ function ScrollAreaListDemo() {
         style={{ width: "100%" }}
         lead={
           <>
-            <Text as="span" mono size="xs" tone="muted">SPLIT HERO</Text>
+            <Text as="span" size="xs" tone="muted">分割ヒーロー</Text>
             <Heading level={3} size="xl">余白と比率で語るヒーロー</Heading>
             <Text size="sm" tone="muted">
               比率とトーンを切り替えると、メディアペインの見え方が変わります。
@@ -1549,7 +1549,7 @@ function ScrollAreaListDemo() {
   style={{ width: "100%" }}
   lead={
     <>
-      <Text as="span" mono size="xs" tone="muted">FULL BLEED / LEFT</Text>
+      <Text as="span" size="xs" tone="muted">左メディア・全幅</Text>
       <Heading level={3} size="lg">左メディアとフルブリード</Heading>
       <Text size="sm" tone="muted">
         accent="ai" で藍の顔料を局所的に当て、罫線を外して端まで広げます。
@@ -1703,7 +1703,7 @@ function ScrollAreaListDemo() {
           first={
             <div style={{ height: "100%", padding: 14, background: "var(--i484-well)" }}>
               <VStack gap={1}>
-                <Text as="span" mono size="xs" tone="muted">FIRST PANE</Text>
+                <Text as="span" size="xs" tone="muted">左ペイン</Text>
                 <Text size="sm" weight="medium">原稿エディタ</Text>
               </VStack>
             </div>
@@ -1711,7 +1711,7 @@ function ScrollAreaListDemo() {
           second={
             <div style={{ height: "100%", padding: 14 }}>
               <VStack gap={1}>
-                <Text as="span" mono size="xs" tone="muted">SECOND PANE</Text>
+                <Text as="span" size="xs" tone="muted">右ペイン</Text>
                 <Text size="sm" weight="medium">プレビュー</Text>
               </VStack>
             </div>

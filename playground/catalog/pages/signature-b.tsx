@@ -132,18 +132,14 @@ function FlipGrainCardUncontrolledDemo() {
         onFlippedChange={setFlipped}
         front={
           <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ ...HINT_STYLE, fontFamily: "var(--i484-font-mono)", fontSize: "10px" }}>
-              FRONT / GRAIN
-            </span>
+            <span style={HINT_STYLE}>表面</span>
             <strong style={TITLE_STYLE}>タップして裏面を見る</strong>
-            <span style={HINT_STYLE}>ぐにっ → くるん → すとんっ</span>
+            <span style={HINT_STYLE}>ぐにっ → すーっ → すとんっ</span>
           </span>
         }
         back={
           <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <span style={{ ...HINT_STYLE, fontFamily: "var(--i484-font-mono)", fontSize: "10px" }}>
-              BACK / SPEC
-            </span>
+            <span style={HINT_STYLE}>裏面・仕様</span>
             <strong style={TITLE_STYLE}>裏面の仕様メモ</strong>
             <span style={HINT_STYLE}>もう一度タップで表面へ戻ります</span>
           </span>
@@ -509,22 +505,22 @@ function CompareCurtainControlledDemo() {
       <CompareCurtain
         after={
           <CurtainPanel
-            description="濃シロップで背景を沈めたダーク土台"
-            eyebrow="DARK BASE"
+            description="墨黒の面で背景を沈めたダーク土台"
+            eyebrow="ダーク土台"
             title="ダーク表示"
             tone="dark"
           />
         }
-        afterLabel="DARK"
+        afterLabel="ダーク"
         before={
           <CurtainPanel
-            description="生成りの粒面で情報を読みやすく"
-            eyebrow="LIGHT BASE"
+            description="白紙の面で情報を読みやすく"
+            eyebrow="ライト土台"
             title="ライト表示"
             tone="grain"
           />
         }
-        beforeLabel="LIGHT"
+        beforeLabel="ライト"
         onSplitChange={setSplit}
         split={split}
       />
@@ -544,21 +540,16 @@ function CompareCurtainDefaultDemo() {
       <CompareCurtain
         after={
           <CurtainPanel
-            description="アクセントの淡い面で差分を強調"
-            eyebrow="AFTER / ACCENT"
+            description="補助面とアクセントで差分を強調"
+            eyebrow="変更後"
             title="変更後"
             tone="accent"
           />
         }
-        afterLabel="AFTER"
+        afterLabel="変更後"
         ariaLabel="変更前後の比較スライダー"
         before={
-          <CurtainPanel
-            description="既定の粒面"
-            eyebrow="BEFORE / GRAIN"
-            title="変更前"
-            tone="grain"
-          />
+          <CurtainPanel description="既定の粒面" eyebrow="変更前" title="変更前" tone="grain" />
         }
         beforeLabel="BEFORE"
         defaultSplit={30}

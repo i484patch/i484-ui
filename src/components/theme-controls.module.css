@@ -1,4 +1,4 @@
-/* --- PigmentPicker & ThemeBar (P3 Official Theme Controls with Glide -> Pop 2-Beat Motion) --- */
+/* --- PigmentPicker & ThemeBar (P3 Official Theme Controls with Glide -> Confirm 2-Beat Motion) --- */
 
 .pigmentPicker {
   display: flex;
@@ -30,13 +30,15 @@
   padding: 0;
   cursor: pointer;
   background-color: var(--chip-hex);
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-inner);
-  transition: transform var(--i484-dur-fast) var(--i484-ease);
+  transition: transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle);
 }
 
 .pigmentChip:active {
-  transform: translateY(var(--i484-press-y));
+  transform: scale(var(--i484-press-scale));
+  transition-timing-function: var(--i484-ease-glide);
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .pigmentChip:focus-visible {

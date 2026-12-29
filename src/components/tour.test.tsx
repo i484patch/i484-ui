@@ -74,16 +74,14 @@ describe("Tour", () => {
 
     const highlight = container.querySelector<HTMLElement>('[data-i484-tour-highlight="true"]');
     expect(highlight).not.toBeNull();
-    expect(highlight?.style.left).toBe("100px");
-    expect(highlight?.style.top).toBe("120px");
+    expect(highlight?.style.transform).toBe("translate3d(100px, 120px, 0)");
     expect(highlight?.style.width).toBe("160px");
     expect(highlight?.style.height).toBe("40px");
 
     const card = screen.getByRole("dialog", { name: "ステップ2" });
     // target center = 100 + 160 / 2 = 180; fallback card width 320 -> left = 180 - 160 = 20.
     // placement "top": top = 120 - 12 - 180 = -72 -> clamped to viewport margin 12.
-    expect(card.style.left).toBe("20px");
-    expect(card.style.top).toBe("12px");
+    expect(card.style.transform).toBe("translate3d(20px, 12px, 0)");
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "前へ" }));
@@ -163,8 +161,7 @@ describe("Tour", () => {
     );
     const centered = screen.getByRole("dialog", { name: "見つからない" });
     // viewport 1024x768, fallback card 320x180 -> (1024-320)/2 = 352, (768-180)/2 = 294.
-    expect(centered.style.left).toBe("352px");
-    expect(centered.style.top).toBe("294px");
+    expect(centered.style.transform).toBe("translate3d(352px, 294px, 0)");
     expect(document.querySelector('[data-i484-tour-highlight="true"]')).toBeNull();
 
     rerender(
@@ -176,8 +173,7 @@ describe("Tour", () => {
       />,
     );
     const centerCard = screen.getByRole("dialog", { name: "中央" });
-    expect(centerCard.style.left).toBe("352px");
-    expect(centerCard.style.top).toBe("294px");
+    expect(centerCard.style.transform).toBe("translate3d(352px, 294px, 0)");
     expect(document.querySelector('[data-i484-tour-highlight="true"]')).not.toBeNull();
   });
 

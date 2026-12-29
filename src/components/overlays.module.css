@@ -404,15 +404,7 @@
 @keyframes menuCascadeIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -22px, 0) scale(0.86);
-  }
-  55% {
-    opacity: 1;
-    transform: translate3d(0, 4px, 0) scale(1.03);
-  }
-  78% {
-    opacity: 1;
-    transform: translate3d(0, -1.5px, 0) scale(0.995);
+    transform: translate3d(0, -8px, 0) scale(0.95);
   }
   100% {
     opacity: 1;
@@ -433,9 +425,11 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuCascadeIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation: menuCascadeIn calc(var(--i484-dur-confirm) * var(--i484-dur-scale))
+    var(--i484-ease-glide) backwards;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-cascade-max)) * 55ms) * var(--i484-dur-scale)
+    min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step) *
+      var(--i484-dur-scale)
   );
 }
 

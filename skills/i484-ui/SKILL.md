@@ -2,6 +2,7 @@
 name: i484-ui
 description: Build clean, modular React or framework-agnostic UIs using @ishibashi/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
 ---
+
 # i484-ui
 
 `@ishibashi/i484-ui` を用いて、**Hard Nata de Coco v2**（マットな 12 和顔料 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
@@ -24,19 +25,26 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
          - 印刷用途があれば `@ishibashi/i484-ui/print.css`、SVG 連携は `bridges/svg-art.css`、スライド連携は `bridges/slides.css` を追加
 ```
 
+### インストール（npm 未公開環境を含む導入経路）
+
+- **GitHub 直参照（推奨）**：`pnpm add github:i484-c/i484-ui#feat/library-v1`（`main` マージ後は `github:i484-c/i484-ui`）
+- **ローカル参照（開発端末内）**：`pnpm add file:/Users/koudai/Workspace/Projects/i484-ui`（または相対パス）
+- **React Mode 必須 peer 依存**：`react` / `react-dom` / `@base-ui/react` / `motion` / `@phosphor-icons/react`
+- React プロジェクトでは自前で似た UI を書き直さず、必ずパッケージのコンポーネントと `@ishibashi/i484-ui/styles.css` をそのままインポートして使う。
+
 ## 2. Hard Bans（禁止リスト）
 
 1. **`transition: all` / `ease-in` / 強いバウンス（bounce > 0.14）禁止**：対象プロパティを明示する。回転スピナー禁止（`KororoLoader` を使う）。ホバーズーム禁止。
-2. **過度な角丸・浮遊シャドウ禁止**：基本は `8px` カード / `6px` コントロール / `4px` 小（`--i484-radius-*`）＋ `1px` ヘアライン。影は Float の接地エレベーションに限定。
+2. **過度な角丸・浮遊シャドウ禁止**：基本は `8px` カード / `6px` コントロール / `4px` 小（`--i484-radius-*`）＋ `1px` ヘアライン。カード・粒は接地する硬い影（`0 1px 0` / `0 2px 0`）、Float もぼかし 8px 以下の接地影に限定。
 3. **淡いシロップのティント面禁止**：面はニュートラル 4 層（Base / Grain / Well / Float）で分ける。顔料はベタ面（`surface="accent" surfaceFill="solid"`）のみ。既定アクセントはインク `#121212`。
 4. **強いグラデーション・ガラス・ブラー・グロス禁止**：マット塗り。`linear-gradient` / `radial-gradient` / `backdrop-filter` / `blur()` / `sheen` を使わない。
-5. **意味のない多色使い禁止**：色は 12 和顔料 + ニュートラル + 状態専用の semantic signal（danger/success/warning）のみ。1 画面の顔料ファミリーは面積加重で最大 2。並列カードは 1 カード = 1 顔料。
+5. **意味のない多色使い禁止**：色は 12 和顔料 + ニュートラル + 状態専用の semantic signal（danger/success/warning）のみ（任意 `#RRGGBB` アクセント禁止）。1 画面の顔料ファミリーは面積加重で最大 2。並列カードは 1 カード = 1 顔料。
 6. **装飾だけの ALL-CAPS 英語キッカー禁止**：`M PLUS Rounded 1c`（数値・日付・ID・HEX・コード等の実データ用）を飾り見出しに使わない。
-7. **Shadow DOM 封じ込め＆レイアウトシフト禁止**：`<I484Art>` は Light DOM に展開。状態遷移で幅を変えない。
+7. **自作 SVG アイコン乱立＆Shadow DOM 封じ込め禁止**：UI アイコンおよび `EmptyState` のアイコンは **`@phosphor-icons/react` の `weight="bold"`** を直接使う（手書き SVG アイコンを書かない）。`<I484Art>` は外部 SVG（`i484-svg-art` 等）のサニタイズ展開専用とし、Light DOM に展開する。状態遷移で幅を変えない。
 
 ## 3. 制作手順
 
-1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 ニュートラル土台（`light` / `dark`）と必要な場合のみ 12 和顔料からアクセントを選ぶ。4 層の密度設計は [docs/surface-density.md](../../docs/surface-density.md) と [references/grain-grammar.md](references/grain-grammar.md)。
+1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 ニュートラル土台（`light` / `dark`）と必要な場合のみ 12 和顔料からアクセントを選ぶ。4 層の密度設計は [references/grain-grammar.md](references/grain-grammar.md)。
 2. **P3 骨格の組み立て**：`SplitHero`、`CardDeck`（`alignRows` / `keyboardNavigation`）、`Card` + `CardBand` + `CardSpecFooter`、`SpecGrid`、`IndexRail` 等から選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・区切り線・エッジ強調には `--i484-accent` ではなく `--i484-accent-ui` を使う。`oudo` / `kihada` は墨文字ペア。WCAG AA（4.5:1）を守る。
 4. **5 語彙モーションと 3 部作連携**：触れる（**ぐにっ**）→ 運ぶ（**すーっ**）→ 収まる（**すとんっ**）／決まる（**かちっ**）／連なる（**ころっ**）。詳細は [references/motion-spec.md](references/motion-spec.md)、[references/trilogy-bridges.md](references/trilogy-bridges.md)。

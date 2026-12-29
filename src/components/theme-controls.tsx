@@ -5,13 +5,7 @@ import { useId } from "react";
 
 import { I484_MOTION, I484_SPRING_GLIDE, I484_VARIANTS } from "../tokens/motion.ts";
 import type { I484ThemeId } from "../tokens/palette.ts";
-import {
-  getRelativeLuminance,
-  I484_DEFAULT_ACCENT,
-  I484_PALETTE,
-  I484_THEMES,
-  isI484AccentId,
-} from "../tokens/palette.ts";
+import { I484_DEFAULT_ACCENT, I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
 import type { I484AccentValue } from "./provider.tsx";
@@ -39,8 +33,6 @@ function runWithViewTransition(enabled: boolean, update: () => void) {
 
 /* --- PigmentPicker (12 Japanese Matte Pigments with Glide Ring + Confirm Check 2-Beat) --- */
 export interface PigmentPickerProps {
-  /** Allow picking an arbitrary custom #RRGGBB color */
-  allowCustom?: boolean;
   ariaLabel?: string;
   className?: string;
   /** Display as horizontal row or 6-column grid (default: "row") */
@@ -53,7 +45,6 @@ export function PigmentPicker({
   value,
   onChange,
   layout = "row",
-  allowCustom = false,
   ariaLabel,
   className,
 }: PigmentPickerProps) {
@@ -61,12 +52,6 @@ export function PigmentPicker({
   const ctx = useOptionalI484Theme();
   const ringId = useId();
   const activeAccent = value ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
-  const handleSelect = onChange ?? ctx?.setAccent;
-  const isCustomActive = !isI484AccentId(activeAccent);
-  let customBorderColor: string | undefined;
-  if (isCustomActive) {
-    customBorderColor = getRelativeLuminance(activeAccent) >= 0.42 ? "#161616" : "#ffffff";
-  }
 
   return (
     <fieldset
@@ -124,46 +109,6 @@ export function PigmentPicker({
           </button>
         );
       })}
-
-      {allowCustom ? (
-        <label
-          className={styles.customChip}
-          title={
-            isCustomActive
-              ? t("customAccentValue", "カスタム {value}", { value: activeAccent })
-              : t("selectCustomColor", "カスタム色を選択")
-          }
-        >
-          <input
-            aria-label={t("customAccentInput", "カスタムアクセントカラー")}
-            className={styles.customInput}
-            onChange={(e) => {
-              const hex = e.target.value as `#${string}`;
-              if (hex.startsWith("#")) {
-                handleSelect?.(hex);
-              }
-            }}
-            type="color"
-            value={isCustomActive ? activeAccent : "#255091"}
-          />
-          <span
-            aria-hidden="true"
-            className={styles.customDot}
-            style={{
-              backgroundColor: isCustomActive ? activeAccent : "transparent",
-              borderColor: customBorderColor,
-            }}
-          />
-          {isCustomActive ? (
-            <m.span
-              aria-hidden="true"
-              className={styles.pigmentRing}
-              layoutId={`pigment-ring-${ringId}`}
-              transition={I484_SPRING_GLIDE}
-            />
-          ) : null}
-        </label>
-      ) : null}
     </fieldset>
   );
 }
@@ -171,7 +116,6 @@ export function PigmentPicker({
 /* --- ThemeBar (Compact Single-Bar Theme + Pigment Controller with View Transitions) --- */
 export interface ThemeBarProps {
   accent?: I484AccentValue;
-  allowCustomAccent?: boolean;
   /** Accessible name for the control landmark (defaults to the localized fallback). */
   ariaLabel?: string;
   className?: string;
@@ -188,7 +132,6 @@ export function ThemeBar({
   ariaLabel,
   onThemeChange,
   onAccentChange,
-  allowCustomAccent = false,
   useViewTransition = true,
   className,
 }: ThemeBarProps) {
@@ -259,11 +202,7 @@ export function ThemeBar({
 
       <div className={styles.barGroup}>
         <span className={styles.barLabel}>{t("pigments", "和顔料")}</span>
-        <PigmentPicker
-          allowCustom={allowCustomAccent}
-          onChange={applyAccent}
-          value={currentAccent}
-        />
+        <PigmentPicker onChange={applyAccent} value={currentAccent} />
       </div>
     </section>
   );

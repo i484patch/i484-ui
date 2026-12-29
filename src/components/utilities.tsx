@@ -551,8 +551,11 @@ export function CommandPalette({
     if (!open) {
       return;
     }
-    const targetEl = itemRefs.current[safeIndex];
-    targetEl?.scrollIntoView({ block: "nearest" });
+    const rafId = window.requestAnimationFrame(() => {
+      const targetEl = itemRefs.current[safeIndex];
+      targetEl?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [open, safeIndex]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -655,12 +658,7 @@ export function CommandPalette({
                         type="button"
                       >
                         {isActive ? (
-                          <m.span
-                            aria-hidden="true"
-                            className={styles.cmdActiveBg}
-                            layoutId={`i484-cmd-active-${paletteId}`}
-                            transition={I484_SPRING_GLIDE}
-                          />
+                          <span aria-hidden="true" className={styles.cmdActiveBg} />
                         ) : null}
                         <span className={styles.cmdItemMain}>
                           {item.icon ? (

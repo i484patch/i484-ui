@@ -339,13 +339,13 @@
   height: 10px;
   background-color: var(--i484-accent);
   border-radius: 3px;
-  animation: i484-radio-pop var(--i484-dur-settle) var(--i484-ease-settle);
+  animation: i484-radio-pop var(--i484-dur-confirm) var(--i484-ease-confirm);
 }
 
 @keyframes i484-radio-pop {
   from {
     opacity: 0;
-    transform: scale(0.35);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -389,12 +389,15 @@
   border-width: 2px;
   border-radius: var(--i484-radius-inner);
   transition:
-    transform var(--i484-dur-fast) var(--i484-ease),
-    border-color var(--i484-dur-fast) ease;
+    border-color var(--i484-dur-fast) ease,
+    box-shadow var(--i484-dur-fast) ease;
 }
 
-.sliderThumb:hover {
-  transform: scale(1.12);
+@media (hover: hover) and (pointer: fine) {
+  .sliderThumb:hover {
+    border-color: var(--i484-accent-ui);
+    box-shadow: var(--i484-control-shadow);
+  }
 }
 
 .sliderThumb:focus-visible {
@@ -488,15 +491,7 @@
 @keyframes selectCascadeIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -22px, 0) scale(0.86);
-  }
-  55% {
-    opacity: 1;
-    transform: translate3d(0, 4px, 0) scale(1.03);
-  }
-  78% {
-    opacity: 1;
-    transform: translate3d(0, -1.5px, 0) scale(0.995);
+    transform: translate3d(0, -8px, 0) scale(0.95);
   }
   100% {
     opacity: 1;
@@ -519,9 +514,11 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
-  animation: selectCascadeIn calc(300ms * var(--i484-dur-scale)) var(--i484-ease-glide) both;
+  animation: selectCascadeIn calc(var(--i484-dur-confirm) * var(--i484-dur-scale))
+    var(--i484-ease-glide) backwards;
   animation-delay: calc(
-    (20ms + min(var(--i484-i, 0), var(--i484-cascade-max)) * 55ms) * var(--i484-dur-scale)
+    min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step) *
+      var(--i484-dur-scale)
   );
 }
 

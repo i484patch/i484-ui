@@ -1,3 +1,4 @@
+import { ArrowClockwise, Plus, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 import { BackTop } from "../../../src/components/back-top.tsx";
@@ -11,41 +12,6 @@ import { ToggleGroup } from "../../../src/components/toggle-group.tsx";
 import type { ToggleGroupOption } from "../../../src/components/toggle-group.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoCol, DemoGrid, DemoRow } from "../ui.tsx";
-
-function PlusIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path d="M8 3v10M3 8h10" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M3.5 3.5l9 9M12.5 3.5l-9 9"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
-
-function ReloadIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M13 8a5 5 0 1 1-1.6-3.7M13 3.2V6h-2.8"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
 
 function StatusButtonDemo() {
   const [status, setStatus] = useState<StatusButtonState>("idle");
@@ -428,28 +394,28 @@ export const actionsPages: CatalogPage[] = [
         description:
           "primary / secondary / soft / ghost / danger を指定できます（ink-wipe は除く）。",
         code: `<DemoRow>
-  <IconButton aria-label="追加" variant="primary"><PlusIcon /></IconButton>
-  <IconButton aria-label="閉じる"><CloseIcon /></IconButton>
-  <IconButton aria-label="再読み込み" variant="soft"><ReloadIcon /></IconButton>
-  <IconButton aria-label="閉じる" variant="ghost"><CloseIcon /></IconButton>
-  <IconButton aria-label="削除" variant="danger"><CloseIcon /></IconButton>
+  <IconButton aria-label="追加" variant="primary"><Plus size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="閉じる"><X size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="再読み込み" variant="soft"><ArrowClockwise size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="閉じる" variant="ghost"><X size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="削除" variant="danger"><X size={16} weight="bold" /></IconButton>
 </DemoRow>`,
         render: () => (
           <DemoRow>
             <IconButton aria-label="追加" variant="primary">
-              <PlusIcon />
+              <Plus aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="閉じる">
-              <CloseIcon />
+              <X aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="再読み込み" variant="soft">
-              <ReloadIcon />
+              <ArrowClockwise aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="閉じる" variant="ghost">
-              <CloseIcon />
+              <X aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="削除" variant="danger">
-              <CloseIcon />
+              <X aria-hidden="true" size={16} weight="bold" />
             </IconButton>
           </DemoRow>
         ),
@@ -459,24 +425,24 @@ export const actionsPages: CatalogPage[] = [
         title: "サイズと無効状態",
         description: "sm / md / lg は正方形の一辺が変わります。",
         code: `<DemoRow>
-  <IconButton aria-label="追加 (sm)" size="sm"><PlusIcon /></IconButton>
-  <IconButton aria-label="追加 (md)" size="md"><PlusIcon /></IconButton>
-  <IconButton aria-label="追加 (lg)" size="lg"><PlusIcon /></IconButton>
-  <IconButton aria-label="追加 (disabled)" disabled><PlusIcon /></IconButton>
+  <IconButton aria-label="追加 (sm)" size="sm"><Plus size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="追加 (md)" size="md"><Plus size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="追加 (lg)" size="lg"><Plus size={16} weight="bold" /></IconButton>
+  <IconButton aria-label="追加 (disabled)" disabled><Plus size={16} weight="bold" /></IconButton>
 </DemoRow>`,
         render: () => (
           <DemoRow>
             <IconButton aria-label="追加 (sm)" size="sm">
-              <PlusIcon />
+              <Plus aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="追加 (md)" size="md">
-              <PlusIcon />
+              <Plus aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="追加 (lg)" size="lg">
-              <PlusIcon />
+              <Plus aria-hidden="true" size={16} weight="bold" />
             </IconButton>
             <IconButton aria-label="追加 (disabled)" disabled>
-              <PlusIcon />
+              <Plus aria-hidden="true" size={16} weight="bold" />
             </IconButton>
           </DemoRow>
         ),

@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 
-import { I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
+import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
 import { I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
@@ -226,7 +226,7 @@ export function ToastProvider({ children, duration = 3600, max = 4 }: ToastProvi
               initial={{ opacity: 0, y: 12, scale: 0.96 }}
               key={item.id}
               layout
-              transition={I484_SPRING_SETTLE}
+              transition={I484_SPRING_GLIDE}
             >
               <span
                 aria-hidden="true"

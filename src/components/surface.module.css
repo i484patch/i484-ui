@@ -1,4 +1,4 @@
-/* --- Card (Grain / 一粒: zero border lines, separated by lightness & gap) --- */
+/* --- Card (Grain / 一粒: 1px hairline border + grounded shadow) --- */
 .card {
   position: relative;
   display: flex;
@@ -83,7 +83,7 @@
 
 /* ぐにっ: uniform 0.98x press */
 .cardInteractive:active {
-  box-shadow: 0 1px 1px rgba(16, 18, 22, 0.05);
+  box-shadow: var(--i484-press-recess-shadow);
   transform: scale(var(--i484-press-scale));
   transition-timing-function: var(--i484-ease-glide);
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
@@ -112,15 +112,11 @@
   }
 }
 
-/* Selected state: soft pigment soak + subtle settle swell */
+/* Selected state: crisp surface & border emphasis (no persistent scale blur) */
 .cardSelected {
   background-color: var(--i484-grain-selected);
+  border-color: var(--i484-accent-ui);
   box-shadow: var(--i484-grain-shadow-selected);
-  transform: scale(1.012);
-}
-
-.cardSelected.cardInteractive:active {
-  transform: scale(0.986);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -478,6 +474,18 @@
   background-color: color-mix(in srgb, var(--i484-border) 55%, var(--i484-bg));
   border-radius: var(--i484-radius-inner);
   animation: i484-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+:global([data-i484-reduced-motion="true"]) .skeleton {
+  animation: none;
+  opacity: 0.7;
 }
 
 @keyframes i484-pulse {

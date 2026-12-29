@@ -19,10 +19,10 @@ const CommandPalette = lazy(() =>
 );
 
 type PreviewDirection = "ltr" | "rtl";
-type AccentChoice = "mono" | I484AccentId | `#${string}`;
+type AccentChoice = "mono" | I484AccentId;
 
-const MONO_LIGHT = "#121212";
-const MONO_DARK = "#f5f5f5";
+const MONO_LIGHT = "#121212" as const;
+const MONO_DARK = "#f5f5f5" as const;
 
 const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
   "#/foundations/colors": I484_PALETTE.flatMap((item) => [item.id, item.name, item.hex]),
@@ -57,9 +57,6 @@ function readInitialAccent(): AccentChoice {
   }
   if (isI484AccentId(stored)) {
     return stored;
-  }
-  if (/^#[0-9a-f]{6}$/iu.test(stored)) {
-    return stored as `#${string}`;
   }
   return "mono";
 }
@@ -381,9 +378,13 @@ export function CatalogApp() {
   const selectedPigment = isI484AccentId(accent)
     ? I484_PALETTE.find((item) => item.id === accent)
     : undefined;
-  const resolvedAccent = accent === "mono" ? (theme === "dark" ? MONO_DARK : MONO_LIGHT) : accent;
+  const resolvedAccent = accent === "mono" ? MONO_LIGHT : accent;
   const themeDotColor =
-    accent === "mono" ? resolvedAccent : (selectedPigment?.hex ?? resolvedAccent);
+    accent === "mono"
+      ? theme === "dark"
+        ? MONO_DARK
+        : MONO_LIGHT
+      : (selectedPigment?.hex ?? resolvedAccent);
 
   const openSearch = useCallback(() => {
     const active = document.activeElement;
@@ -438,10 +439,6 @@ export function CatalogApp() {
     }
     if (isI484AccentId(value)) {
       setAccent(value);
-      return;
-    }
-    if (/^#[0-9a-f]{6}$/iu.test(value)) {
-      setAccent(value as `#${string}`);
     }
   }, []);
 

@@ -310,11 +310,24 @@ export function Tour({
       return;
     }
     updateLayout();
-    window.addEventListener("resize", updateLayout);
-    window.addEventListener("scroll", updateLayout, { capture: true, passive: true });
+    let rafId: number | null = null;
+    const scheduleUpdate = () => {
+      if (rafId !== null) {
+        return;
+      }
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateLayout();
+      });
+    };
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("scroll", scheduleUpdate, { capture: true, passive: true });
     return () => {
-      window.removeEventListener("resize", updateLayout);
-      window.removeEventListener("scroll", updateLayout, { capture: true });
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("scroll", scheduleUpdate, { capture: true });
     };
   }, [open, safeIndex, total, updateLayout]);
 
@@ -361,14 +374,16 @@ export function Tour({
   const highlightStyle: CSSProperties | undefined = layout?.highlight
     ? {
         height: `${layout.highlight.height}px`,
-        left: `${layout.highlight.left}px`,
-        top: `${layout.highlight.top}px`,
+        transform: `translate3d(${layout.highlight.left}px, ${layout.highlight.top}px, 0)`,
         width: `${layout.highlight.width}px`,
       }
     : undefined;
   const cardStyle: CSSProperties = layout
-    ? { left: `${layout.card.left}px`, top: `${layout.card.top}px` }
-    : { left: `${VIEWPORT_MARGIN}px`, top: `${VIEWPORT_MARGIN}px`, visibility: "hidden" };
+    ? { transform: `translate3d(${layout.card.left}px, ${layout.card.top}px, 0)` }
+    : {
+        transform: `translate3d(${VIEWPORT_MARGIN}px, ${VIEWPORT_MARGIN}px, 0)`,
+        visibility: "hidden",
+      };
 
   const previousLabel = t("previous", "前へ");
   const skipLabel = t("skip", "スキップ");

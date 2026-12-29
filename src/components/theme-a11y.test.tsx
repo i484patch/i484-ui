@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -76,8 +76,8 @@ function ThemeProbe() {
       <button onClick={() => setAccent("shu")} type="button">
         朱へ
       </button>
-      <button onClick={() => setAccent("#FF0000")} type="button">
-        カスタムへ
+      <button onClick={() => setAccent("#121212")} type="button">
+        無彩墨へ
       </button>
     </div>
   );
@@ -103,7 +103,7 @@ describe("I484Provider theme context", () => {
     expect(root).toHaveAttribute("dir", "ltr");
     expect(root.dataset.i484Theme).toBe("light");
     expect(root.dataset.i484Accent).toBeUndefined();
-    expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("#121212");
+    expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("");
 
     await user.click(screen.getByRole("button", { name: "テーマ切替" }));
     expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#121212");
@@ -115,10 +115,10 @@ describe("I484Provider theme context", () => {
     expect(onAccentChange).toHaveBeenLastCalledWith("shu");
     expect(root.dataset.i484Accent).toBe("shu");
 
-    await user.click(screen.getByRole("button", { name: "カスタムへ" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#FF0000");
+    await user.click(screen.getByRole("button", { name: "無彩墨へ" }));
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#121212");
     expect(root.dataset.i484Accent).toBeUndefined();
-    expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("#FF0000");
+    expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("");
     await expectNoAxeViolations(container);
   });
 
@@ -198,11 +198,11 @@ describe("AccentPicker and PigmentPicker", () => {
     await expectNoAxeViolations(container);
   });
 
-  it("PigmentPicker selects pigments and forwards custom colors", async () => {
+  it("PigmentPicker selects from the 12 matte Japanese pigments", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     const { container } = render(
-      <PigmentPicker allowCustom ariaLabel="アクセント" onChange={onChange} value="ai" />,
+      <PigmentPicker ariaLabel="アクセント" onChange={onChange} value="ai" />,
     );
     const group = screen.getByRole("group", { name: "アクセント" });
     expect(within(group).getAllByRole("button")).toHaveLength(12);
@@ -216,10 +216,6 @@ describe("AccentPicker and PigmentPicker", () => {
       clientX: expect.any(Number),
       clientY: expect.any(Number),
     });
-
-    const colorInput = screen.getByLabelText("カスタムアクセントカラー");
-    fireEvent.change(colorInput, { target: { value: "#123456" } });
-    expect(onChange).toHaveBeenLastCalledWith("#123456");
     await expectNoAxeViolations(container);
   });
 });
@@ -329,30 +325,21 @@ describe("SwatchStrip", () => {
   });
 });
 
-describe("I484Art built-in variants", () => {
-  it("renders all built-in variants with role img when labeled and hides unlabeled art", async () => {
-    const variants = [
-      "box-empty",
-      "search-none",
-      "inbox-zero",
-      "folder-draft",
-      "error-broken",
-    ] as const;
+describe("I484Art sanitized SVG container", () => {
+  it("renders sanitized SVG with role img when labeled and hides unlabeled art", async () => {
+    const sampleSvg =
+      '<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" fill="var(--i484-accent)" /></svg>';
     const { container } = render(
       <div>
-        {variants.map((variant) => (
-          <I484Art key={variant} label={`アート ${variant}`} variant={variant} />
-        ))}
-        <I484Art variant="box-empty" />
+        <I484Art label="幾何学アート" svg={sampleSvg} />
+        <I484Art svg={sampleSvg} />
       </div>,
     );
-    for (const variant of variants) {
-      const art = screen.getByRole("img", { name: `アート ${variant}` });
-      expect(art).toHaveAttribute("role", "img");
-      expect(art).not.toHaveAttribute("aria-hidden");
-      expect(art.querySelector("svg")).not.toBeNull();
-    }
-    expect(screen.getAllByRole("img")).toHaveLength(variants.length);
+    const art = screen.getByRole("img", { name: "幾何学アート" });
+    expect(art).toHaveAttribute("role", "img");
+    expect(art).not.toHaveAttribute("aria-hidden");
+    expect(art.querySelector("svg")).not.toBeNull();
+    expect(screen.getAllByRole("img")).toHaveLength(1);
     expect(container.querySelector("[aria-hidden='true'] svg")).not.toBeNull();
     await expectNoAxeViolations(container);
   });

@@ -1,9 +1,9 @@
+import { Package } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
 import type { ArtFrameFocus } from "../../../src/components/art-frame.tsx";
 import { ArtFrame } from "../../../src/components/art-frame.tsx";
-import type { I484ArtVariant } from "../../../src/components/art.tsx";
 import { I484Art } from "../../../src/components/art.tsx";
 import { Button } from "../../../src/components/button.tsx";
 import type { CardDeckItemBase } from "../../../src/components/card-deck.tsx";
@@ -1451,9 +1451,9 @@ function EmptyStateArtDemo() {
     <FullWidth>
       <EmptyState
         accent="shu"
-        art={<I484Art aspectRatio="16 / 10" variant="box-empty" />}
-        bandLabel="EMPTY / ART"
-        description="art スロットには EmptyState 用のイラストや I484Art の組み込みバリアントを渡せます。"
+        art={<Package aria-hidden="true" size={40} weight="bold" />}
+        bandLabel="空状態"
+        description='art スロットには @phosphor-icons/react のアイコン（weight="bold"）や独自 SVG（I484Art）を渡せます。'
         title="ボックスは空です"
       />
     </FullWidth>
@@ -1492,14 +1492,14 @@ const emptyStatePage: CatalogPage = {
     },
     {
       id: "art",
-      title: "アート付き EmptyState",
+      title: "アイコン付き EmptyState",
       description:
-        "art スロットに I484Art の組み込みバリアントを渡します。accent はパネル全体の顔料を決めます。",
+        'art スロットには @phosphor-icons/react の weight="bold" アイコンを直接渡す構成を推奨します。accent はパネル全体の顔料を決めます。',
       code: `<EmptyState
   accent="shu"
-  art={<I484Art aspectRatio="16 / 10" variant="box-empty" />}
-  bandLabel="EMPTY / ART"
-  description="art スロットには EmptyState 用のイラストや I484Art を渡せます。"
+  art={<Package aria-hidden="true" size={40} weight="bold" />}
+  bandLabel="空状態"
+  description="art スロットには Phosphor アイコンや独自 SVG（I484Art）を渡せます。"
   title="ボックスは空です"
 />`,
       render: () => <EmptyStateArtDemo />,
@@ -1805,18 +1805,6 @@ const artFramePage: CatalogPage = {
 /* I484Art                                                                    */
 /* ========================================================================== */
 
-const I484_ART_VARIANTS: readonly {
-  label: string;
-  note: string;
-  variant: I484ArtVariant;
-}[] = [
-  { variant: "box-empty", label: "空のボックス", note: "空状態・未作成" },
-  { variant: "search-none", label: "検索結果なし", note: "該当なし" },
-  { variant: "inbox-zero", label: "受信箱ゼロ", note: "処理完了" },
-  { variant: "folder-draft", label: "フォルダ下書き", note: "下書き・未整理" },
-  { variant: "error-broken", label: "壊れたカード", note: "エラー・破損" },
-];
-
 const customArtSvg = `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
   <script>alert("blocked")</script>
   <rect width="320" height="200" fill="var(--i484-stock-bg)" />
@@ -1825,14 +1813,6 @@ const customArtSvg = `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/s
   <path d="M24 168H296" stroke="var(--i484-stock-line-strong)" stroke-width="1.5" />
 </svg>`;
 
-const artFigureStyle: CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  gap: 8,
-  minWidth: 0,
-  margin: 0,
-};
-
 const artFrameWrapperStyle: CSSProperties = {
   width: "100%",
   overflow: "hidden",
@@ -1840,33 +1820,6 @@ const artFrameWrapperStyle: CSSProperties = {
   border: "1px solid var(--i484-stock-line)",
   borderRadius: "var(--i484-radius-card)",
 };
-
-const artCaptionStyle: CSSProperties = {
-  display: "flex",
-  flexWrap: "wrap",
-  gap: "4px 8px",
-  alignItems: "center",
-  fontSize: "0.75rem",
-  color: "var(--i484-muted)",
-};
-
-function I484ArtVariantsDemo() {
-  return (
-    <DemoGrid>
-      {I484_ART_VARIANTS.map((item) => (
-        <figure key={item.variant} style={artFigureStyle}>
-          <div style={artFrameWrapperStyle}>
-            <I484Art aspectRatio="16 / 10" label={item.label} variant={item.variant} />
-          </div>
-          <figcaption style={artCaptionStyle}>
-            <InlineCode>{item.variant}</InlineCode>
-            <span>{item.note}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </DemoGrid>
-  );
-}
 
 function I484ArtCustomDemo() {
   return (
@@ -1898,7 +1851,7 @@ const i484ArtPage: CatalogPage = {
   subtitle: "テーマ追従のインライン SVG アート",
   group: "cards",
   description:
-    "I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。5 種類の組み込みバリアント（box-empty / search-none / inbox-zero / folder-draft / error-broken）と、サニタイズされた独自 SVG 文字列の svg prop を持ちます。",
+    'I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。独自 SVG 文字列を DOMPurify でサニタイズ＆ID 名前空間化して Light DOM に展開します（空状態のアイコンには @phosphor-icons/react の weight="bold" を直接渡してください）。',
   components: ["I484Art", "prepareI484ArtSvg"],
   keywords: [
     "i484-art",
@@ -1908,32 +1861,10 @@ const i484ArtPage: CatalogPage = {
     "inline svg",
     "アート",
     "イラスト",
-    "box-empty",
-    "search-none",
-    "inbox-zero",
-    "folder-draft",
-    "error-broken",
     "prepareI484ArtSvg",
     "sanitize",
   ],
   examples: [
-    {
-      id: "variants",
-      title: "組み込みバリアント",
-      description:
-        "5 種類の 1px 幾何線画を aspectRatio 付きで表示します。外枠はラッパー div のボーダーで付けています。",
-      code: `<I484Art
-  aspectRatio="16 / 10"
-  label="空のボックス"
-  variant="box-empty"
-/>
-
-<I484Art aspectRatio="16 / 10" label="検索結果なし" variant="search-none" />
-<I484Art aspectRatio="16 / 10" label="受信箱ゼロ" variant="inbox-zero" />
-<I484Art aspectRatio="16 / 10" label="フォルダ下書き" variant="folder-draft" />
-<I484Art aspectRatio="16 / 10" label="壊れたカード" variant="error-broken" />`,
-      render: () => <I484ArtVariantsDemo />,
-    },
     {
       id: "custom-svg",
       title: "独自 SVG 文字列（サニタイズ）",
@@ -1956,11 +1887,6 @@ const i484ArtPage: CatalogPage = {
     },
   ],
   props: [
-    {
-      name: "variant",
-      type: '"box-empty" | "search-none" | "inbox-zero" | "folder-draft" | "error-broken"',
-      description: "組み込みの 1px 幾何線画バリアント",
-    },
     {
       name: "svg",
       type: "string",

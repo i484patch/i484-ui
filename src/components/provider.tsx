@@ -14,14 +14,14 @@ import {
 import { flushSync } from "react-dom";
 
 import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
-import { getRelativeLuminance, I484_DEFAULT_ACCENT, isI484AccentId } from "../tokens/palette.ts";
+import { I484_DEFAULT_ACCENT, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import type { I484Direction, I484Messages } from "./i18n.tsx";
 import { I484I18nContext, useI484I18nValue } from "./i18n.tsx";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export type I484AccentValue = I484AccentId | `#${string}`;
+export type I484AccentValue = I484AccentId | typeof I484_DEFAULT_ACCENT;
 export type I484TransitionKind = "pigment" | "base";
 
 export interface I484TransitionOrigin {
@@ -58,7 +58,7 @@ export function useOptionalI484Theme(): I484ThemeContextValue | null {
 }
 
 export interface I484ProviderProps {
-  /** Controlled 12 Matte Pigment preset id (e.g. "ai", "fukamidori", "shu") or custom #RRGGBB hex */
+  /** Controlled 12 Matte Pigment preset id (e.g. "ai", "fukamidori", "shu") or neutral ink default */
   accent?: I484AccentValue;
   children: ReactNode;
   className?: string;
@@ -86,28 +86,12 @@ export interface I484ProviderProps {
   messages?: I484Messages;
 }
 
-type CustomRoleMetrics = {
-  highLightness: boolean;
-  ink: "#FFFFFF" | "#161616";
-} | null;
-
-function getCustomAccentMetrics(value: I484AccentValue): CustomRoleMetrics {
-  if (isI484AccentId(value) || !value.startsWith("#")) {
-    return null;
-  }
-  const lum = getRelativeLuminance(value);
-  const ink: "#FFFFFF" | "#161616" = lum >= 0.197 ? "#161616" : "#FFFFFF";
-  return {
-    highLightness: ink === "#161616",
-    ink,
-  };
-}
-
 function runRootTransition(
   kind: I484TransitionKind,
   updater: () => void,
   reducedMotion: boolean,
   soakTimerRef: { current: number | null },
+  transitionGenRef: { current: number },
   origin?: I484TransitionOrigin,
 ): void {
   if (typeof document === "undefined" || typeof window === "undefined") {
@@ -147,6 +131,9 @@ function runRootTransition(
     return;
   }
 
+  const gen = transitionGenRef.current + 1;
+  transitionGenRef.current = gen;
+
   const vx = origin ? origin.clientX : window.innerWidth / 2;
   const vy = origin ? origin.clientY : window.innerHeight / 2;
   const maxR = Math.hypot(
@@ -162,7 +149,9 @@ function runRootTransition(
     flushSync(updater);
   });
   transition?.finished.finally(() => {
-    delete root.dataset.i484Transition;
+    if (transitionGenRef.current === gen) {
+      delete root.dataset.i484Transition;
+    }
   });
 }
 
@@ -189,9 +178,12 @@ export function I484Provider({
   const [internalAccent, setInternalAccent] = useState<I484AccentValue>(defaultAccent);
   const [internalReducedMotion, setInternalReducedMotion] = useState(false);
   const soakTimerRef = useRef<number | null>(null);
+  const transitionGenRef = useRef<number>(0);
 
   const theme = controlledTheme ?? internalTheme;
-  const accent = controlledAccent ?? internalAccent;
+  const rawAccent = controlledAccent ?? internalAccent;
+  const isPreset = isI484AccentId(rawAccent);
+  const accent: I484AccentValue = isPreset ? rawAccent : I484_DEFAULT_ACCENT;
   const reducedMotion = controlledReducedMotion ?? internalReducedMotion;
 
   const setTheme = useCallback(
@@ -206,10 +198,11 @@ export function I484Provider({
 
   const setAccent = useCallback(
     (next: I484AccentValue) => {
+      const normalized: I484AccentValue = isI484AccentId(next) ? next : I484_DEFAULT_ACCENT;
       if (controlledAccent === undefined) {
-        setInternalAccent(next);
+        setInternalAccent(normalized);
       }
-      onAccentChange?.(next);
+      onAccentChange?.(normalized);
     },
     [controlledAccent, onAccentChange],
   );
@@ -226,20 +219,10 @@ export function I484Provider({
 
   const startTransition = useCallback(
     (kind: I484TransitionKind, updater: () => void, origin?: I484TransitionOrigin) => {
-      runRootTransition(kind, updater, reducedMotion, soakTimerRef, origin);
+      runRootTransition(kind, updater, reducedMotion, soakTimerRef, transitionGenRef, origin);
     },
     [reducedMotion],
   );
-
-  const isPreset = isI484AccentId(accent);
-  const customAccent = getCustomAccentMetrics(accent);
-  const customStyle: CSSProperties = { ...style };
-  if (customAccent) {
-    const vars = customStyle as Record<string, string>;
-    vars["--_i484-accent-src"] = accent;
-    vars["--_i484-accent-ink-src"] = customAccent.ink;
-    vars["--_i484-accent-hl"] = customAccent.highLightness ? "1" : "0";
-  }
 
   useIsomorphicLayoutEffect(() => {
     if (!syncDocument || typeof document === "undefined") {
@@ -261,32 +244,14 @@ export function I484Provider({
     }
     if (isPreset) {
       root.dataset.i484Accent = accent;
-      delete root.dataset.i484HighLightness;
-      root.style.removeProperty("--_i484-accent-src");
-      root.style.removeProperty("--_i484-accent-ink-src");
-      root.style.removeProperty("--_i484-accent-hl");
-    } else if (customAccent) {
+    } else {
       delete root.dataset.i484Accent;
-      if (customAccent.highLightness) {
-        root.dataset.i484HighLightness = "true";
-      } else {
-        delete root.dataset.i484HighLightness;
-      }
-      root.style.setProperty("--_i484-accent-src", accent);
-      root.style.setProperty("--_i484-accent-ink-src", customAccent.ink);
-      root.style.setProperty("--_i484-accent-hl", customAccent.highLightness ? "1" : "0");
     }
-  }, [
-    syncDocument,
-    theme,
-    accent,
-    printMode,
-    reducedMotion,
-    isPreset,
-    customAccent,
-    locale,
-    i18n.dir,
-  ]);
+    delete root.dataset.i484HighLightness;
+    root.style.removeProperty("--_i484-accent-src");
+    root.style.removeProperty("--_i484-accent-ink-src");
+    root.style.removeProperty("--_i484-accent-hl");
+  }, [syncDocument, theme, accent, printMode, reducedMotion, isPreset, locale, i18n.dir]);
 
   const contextValue = useMemo<I484ThemeContextValue>(
     () => ({
@@ -310,9 +275,6 @@ export function I484Provider({
               <div
                 className={cn("i484-root", className)}
                 data-i484-accent={!syncDocument && isPreset ? accent : undefined}
-                data-i484-high-lightness={
-                  !syncDocument && customAccent?.highLightness ? "true" : undefined
-                }
                 data-i484-print={
                   !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
                 }
@@ -320,7 +282,7 @@ export function I484Provider({
                 data-i484-theme={syncDocument ? undefined : theme}
                 dir={i18n.dir}
                 lang={locale}
-                style={syncDocument ? undefined : customStyle}
+                style={style}
               >
                 {children}
               </div>

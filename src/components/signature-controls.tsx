@@ -285,12 +285,32 @@ export interface KororoRatingProps {
   value?: number;
 }
 
-function playRatingWave(buttons: readonly (HTMLButtonElement | null)[], resolved: number) {
+function isReducedMotionActive(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
   if (
-    resolved <= 0 ||
-    typeof window === "undefined" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.i484ReducedMotion === "true"
   ) {
+    return true;
+  }
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function playRatingWave(
+  buttons: readonly (HTMLButtonElement | null)[],
+  resolved: number,
+  animsRef: { current: Animation[] },
+) {
+  for (const prev of animsRef.current) {
+    prev.cancel();
+  }
+  animsRef.current = [];
+  if (resolved <= 0 || isReducedMotionActive()) {
     return;
   }
   for (let i = 0; i < resolved; i += 1) {
@@ -298,20 +318,17 @@ function playRatingWave(buttons: readonly (HTMLButtonElement | null)[], resolved
     if (!btn || typeof btn.animate !== "function") {
       continue;
     }
-    for (const anim of btn.getAnimations()) {
-      anim.cancel();
-    }
     const isLead = i === resolved - 1;
-    btn.animate(
+    const anim = btn.animate(
       isLead
         ? [
             { transform: "scale(1)" },
-            { transform: "scale(0.86)", offset: 0.28 },
-            { transform: "scale(1.08)", offset: 0.68 },
+            { transform: "scale(0.96)", offset: 0.35 },
+            { transform: "scale(1.02)", offset: 0.7 },
             { transform: "scale(1)" },
           ]
         : [
-            { opacity: 0.6, transform: "translate3d(0, -8px, 0) scale(0.9)" },
+            { opacity: 0.6, transform: "translate3d(0, -6px, 0) scale(0.94)" },
             {
               opacity: 1,
               transform: "translate3d(0, 1px, 0) scale(1.02)",
@@ -320,12 +337,13 @@ function playRatingWave(buttons: readonly (HTMLButtonElement | null)[], resolved
             { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ],
       {
-        duration: isLead ? 210 : 200,
+        duration: isLead ? 160 : 180,
         delay: i * 30,
         easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
-        fill: "both",
+        fill: "backwards",
       },
     );
+    animsRef.current.push(anim);
   }
 }
 
@@ -341,6 +359,7 @@ export function KororoRating({
   const resolvedAriaLabel = ariaLabel ?? t("ratingLabel", "評価");
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const waveAnimsRef = useRef<Animation[]>([]);
   const current = controlledValue ?? uncontrolled;
 
   const select = useCallback(
@@ -350,7 +369,7 @@ export function KororoRating({
       if (controlledValue === undefined) {
         setUncontrolled(resolved);
       }
-      playRatingWave(btnRefs.current, resolved);
+      playRatingWave(btnRefs.current, resolved, waveAnimsRef);
       onValueChange?.(resolved);
     },
     [controlledValue, current, max, onValueChange],
@@ -408,27 +427,27 @@ function magneticDetentPct(rawRatio: number, tickCount: number): number {
   return Math.min(100, Math.max(0, (pulled / segments) * 100));
 }
 
-function playThumbSettle(el: HTMLDivElement | null, strong: boolean) {
-  if (!el || typeof el.animate !== "function") {
+function playThumbSettle(
+  el: HTMLDivElement | null,
+  strong: boolean,
+  animRef: { current: Animation | null },
+) {
+  animRef.current?.cancel();
+  animRef.current = null;
+  if (!el || typeof el.animate !== "function" || isReducedMotionActive()) {
     return;
   }
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return;
-  }
-  const sx = strong ? 1.15 : 1.09;
-  const sy = strong ? 0.88 : 0.93;
-  el.animate(
+  const sx = strong ? 1.06 : 1.03;
+  const sy = strong ? 0.96 : 0.98;
+  animRef.current = el.animate(
     [
       { transform: "translateY(-50%) scale(1, 1)" },
-      { transform: `translateY(-50%) scale(${sx}, ${sy})`, offset: 0.32 },
-      { transform: "translateY(-50%) scale(0.96, 1.05)", offset: 0.68 },
+      { transform: `translateY(-50%) scale(${sx}, ${sy})`, offset: 0.35 },
+      { transform: "translateY(-50%) scale(0.98, 1.02)", offset: 0.7 },
       { transform: "translateY(-50%) scale(1, 1)" },
     ],
     {
-      duration: 260,
+      duration: 180,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
     },
   );
@@ -456,6 +475,8 @@ export function DetentSlider({
   const thumbRef = useRef<HTMLDivElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
+  const dragRectRef = useRef<DOMRect | null>(null);
+  const thumbAnimRef = useRef<Animation | null>(null);
   const [dragPct, setDragPct] = useState<number>(0);
   const current = controlledValue ?? uncontrolled;
 
@@ -473,7 +494,7 @@ export function DetentSlider({
       if (controlledValue === undefined) {
         setUncontrolled(snapped);
       }
-      playThumbSettle(thumbRef.current, strongSettle);
+      playThumbSettle(thumbRef.current, strongSettle, thumbAnimRef);
       onValueChange?.(snapped);
     },
     [controlledValue, current, max, min, onValueChange, step],
@@ -491,9 +512,14 @@ export function DetentSlider({
 
   const updateFromPointer = useCallback(
     (e: PointerEvent<HTMLDivElement>, continuous: boolean) => {
-      const rect = (railRef.current ?? trackRef.current)?.getBoundingClientRect();
+      const rect =
+        (continuous ? dragRectRef.current : null) ??
+        (railRef.current ?? trackRef.current)?.getBoundingClientRect();
       if (!rect || rect.width <= 0) {
         return;
+      }
+      if (!continuous) {
+        dragRectRef.current = rect;
       }
       const physicalRatio = (e.clientX - rect.left) / rect.width;
       const ratio = Math.min(1, Math.max(0, isRtl ? 1 - physicalRatio : physicalRatio));
@@ -514,9 +540,10 @@ export function DetentSlider({
       return;
     }
     draggingRef.current = false;
+    dragRectRef.current = null;
     setDragging(false);
     applyVisualPct(pct);
-    playThumbSettle(thumbRef.current, true);
+    playThumbSettle(thumbRef.current, true, thumbAnimRef);
   }, [applyVisualPct, pct]);
 
   return (
