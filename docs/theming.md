@@ -1,4 +1,4 @@
-# Theming — `@ishibashi/i484-ui`
+# Theming — `@i484patch/i484-ui`
 
 ## Model
 

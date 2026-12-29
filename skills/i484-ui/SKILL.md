@@ -1,11 +1,11 @@
 ---
 name: i484-ui
-description: Build clean, modular React or framework-agnostic UIs using @ishibashi/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
+description: Build clean, modular React or framework-agnostic UIs using @i484patch/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
 ---
 
 # i484-ui
 
-`@ishibashi/i484-ui` を用いて、**Hard Nata de Coco v2**（マットな 12 和顔料 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
+`@i484patch/i484-ui` を用いて、**Hard Nata de Coco v2**（マットな 12 和顔料 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
 
 ## 1. モード判定（React Mode vs Token-Only Mode）
 
@@ -14,23 +14,23 @@ description: Build clean, modular React or framework-agnostic UIs using @ishibas
 ```text
 対象プロジェクトは React 19+ を使っているか？
 ├─ YES → 【React Mode】
-│        - `@ishibashi/i484-ui` + `@ishibashi/i484-ui/styles.css`
+│        - `@i484patch/i484-ui` + `@i484patch/i484-ui/styles.css`
 │        - ルートを `<I484Provider>` でラップ（`useI484Theme()`・`<MotionConfig reducedMotion="user">`・View Transitions 自動有効）
-│        - 必要に応じて `@ishibashi/i484-ui/bridges/svg-art.css` / `bridges/slides.css` を追加
+│        - 必要に応じて `@i484patch/i484-ui/bridges/svg-art.css` / `bridges/slides.css` を追加
 │
 └─ NO（Astro / 素の HTML / Vue / Svelte / Slidev 等）
          → 【Token-Only Mode】
-         - `@ishibashi/i484-ui/tokens.css` 単体で完全動作（React / JS 非依存）
+         - `@i484patch/i484-ui/tokens.css` 単体で完全動作（React / JS 非依存）
          - `<html data-i484-theme="light|dark" data-i484-accent="ai">` を付与（accent 省略時はインク #121212）
-         - 印刷用途があれば `@ishibashi/i484-ui/print.css`、SVG 連携は `bridges/svg-art.css`、スライド連携は `bridges/slides.css` を追加
+         - 印刷用途があれば `@i484patch/i484-ui/print.css`、SVG 連携は `bridges/svg-art.css`、スライド連携は `bridges/slides.css` を追加
 ```
 
 ### インストール（npm 未公開環境を含む導入経路）
 
-- **GitHub 直参照（推奨）**：`pnpm add github:i484-c/i484-ui#feat/library-v1`（`main` マージ後は `github:i484-c/i484-ui`）
+- **GitHub 直参照（推奨）**：`pnpm add github:i484patch/i484-ui#feat/library-v1`（`main` マージ後は `github:i484patch/i484-ui`）
 - **ローカル参照（開発端末内）**：`pnpm add file:/Users/koudai/Workspace/Projects/i484-ui`（または相対パス）
 - **React Mode 必須 peer 依存**：`react` / `react-dom` / `@base-ui/react` / `motion` / `@phosphor-icons/react`
-- React プロジェクトでは自前で似た UI を書き直さず、必ずパッケージのコンポーネントと `@ishibashi/i484-ui/styles.css` をそのままインポートして使う。
+- React プロジェクトでは自前で似た UI を書き直さず、必ずパッケージのコンポーネントと `@i484patch/i484-ui/styles.css` をそのままインポートして使う。
 
 ## 2. Hard Bans（禁止リスト）
 

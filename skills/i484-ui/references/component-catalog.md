@@ -1,4 +1,4 @@
-# Component Catalog — `@ishibashi/i484-ui` 全エクスポート一覧（Hard Nata v2）
+# Component Catalog — `@i484patch/i484-ui` 全エクスポート一覧（Hard Nata v2）
 
 > **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは v2 時点の補助一覧です。
 
@@ -87,15 +87,15 @@
 
 ## 6. サブパスエクスポート（`package.json`）
 
-- `@ishibashi/i484-ui` — React コンポーネント・フック・トークン・モーション一式
-- `@ishibashi/i484-ui/tokens` — `I484_DEFAULT_ACCENT`, `I484_PALETTE`, `I484_THEMES`, `getRelativeLuminance`, `isI484AccentId`
-- `@ishibashi/i484-ui/motion` — 5 語彙モーション定数・スプリング・`I484_CASCADE`・`I484_VARIANTS`
-- `@ishibashi/i484-ui/styles.css` — React コンポーネント用スタイル一式（`tokens.css` 内包）
-- `@ishibashi/i484-ui/tokens.css` — フレームワーク非依存トークン層単体
-- `@ishibashi/i484-ui/fonts.css` — 同梱フォント（`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`）
-- `@ishibashi/i484-ui/print.css` — 印刷専用ユーティリティ層単体
-- `@ishibashi/i484-ui/bridges/svg-art.css` — `i484-svg-art` ブリッジ（2 土台 × 12 和顔料）
-- `@ishibashi/i484-ui/bridges/slides.css` — `i484-slides` トークン一括ブリッジ
+- `@i484patch/i484-ui` — React コンポーネント・フック・トークン・モーション一式
+- `@i484patch/i484-ui/tokens` — `I484_DEFAULT_ACCENT`, `I484_PALETTE`, `I484_THEMES`, `getRelativeLuminance`, `isI484AccentId`
+- `@i484patch/i484-ui/motion` — 5 語彙モーション定数・スプリング・`I484_CASCADE`・`I484_VARIANTS`
+- `@i484patch/i484-ui/styles.css` — React コンポーネント用スタイル一式（`tokens.css` 内包）
+- `@i484patch/i484-ui/tokens.css` — フレームワーク非依存トークン層単体
+- `@i484patch/i484-ui/fonts.css` — 同梱フォント（`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`）
+- `@i484patch/i484-ui/print.css` — 印刷専用ユーティリティ層単体
+- `@i484patch/i484-ui/bridges/svg-art.css` — `i484-svg-art` ブリッジ（2 土台 × 12 和顔料）
+- `@i484patch/i484-ui/bridges/slides.css` — `i484-slides` トークン一括ブリッジ
 
 ---
 

@@ -301,9 +301,9 @@ function LinkSafetyDemo() {
 function CodeCommandDemo() {
   const [manager, setManager] = useState<"pnpm" | "npm" | "yarn">("pnpm");
   const commands = {
-    pnpm: "pnpm add @ishibashi/i484-ui",
-    npm: "npm install @ishibashi/i484-ui",
-    yarn: "yarn add @ishibashi/i484-ui",
+    pnpm: "pnpm add @i484patch/i484-ui",
+    npm: "npm install @i484patch/i484-ui",
+    yarn: "yarn add @i484patch/i484-ui",
   };
   const managers = ["pnpm", "npm", "yarn"] as const;
   return (
@@ -852,9 +852,9 @@ export const typographyPages: CatalogPage[] = [
         code: `function CodeCommandDemo() {
   const [manager, setManager] = useState<"pnpm" | "npm" | "yarn">("pnpm");
   const commands = {
-    pnpm: "pnpm add @ishibashi/i484-ui",
-    npm: "npm install @ishibashi/i484-ui",
-    yarn: "yarn add @ishibashi/i484-ui",
+    pnpm: "pnpm add @i484patch/i484-ui",
+    npm: "npm install @i484patch/i484-ui",
+    yarn: "yarn add @i484patch/i484-ui",
   };
   const managers = ["pnpm", "npm", "yarn"] as const;
   return (

@@ -1,6 +1,6 @@
 /* ============================================================================
  * i484-ui / print.css (Standalone Print-Ready Utility Layer)
- * Usage: @import "@ishibashi/i484-ui/print.css";
+ * Usage: @import "@i484patch/i484-ui/print.css";
  * ============================================================================ */
 
 @media print {

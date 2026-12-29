@@ -7,7 +7,7 @@
 マットなニュートラル 4 層、12 色の和顔料、角の取れた一粒、`1px` のヘアライン、硬質な弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
-**[▶ コンポーネントカタログ（GitHub Pages）](https://i484-c.github.io/i484-ui/)**　｜　**[はじめかた](https://i484-c.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484-c.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484-c.github.io/i484-ui/#/components/field)**
+**[▶ コンポーネントカタログ（GitHub Pages）](https://i484patch.github.io/i484-ui/)**　｜　**[はじめかた](https://i484patch.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484patch.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484patch.github.io/i484-ui/#/components/field)**
 
 ![i484-ui コンポーネントカタログ（モノクロ × Button）](./docs/assets/01-components-light.webp)
 
@@ -17,10 +17,10 @@
 
 ## 概要
 
-`@ishibashi/i484-ui` は、**Grain & Dense Elasticity（ナタデココ／粒立ち）** の設計文法を実装した React コンポーネントライブラリと、フレームワーク非依存のデザイントークンです。外部からインストールして使える OSS パッケージとして整備しています（コードは MIT、同梱フォントは SIL OFL 1.1）。
+`@i484patch/i484-ui` は、**Grain & Dense Elasticity（ナタデココ／粒立ち）** の設計文法を実装した React コンポーネントライブラリと、フレームワーク非依存のデザイントークンです。外部からインストールして使える OSS パッケージとして整備しています（コードは MIT、同梱フォントは SIL OFL 1.1）。
 
 - **React Mode**：React 19 + TypeScript + CSS Modules（`@base-ui/react` / `motion` / `@phosphor-icons/react`）
-- **Token-Only Mode**：`@ishibashi/i484-ui/tokens.css` 単体で動作（React / JS 非依存、Astro / 素の HTML / Vue / Svelte / Slidev 等）
+- **Token-Only Mode**：`@i484patch/i484-ui/tokens.css` 単体で動作（React / JS 非依存、Astro / 素の HTML / Vue / Svelte / Slidev 等）
 
 ## 主な特長
 
@@ -59,7 +59,7 @@
 ## インストールと使い方
 
 ```bash
-pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom
+pnpm add @i484patch/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom
 ```
 
 Peer 依存はすべて optional として宣言しているため、Token-Only 利用時は CSS だけをインストールできます。
@@ -67,9 +67,9 @@ Peer 依存はすべて optional として宣言しているため、Token-Only 
 ### React Mode
 
 ```tsx
-import "@ishibashi/i484-ui/styles.css";
-import "@ishibashi/i484-ui/fonts.css";
-import { Button, Card, CardBody, CardWell, I484Provider } from "@ishibashi/i484-ui";
+import "@i484patch/i484-ui/styles.css";
+import "@i484patch/i484-ui/fonts.css";
+import { Button, Card, CardBody, CardWell, I484Provider } from "@i484patch/i484-ui";
 
 export function App() {
   return (
@@ -93,8 +93,8 @@ export function App() {
 ```html
 <html lang="ja" data-i484-theme="light">
   <head>
-    <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
-    <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/fonts/fonts.css" />
+    <link rel="stylesheet" href="node_modules/@i484patch/i484-ui/dist/tokens.css" />
+    <link rel="stylesheet" href="node_modules/@i484patch/i484-ui/dist/fonts/fonts.css" />
   </head>
   <body class="i484-root">
     <!-- var(--i484-bg), var(--i484-surface), var(--i484-subtle), var(--i484-ink), var(--i484-accent) がそのまま使えます -->
@@ -139,14 +139,14 @@ export function App() {
 
 | 項目             | 内容                                                                                                                                                                                                            |
 | :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| パッケージ名     | `@ishibashi/i484-ui`                                                                                                                                                                                            |
+| パッケージ名     | `@i484patch/i484-ui`                                                                                                                                                                                            |
 | ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                 |
 | 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
 | エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
 | デザイントークン | ニュートラル 4 層 + 12 顔料・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                                       |
 | モーション       | 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                          |
 | テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
-| 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484-c/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                               |
+| 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484patch/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                            |
 
 ## 開発コマンド
 

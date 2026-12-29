@@ -1,4 +1,4 @@
-# Security Policy — `@ishibashi/i484-ui`
+# Security Policy — `@i484patch/i484-ui`
 
 ## Supported versions
 
@@ -13,7 +13,7 @@ there is no external contribution workflow (see [Contribution stance](#contribut
 
 Please do **not** open a public issue for security problems. Use GitHub's private
 vulnerability reporting on this repository (**Security → Report a vulnerability**), or
-contact the maintainer through GitHub (`@i484-c`). Include:
+contact the maintainer through GitHub (`@i484patch`). Include:
 
 - affected package version and file/component,
 - minimal reproduction (HTML/TSX snippet or test case),
@@ -51,7 +51,7 @@ issues.
   configured. Workflows use least-privilege job-level permissions; publishing runs in a
   separate job with `id-token: write` and uses npm OIDC Trusted Publishing only (no
   long-lived `NPM_TOKEN`). To release, configure this repository and workflow as a
-  Trusted Publisher for `@ishibashi/i484-ui` on npmjs.com and run the workflow from a
+  Trusted Publisher for `@i484patch/i484-ui` on npmjs.com and run the workflow from a
   tag matching `package.json`'s version (`vX.Y.Z`).
 - **Consumer guidance**: serve apps with a CSP (`script-src 'self'`;
   `object-src 'none'`), keep React and Base UI patched, and only override `sandbox` or

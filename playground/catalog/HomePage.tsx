@@ -2,7 +2,7 @@ import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
 import { ALL_PAGES, PAGES_BY_GROUP, pagePath } from "./registry.ts";
 import { CodeBlock } from "./ui.tsx";
 
-const INSTALL_COMMAND = `pnpm add @ishibashi/i484-ui \\
+const INSTALL_COMMAND = `pnpm add @i484patch/i484-ui \\
   @base-ui/react @phosphor-icons/react \\
   motion react react-dom`;
 

@@ -1,13 +1,13 @@
-# Getting Started — `@ishibashi/i484-ui`
+# Getting Started — `@i484patch/i484-ui`
 
-`@ishibashi/i484-ui` is a personal UI component library and framework-agnostic design token
+`@i484patch/i484-ui` is a personal UI component library and framework-agnostic design token
 package built around the **Hard Nata de Coco v2（粒立ち）** design system. It ships in
 two modes from the same package:
 
 | Mode            | What you import                                                       | Requirements                            |
 | :-------------- | :-------------------------------------------------------------------- | :-------------------------------------- |
-| React Mode      | `@ishibashi/i484-ui` + `@ishibashi/i484-ui/styles.css`                | React 19+, TypeScript recommended       |
-| Token-Only Mode | `@ishibashi/i484-ui/tokens.css` (+ `print.css`, `fonts.css`, bridges) | None — plain CSS, zero JavaScript/React |
+| React Mode      | `@i484patch/i484-ui` + `@i484patch/i484-ui/styles.css`                | React 19+, TypeScript recommended       |
+| Token-Only Mode | `@i484patch/i484-ui/tokens.css` (+ `print.css`, `fonts.css`, bridges) | None — plain CSS, zero JavaScript/React |
 
 Code is MIT licensed; bundled fonts are SIL OFL 1.1 (see `LICENSE`, `src/fonts/README.md`,
 `src/fonts/SourceHanSans-LICENSE.txt`, and `src/fonts/OFL-MPLUSRounded1c.txt`).
@@ -15,7 +15,7 @@ Code is MIT licensed; bundled fonts are SIL OFL 1.1 (see `LICENSE`, `src/fonts/R
 ## Install
 
 ```bash
-pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom
+pnpm add @i484patch/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom
 # npm / yarn / bun work the same way
 ```
 
@@ -24,7 +24,7 @@ are declared **optional** so Token-Only consumers can install the package withou
 React Mode consumers install them alongside the library. Pin `react`/`react-dom` to your app's
 version.
 
-Fonts are bundled in `@ishibashi/i484-ui/fonts.css`:
+Fonts are bundled in `@i484patch/i484-ui/fonts.css`:
 
 - Heading: `Source Han Sans JP Heavy` (self-hosted WOFF2)
 - Numeric / mono accent: `M PLUS Rounded 1c` Medium 500 / Bold 700 (self-hosted WOFF2, tabular numerals)
@@ -35,9 +35,9 @@ No external CDN requests are made.
 ## React Mode
 
 ```tsx
-import "@ishibashi/i484-ui/styles.css";
-import "@ishibashi/i484-ui/fonts.css";
-import { Button, Card, CardBody, CardWell, I484Provider } from "@ishibashi/i484-ui";
+import "@i484patch/i484-ui/styles.css";
+import "@i484patch/i484-ui/fonts.css";
+import { Button, Card, CardBody, CardWell, I484Provider } from "@i484patch/i484-ui";
 
 export function App() {
   return (
@@ -71,8 +71,8 @@ For Next.js App Router, the package entry carries a `"use client"` banner; `toke
 ```html
 <html lang="ja" data-i484-theme="light">
   <head>
-    <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/tokens.css" />
-    <link rel="stylesheet" href="node_modules/@ishibashi/i484-ui/dist/fonts/fonts.css" />
+    <link rel="stylesheet" href="node_modules/@i484patch/i484-ui/dist/tokens.css" />
+    <link rel="stylesheet" href="node_modules/@i484patch/i484-ui/dist/fonts/fonts.css" />
   </head>
   <body class="i484-root">
     <!-- var(--i484-bg), var(--i484-surface), var(--i484-subtle), var(--i484-ink), var(--i484-accent) work as-is -->
@@ -91,17 +91,17 @@ Region-scoped overrides work without JavaScript:
 
 | Subpath                                  | Contents                                                              |
 | :--------------------------------------- | :-------------------------------------------------------------------- |
-| `@ishibashi/i484-ui`                     | React components, hooks, tokens, motion constants, types              |
-| `@ishibashi/i484-ui/tokens`              | 12-pigment palette, theme definitions, WCAG contrast helpers          |
-| `@ishibashi/i484-ui/motion`              | 5-vocabulary motion springs, transitions, variants                    |
-| `@ishibashi/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                           |
-| `@ishibashi/i484-ui/tokens.css`          | Framework-agnostic token layer                                        |
-| `@ishibashi/i484-ui/print.css`           | Print utilities                                                       |
-| `@ishibashi/i484-ui/fonts.css`           | Bundled font faces (`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`) |
-| `@ishibashi/i484-ui/tokens.json`         | W3C DTCG token export                                                 |
-| `@ishibashi/i484-ui/tokens.figma.json`   | Tokens Studio (Figma plugin) single-set export                        |
-| `@ishibashi/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                          |
-| `@ishibashi/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                           |
+| `@i484patch/i484-ui`                     | React components, hooks, tokens, motion constants, types              |
+| `@i484patch/i484-ui/tokens`              | 12-pigment palette, theme definitions, WCAG contrast helpers          |
+| `@i484patch/i484-ui/motion`              | 5-vocabulary motion springs, transitions, variants                    |
+| `@i484patch/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                           |
+| `@i484patch/i484-ui/tokens.css`          | Framework-agnostic token layer                                        |
+| `@i484patch/i484-ui/print.css`           | Print utilities                                                       |
+| `@i484patch/i484-ui/fonts.css`           | Bundled font faces (`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`) |
+| `@i484patch/i484-ui/tokens.json`         | W3C DTCG token export                                                 |
+| `@i484patch/i484-ui/tokens.figma.json`   | Tokens Studio (Figma plugin) single-set export                        |
+| `@i484patch/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                          |
+| `@i484patch/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                           |
 
 ## Scripts (contributors)
 

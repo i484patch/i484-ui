@@ -156,7 +156,7 @@ function buildDTCG(palette, motion) {
   const vars = parseRootVariables(extractFirstRootBlock(css));
   const doc = {
     $description:
-      "@ishibashi/i484-ui design tokens (W3C DTCG format). Colors use the 2 neutral base themes × 12 matte pigments model; theme-dependent surface tokens live in tokens.css.",
+      "@i484patch/i484-ui design tokens (W3C DTCG format). Colors use the 2 neutral base themes × 12 matte pigments model; theme-dependent surface tokens live in tokens.css.",
     $extensions: {
       "com.i484": {
         generator: "scripts/build-tokens.mjs",

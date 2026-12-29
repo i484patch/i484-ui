@@ -65,7 +65,7 @@ function CopyButtonDemo() {
         copiedLabel="コピーしました"
         label="インストールコマンドをコピー"
         onCopied={setCopied}
-        value="pnpm add @ishibashi/i484-ui"
+        value="pnpm add @i484patch/i484-ui"
       />
       <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
         {copied ?? "まだコピーされていません"}
@@ -646,7 +646,7 @@ export const actionsPages: CatalogPage[] = [
   return (
     <DemoRow>
       <CopyButton
-        value="pnpm add @ishibashi/i484-ui"
+        value="pnpm add @i484patch/i484-ui"
         label="インストールコマンドをコピー"
         copiedLabel="コピーしました"
         onCopied={setCopied}

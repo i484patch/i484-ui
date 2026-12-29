@@ -1,5 +1,5 @@
 ---
-"@ishibashi/i484-ui": minor
+"@i484patch/i484-ui": minor
 ---
 
 Library v1 expansion (backward-compatible):

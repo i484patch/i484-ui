@@ -340,7 +340,7 @@ const cardPage: CatalogPage = {
   CardHeader,
   CardMedia,
   CardWell,
-} from "@ishibashi/i484-ui";
+} from "@i484patch/i484-ui";
 
 <Card>
   <CardHeader>

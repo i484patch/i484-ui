@@ -498,7 +498,7 @@ export const formsBasicPages: CatalogPage[] = [
         description:
           "Field が id・aria-describedby・aria-invalid を子の Input / Textarea に自動で渡します。",
         code: `import { useState } from "react";
-import { Field, Input, Textarea } from "@ishibashi/i484-ui";
+import { Field, Input, Textarea } from "@i484patch/i484-ui";
 
 function ProfileFields() {
   const [name, setName] = useState("佐藤 みかん");
@@ -539,7 +539,7 @@ function ProfileFields() {
         description:
           "入力を変えると error / valid が切り替わり、エラーバンドとチェック印が表示されます。",
         code: `import { useState } from "react";
-import { Field, Input } from "@ishibashi/i484-ui";
+import { Field, Input } from "@i484patch/i484-ui";
 
 function EmailField() {
   const [email, setEmail] = useState("mika@example");
@@ -650,7 +650,7 @@ function EmailField() {
         description:
           "親の「すべて選択」は子の選択数に応じて checked / indeterminate を切り替えます。",
         code: `import { useState } from "react";
-import { Checkbox } from "@ishibashi/i484-ui";
+import { Checkbox } from "@i484patch/i484-ui";
 
 const ITEMS = ["粒立ち", "つや", "食感"];
 
@@ -688,7 +688,7 @@ function ToppingCheckboxes() {
         id: "states",
         title: "未制御・無効・label 付き",
         description: "defaultChecked で初期状態を設定し、disabled で操作とフォーカスを止めます。",
-        code: `import { Checkbox } from "@ishibashi/i484-ui";
+        code: `import { Checkbox } from "@i484patch/i484-ui";
 
 function CheckboxStates() {
   return (
@@ -778,7 +778,7 @@ function CheckboxStates() {
         title: "制御されたオン・オフ",
         description: "checked と onCheckedChange を state で管理し、ラベルと表示値が連動します。",
         code: `import { useState } from "react";
-import { Switch } from "@ishibashi/i484-ui";
+import { Switch } from "@i484patch/i484-ui";
 
 function NotificationSwitch() {
   const [on, setOn] = useState(true);
@@ -802,7 +802,7 @@ function NotificationSwitch() {
         id: "states",
         title: "未制御・無効・label 付き",
         description: "defaultChecked と disabled の組み合わせです。",
-        code: `import { Switch } from "@ishibashi/i484-ui";
+        code: `import { Switch } from "@i484patch/i484-ui";
 
 function SwitchStates() {
   return (
@@ -890,7 +890,7 @@ function SwitchStates() {
         description:
           "value と onValueChange を state で管理し、選択中の値を表示します。無効な選択肢は含まれますが選べません。",
         code: `import { useState } from "react";
-import { RadioGroup } from "@ishibashi/i484-ui";
+import { RadioGroup } from "@i484patch/i484-ui";
 
 const SIZE_OPTIONS = [
   { label: "小（S）", value: "sm" },
@@ -922,7 +922,7 @@ function SizeRadio() {
         title: "横並びと無効化されたグループ",
         description:
           'orientation="horizontal" で横に並べ、defaultValue の未制御グループと disabled のグループを表示します。',
-        code: `import { RadioGroup } from "@ishibashi/i484-ui";
+        code: `import { RadioGroup } from "@i484patch/i484-ui";
 
 function DeliveryRadio() {
   return (
@@ -1025,7 +1025,7 @@ function DeliveryRadio() {
         title: "制御された選択と選択肢のスタイル",
         description: "options の style はトリガー表示とポップアップ項目の両方に適用されます。",
         code: `import { useState } from "react";
-import { Select } from "@ishibashi/i484-ui";
+import { Select } from "@i484patch/i484-ui";
 
 const FRUIT_OPTIONS = [
   {
@@ -1061,7 +1061,7 @@ function FruitSelect() {
         id: "states",
         title: "未制御・プレースホルダー・無効化",
         description: "defaultValue の未制御、placeholder の表示、disabled の状態を並べています。",
-        code: `import { Select } from "@ishibashi/i484-ui";
+        code: `import { Select } from "@i484patch/i484-ui";
 
 const TONE_OPTIONS = [
   { label: "ニュートラル", value: "neutral" },
@@ -1174,7 +1174,7 @@ function SelectStates() {
         title: "制御された値と選択中表示",
         description: "入力で候補を絞り込み、一致しない文字列では emptyText が表示されます。",
         code: `import { useState } from "react";
-import { Combobox } from "@ishibashi/i484-ui";
+import { Combobox } from "@i484patch/i484-ui";
 
 const PREFECTURES = [
   { label: "東京都", value: "tokyo" },
@@ -1212,7 +1212,7 @@ function PrefectureCombobox() {
         description:
           "value に null を渡した未選択の状態と、disabled の状態です。候補が無いときは emptyText が表示されます。",
         code: `import { useState } from "react";
-import { Combobox } from "@ishibashi/i484-ui";
+import { Combobox } from "@i484patch/i484-ui";
 
 const ROLES = [
   { label: "編集者", value: "editor" },
@@ -1318,7 +1318,7 @@ function RoleCombobox() {
         description:
           "値があるときはクリアボタンが表示され、空のときはショートカットヒントを表示します。「/」キーで入力欄へフォーカスします。",
         code: `import { useState } from "react";
-import { SearchInput } from "@ishibashi/i484-ui";
+import { SearchInput } from "@i484patch/i484-ui";
 
 function QuickSearch() {
   const [query, setQuery] = useState("粒立ち");
@@ -1347,7 +1347,7 @@ function QuickSearch() {
         description:
           "sm / md / lg は高さと文字サイズが変わります。disabled は入力とクリアボタンを無効化します。",
         code: `import { useState } from "react";
-import { SearchInput } from "@ishibashi/i484-ui";
+import { SearchInput } from "@i484patch/i484-ui";
 
 function SearchSizes() {
   const [small, setSmall] = useState("");
@@ -1467,7 +1467,7 @@ function SearchSizes() {
         description:
           "チップ本体で選択を切り替え、右端の × でタグ自体を削除します。件数とドットも表示します。",
         code: `import { useState } from "react";
-import { FilterChip } from "@ishibashi/i484-ui";
+import { FilterChip } from "@i484patch/i484-ui";
 
 const INITIAL_TAGS = [
   { id: "citrus", label: "柑橘", count: 12, dot: true },
@@ -1512,7 +1512,7 @@ function CategoryChips() {
         title: "選択・未選択・アクセント・無効",
         description:
           "静的チップ（onClick なし）でも selected の見た目を出せます。accent は局所的にアクセント色を上書きします。",
-        code: `import { FilterChip } from "@ishibashi/i484-ui";
+        code: `import { FilterChip } from "@i484patch/i484-ui";
 
 function FilterChipStates() {
   return (
@@ -1619,7 +1619,7 @@ function FilterChipStates() {
         description:
           "File の name / size / lastModified を持たせたモックを初期表示し、追加は onFiles、削除は onRemoveFile で state を更新します。",
         code: `import { useState } from "react";
-import { FileDropzone } from "@ishibashi/i484-ui";
+import { FileDropzone } from "@i484patch/i484-ui";
 
 function mockFile(name: string, bytes: number, type: string) {
   return new File([new Uint8Array(bytes)], name, {
@@ -1661,7 +1661,7 @@ function AssetDropzone() {
         description:
           "multiple={false} では先頭 1 件だけを受け取ります。disabled 中はクリック・ドロップによる追加を止めます。",
         code: `import { useState } from "react";
-import { FileDropzone } from "@ishibashi/i484-ui";
+import { FileDropzone } from "@i484patch/i484-ui";
 
 function DropzoneStates() {
   const [files, setFiles] = useState<File[]>([]);

@@ -1,6 +1,6 @@
-# Component Catalog — `@ishibashi/i484-ui`
+# Component Catalog — `@i484patch/i484-ui`
 
-All React components are exported from the package root (`@ishibashi/i484-ui`).
+All React components are exported from the package root (`@i484patch/i484-ui`).
 Most components accept `className` and relevant native props, though some (such as `Avatar`,
 `CopyButton`, `EmptyState`, `CommandPalette`, and `Pagination`) expose only their documented
 props. Components support `dir="rtl"` through logical CSS, and use `useI484T()` / `useI484I18n()`
@@ -15,8 +15,8 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `I484Provider`                                                                 | Root provider: theme/accent state, `LazyMotion(domMax)`, `MotionConfig`, View Transitions, document sync, i18n/direction | `theme`, `accent`, `default*`, `on*Change`, `reducedMotion`, `printMode`, `syncDocument`, `locale`, `dir`, `messages` |
 | `useI484Theme` / `useOptionalI484Theme`                                        | Theme state & `startTransition(kind, updater, origin?)`                                                                  | `{ theme, accent, setTheme, setAccent, setReducedMotion, startTransition }`                                           |
 | `useI484I18n` / `useI484T` / `useI484Locale` / `useI484Direction`              | Locale, messages, formatters (`formatNumber`, `formatDate`), resolved direction                                          | `createI484I18n(locale, dir?, messages?)` also exported                                                               |
-| `I484_DEFAULT_ACCENT` / `I484_PALETTE` / `I484_THEMES` / `I484_PIGMENT_GROUPS` | 12 pigments, 2 base themes, pigment groups                                                                               | `isI484AccentId`, `getI484AccentDef`, `getContrastRatio`, `getRelativeLuminance` from `@ishibashi/i484-ui/tokens`     |
-| `I484_MOTION`, springs, easings, durations                                     | 5-vocabulary motion constants                                                                                            | also `@ishibashi/i484-ui/motion`                                                                                      |
+| `I484_DEFAULT_ACCENT` / `I484_PALETTE` / `I484_THEMES` / `I484_PIGMENT_GROUPS` | 12 pigments, 2 base themes, pigment groups                                                                               | `isI484AccentId`, `getI484AccentDef`, `getContrastRatio`, `getRelativeLuminance` from `@i484patch/i484-ui/tokens`     |
+| `I484_MOTION`, springs, easings, durations                                     | 5-vocabulary motion constants                                                                                            | also `@i484patch/i484-ui/motion`                                                                                      |
 | `useDeckNavigation`                                                            | 2D keyboard navigation for custom decks                                                                                  | container ref + enabled option                                                                                        |
 | `prepareI484ArtSvg`                                                            | DOMPurify-based SVG sanitizer + ID namespacing                                                                           | client-side; returns `""` outside DOM                                                                                 |
 

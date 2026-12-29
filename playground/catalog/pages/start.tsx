@@ -6,7 +6,7 @@ import type { CatalogPage } from "../types.ts";
 import { CodeBlock, DocSection } from "../ui.tsx";
 
 const INSTALL_COMMAND =
-  "pnpm add @ishibashi/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom";
+  "pnpm add @i484patch/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom";
 
 const MONO_LIGHT = "#121212" as const;
 const MONO_DARK = "#f5f5f5" as const;
@@ -16,7 +16,7 @@ function StartBody() {
     <>
       <DocSection title="概要">
         <p>
-          @ishibashi/i484-ui は「Grain &amp; Dense Elasticity（粒立ち）」にもとづく UI
+          @i484patch/i484-ui は「Grain &amp; Dense Elasticity（粒立ち）」にもとづく UI
           コンポーネントと、フレームワーク非依存のデザイントークンを提供するパッケージです。
         </p>
         <p>
@@ -40,9 +40,9 @@ function StartBody() {
         <CodeBlock
           collapsible={false}
           filename="App.tsx"
-          code={`import "@ishibashi/i484-ui/styles.css";
-import "@ishibashi/i484-ui/fonts.css";
-import { Button, I484Provider } from "@ishibashi/i484-ui";
+          code={`import "@i484patch/i484-ui/styles.css";
+import "@i484patch/i484-ui/fonts.css";
+import { Button, I484Provider } from "@i484patch/i484-ui";
 
 export function App() {
   return (

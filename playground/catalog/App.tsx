@@ -329,9 +329,9 @@ function NotFoundPage({ onSearch }: { onSearch: () => void }) {
 function SiteFooter() {
   return (
     <footer className="docs-footer">
-      <span>© 2025 i484-c</span>
+      <span>© 2025 i484patch</span>
       <span className="docs-footerMeta">MIT · Component Catalog</span>
-      <a href="https://github.com/i484-c/i484-ui" rel="noopener noreferrer" target="_blank">
+      <a href="https://github.com/i484patch/i484-ui" rel="noopener noreferrer" target="_blank">
         GitHub
       </a>
       <a href="catalog-fonts/SourceHanSans-LICENSE.txt" rel="noopener noreferrer" target="_blank">
@@ -909,7 +909,7 @@ export function CatalogApp() {
           <a
             aria-label="GitHub"
             className="docs-iconBtn"
-            href="https://github.com/i484-c/i484-ui"
+            href="https://github.com/i484patch/i484-ui"
             rel="noopener noreferrer"
             target="_blank"
           >

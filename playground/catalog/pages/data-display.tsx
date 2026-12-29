@@ -443,7 +443,7 @@ function SpecListDemo() {
       <SpecList
         labelWidth={120}
         items={[
-          { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
+          { key: "pkg", label: "パッケージ", mono: true, value: "@i484patch/i484-ui" },
           { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
           { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
           { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
@@ -1471,7 +1471,7 @@ const columns: DataGridColumn<Row>[] = [
         code: `<SpecList
   labelWidth={120}
   items={[
-    { key: "pkg", label: "パッケージ", mono: true, value: "@ishibashi/i484-ui" },
+    { key: "pkg", label: "パッケージ", mono: true, value: "@i484patch/i484-ui" },
     { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
     { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
     { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },

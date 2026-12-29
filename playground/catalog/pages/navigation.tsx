@@ -669,7 +669,7 @@ export const navigationPages: CatalogPage[] = [
         title: "基本的なタブ",
         description:
           "items に value / label / content を並べ、defaultValue で初期タブを指定します。",
-        code: `import { Tabs } from "@ishibashi/i484-ui";
+        code: `import { Tabs } from "@i484patch/i484-ui";
 
 export function Example() {
   return (
@@ -704,7 +704,7 @@ export function Example() {
         description:
           "value と onValueChange で選択タブを制御し、animateHeight を false にすると高さアニメーションを止められます。",
         code: `import { useState } from "react";
-import { Button, Tabs } from "@ishibashi/i484-ui";
+import { Button, Tabs } from "@i484patch/i484-ui";
 
 export function Example() {
   const [value, setValue] = useState("overview");
@@ -834,7 +834,7 @@ export function Example() {
         title: "複数開閉の基本形",
         description:
           "defaultValue に開いておきたい項目の value 配列を渡します。multiple の既定値は true です。",
-        code: `import { Accordion } from "@ishibashi/i484-ui";
+        code: `import { Accordion } from "@i484patch/i484-ui";
 
 export function Example() {
   return (
@@ -869,7 +869,7 @@ export function Example() {
         description:
           "multiple={false} で単一開閉にし、value / onValueChange で開閉状態を制御します。code で番号セルを上書きし、disabled で項目を無効化できます。",
         code: `import { useState } from "react";
-import { Accordion, Button } from "@ishibashi/i484-ui";
+import { Accordion, Button } from "@i484patch/i484-ui";
 
 export function Example() {
   const [value, setValue] = useState<string[]>(["spec"]);
@@ -1009,7 +1009,7 @@ export function Example() {
         title: "リンクとクリック可能な項目",
         description:
           "href を持つ項目はリンクに、持たない項目は onClick があればボタンに、末尾は常に現在地の span になります。",
-        code: `import { Breadcrumb } from "@ishibashi/i484-ui";
+        code: `import { Breadcrumb } from "@i484patch/i484-ui";
 
 export function Example() {
   return (
@@ -1030,7 +1030,7 @@ export function Example() {
         title: "安全でない href の破棄",
         description:
           "javascript: や data: などの危険なスキーム、制御文字で難読化された href は破棄され、onClick があればボタンへフォールバックします。",
-        code: `import { Breadcrumb } from "@ishibashi/i484-ui";
+        code: `import { Breadcrumb } from "@i484patch/i484-ui";
 
 export function Example() {
   return (
@@ -1115,7 +1115,7 @@ export function Example() {
         title: "ページ状態の制御",
         description: "page と totalPages を渡し、onPageChange で新しいページ番号を受け取ります。",
         code: `import { useState } from "react";
-import { Pagination } from "@ishibashi/i484-ui";
+import { Pagination } from "@i484patch/i484-ui";
 
 export function Example() {
   const [page, setPage] = useState(1);
@@ -1137,7 +1137,7 @@ export function Example() {
         description:
           "totalPages が 7 を超えると省略記号が現れ、現在ページが境界付近か中央かで表示される番号の並びが変わります。",
         code: `import { useState } from "react";
-import { Pagination } from "@ishibashi/i484-ui";
+import { Pagination } from "@i484patch/i484-ui";
 
 export function Example() {
   const [page, setPage] = useState(6);
@@ -1213,7 +1213,7 @@ export function Example() {
         title: "横並びレール",
         description: "value と onChange で選択中の項目を制御します。",
         code: `import { useState } from "react";
-import { IndexRail } from "@ishibashi/i484-ui";
+import { IndexRail } from "@i484patch/i484-ui";
 
 const items = [
   { id: "overview", label: "概要", code: "01", accent: "ai" },
@@ -1235,7 +1235,7 @@ export function Example() {
         description:
           'orientation="vertical" で縦並びにし、ariaLabel でナビゲーションに名前を付けます。',
         code: `import { useState } from "react";
-import { IndexRail } from "@ishibashi/i484-ui";
+import { IndexRail } from "@i484patch/i484-ui";
 
 const items = [
   { id: "overview", label: "概要", code: "01", accent: "ai" },
@@ -1346,7 +1346,7 @@ export function Example() {
         description:
           "clickable と onStepClick を指定すると各ステップがボタンになり、current を更新して任意のステップへ移動できます。",
         code: `import { useState } from "react";
-import { Steps } from "@ishibashi/i484-ui";
+import { Steps } from "@i484patch/i484-ui";
 
 const items = [
   { id: "account", title: "アカウント", description: "メールアドレスを入力" },
@@ -1369,7 +1369,7 @@ export function Example() {
         title: "明示的なステータスと縦並び",
         description:
           'items[].status に complete / current / error / upcoming を指定し、orientation="vertical" で縦並びにできます。',
-        code: `import { Steps } from "@ishibashi/i484-ui";
+        code: `import { Steps } from "@i484patch/i484-ui";
 
 export function Example() {
   return (
@@ -1489,7 +1489,7 @@ export function Example() {
         description:
           "value と onValueChange で制御します。href を持つ項目はリンク、持たない項目はボタンとして描画されます。",
         code: `import { useState } from "react";
-import { NavigationMenu } from "@ishibashi/i484-ui";
+import { NavigationMenu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [value, setValue] = useState("overview");
@@ -1516,7 +1516,7 @@ export function Example() {
         description:
           'orientation="vertical" で縦並びにし、disabled な項目は選択・フォーカス対象から外れます。',
         code: `import { useState } from "react";
-import { NavigationMenu } from "@ishibashi/i484-ui";
+import { NavigationMenu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [value, setValue] = useState("inbox");
@@ -1645,7 +1645,7 @@ export function Example() {
         description:
           "menus に id / label / items を渡します。items には label / onSelect / shortcut / disabled / danger を指定できます。",
         code: `import { useState } from "react";
-import { Menubar } from "@ishibashi/i484-ui";
+import { Menubar } from "@i484patch/i484-ui";
 
 export function Example() {
   const [last, setLast] = useState("未選択");
@@ -1787,7 +1787,7 @@ export function Example() {
         description:
           "children が右クリック領域になります。項目の onSelect は選択後にフォーカスを領域へ戻します。",
         code: `import { useState } from "react";
-import { ContextMenu } from "@ishibashi/i484-ui";
+import { ContextMenu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [last, setLast] = useState("未選択");
@@ -1816,7 +1816,7 @@ export function Example() {
         description:
           "入力欄内では ContextMenu キー / Shift+F10 によるキーボード開閉は無視されますが、右クリックではメニューを開けます。",
         code: `import { useState } from "react";
-import { ContextMenu } from "@ishibashi/i484-ui";
+import { ContextMenu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [last, setLast] = useState("未選択");
@@ -1925,7 +1925,7 @@ export function Example() {
         description:
           "trigger に単一の React 要素を渡します。items には label / onSelect / shortcut / disabled / danger を指定できます。",
         code: `import { useState } from "react";
-import { Button, Menu } from "@ishibashi/i484-ui";
+import { Button, Menu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [last, setLast] = useState("未選択");
@@ -1950,7 +1950,7 @@ export function Example() {
         description:
           "open と onOpenChange で開閉を制御し、align / side でポップアップの配置を指定します。",
         code: `import { useState } from "react";
-import { Button, Menu } from "@ishibashi/i484-ui";
+import { Button, Menu } from "@i484patch/i484-ui";
 
 export function Example() {
   const [open, setOpen] = useState(false);
