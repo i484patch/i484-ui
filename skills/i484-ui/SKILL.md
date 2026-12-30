@@ -27,7 +27,7 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 
 ### インストール（npm 未公開環境を含む導入経路）
 
-- **GitHub 直参照（推奨）**：`pnpm add github:i484patch/i484-ui#feat/library-v1`（`main` マージ後は `github:i484patch/i484-ui`）
+- **GitHub 直参照（推奨）**：`pnpm add github:i484patch/i484-ui`
 - **ローカル参照（開発端末内）**：`pnpm add file:/Users/koudai/Workspace/Projects/i484-ui`（または相対パス）
 - **React Mode 必須 peer 依存**：`react` / `react-dom` / `@base-ui/react` / `motion` / `@phosphor-icons/react`
 - React プロジェクトでは自前で似た UI を書き直さず、必ずパッケージのコンポーネントと `@i484patch/i484-ui/styles.css` をそのままインポートして使う。
