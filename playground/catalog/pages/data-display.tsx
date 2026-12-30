@@ -147,7 +147,7 @@ function DescriptionsDemo() {
           {
             key: "theme",
             label: "テーマ構成",
-            value: "2 土台テーマ × 和顔料 12 色",
+            value: "2 土台テーマ × 無彩色の黒＋和顔料 12 色",
             span: 2,
           },
         ]}
@@ -201,7 +201,7 @@ function TimelineDemo() {
           {
             id: "design",
             title: "Design tokens 確定",
-            description: "和顔料 12 色と 2 土台テーマを確定。",
+            description: "無彩色の黒と和顔料 12 色、2 土台テーマを確定。",
             tone: "success",
             timestamp: new Date("2026-02-10T10:30:00+09:00"),
           },
@@ -445,7 +445,7 @@ function SpecListDemo() {
         items={[
           { key: "pkg", label: "パッケージ", mono: true, value: "@i484patch/i484-ui" },
           { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-          { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
+          { key: "tokens", label: "トークン", value: "無彩色の黒＋和顔料 12 色 × 2 土台テーマ" },
           { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
         ]}
       />
@@ -815,7 +815,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       key: "theme",
       label: "テーマ構成",
-      value: "2 土台テーマ × 和顔料 12 色",
+      value: "2 土台テーマ × 無彩色の黒＋和顔料 12 色",
       span: 2,
     },
   ]}
@@ -982,7 +982,7 @@ const columns: DataGridColumn<Row>[] = [
     {
       id: "design",
       title: "Design tokens 確定",
-      description: "和顔料 12 色と 2 土台テーマを確定。",
+      description: "無彩色の黒と和顔料 12 色、2 土台テーマを確定。",
       tone: "success",
       timestamp: new Date("2026-02-10T10:30:00+09:00"),
     },
@@ -1473,7 +1473,7 @@ const columns: DataGridColumn<Row>[] = [
   items={[
     { key: "pkg", label: "パッケージ", mono: true, value: "@i484patch/i484-ui" },
     { key: "version", label: "バージョン", mono: true, value: "0.1.0" },
-    { key: "tokens", label: "トークン", value: "12 和顔料 × 2 土台テーマ" },
+    { key: "tokens", label: "トークン", value: "無彩色の黒＋和顔料 12 色 × 2 土台テーマ" },
     { key: "license", label: "ライセンス", value: "MIT（同梱フォントは SIL OFL 1.1）" },
   ]}
 />`,

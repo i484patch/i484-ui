@@ -15,8 +15,8 @@ export interface StampProps {
   animate?: boolean;
   children?: ReactNode;
   className?: string;
-  /** Optional short index/code cell before label (e.g. "01", "OK", "検") */
-  code?: string;
+  /** Optional short index/code cell before label (e.g. "01", "OK", or a Phosphor icon) */
+  code?: ReactNode;
   /** Shorthand label content (falls back to children when omitted) */
   label?: ReactNode;
   tone?: StampTone;
@@ -33,7 +33,8 @@ export function Stamp({
 }: StampProps) {
   const body = label ?? children;
   const bodyKey = typeof body === "string" || typeof body === "number" ? String(body) : "";
-  const keyVal = `${tone}-${code ?? ""}-${bodyKey}`;
+  const codeKey = typeof code === "string" || typeof code === "number" ? String(code) : "";
+  const keyVal = `${tone}-${codeKey}-${bodyKey}`;
 
   return (
     <m.span

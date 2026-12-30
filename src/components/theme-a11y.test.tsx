@@ -3,7 +3,14 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { expectNoAxeViolations } from "../test/axe.ts";
-import { I484_PALETTE } from "../tokens/palette.ts";
+import {
+  getI484AccentDef,
+  I484_DEFAULT_ACCENT,
+  I484_NEUTRAL_ACCENT,
+  I484_PALETTE,
+  isI484AccentId,
+  isI484PigmentId,
+} from "../tokens/palette.ts";
 import { I484Art } from "./art.tsx";
 import { I484Provider, useI484Theme } from "./provider.tsx";
 import { CameraStage } from "./slide-stage.tsx";
@@ -14,6 +21,30 @@ import { PigmentPicker, ThemeBar } from "./theme-controls.tsx";
 const shu = I484_PALETTE.find((item) => item.id === "shu")!;
 const ai = I484_PALETTE.find((item) => item.id === "ai")!;
 const haicha = I484_PALETTE.find((item) => item.id === "haicha")!;
+
+describe("palette accent ids", () => {
+  it("keeps I484_PALETTE to the 12 chromatic pigments and exposes black as a neutral accent", () => {
+    expect(I484_PALETTE).toHaveLength(12);
+    expect(I484_PALETTE.every((item) => isI484PigmentId(item.id))).toBe(true);
+    expect(isI484PigmentId("black")).toBe(false);
+    expect(isI484AccentId("black")).toBe(true);
+    for (const item of I484_PALETTE) {
+      expect(isI484PigmentId(item.id)).toBe(true);
+      expect(isI484AccentId(item.id)).toBe(true);
+    }
+    expect(I484_DEFAULT_ACCENT).toBe("#000000");
+    expect(I484_NEUTRAL_ACCENT).toMatchObject({
+      id: "black",
+      name: "黒",
+      hex: "#000000",
+      ink: "#FFFFFF",
+      highLightness: false,
+      group: "neutral",
+    });
+    expect(getI484AccentDef("black")).toBe(I484_NEUTRAL_ACCENT);
+    expect(getI484AccentDef("ai")).toMatchObject({ id: "ai", name: "藍", hex: "#255091" });
+  });
+});
 
 const initialRoot = {
   dataset: { ...document.documentElement.dataset },
@@ -76,15 +107,18 @@ function ThemeProbe() {
       <button onClick={() => setAccent("shu")} type="button">
         朱へ
       </button>
-      <button onClick={() => setAccent("#121212")} type="button">
-        無彩墨へ
+      <button onClick={() => setAccent("black")} type="button">
+        黒IDへ
+      </button>
+      <button onClick={() => setAccent("#000000")} type="button">
+        無彩の黒へ
       </button>
     </div>
   );
 }
 
 describe("I484Provider theme context", () => {
-  it("defaults to neutral ink accent and mirrors uncontrolled theme/accent to documentElement", async () => {
+  it("defaults to neutral black accent and mirrors uncontrolled theme/accent to documentElement", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
@@ -98,7 +132,7 @@ describe("I484Provider theme context", () => {
       </I484Provider>,
     );
     const root = document.documentElement;
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:#121212");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("light:#000000");
     expect(root).toHaveAttribute("lang", "ja");
     expect(root).toHaveAttribute("dir", "ltr");
     expect(root.dataset.i484Theme).toBe("light");
@@ -106,7 +140,7 @@ describe("I484Provider theme context", () => {
     expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("");
 
     await user.click(screen.getByRole("button", { name: "テーマ切替" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#121212");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#000000");
     expect(onThemeChange).toHaveBeenLastCalledWith("dark");
     expect(root.dataset.i484Theme).toBe("dark");
 
@@ -115,11 +149,40 @@ describe("I484Provider theme context", () => {
     expect(onAccentChange).toHaveBeenLastCalledWith("shu");
     expect(root.dataset.i484Accent).toBe("shu");
 
-    await user.click(screen.getByRole("button", { name: "無彩墨へ" }));
-    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#121212");
+    await user.click(screen.getByRole("button", { name: "無彩の黒へ" }));
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#000000");
     expect(root.dataset.i484Accent).toBeUndefined();
     expect(root.style.getPropertyValue("--_i484-accent-src")).toBe("");
+
+    await user.click(screen.getByRole("button", { name: "黒IDへ" }));
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:black");
+    expect(onAccentChange).toHaveBeenLastCalledWith("black");
+    expect(root.dataset.i484Accent).toBe("black");
+
+    await user.click(screen.getByRole("button", { name: "無彩の黒へ" }));
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:#000000");
+    expect(root.dataset.i484Accent).toBeUndefined();
     await expectNoAxeViolations(container);
+  });
+
+  it('handles explicit accent="black" with and without document sync', () => {
+    const { rerender, container } = render(
+      <I484Provider accent="black" syncDocument={false} theme="dark">
+        <ThemeProbe />
+      </I484Provider>,
+    );
+    const providerRoot = container.querySelector(".i484-root");
+    expect(screen.getByTestId("theme-probe")).toHaveTextContent("dark:black");
+    expect(providerRoot).toHaveAttribute("data-i484-accent", "black");
+    expect(providerRoot).toHaveAttribute("data-i484-theme", "dark");
+
+    rerender(
+      <I484Provider accent="black" theme="light">
+        <ThemeProbe />
+      </I484Provider>,
+    );
+    expect(document.documentElement.dataset.i484Accent).toBe("black");
+    expect(document.documentElement.dataset.i484Theme).toBe("light");
   });
 
   it("keeps controlled values until props change while notifying callbacks", async () => {
@@ -179,12 +242,22 @@ describe("I484Provider theme context", () => {
 });
 
 describe("AccentPicker and PigmentPicker", () => {
-  it("AccentPicker renders 12 pigments with aria-pressed and click selection", async () => {
+  it("AccentPicker renders neutral black plus 12 pigments with aria-pressed and click selection", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     const { container } = render(<AccentPicker onValueChange={onValueChange} showHex value="ai" />);
-    const group = screen.getByRole("group", { name: "和顔料12色" });
-    expect(within(group).getAllByRole("button")).toHaveLength(12);
+    const group = screen.getByRole("group", { name: "和顔料アクセント" });
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons).toHaveLength(13);
+    expect(buttons[0]).toHaveAttribute("data-i484-accent", "black");
+    expect(buttons[0]).toHaveAttribute("aria-pressed", "false");
+    expect(I484_PALETTE).toHaveLength(12);
+    expect(I484_PALETTE[0]).toMatchObject({
+      id: "shu",
+      name: "朱",
+      hex: "#C23B2B",
+      ink: "#FFFFFF",
+    });
     expect(within(group).getByRole("button", { name: new RegExp(`^${ai.name}`) })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -195,17 +268,31 @@ describe("AccentPicker and PigmentPicker", () => {
     );
     await user.click(within(group).getByRole("button", { name: new RegExp(`^${shu.name}`) }));
     expect(onValueChange).toHaveBeenCalledWith("shu");
+    await user.click(within(group).getByRole("button", { name: /^黒/ }));
+    expect(onValueChange).toHaveBeenLastCalledWith("black");
     await expectNoAxeViolations(container);
   });
 
-  it("PigmentPicker selects from the 12 matte Japanese pigments", async () => {
+  it("AccentPicker marks black active when value is black", () => {
+    render(<AccentPicker onValueChange={vi.fn()} value="black" />);
+    const group = screen.getByRole("group", { name: "和顔料アクセント" });
+    expect(within(group).getByRole("button", { name: "黒" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("PigmentPicker renders standalone neutral black plus 12 matte Japanese pigments", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     const { container } = render(
       <PigmentPicker ariaLabel="アクセント" onChange={onChange} value="ai" />,
     );
     const group = screen.getByRole("group", { name: "アクセント" });
-    expect(within(group).getAllByRole("button")).toHaveLength(12);
+    expect(within(group).getAllByRole("button")).toHaveLength(13);
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons[0]).toHaveAccessibleName("黒（無彩）（#000000）");
+    expect(buttons[0]).toHaveAttribute("aria-pressed", "false");
     expect(within(group).getByRole("button", { name: `${ai.name}（${ai.hex}）` })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -216,12 +303,40 @@ describe("AccentPicker and PigmentPicker", () => {
       clientX: expect.any(Number),
       clientY: expect.any(Number),
     });
+
+    await user.click(buttons[0] as HTMLElement);
+    expect(onChange).toHaveBeenLastCalledWith("#000000", {
+      clientX: expect.any(Number),
+      clientY: expect.any(Number),
+    });
     await expectNoAxeViolations(container);
   });
+
+  it.each([I484_DEFAULT_ACCENT, "black"] as const)(
+    "treats neutral black (%s) as the active standalone swatch",
+    async (value) => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      const { container } = render(
+        <PigmentPicker ariaLabel="アクセント" onChange={onChange} value={value} />,
+      );
+      const group = screen.getByRole("group", { name: "アクセント" });
+      const neutralButton = within(group).getByRole("button", {
+        name: "黒（無彩）（#000000）",
+      });
+      expect(neutralButton).toHaveAttribute("aria-pressed", "true");
+      await user.click(neutralButton);
+      expect(onChange).toHaveBeenCalledWith("#000000", {
+        clientX: expect.any(Number),
+        clientY: expect.any(Number),
+      });
+      await expectNoAxeViolations(container);
+    },
+  );
 });
 
 describe("ThemeBar and ThemeControls", () => {
-  it("ThemeBar exposes theme and 12 pigments without a density control", async () => {
+  it("ThemeBar exposes theme, neutral black and 12 pigments without a density control", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
@@ -246,7 +361,9 @@ describe("ThemeBar and ThemeControls", () => {
     expect(screen.queryByRole("group", { name: "色寄せ濃度" })).not.toBeInTheDocument();
 
     const pigmentGroup = screen.getByRole("group", { name: "和顔料アクセント選択" });
-    expect(within(pigmentGroup).getAllByRole("button")).toHaveLength(12);
+    expect(within(pigmentGroup).getAllByRole("button")).toHaveLength(13);
+    await user.click(within(pigmentGroup).getByRole("button", { name: "黒（無彩）（#000000）" }));
+    expect(onAccentChange).toHaveBeenCalledWith("#000000");
     await user.click(
       within(pigmentGroup).getByRole("button", { name: `${shu.name}（${shu.hex}）` }),
     );
@@ -267,7 +384,7 @@ describe("ThemeBar and ThemeControls", () => {
     expect(screen.getByRole("region", { name: "カスタムテーマ操作" })).toBeInTheDocument();
   });
 
-  it("ThemeControls switches theme and accent", async () => {
+  it("ThemeControls switches theme, black and accent", async () => {
     const user = userEvent.setup();
     const onAccentChange = vi.fn();
     const onThemeChange = vi.fn();
@@ -281,6 +398,8 @@ describe("ThemeBar and ThemeControls", () => {
     );
     await user.click(screen.getByRole("button", { name: "ダーク" }));
     expect(onThemeChange).toHaveBeenCalledWith("dark");
+    await user.click(screen.getByRole("button", { name: "黒" }));
+    expect(onAccentChange).toHaveBeenCalledWith("black");
     await user.click(screen.getByRole("button", { name: shu.name }));
     expect(onAccentChange).toHaveBeenCalledWith("shu");
     await expectNoAxeViolations(container);
@@ -288,6 +407,41 @@ describe("ThemeBar and ThemeControls", () => {
 });
 
 describe("SwatchStrip", () => {
+  it("includes neutral black first with a divider before the 12 pigments", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { container } = render(<SwatchStrip onValueChange={onValueChange} value="black" />);
+    const group = screen.getByRole("group", { name: "和顔料パレット" });
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons).toHaveLength(13);
+    expect(buttons[0]).toHaveAccessibleName("黒 (#000000)");
+    expect(buttons[0]).toHaveAttribute("aria-pressed", "true");
+    expect(buttons[0]).toHaveAttribute("data-i484-accent", "black");
+    expect(buttons[1]).toHaveAccessibleName(`${shu.name} (${shu.hex})`);
+    expect(group.querySelector(".divider")).not.toBeNull();
+    expect(container.querySelector(".infoName")).toHaveTextContent("黒");
+
+    await user.click(buttons[0] as HTMLElement);
+    expect(onValueChange).toHaveBeenLastCalledWith("black", expect.anything());
+    await expectNoAxeViolations(container);
+  });
+
+  it("places black first when explicitly requested alongside pigments", () => {
+    render(
+      <SwatchStrip
+        accents={["ai", "black", "shu"]}
+        onValueChange={vi.fn()}
+        showActiveName={false}
+        value="ai"
+      />,
+    );
+    const group = screen.getByRole("group", { name: "和顔料パレット" });
+    const buttons = within(group).getAllByRole("button");
+    expect(buttons).toHaveLength(3);
+    expect(buttons[0]).toHaveAccessibleName("黒 (#000000)");
+    expect(group.querySelector(".divider")).not.toBeNull();
+  });
+
   it("supports click selection and roving arrow-key navigation", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();

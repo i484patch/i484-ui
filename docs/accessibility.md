@@ -39,7 +39,7 @@
 
 - `pnpm test` runs Vitest + Testing Library + axe-core (`src/test/axe.ts`) across component
   suites. Layout-dependent colour contrast is verified separately by `pnpm check:contrast`
-  against the 12-pigment palette, neutral scale, and semantic pairs.
+  against the 12-pigment palette, neutral black accent, neutral scale, and semantic pairs.
 - `pnpm test:e2e` runs Playwright smoke tests in a real browser (light/dark, kihada stress,
   mobile viewport, print media, palette/contrast, 4-layer hierarchy, zero console errors, zero horizontal overflow).
 

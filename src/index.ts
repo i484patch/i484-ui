@@ -59,6 +59,12 @@ export {
 } from "./components/forms.tsx";
 export { IndexRail, type IndexRailItem, type IndexRailProps } from "./components/index-rail.tsx";
 export {
+  GrainList,
+  type GrainListProps,
+  GrainListItem,
+  type GrainListItemProps,
+} from "./components/grain-list.tsx";
+export {
   FileDropzone,
   type FileDropzoneProps,
   FilterChip,
@@ -290,17 +296,23 @@ export {
   getContrastRatio,
   getI484AccentDef,
   getRelativeLuminance,
+  I484_ACCENT_OPTIONS,
   I484_DEFAULT_ACCENT,
+  I484_NEUTRAL_ACCENT,
   I484_PALETTE,
   I484_PIGMENT_GROUPS,
   I484_THEMES,
   type I484AccentDef,
   type I484AccentId,
+  type I484NeutralAccentId,
+  type I484PigmentId,
   type I484PigmentGroup,
   type I484SemanticProximity,
   type I484ThemeDef,
   type I484ThemeId,
   isI484AccentId,
+  isI484PigmentId,
+  isNeutralAccentValue,
 } from "./tokens/palette.ts";
 export {
   type DeckNavDirection,

@@ -4,6 +4,7 @@ import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { Children, isValidElement, useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./signature-grains.module.css";
@@ -127,6 +128,8 @@ export interface SwipeDismissCardProps {
   children: ReactNode;
   className?: string;
   dismissLabel?: string;
+  /** Hand off layout collapse to a parent <GrainList> (skips the manual height/margin WAAPI phase) */
+  managedLayout?: boolean;
   onDismiss: () => void;
   thresholdPx?: number;
 }
@@ -146,22 +149,6 @@ function mapSwipeOffset(rawDx: number, thresholdPx: number): number {
   return -(thresholdPx + (abs - thresholdPx) * SWIPE_OVER_RUBBER);
 }
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-  if (
-    typeof document !== "undefined" &&
-    document.documentElement.dataset.i484ReducedMotion === "true"
-  ) {
-    return true;
-  }
-  return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 interface SwipeDragState {
   active: boolean;
   armed: boolean;
@@ -175,6 +162,7 @@ interface SwipeDragState {
 export function SwipeDismissCard({
   children,
   dismissLabel,
+  managedLayout = false,
   thresholdPx = 76,
   onDismiss,
   className,
@@ -296,7 +284,7 @@ export function SwipeDismissCard({
       const exitX = via === "swipe" ? startX - 44 * directionFactor : 0;
 
       // Phase 1: かちっ -> すーっ (粒が静かに抜ける)
-      cardEl.animate(
+      const phaseOne = cardEl.animate(
         [
           {
             transform: `translate3d(${startX}px, 0, 0) scale(${via === "swipe" ? 0.985 : 1})`,
@@ -326,6 +314,20 @@ export function SwipeDismissCard({
             fill: "forwards",
           },
         );
+      }
+
+      if (managedLayout) {
+        slotEl.style.pointerEvents = "none";
+        try {
+          await phaseOne.finished;
+        } catch {
+          // Animation cancelled on unmount
+          return;
+        }
+        if (mountedRef.current) {
+          onDismiss();
+        }
+        return;
       }
 
       // Phase 2: すーっ (実測高さ + 余白を1本のWAAPIで完全に0pxへ詰め、終了後にアンマウント)
@@ -366,7 +368,7 @@ export function SwipeDismissCard({
         onDismiss();
       }
     },
-    [directionFactor, onDismiss],
+    [directionFactor, managedLayout, onDismiss],
   );
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
@@ -434,7 +436,10 @@ export function SwipeDismissCard({
   }
 
   return (
-    <div className={cn(styles.swipeSlot, className)} ref={slotRef}>
+    <div
+      className={cn(styles.swipeSlot, managedLayout && styles.swipeSlotManaged, className)}
+      ref={slotRef}
+    >
       <div className={styles.swipeShell}>
         <div aria-hidden="true" className={styles.swipeTrack}>
           <span

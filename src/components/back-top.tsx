@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./back-top.module.css";
@@ -23,22 +24,6 @@ function readScrollTop(container: HTMLElement | null): number {
     return container.scrollTop;
   }
   return window.scrollY ?? 0;
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-  if (
-    typeof document !== "undefined" &&
-    document.documentElement.getAttribute("data-i484-reduced-motion") === "true"
-  ) {
-    return true;
-  }
-  return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
 }
 
 function scrollTargetToTop(container: HTMLElement | null, behavior: ScrollBehavior) {

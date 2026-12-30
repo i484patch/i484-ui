@@ -24,7 +24,7 @@ interface FieldA11yContextValue {
 
 const FieldA11yContext = createContext<FieldA11yContextValue | null>(null);
 
-/* --- Field (Status Micro-Shake / Valid Pop / Counter + label/description wiring) --- */
+/* --- Field (Status Micro-Shake / Counter + label/description wiring) --- */
 export type FieldStatus = "idle" | "valid" | "error";
 
 export interface FieldCounter {

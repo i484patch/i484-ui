@@ -1,4 +1,4 @@
-/* --- SwatchStrip (0px-Gap 12-Pigment Strip + 2px Hover Lift + Glide Active Ring) --- */
+/* --- SwatchStrip (Neutral Black + 12-Pigment Strip + 2px Hover Lift + Glide Active Ring) --- */
 
 .wrap {
   display: inline-flex;
@@ -34,6 +34,22 @@
   border: 0;
   border-radius: 0;
   transition: transform var(--i484-dur-fast) var(--i484-ease);
+}
+
+.neutralSwatch {
+  box-sizing: border-box;
+  color: var(--i484-accent-ink);
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+}
+
+.divider {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 16px;
+  margin-inline: 5px;
+  background-color: var(--i484-grain-outline);
 }
 
 .sizeSm .swatch {
@@ -105,6 +121,12 @@
   width: 10px;
   height: 10px;
   border-radius: var(--i484-radius-sm);
+}
+
+.infoChipNeutral {
+  box-sizing: border-box;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
 }
 
 .infoName {

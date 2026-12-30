@@ -6,10 +6,17 @@
 - **12 Japanese matte pigments**: `shu` 朱, `koubai` 紅梅, `kaki` 柿, `oudo` 黄土, `kihada` 黄蘗,
   `wakakusa` 若草, `fukamidori` 深緑, `seiji` 青磁, `asagi` 浅葱, `ai` 藍, `fujizumi` 藤墨,
   `haicha` 灰茶 (`data-i484-accent` / `accent` prop)
-- **Default accent**: neutral ink `#121212` (monochrome). Pigments are solid matte, never pastel
-  surface tints. v2 uses neutral surfaces only; the legacy five-step density presets are removed.
+- **Default accent**: standalone neutral black `#000000` in light mode with `#FFFFFF` ink; it flips
+  to `#FFFFFF` with `#000000` ink in dark mode. It is not one of the 12 pigments. Pigments are solid
+  matte, never pastel surface tints. v2 uses neutral surfaces only; the legacy five-step density
+  presets are removed.
+- **Neutral accent id**: `"black"` (`I484_NEUTRAL_ACCENT` / `data-i484-accent="black"`) is the
+  addressable form of the same neutral accent. It is a member of `I484AccentId`, so `"black"` works
+  anywhere a pigment accent is accepted (`<Card accent="black">`, `<Stamp accent="black">`, local
+  `data-i484-accent="black"`). `I484_PALETTE` remains strictly the 12 chromatic Japanese pigments.
 
-All 12 pigments are verified to meet WCAG AA (≥ 4.5:1) against their paired ink with
+All 12 pigments and the neutral black accent are verified to meet WCAG AA (≥ 4.5:1) against their
+paired ink (including hover states and the light/dark flip) with
 `pnpm check:contrast`. High-lightness pigments (`oudo`, `kihada`) use `#161616` ink and a
 contrast-safe `--i484-accent-ui`.
 
@@ -40,16 +47,17 @@ Controlled usage:
 
 ```tsx
 const [theme, setTheme] = useState<I484ThemeId>("light");
-const [accent, setAccent] = useState<I484AccentValue>("#121212");
+const [accent, setAccent] = useState<I484AccentValue>("#000000");
 
 <I484Provider accent={accent} onAccentChange={setAccent} onThemeChange={setTheme} theme={theme}>
   …
 </I484Provider>;
 ```
 
-Omit `accent` (or use `#121212`) for the neutral ink default. Only the 12 matte Japanese pigments
-and neutral ink default are accepted (arbitrary `#RRGGBB` values are rejected to preserve WCAG AA
-contrast guarantees). Prefer local `data-i484-accent` / `<Card accent="…">` overrides for
+Omit `accent` (or use `"black"` / `#000000`) for the neutral black default (`#FFFFFF` in dark
+mode). Only the 12 matte Japanese pigments and the neutral black accent are accepted (arbitrary
+`#RRGGBB` values are rejected to preserve WCAG AA contrast guarantees). Prefer local
+`data-i484-accent` / `<Card accent="…">` overrides for
 multi-colour layouts (one card = one pigment, max 2 pigment families per screen area-weighted).
 Solid matte accent surfaces use `surface="accent" surfaceFill="solid"`.
 
@@ -60,7 +68,7 @@ variables directly:
 
 ```html
 <html lang="ja" data-i484-theme="light">
-  <!-- default accent is neutral ink #121212; add data-i484-accent="ai" for 藍 -->
+  <!-- default accent is neutral black #000000 (#FFFFFF in dark); data-i484-accent="black" or "ai" for 藍 -->
 </html>
 ```
 

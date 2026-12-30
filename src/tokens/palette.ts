@@ -2,7 +2,7 @@ export type I484ThemeId = "light" | "dark";
 export type I484PigmentGroup = "warm" | "earth" | "green" | "blue" | "purple" | "neutral";
 export type I484SemanticProximity = "danger" | "warning" | "success";
 
-export type I484AccentId =
+export type I484PigmentId =
   | "shu"
   | "koubai"
   | "kaki"
@@ -15,6 +15,10 @@ export type I484AccentId =
   | "ai"
   | "fujizumi"
   | "haicha";
+
+export type I484NeutralAccentId = "black";
+
+export type I484AccentId = I484NeutralAccentId | I484PigmentId;
 
 export interface I484AccentDef {
   group: I484PigmentGroup;
@@ -33,8 +37,17 @@ export interface I484ThemeDef {
   name: string;
 }
 
-/** Default accent is neutral ink, not a decorative pigment. */
-export const I484_DEFAULT_ACCENT = "#121212" as const;
+/** Default accent is the standalone pure-black neutral accent (dark: pure white). */
+export const I484_DEFAULT_ACCENT = "#000000" as const;
+
+export const I484_NEUTRAL_ACCENT: I484AccentDef = {
+  id: "black",
+  name: "黒",
+  hex: "#000000",
+  ink: "#FFFFFF",
+  highLightness: false,
+  group: "neutral",
+} as const;
 
 export const I484_THEMES: readonly I484ThemeDef[] = [
   { id: "light", name: "ライト", mode: "light" },
@@ -159,11 +172,27 @@ export const I484_PALETTE: readonly I484AccentDef[] = [
   },
 ] as const;
 
-const ACCENT_MAP = new Map<string, I484AccentDef>(I484_PALETTE.map((item) => [item.id, item]));
+/** Neutral black followed by the 12 matte pigments, in picker display order. */
+export const I484_ACCENT_OPTIONS: readonly I484AccentDef[] = [I484_NEUTRAL_ACCENT, ...I484_PALETTE];
+
+const PIGMENT_MAP = new Map<string, I484AccentDef>(I484_PALETTE.map((item) => [item.id, item]));
+const ACCENT_MAP = new Map<string, I484AccentDef>([
+  [I484_NEUTRAL_ACCENT.id, I484_NEUTRAL_ACCENT],
+  ...PIGMENT_MAP,
+]);
 const FALLBACK_ACCENT_DEF: I484AccentDef = I484_PALETTE[0] as I484AccentDef;
+
+export function isI484PigmentId(value: string): value is I484PigmentId {
+  return PIGMENT_MAP.has(value);
+}
 
 export function isI484AccentId(value: string): value is I484AccentId {
   return ACCENT_MAP.has(value);
+}
+
+/** True for both neutral black representations: the "black" id and the "#000000" default value. */
+export function isNeutralAccentValue(value: string): boolean {
+  return value === I484_NEUTRAL_ACCENT.id || value === I484_DEFAULT_ACCENT;
 }
 
 export function getI484AccentDef(id: I484AccentId): I484AccentDef {

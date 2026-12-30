@@ -142,7 +142,7 @@
   }
 }
 
-/* --- CardMedia (Recessed inner media well; zero border lines) --- */
+/* --- CardMedia (Recessed inner media well) --- */
 .cardMedia {
   display: flex;
   align-items: center;

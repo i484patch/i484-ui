@@ -1097,6 +1097,13 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         description: "スワイプ中に現れる確認ピルと × ボタンの aria-label。省略時は i18n の done。",
       },
       {
+        name: "managedLayout",
+        type: "boolean",
+        defaultValue: "false",
+        description:
+          "true では 150ms のフェード完了直後に onDismiss を呼び、手動の height / marginBottom 縮小を行いません。親の GrainList（gap + FLIP）と AutoHeightGrain に収縮を委ねます。",
+      },
+      {
         name: "thresholdPx",
         type: "number",
         defaultValue: "76",
@@ -1117,6 +1124,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     ],
     notes: [
       "確定すると 150ms のフェード（かちっ）に続き、実測 height と margin-bottom を 210ms で 0px に縮めてから onDismiss を呼びます。リスト側で即座に state から除去しても高さの跳ねは出ません。",
+      "GrainList / GrainListItem と組み合わせる場合は managedLayout を true にします。手動の高さ詰めと swipeSlot の margin-bottom を止め、親のレイアウト連続性（gap + FLIP + AutoHeightGrain）へ収縮を任せます。",
       "カード本体には user-select: none・-webkit-touch-callout: none・tap highlight 透明が適用されます。",
       "onDismiss 後は呼び出し側でリストから除去するか、key を変えて再マウントしてください。",
     ],

@@ -5,7 +5,7 @@
  *
  * Usage:
  *   <html data-i484-theme="light" data-i484-accent="ai">
- *   Omit data-i484-accent for the neutral ink default (#121212).
+ *   Omit data-i484-accent for the neutral black accent (#000000 light / #FFFFFF dark).
  * Local multi-color override on any card/section/badge:
  *   <div data-i484-accent="shu" data-i484-surface="accent" data-i484-surface-fill="solid">
  * ============================================================================ */
@@ -246,16 +246,32 @@
 }
 
 /* ============================================================================
- * 3. Roles Layer: Neutral Ink Default + 12 Matte Pigment Input Slots
+ * 3. Roles Layer: Neutral Black Default + "black" Accent + 12 Matte Pigment Input Slots
  * ============================================================================ */
 
 @layer i484.roles {
   :where(:root, [data-i484-theme]) {
-    --_i484-accent-src: var(--i484-base-ink);
-    --_i484-accent-ink-src: var(--i484-base-bg);
-    --i484-accent-hover-target: var(--i484-base-bg);
+    --_i484-accent-src: #000000;
+    --_i484-accent-ink-src: #ffffff;
+    --i484-accent-hover-target: #ffffff;
   }
 
+  [data-i484-theme="dark"] {
+    --_i484-accent-src: #ffffff;
+    --_i484-accent-ink-src: #000000;
+    --i484-accent-hover-target: #000000;
+  }
+  [data-i484-accent="black"] {
+    --_i484-accent-src: #000000;
+    --_i484-accent-ink-src: #ffffff;
+    --i484-accent-hover-target: #ffffff;
+  }
+  [data-i484-theme="dark"] [data-i484-accent="black"],
+  [data-i484-theme="dark"][data-i484-accent="black"] {
+    --_i484-accent-src: #ffffff;
+    --_i484-accent-ink-src: #000000;
+    --i484-accent-hover-target: #000000;
+  }
   [data-i484-accent="shu"] {
     --_i484-accent-src: var(--i484-pigment-shu);
     --_i484-accent-ink-src: var(--i484-pigment-shu-ink);
@@ -437,17 +453,6 @@
 
   .i484-on-syrup-muted {
     color: var(--i484-syrup-muted);
-  }
-
-  /* Smooth Glide (すーっ) opt-in theme/color surface transition */
-  .i484-theme-transition,
-  .i484-theme-transition * {
-    transition:
-      background-color calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
-      color calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
-      border-color calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
-      fill calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
-      stroke calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide);
   }
 
   /* 4-Stage Pigment Soak (active for 400ms only during theme switches) */

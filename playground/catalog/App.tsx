@@ -6,7 +6,13 @@ import { Popover } from "../../src/components/overlays.tsx";
 import { I484Provider } from "../../src/components/provider.tsx";
 import type { CommandItem } from "../../src/components/utilities.tsx";
 import type { I484AccentId, I484ThemeId } from "../../src/tokens/palette.ts";
-import { I484_PALETTE, I484_THEMES, isI484AccentId } from "../../src/tokens/palette.ts";
+import {
+  I484_DEFAULT_ACCENT,
+  I484_NEUTRAL_ACCENT,
+  I484_PALETTE,
+  I484_THEMES,
+  isI484AccentId,
+} from "../../src/tokens/palette.ts";
 import { CATALOG_GROUPS, GROUP_MAP } from "./groups.ts";
 import { HomePage } from "./HomePage.tsx";
 import { PageView } from "./PageView.tsx";
@@ -19,13 +25,17 @@ const CommandPalette = lazy(() =>
 );
 
 type PreviewDirection = "ltr" | "rtl";
-type AccentChoice = "mono" | I484AccentId;
+type AccentChoice = I484AccentId;
 
-const MONO_LIGHT = "#121212" as const;
-const MONO_DARK = "#f5f5f5" as const;
+const MONO_LIGHT = "#000000" as const;
+const MONO_DARK = "#ffffff" as const;
 
 const EXTRA_SEARCH_TERMS: Record<string, readonly string[]> = {
-  "#/foundations/colors": I484_PALETTE.flatMap((item) => [item.id, item.name, item.hex]),
+  "#/foundations/colors": [I484_NEUTRAL_ACCENT, ...I484_PALETTE].flatMap((item) => [
+    item.id,
+    item.name,
+    item.hex,
+  ]),
 };
 
 const STORAGE_KEYS = {
@@ -53,12 +63,12 @@ function readInitialTheme(): I484ThemeId {
 function readInitialAccent(): AccentChoice {
   const stored = readStorage(STORAGE_KEYS.accent);
   if (!stored || stored === "mono") {
-    return "mono";
+    return I484_NEUTRAL_ACCENT.id;
   }
   if (isI484AccentId(stored)) {
     return stored;
   }
-  return "mono";
+  return I484_NEUTRAL_ACCENT.id;
 }
 
 function readInitialDirection(): PreviewDirection {
@@ -375,16 +385,14 @@ export function CatalogApp() {
   const next =
     pageIndex >= 0 && pageIndex < ALL_PAGES.length - 1 ? ALL_PAGES[pageIndex + 1] : undefined;
   const shortcutLabel = getShortcutLabel();
-  const selectedPigment = isI484AccentId(accent)
-    ? I484_PALETTE.find((item) => item.id === accent)
-    : undefined;
-  const resolvedAccent = accent === "mono" ? MONO_LIGHT : accent;
-  const themeDotColor =
-    accent === "mono"
-      ? theme === "dark"
-        ? MONO_DARK
-        : MONO_LIGHT
-      : (selectedPigment?.hex ?? resolvedAccent);
+  const selectedPigment = I484_PALETTE.find((item) => item.id === accent);
+  const isNeutralAccent = accent === I484_NEUTRAL_ACCENT.id;
+  const resolvedAccent = isNeutralAccent ? I484_DEFAULT_ACCENT : accent;
+  const themeDotColor = isNeutralAccent
+    ? theme === "dark"
+      ? MONO_DARK
+      : MONO_LIGHT
+    : (selectedPigment?.hex ?? resolvedAccent);
 
   const openSearch = useCallback(() => {
     const active = document.activeElement;
@@ -433,12 +441,12 @@ export function CatalogApp() {
   }, [closeSearch, openSearch, searchOpen]);
 
   const handleAccentChange = useCallback((value: string) => {
-    if (value === MONO_LIGHT || value === MONO_DARK) {
-      setAccent("mono");
-      return;
-    }
     if (isI484AccentId(value)) {
       setAccent(value);
+      return;
+    }
+    if (value === MONO_LIGHT || value === MONO_DARK) {
+      setAccent(I484_NEUTRAL_ACCENT.id);
     }
   }, []);
 
@@ -842,8 +850,8 @@ export function CatalogApp() {
                 <div className="docs-settingsHead">
                   <p className="docs-settingsLabel">カラー</p>
                   <span className="docs-settingsValue">
-                    {accent === "mono"
-                      ? "モノクロ"
+                    {isNeutralAccent
+                      ? "黒（無彩）"
                       : selectedPigment
                         ? selectedPigment.name
                         : accent}
@@ -851,16 +859,14 @@ export function CatalogApp() {
                 </div>
                 <fieldset aria-label="アクセントカラー" className="docs-swatchGrid">
                   <button
-                    aria-label="モノクロ"
-                    aria-pressed={accent === "mono"}
+                    aria-label={`黒（無彩）（${MONO_LIGHT}）`}
+                    aria-pressed={isNeutralAccent}
                     className="docs-swatch docs-swatchMono"
-                    onClick={() => setAccent("mono")}
-                    title="モノクロ"
+                    onClick={() => setAccent(I484_NEUTRAL_ACCENT.id)}
+                    title={`黒（無彩） ${MONO_LIGHT}（ダーク時 ${MONO_DARK}）`}
                     type="button"
                   >
-                    {accent === "mono" ? (
-                      <Check aria-hidden="true" size={12} weight="bold" />
-                    ) : null}
+                    {isNeutralAccent ? <Check aria-hidden="true" size={12} weight="bold" /> : null}
                   </button>
                   {I484_PALETTE.map((swatch) => {
                     const active = accent === swatch.id;

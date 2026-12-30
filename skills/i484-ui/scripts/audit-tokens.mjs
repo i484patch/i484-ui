@@ -4,9 +4,9 @@
  *
  * Checks target CSS/TSX/HTML files for i484-ui hard bans:
  *   1. Forbidden `transition: all` / `transition-property: all`
- *   2. Forbidden CardMedia / ArtFrame hover zoom (`scale(` on :hover or `hover:scale-`)
+ *   2. Forbidden hover zoom (`scale(` inside any `:hover` rule or `hover:scale-`)
  *   3. Banned strong gradients / backdrop-filter / blur / gloss (matte-only system)
- *   4. Palette allowlist: only 12 matte pigments + neutral scale + state-only semantic signals
+ *   4. Palette allowlist: only 12 matte Japanese pigments + neutral scale (including pure black/white neutral accent) + state-only semantic signals
  *   5. No legacy motion vocabulary tokens (purun / kyupon / pororon / pop aliases)
  *      and no legacy tint API (`I484TintStrength`, `data-i484-tint`, `--i484-tint-*`, etc.)
  *   6. Optional (`--strict-hex`): raw hardcoded HEX colors in component CSS outside tokens/bridges
@@ -53,8 +53,7 @@ const TEST_FILE_RE = /\.(?:test|spec)\.[cm]?[jt]sx?$/i;
 const TOKEN_PATH_RE = /(?:^|[/\\])(?:tokens|bridges)[/\\]|palette\.ts$/i;
 const TRANSITION_ALL_RE = /\btransition(?:-property)?\s*:\s*all\b/i;
 const TAILWIND_HOVER_SCALE_RE = /\b(?:group-)?hover:scale-/;
-const MEDIA_HOVER_SELECTOR_RE =
-  /(?:cardMedia|card-media|CardMedia|artFrame|art-frame|ArtFrame|i484-art-slot)[\s\S]{0,160}:hover|:hover[\s\S]{0,160}(?:cardMedia|card-media|CardMedia|artFrame|art-frame|ArtFrame|i484-art-slot)/i;
+const HOVER_SELECTOR_RE = /:hover\b/i;
 const SCALE_CALL_RE = /\bscale(?:3d|X|Y)?\s*\(/i;
 const HEX_COLOR_RE = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
 const BANNED_EFFECT_RE =
@@ -64,7 +63,7 @@ const OLD_MOTION_RE =
 const OLD_TINT_RE =
   /\bI484TintStrength\b|\bdata-i484-tint\b|\bsetTint\b|\bonTintChange\b|\bdefaultTint\b|\bshowTint\b|--i484-tint-[a-z-]+/i;
 const REMOVED_PIGMENT_RE =
-  /data-i484-accent\s*=\s*["'](?:enji|suna|nibi|tsuyukusa|toki|sango|moegi|wakatake|nando|byakugun|ebizome|fuji)["']/i;
+  /data-i484-accent\s*=\s*["'](?:sumi|enji|suna|nibi|tsuyukusa|toki|sango|moegi|wakatake|nando|byakugun|ebizome|fuji)["']/i;
 
 const ALLOWED_HEX = new Set(
   [
@@ -194,7 +193,7 @@ function auditFile(filePath, strictHex) {
         file: filePath,
         line: i + 1,
         rule: "no-media-hover-zoom",
-        message: "Forbidden hover zoom (`hover:scale-*`) violates static CardMedia/ArtFrame rule.",
+        message: "Forbidden hover zoom (`hover:scale-*`) violates the no hover-zoom rule.",
         snippet: trimmed,
       });
     }
@@ -250,7 +249,7 @@ function auditFile(filePath, strictHex) {
             file: filePath,
             line: i + 1,
             rule: "palette-allowlist",
-            message: `Disallowed color(s) ${disallowed.join(", ")} — allowed palette is 12 pigments + neutrals + semantic signals.`,
+            message: `Disallowed color(s) ${disallowed.join(", ")} — allowed palette is 12 pigments + neutrals (incl. pure black/white neutral accent) + semantic signals.`,
             snippet: trimmed,
           });
         }
@@ -277,12 +276,12 @@ function auditFile(filePath, strictHex) {
     while ((match = blockRe.exec(clean)) !== null) {
       const selector = match[1];
       const body = match[2];
-      if (MEDIA_HOVER_SELECTOR_RE.test(selector) && SCALE_CALL_RE.test(body)) {
+      if (HOVER_SELECTOR_RE.test(selector) && SCALE_CALL_RE.test(body)) {
         errors.push({
           file: filePath,
           line: getLineNumber(clean, match.index),
           rule: "no-media-hover-zoom",
-          message: "Forbidden CardMedia / ArtFrame hover zoom (`scale(` inside `:hover` rule).",
+          message: "Forbidden hover zoom (`scale(` inside `:hover` rule).",
           snippet: selector.trim().replace(/\s+/g, " "),
         });
       }

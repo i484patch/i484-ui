@@ -4,7 +4,7 @@
 
 ### 粒立ちで分ける。同じ構造に、色で違う顔を。
 
-マットなニュートラル 4 層、12 色の和顔料、角の取れた一粒、`1px` のヘアライン、硬質な弾力。<br>
+マットなニュートラル 4 層、無彩色の黒（`#000000` / ダーク時 `#FFFFFF`）＋和顔料 12 色、角の取れた一粒、`1px` のヘアライン、硬質な弾力。<br>
 日常のツールからポートフォリオまで、静かな統一感と心地よい手触りをもたらす個人用 UI コンポーネント＆デザインシステムです。
 
 **[▶ コンポーネントカタログ（GitHub Pages）](https://i484patch.github.io/i484-ui/)**　｜　**[はじめかた](https://i484patch.github.io/i484-ui/#/docs/introduction)**　｜　**[テーマと色](https://i484patch.github.io/i484-ui/#/foundations/colors)**　｜　**[フォーム](https://i484patch.github.io/i484-ui/#/components/field)**
@@ -24,11 +24,11 @@
 
 ## 主な特長
 
-### 01. 2 ニュートラル土台 × 12 和顔料 ＋ マットな 4 層サーフェス
+### 01. 2 ニュートラル土台 × 無彩色の黒 ＋ 和顔料 12 色 ＋ マットな 4 層サーフェス
 
-ベースとなる **ライト / ダーク** の 2 ニュートラル土台に、WCAG AA（4.5:1 以上）で定量検証した **12 色のマットな和顔料**（朱 / 紅梅 / 柿 / 黄土 / 黄蘗 / 若草 / 深緑 / 青磁 / 浅葱 / 藍 / 藤墨 / 灰茶）を組み合わせます。既定のアクセントはインク `#121212` のモノクロで、顔料はベタ面（`surface="accent" surfaceFill="solid"`）として使います。淡いシロップ濃度の量産は廃止し、Base / Grain / Well / Float の 4 層をニュートラルな密度差で設計します。
+ベースとなる **ライト / ダーク** の 2 ニュートラル土台に、WCAG AA（4.5:1 以上）で定量検証した **無彩色の黒 `#000000`（ダーク時 `#FFFFFF`）と 12 色のマットな和顔料**（朱 / 紅梅 / 柿 / 黄土 / 黄蘗 / 若草 / 深緑 / 青磁 / 浅葱 / 藍 / 藤墨 / 灰茶）を組み合わせます。既定のアクセントは無彩色の黒で、ライトで `#000000`＋白文字、ダークで `#FFFFFF`＋黒文字へ自動反転します。和顔料 12 色は無彩色の黒とは別枠で、ベタ面（`surface="accent" surfaceFill="solid"`）として使います。淡いシロップ濃度の量産は廃止し、Base / Grain / Well / Float の 4 層をニュートラルな密度差で設計します。
 
-高輝度の顔料（`oudo` / `kihada`）には墨文字と `--i484-accent-ui` のコントラスト調整が入ります。4 層の考え方とガードレールは [docs/surface-density.md](./docs/surface-density.md)、WCAG 検証は `pnpm check:contrast` で常時実行できます。
+高輝度の顔料（`oudo` / `kihada`）には暗色文字と `--i484-accent-ui` のコントラスト調整が入ります。4 層の考え方とガードレールは [docs/surface-density.md](./docs/surface-density.md)、WCAG 検証は `pnpm check:contrast` で常時実行できます。
 
 ![i484-ui ダーク × 黄蘗（Card コンポーネント）](./docs/assets/03-dark-kihada.webp)
 
@@ -104,17 +104,17 @@ export function App() {
 
 ### ドキュメント
 
-| ガイド                                                                        | 内容                                                        |
-| :---------------------------------------------------------------------------- | :---------------------------------------------------------- |
-| [Getting Started](./docs/getting-started.md)                                  | インストール、2 モード、エントリポイント、はじめての利用    |
-| [Theming](./docs/theming.md)                                                  | 2 土台 × 12 顔料、トークン一覧、印刷、DTCG / Figma 出力     |
-| [Surface Density](./docs/surface-density.md)                                  | 4 層サーフェスの定性的ガイド、色・マット・WCAG ガードレール |
-| [i18n & RTL](./docs/i18n-rtl.md)                                              | locale / dir / messages、Intl フォーマット、論理 CSS ルール |
-| [Accessibility](./docs/accessibility.md)                                      | フォーム配線、オーバーレイ、キーボード、検証方法            |
-| [Security](./docs/security.md)                                                | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン       |
-| [Browser Support](./docs/browser-support.md)                                  | 対象ブラウザ、プログレッシブエンハンスメント、フォント      |
-| [Component Catalog](./docs/components.md)                                     | 全コンポーネントの分類・Props・キーボード仕様               |
-| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス                        |
+| ガイド                                                                        | 内容                                                                     |
+| :---------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| [Getting Started](./docs/getting-started.md)                                  | インストール、2 モード、エントリポイント、はじめての利用                 |
+| [Theming](./docs/theming.md)                                                  | 2 土台 × 無彩色の黒＋和顔料 12 色、トークン一覧、印刷、DTCG / Figma 出力 |
+| [Surface Density](./docs/surface-density.md)                                  | 4 層サーフェスの定性的ガイド、色・マット・WCAG ガードレール              |
+| [i18n & RTL](./docs/i18n-rtl.md)                                              | locale / dir / messages、Intl フォーマット、論理 CSS ルール              |
+| [Accessibility](./docs/accessibility.md)                                      | フォーム配線、オーバーレイ、キーボード、検証方法                         |
+| [Security](./docs/security.md)                                                | SVG サニタイズ、iframe sandbox、CSP、サプライチェーン                    |
+| [Browser Support](./docs/browser-support.md)                                  | 対象ブラウザ、プログレッシブエンハンスメント、フォント                   |
+| [Component Catalog](./docs/components.md)                                     | 全コンポーネントの分類・Props・キーボード仕様                            |
+| [SECURITY.md](./SECURITY.md) / [CONTRIBUTING 方針](#コントリビューション方針) | 脆弱性報告、外部 PR 非受付のスタンス                                     |
 
 開発者向けの設計文法は [skills/i484-ui/](./skills/i484-ui/SKILL.md) と [references/](./skills/i484-ui/references/) にあります。
 
@@ -143,7 +143,7 @@ export function App() {
 | ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                 |
 | 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
 | エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
-| デザイントークン | ニュートラル 4 層 + 12 顔料・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                                       |
+| デザイントークン | ニュートラル 4 層 + 無彩色の黒 + 和顔料 12 色・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                     |
 | モーション       | 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                          |
 | テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
 | 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484patch/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                            |

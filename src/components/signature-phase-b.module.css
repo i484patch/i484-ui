@@ -3,36 +3,6 @@
  * UndoToastGrain / CompareCurtain / ElasticOtpInput / BatchActionTray / ThumbSnapSheet
  * ============================================================================ */
 
-@keyframes pbKachi {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(0.96);
-  }
-  70% {
-    transform: scale(1.02);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes pbCascadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.9);
-  }
-  68% {
-    opacity: 1;
-    transform: translate3d(0, 1.5px, 0) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
 @keyframes pbShake {
   0%,
   100% {
@@ -357,14 +327,14 @@
   background-color: var(--i484-grain);
   border-color: var(--i484-grain-outline);
   box-shadow: var(--i484-control-shadow);
-  animation: pbKachi var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .otpCellComplete {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
   border-color: var(--i484-grain-outline);
-  animation: pbCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) both;
   animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
@@ -453,7 +423,7 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
-  animation: pbCascadeIn var(--i484-dur-base) var(--i484-ease-glide) backwards;
+  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) backwards;
   animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
@@ -559,9 +529,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 44px;
   min-width: 44px;
   height: 44px;
-  padding: 0 12px;
+  padding: 0;
   font-family: inherit;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-bold);
@@ -607,7 +578,7 @@
   gap: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--i484-border);
-  animation: pbCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

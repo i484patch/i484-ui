@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../../../src/components/button.tsx";
+import { GrainList, GrainListItem } from "../../../src/components/grain-list.tsx";
 import {
   Container,
   Grid,
@@ -18,12 +19,182 @@ import type {
   StackJustify,
 } from "../../../src/components/layout.tsx";
 import { ResizableSplit } from "../../../src/components/resizable.tsx";
+import { AutoHeightGrain, SwipeDismissCard } from "../../../src/components/signature-surfaces.tsx";
 import { SplitHero } from "../../../src/components/split-hero.tsx";
 import type { SplitHeroBleedTone, SplitHeroRatio } from "../../../src/components/split-hero.tsx";
 import { ScrollArea, Separator } from "../../../src/components/surface.tsx";
 import { Heading, Text } from "../../../src/components/typography.tsx";
 import type { CatalogPage } from "../types.ts";
 import { DemoBox, DemoCol, DemoRow } from "../ui.tsx";
+
+interface GrainDemoItem {
+  id: string;
+  label: string;
+}
+
+const INITIAL_GRAIN_ITEMS: readonly GrainDemoItem[] = [
+  { id: "seam", label: "縫い目を揃える" },
+  { id: "label", label: "ラベル余白を確認" },
+  { id: "color", label: "色差を照合" },
+];
+
+const GRAIN_ITEM_STYLE = {
+  alignItems: "center",
+  background: "var(--i484-grain)",
+  border: "1px solid var(--i484-grain-outline)",
+  borderRadius: "var(--i484-radius-control)",
+  display: "flex",
+  gap: 8,
+  justifyContent: "space-between",
+  minHeight: 44,
+  padding: "8px 10px 8px 14px",
+} as const;
+
+const GRAIN_HINT_STYLE = {
+  color: "var(--i484-muted)",
+  fontSize: "0.75rem",
+  lineHeight: 1.7,
+} as const;
+
+function GrainListAddRemoveDemo() {
+  const [gap, setGap] = useState<"sm" | "md" | "lg">("sm");
+  const [items, setItems] = useState<readonly GrainDemoItem[]>(INITIAL_GRAIN_ITEMS);
+  const [nextNumber, setNextNumber] = useState(4);
+
+  function addItem() {
+    const number = nextNumber;
+    setNextNumber((value) => value + 1);
+    setItems((previous) => [...previous, { id: `item-${number}`, label: `追加項目 ${number}` }]);
+  }
+
+  function removeItem(id: string) {
+    setItems((previous) => previous.filter((item) => item.id !== id));
+  }
+
+  return (
+    <DemoCol style={{ maxWidth: 420 }}>
+      <DemoRow>
+        {(["sm", "md", "lg"] as const).map((value) => (
+          <Button
+            key={value}
+            onClick={() => setGap(value)}
+            size="sm"
+            variant={gap === value ? "primary" : "secondary"}
+          >
+            gap {value}
+          </Button>
+        ))}
+        <Button disabled={items.length >= 6} onClick={addItem} size="sm" variant="soft">
+          項目を追加
+        </Button>
+      </DemoRow>
+      <GrainList ariaLabel="確認項目" as="ul" gap={gap}>
+        {items.map((item) => (
+          <GrainListItem as="li" key={item.id}>
+            <div style={GRAIN_ITEM_STYLE}>
+              <Text size="sm" weight="medium">
+                {item.label}
+              </Text>
+              <Button
+                aria-label={`${item.label}を削除`}
+                onClick={() => removeItem(item.id)}
+                size="sm"
+                variant="ghost"
+              >
+                削除
+              </Button>
+            </div>
+          </GrainListItem>
+        ))}
+      </GrainList>
+      <span style={GRAIN_HINT_STYLE}>
+        {items.length} 項目 / gap: {gap}（残りの項目はすーっと位置を詰めます）
+      </span>
+    </DemoCol>
+  );
+}
+
+function GrainListSwipeFlowDemo() {
+  const [items, setItems] = useState<readonly GrainDemoItem[]>(INITIAL_GRAIN_ITEMS);
+  const [lastDismissed, setLastDismissed] = useState<GrainDemoItem | null>(null);
+
+  function dismissItem(item: GrainDemoItem) {
+    setItems((previous) => previous.filter((entry) => entry.id !== item.id));
+    setLastDismissed(item);
+  }
+
+  function undoDismiss() {
+    if (!lastDismissed) {
+      return;
+    }
+    const target = lastDismissed;
+    setItems((previous) =>
+      INITIAL_GRAIN_ITEMS.filter(
+        (entry) => previous.some((kept) => kept.id === entry.id) || entry.id === target.id,
+      ),
+    );
+    setLastDismissed(null);
+  }
+
+  function resetItems() {
+    setItems(INITIAL_GRAIN_ITEMS);
+    setLastDismissed(null);
+  }
+
+  return (
+    <DemoCol style={{ maxWidth: 420 }}>
+      <AutoHeightGrain>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--i484-space-3)" }}>
+          {items.length === 0 ? (
+            <DemoBox>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <strong style={{ fontSize: "0.8125rem" }}>指摘はすべて解消</strong>
+                <span style={GRAIN_HINT_STYLE}>
+                  EmptyState へ切り替わっても、外側の AutoHeightGrain が高さをすーっと繋ぎます。
+                </span>
+              </div>
+            </DemoBox>
+          ) : (
+            <GrainList gap="sm">
+              {items.map((item) => (
+                <GrainListItem key={item.id}>
+                  <SwipeDismissCard
+                    dismissLabel="完了"
+                    managedLayout
+                    onDismiss={() => dismissItem(item)}
+                  >
+                    <Text size="sm" weight="medium">
+                      {item.label}
+                    </Text>
+                  </SwipeDismissCard>
+                </GrainListItem>
+              ))}
+            </GrainList>
+          )}
+          {lastDismissed ? (
+            <DemoRow>
+              <Button onClick={undoDismiss} size="sm" variant="soft">
+                元に戻す
+              </Button>
+              <span style={GRAIN_HINT_STYLE}>解除: {lastDismissed.label}</span>
+            </DemoRow>
+          ) : null}
+        </div>
+      </AutoHeightGrain>
+      <DemoRow>
+        <Button
+          disabled={items.length === INITIAL_GRAIN_ITEMS.length && !lastDismissed}
+          onClick={resetItems}
+          size="sm"
+          variant="secondary"
+        >
+          初期状態に戻す
+        </Button>
+        <span style={GRAIN_HINT_STYLE}>スワイプまたは × で解除</span>
+      </DemoRow>
+    </DemoCol>
+  );
+}
 
 const SCROLL_ITEMS = [
   { id: "v1", label: "v1.0.0", note: "レイアウトプリミティブを追加" },
@@ -1938,5 +2109,165 @@ function ScrollAreaListDemo() {
       "長すぎる補足は読み上げ負荷になるため、操作に必要な短いラベルに絞ります。",
     ],
     related: ["separator", "text", "kbd"],
+  },
+  {
+    slug: "grain-list",
+    title: "GrainList / GrainListItem",
+    group: "layout",
+    description:
+      "追加・削除・並べ替えのある動的リストを、Motion の LayoutGroup と AnimatePresence (popLayout) で途切れなくつなぐレイアウトコンテナです。各行を GrainListItem で包み、SwipeDismissCard と組み合わせるときは managedLayout を有効にします。",
+    keywords: [
+      "GrainList",
+      "GrainListItem",
+      "list",
+      "layout",
+      "continuity",
+      "motion",
+      "AnimatePresence",
+      "popLayout",
+      "LayoutGroup",
+      "リスト",
+      "連続性",
+      "連動性",
+      "追加",
+      "削除",
+      "並べ替え",
+    ],
+    components: ["GrainList", "GrainListItem"],
+    examples: [
+      {
+        id: "add-remove",
+        title: "項目の追加・削除と gap 切り替え",
+        description:
+          '項目を追加・削除すると、残った行が LayoutGroup の layout="position" とすーっのスプリングで滑らかに位置を詰めます。gap は sm / md / lg で切り替えできます。',
+        code: `const [gap, setGap] = useState<"sm" | "md" | "lg">("sm");
+const [items, setItems] = useState(INITIAL_GRAIN_ITEMS);
+
+<Button onClick={() => setGap("md")} size="sm" variant="secondary">
+  gap md
+</Button>
+<Button onClick={() => setItems((prev) => [...prev, newItem])} size="sm" variant="soft">
+  項目を追加
+</Button>
+<GrainList ariaLabel="確認項目" as="ul" gap={gap}>
+  {items.map((item) => (
+    <GrainListItem as="li" key={item.id}>
+      <div style={GRAIN_ITEM_STYLE}>
+        <Text size="sm" weight="medium">{item.label}</Text>
+        <Button
+          aria-label={\`\${item.label}を削除\`}
+          onClick={() => setItems((prev) => prev.filter((entry) => entry.id !== item.id))}
+          size="sm"
+          variant="ghost"
+        >
+          削除
+        </Button>
+      </div>
+    </GrainListItem>
+  ))}
+</GrainList>`,
+        render: () => <GrainListAddRemoveDemo />,
+      },
+      {
+        id: "swipe-managed-layout",
+        title: "SwipeDismissCard managedLayout と AutoHeightGrain",
+        description:
+          "スワイプ確定後は managedLayout により手動の高さ詰めをスキップし、GrainList の FLIP と AutoHeightGrain に高さの連続性を任せます。解除・元に戻す・全件解消のいずれも跳ねずに繋がります。",
+        code: `const [items, setItems] = useState(INITIAL_GRAIN_ITEMS);
+const [lastDismissed, setLastDismissed] = useState(null);
+
+<AutoHeightGrain>
+  <div style={{ display: "flex", flexDirection: "column", gap: "var(--i484-space-3)" }}>
+    {items.length === 0 ? (
+      <DemoBox>指摘はすべて解消</DemoBox>
+    ) : (
+      <GrainList gap="sm">
+        {items.map((item) => (
+          <GrainListItem key={item.id}>
+            <SwipeDismissCard
+              dismissLabel="完了"
+              managedLayout
+              onDismiss={() => {
+                setItems((prev) => prev.filter((entry) => entry.id !== item.id));
+                setLastDismissed(item);
+              }}
+            >
+              <Text size="sm" weight="medium">{item.label}</Text>
+            </SwipeDismissCard>
+          </GrainListItem>
+        ))}
+      </GrainList>
+    )}
+    {lastDismissed ? (
+      <Button onClick={undoDismiss} size="sm" variant="soft">
+        元に戻す
+      </Button>
+    ) : null}
+  </div>
+</AutoHeightGrain>`,
+        render: () => <GrainListSwipeFlowDemo />,
+      },
+    ],
+    props: [
+      {
+        name: "children",
+        type: "ReactNode",
+        description:
+          "必須。GrainListItem を安定した key 付きで並べます。AnimatePresence が exit を追跡するため key が必要です。",
+      },
+      {
+        name: "gap",
+        type: '"sm" | "md" | "lg"',
+        defaultValue: '"sm"',
+        description:
+          "行間。sm = --i484-space-2 (8px)、md = --i484-space-3 (12px)、lg = --i484-space-4 (16px)。",
+      },
+      {
+        name: "as",
+        type: '"div" | "ul" | "ol"',
+        defaultValue: '"div"',
+        description:
+          "コンテナ要素。ul / ol ではネイティブのリスト意味論になり、div に ariaLabel を渡すと role=list を補います。",
+      },
+      {
+        name: "ariaLabel",
+        type: "string",
+        description:
+          "リスト領域の aria-label。div コンテナでは role=list と行の role=listitem を自動付与します。",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "外側の grainList コンテナに追加するクラス。",
+      },
+      {
+        name: "GrainListItem.children",
+        type: "ReactNode",
+        description: "必須。行の中身。SwipeDismissCard など動くカードを包みます。",
+      },
+      {
+        name: "GrainListItem.as",
+        type: '"div" | "li"',
+        defaultValue: '"div"',
+        description: "行の要素。ul / ol コンテナには li を指定します。",
+      },
+      {
+        name: "GrainListItem.className",
+        type: "string",
+        description: "行の grainListItem に追加するクラス。",
+      },
+    ],
+    a11y: [
+      'as="ul" / "ol" ではネイティブのリスト意味論をそのまま使えます。as="div" で ariaLabel を渡した場合は、コンテナに role=list、各 GrainListItem に role=listitem を自動付与します。',
+      "MotionConfig の reducedMotion 設定（I484Provider の reducedMotion / prefers-reduced-motion）に従い、低モーション時は移動アニメーションを抑制します。",
+      "アニメーションは transform と opacity のみで行い、will-change を宣言しません。フォーカス順や読み上げ順は DOM 順のまま維持されます。",
+    ],
+    notes: [
+      'GrainList は内部で LayoutGroup と AnimatePresence (initial={false}, mode="popLayout") を使い、コンテナは position: relative の縦フレックスです。AnimatePresence の直接の子として GrainListItem を key 付きで並べてください。',
+      'GrainListItem は layout="position" と I484_SPRING_GLIDE（すーっ、bounce: 0）で、兄弟要素の位置変化を滑らかに追従します。',
+      "SwipeDismissCard と組み合わせる場合は managedLayout を指定します。スワイプのフェード完了後に onDismiss が呼ばれ、手動の height/marginBottom 縮小をスキップするため、GrainList の gap と FLIP に collapse を一任できます。",
+      "周囲の高さが変わる領域（リスト ⇄ EmptyState、インライン UndoToastGrain、条件付きパネル）は AutoHeightGrain で包むと、外側の高さ変化もすーっとなめらかに繋がります。",
+    ],
+    related: ["auto-height-grain", "swipe-dismiss-card", "stack"],
   },
 ];

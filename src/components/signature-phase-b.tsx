@@ -1,5 +1,11 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { ArrowCounterClockwise, ArrowsLeftRight, X } from "@phosphor-icons/react";
+import {
+  ArrowCounterClockwise,
+  ArrowsInSimple,
+  ArrowsLeftRight,
+  ArrowsOutSimple,
+  X,
+} from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -475,6 +481,10 @@ export function ThumbSnapSheet({
   const rafRef = useRef<number | null>(null);
 
   const isOpen = controlledOpen ?? uncontrolledOpen;
+  const isExpanded = detent === "full";
+  const snapToggleLabel = isExpanded
+    ? t("snapSheetCollapse", "半開き")
+    : t("snapSheetExpand", "全画面");
 
   const clearInlineTransform = useCallback(() => {
     if (rafRef.current !== null) {
@@ -569,13 +579,17 @@ export function ThumbSnapSheet({
             <BaseDialog.Title className={styles.snapTitle}>{title}</BaseDialog.Title>
             <div className={styles.snapHeaderActions}>
               <button
+                aria-label={snapToggleLabel}
                 className={styles.snapBtn}
                 onClick={() => setDetent((prev) => (prev === "half" ? "full" : "half"))}
+                title={snapToggleLabel}
                 type="button"
               >
-                {detent === "half"
-                  ? t("snapSheetExpand", "全画面")
-                  : t("snapSheetCollapse", "半開き")}
+                {isExpanded ? (
+                  <ArrowsInSimple aria-hidden="true" size={16} weight="bold" />
+                ) : (
+                  <ArrowsOutSimple aria-hidden="true" size={16} weight="bold" />
+                )}
               </button>
               <BaseDialog.Close
                 render={

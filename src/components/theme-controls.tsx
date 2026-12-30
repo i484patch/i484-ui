@@ -1,37 +1,26 @@
-import { Check } from "@phosphor-icons/react";
+import { Check, Moon, Sun } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
-import type { CSSProperties } from "react";
-import { useId } from "react";
+import type { CSSProperties, MouseEvent } from "react";
+import { useId, useRef } from "react";
 
 import { I484_MOTION, I484_SPRING_GLIDE, I484_VARIANTS } from "../tokens/motion.ts";
 import type { I484ThemeId } from "../tokens/palette.ts";
-import { I484_DEFAULT_ACCENT, I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
+import {
+  I484_DEFAULT_ACCENT,
+  I484_PALETTE,
+  I484_THEMES,
+  isI484AccentId,
+  isNeutralAccentValue,
+} from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { runRootTransition } from "../utils/view-transition.ts";
 import { useI484T } from "./i18n.tsx";
 import type { I484AccentValue } from "./provider.tsx";
 import { useOptionalI484Theme } from "./provider.tsx";
 
 import styles from "./theme-controls.module.css";
 
-function runWithViewTransition(enabled: boolean, update: () => void) {
-  if (!enabled || typeof document === "undefined" || typeof window === "undefined") {
-    update();
-    return;
-  }
-  const prefersReduced =
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.dataset.i484ReducedMotion === "true";
-  const docWithVT = document as Document & {
-    startViewTransition?: (cb: () => void) => unknown;
-  };
-  if (!prefersReduced && typeof docWithVT.startViewTransition === "function") {
-    docWithVT.startViewTransition(update);
-    return;
-  }
-  update();
-}
-
-/* --- PigmentPicker (12 Japanese Matte Pigments with Glide Ring + Confirm Check 2-Beat) --- */
+/* --- PigmentPicker (Standalone Neutral Black + 12 Japanese Matte Pigments with Glide Ring + Confirm Check 2-Beat) --- */
 export interface PigmentPickerProps {
   ariaLabel?: string;
   className?: string;
@@ -52,12 +41,56 @@ export function PigmentPicker({
   const ctx = useOptionalI484Theme();
   const ringId = useId();
   const activeAccent = value ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
+  const neutralActive = isNeutralAccentValue(activeAccent) || !isI484AccentId(activeAccent);
+
+  const selectAccent = (next: I484AccentValue, event: MouseEvent<HTMLButtonElement>) => {
+    const origin = { clientX: event.clientX, clientY: event.clientY };
+    if (onChange) {
+      onChange(next, origin);
+    } else if (ctx) {
+      ctx.startTransition("pigment", () => ctx.setAccent(next), origin);
+    }
+  };
 
   return (
     <fieldset
       aria-label={ariaLabel ?? t("pigmentPickerAria", "和顔料アクセント選択")}
       className={cn(layout === "grid" ? styles.pigmentPickerGrid : styles.pigmentPicker, className)}
     >
+      <button
+        aria-label={`黒（無彩）（${I484_DEFAULT_ACCENT}）`}
+        aria-pressed={neutralActive}
+        className={cn(styles.pigmentChip, styles.neutralChip)}
+        onClick={(event) => selectAccent(I484_DEFAULT_ACCENT, event)}
+        title={`黒（無彩） ${I484_DEFAULT_ACCENT}（ダーク時 #FFFFFF）`}
+        type="button"
+      >
+        {neutralActive ? (
+          <m.span
+            aria-hidden="true"
+            className={styles.pigmentRing}
+            layoutId={`pigment-ring-${ringId}`}
+            transition={I484_SPRING_GLIDE}
+          />
+        ) : null}
+        <AnimatePresence initial={false}>
+          {neutralActive ? (
+            <m.span
+              animate="animate"
+              aria-hidden="true"
+              className={styles.pigmentCheck}
+              exit="exit"
+              initial="initial"
+              key="check-neutral"
+              transition={I484_MOTION.combo.accent()}
+              variants={I484_VARIANTS.settleSnap}
+            >
+              <Check size={12} weight="bold" />
+            </m.span>
+          ) : null}
+        </AnimatePresence>
+      </button>
+      <span aria-hidden="true" className={styles.pigmentDivider} />
       {I484_PALETTE.map((swatch) => {
         const active = activeAccent === swatch.id;
         const chipStyle: CSSProperties = {
@@ -70,14 +103,7 @@ export function PigmentPicker({
             aria-pressed={active}
             className={styles.pigmentChip}
             key={swatch.id}
-            onClick={(e) => {
-              const origin = { clientX: e.clientX, clientY: e.clientY };
-              if (onChange) {
-                onChange(swatch.id, origin);
-              } else if (ctx) {
-                ctx.startTransition("pigment", () => ctx.setAccent(swatch.id), origin);
-              }
-            }}
+            onClick={(event) => selectAccent(swatch.id, event)}
             style={chipStyle}
             title={`${swatch.name} ${swatch.hex}`}
             type="button"
@@ -138,26 +164,36 @@ export function ThemeBar({
   const t = useI484T();
   const ctx = useOptionalI484Theme();
   const railId = useId();
+  const soakTimerRef = useRef<number | null>(null);
+  const transitionGenRef = useRef(0);
 
   const currentTheme = theme ?? ctx?.theme ?? "light";
   const currentAccent = accent ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
 
   const applyTheme = (next: I484ThemeId, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onThemeChange ?? ctx?.setTheme)?.(next);
-    if (useViewTransition && ctx) {
+    if (!useViewTransition) {
+      update();
+      return;
+    }
+    if (ctx) {
       ctx.startTransition("base", update, origin);
       return;
     }
-    runWithViewTransition(useViewTransition, update);
+    runRootTransition("base", update, false, soakTimerRef, transitionGenRef, origin);
   };
 
   const applyAccent = (next: I484AccentValue, origin?: { clientX: number; clientY: number }) => {
     const update = () => (onAccentChange ?? ctx?.setAccent)?.(next);
-    if (useViewTransition && ctx) {
+    if (!useViewTransition) {
+      update();
+      return;
+    }
+    if (ctx) {
       ctx.startTransition("pigment", update, origin);
       return;
     }
-    runWithViewTransition(useViewTransition, update);
+    runRootTransition("pigment", update, false, soakTimerRef, transitionGenRef, origin);
   };
 
   return (
@@ -166,12 +202,12 @@ export function ThemeBar({
       className={cn(styles.themeBar, "i484-print-hide", className)}
     >
       <div className={styles.barGroup}>
-        <span className={styles.barLabel}>{t("themeBase", "土台")}</span>
         <fieldset aria-label={t("themeBaseAria", "土台テーマ")} className={styles.segmentRail}>
           {I484_THEMES.map((item) => {
             const active = currentTheme === item.id;
             return (
               <button
+                aria-label={item.name}
                 aria-pressed={active}
                 className={cn(styles.segmentBtn, active && styles.segmentBtnActive)}
                 key={item.id}
@@ -181,6 +217,7 @@ export function ThemeBar({
                     clientY: e.clientY,
                   })
                 }
+                title={item.name}
                 type="button"
               >
                 {active ? (
@@ -191,7 +228,11 @@ export function ThemeBar({
                     transition={I484_SPRING_GLIDE}
                   />
                 ) : null}
-                <span className={styles.segmentLabel}>{item.name}</span>
+                {item.id === "light" ? (
+                  <Sun aria-hidden="true" size={14} weight="bold" />
+                ) : (
+                  <Moon aria-hidden="true" size={14} weight="bold" />
+                )}
               </button>
             );
           })}
@@ -201,7 +242,6 @@ export function ThemeBar({
       <span aria-hidden="true" className={styles.barDivider} />
 
       <div className={styles.barGroup}>
-        <span className={styles.barLabel}>{t("pigments", "和顔料")}</span>
         <PigmentPicker onChange={applyAccent} value={currentAccent} />
       </div>
     </section>

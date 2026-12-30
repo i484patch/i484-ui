@@ -1,10 +1,14 @@
 import { m } from "motion/react";
 import type { KeyboardEvent, MouseEvent } from "react";
-import { useId, useMemo, useRef } from "react";
+import { Fragment, useId, useMemo, useRef } from "react";
 
 import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
 import type { I484AccentDef, I484AccentId } from "../tokens/palette.ts";
-import { I484_PALETTE } from "../tokens/palette.ts";
+import {
+  I484_ACCENT_OPTIONS,
+  I484_NEUTRAL_ACCENT,
+  isNeutralAccentValue,
+} from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
 
@@ -35,9 +39,9 @@ export function SwatchStrip({
 
   const items = useMemo<readonly I484AccentDef[]>(() => {
     if (!accents || accents.length === 0) {
-      return I484_PALETTE;
+      return I484_ACCENT_OPTIONS;
     }
-    const map = new Map(I484_PALETTE.map((def) => [def.id, def]));
+    const map = new Map(I484_ACCENT_OPTIONS.map((def) => [def.id, def]));
     const picked: I484AccentDef[] = [];
     for (const id of accents) {
       const found = map.get(id);
@@ -45,12 +49,19 @@ export function SwatchStrip({
         picked.push(found);
       }
     }
+    const neutralIndex = picked.findIndex((item) => isNeutralAccentValue(item.id));
+    if (neutralIndex > 0) {
+      const [neutral] = picked.splice(neutralIndex, 1);
+      if (neutral) {
+        picked.unshift(neutral);
+      }
+    }
     return picked;
   }, [accents]);
 
   const activeDef =
     items.find((item) => item.id === value) ??
-    I484_PALETTE.find((item) => item.id === value) ??
+    I484_ACCENT_OPTIONS.find((item) => item.id === value) ??
     items[0];
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -82,34 +93,47 @@ export function SwatchStrip({
       >
         {items.map((item, idx) => {
           const isActive = item.id === value;
+          const isNeutral = isNeutralAccentValue(item.id);
+          const showDivider = isNeutral && idx < items.length - 1;
           return (
-            <button
-              aria-label={`${item.name} (${item.hex})`}
-              aria-pressed={isActive}
-              className={cn(styles.swatch, isActive && styles.swatchActive)}
-              key={item.id}
-              onClick={(event) => onValueChange(item.id, event)}
-              onKeyDown={(event) => handleKeyDown(event, idx)}
-              ref={(el) => {
-                btnRefs.current[idx] = el;
-              }}
-              style={{
-                backgroundColor: item.hex,
-                color: item.ink,
-              }}
-              tabIndex={isActive ? 0 : -1}
-              title={`${item.name} ${item.hex}`}
-              type="button"
-            >
-              {isActive ? (
-                <m.span
-                  aria-hidden="true"
-                  className={styles.activeRing}
-                  layoutId={`i484-swatch-ring-${stripId}`}
-                  transition={I484_SPRING_GLIDE}
-                />
-              ) : null}
-            </button>
+            <Fragment key={item.id}>
+              <button
+                aria-label={`${item.name} (${item.hex})`}
+                aria-pressed={isActive}
+                className={cn(
+                  styles.swatch,
+                  isNeutral && styles.neutralSwatch,
+                  isActive && styles.swatchActive,
+                )}
+                data-i484-accent={isNeutral ? I484_NEUTRAL_ACCENT.id : undefined}
+                onClick={(event) => onValueChange(item.id, event)}
+                onKeyDown={(event) => handleKeyDown(event, idx)}
+                ref={(el) => {
+                  btnRefs.current[idx] = el;
+                }}
+                style={
+                  isNeutral
+                    ? undefined
+                    : {
+                        backgroundColor: item.hex,
+                        color: item.ink,
+                      }
+                }
+                tabIndex={isActive ? 0 : -1}
+                title={`${item.name} ${item.hex}`}
+                type="button"
+              >
+                {isActive ? (
+                  <m.span
+                    aria-hidden="true"
+                    className={styles.activeRing}
+                    layoutId={`i484-swatch-ring-${stripId}`}
+                    transition={I484_SPRING_GLIDE}
+                  />
+                ) : null}
+              </button>
+              {showDivider ? <span aria-hidden="true" className={styles.divider} /> : null}
+            </Fragment>
           );
         })}
       </fieldset>
@@ -117,8 +141,16 @@ export function SwatchStrip({
         <div className={styles.infoCell}>
           <span
             aria-hidden="true"
-            className={styles.infoChip}
-            style={{ backgroundColor: activeDef.hex }}
+            className={cn(
+              styles.infoChip,
+              isNeutralAccentValue(activeDef.id) && styles.infoChipNeutral,
+            )}
+            data-i484-accent={
+              isNeutralAccentValue(activeDef.id) ? I484_NEUTRAL_ACCENT.id : undefined
+            }
+            style={
+              isNeutralAccentValue(activeDef.id) ? undefined : { backgroundColor: activeDef.hex }
+            }
           />
           <span className={styles.infoName}>{activeDef.name}</span>
           <span className={styles.infoHex}>{activeDef.hex}</span>

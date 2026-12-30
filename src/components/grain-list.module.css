@@ -1,0 +1,13 @@
+.grainList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-grain-list-gap, var(--i484-space-2));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.grainListItem {
+  min-width: 0;
+}

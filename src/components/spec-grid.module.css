@@ -105,7 +105,7 @@
   line-height: 1.2;
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  border-radius: 4px;
+  border-radius: var(--i484-radius-sm);
 }
 
 .itemLabel {

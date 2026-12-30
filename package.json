@@ -1,7 +1,7 @@
 {
   "name": "@i484patch/i484-ui",
   "version": "0.1.0",
-  "description": "Hard Nata de Coco v2: 12 matte Japanese pigments, neutral 4-layer surfaces, matte motion, and 1px hairline UI components.",
+  "description": "Hard Nata de Coco v2: neutral black accent (#000000 / dark #FFFFFF) + 12 matte Japanese pigments, neutral 4-layer surfaces, matte motion, and 1px hairline UI components.",
   "homepage": "https://i484patch.github.io/i484-ui/",
   "bugs": {
     "url": "https://github.com/i484patch/i484-ui/issues"

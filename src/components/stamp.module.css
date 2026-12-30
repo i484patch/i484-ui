@@ -24,6 +24,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 20px;
   padding: 4px 6px;
   color: var(--stamp-solid-ink, var(--i484-bg));
   background-color: var(--stamp-solid, var(--i484-ink));

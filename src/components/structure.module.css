@@ -21,7 +21,7 @@
   height: 12px;
   background-color: var(--i484-accent);
   border: 1px solid var(--i484-grain-outline);
-  border-radius: 4px;
+  border-radius: var(--i484-radius-sm);
   transform: translateY(1px);
 }
 
@@ -272,21 +272,11 @@
   align-items: center;
 }
 
-.themeGroup {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.themeGroupLabel {
-  font-size: var(--i484-text-xs);
-  font-weight: var(--i484-weight-medium);
-  color: var(--i484-stock-muted);
-}
-
 .railGroup {
   position: relative;
   display: inline-flex;
+  padding: 0;
+  margin: 0;
   overflow: hidden;
   background-color: var(--i484-foot-bg);
   background-clip: padding-box;
@@ -307,14 +297,17 @@
 .railBtn {
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: var(--i484-ctrl-h-sm);
   height: var(--i484-ctrl-h-sm);
-  padding: 0 12px;
+  padding: 0;
   font-family: inherit;
   font-size: var(--i484-text-xs);
   font-weight: var(--i484-weight-medium);
   color: var(--i484-stock-muted);
+  touch-action: manipulation;
   cursor: pointer;
   background: transparent;
   border: 0;
@@ -405,6 +398,20 @@
   width: 9px;
   height: 9px;
   border-radius: var(--i484-radius-inner);
+}
+
+.accentSwatchNeutral {
+  box-sizing: border-box;
+  background-color: var(--i484-accent);
+  border: 1px solid var(--i484-grain-outline);
+}
+
+.accentDivider {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 20px;
+  background-color: var(--i484-grain-outline);
 }
 
 .accentName {

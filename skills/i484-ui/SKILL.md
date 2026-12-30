@@ -1,11 +1,11 @@
 ---
 name: i484-ui
-description: Build clean, modular React or framework-agnostic UIs using @i484patch/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
+description: Build clean, modular React or framework-agnostic UIs using @i484patch/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, neutral black accent #000000 / dark #FFFFFF + 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
 ---
 
 # i484-ui
 
-`@i484patch/i484-ui` を用いて、**Hard Nata de Coco v2**（マットな 12 和顔料 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
+`@i484patch/i484-ui` を用いて、**Hard Nata de Coco v2**（無彩色の黒 `black` / `#000000`（ダーク時 `#FFFFFF`）＋和顔料 12 色 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
 
 ## 1. モード判定（React Mode vs Token-Only Mode）
 
@@ -21,7 +21,7 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 └─ NO（Astro / 素の HTML / Vue / Svelte / Slidev 等）
          → 【Token-Only Mode】
          - `@i484patch/i484-ui/tokens.css` 単体で完全動作（React / JS 非依存）
-         - `<html data-i484-theme="light|dark" data-i484-accent="ai">` を付与（accent 省略時はインク #121212）
+         - `<html data-i484-theme="light|dark" data-i484-accent="ai">` を付与（accent 省略時は無彩色の黒 #000000 / ダーク時 #FFFFFF。`data-i484-accent="black"` も同じ黒アクセントとして使える）
          - 印刷用途があれば `@i484patch/i484-ui/print.css`、SVG 連携は `bridges/svg-art.css`、スライド連携は `bridges/slides.css` を追加
 ```
 
@@ -36,19 +36,52 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 
 1. **`transition: all` / `ease-in` / 強いバウンス（bounce > 0.14）禁止**：対象プロパティを明示する。回転スピナー禁止（`KororoLoader` を使う）。ホバーズーム禁止。
 2. **過度な角丸・浮遊シャドウ禁止**：基本は `8px` カード / `6px` コントロール / `4px` 小（`--i484-radius-*`）＋ `1px` ヘアライン。カード・粒は接地する硬い影（`0 1px 0` / `0 2px 0`）、Float もぼかし 8px 以下の接地影に限定。
-3. **淡いシロップのティント面禁止**：面はニュートラル 4 層（Base / Grain / Well / Float）で分ける。顔料はベタ面（`surface="accent" surfaceFill="solid"`）のみ。既定アクセントはインク `#121212`。
+3. **淡いシロップのティント面禁止**：面はニュートラル 4 層（Base / Grain / Well / Float）で分ける。顔料はベタ面（`surface="accent" surfaceFill="solid"`）のみ。既定アクセントは無彩色の黒 `black` / `#000000`（ダーク時 `#FFFFFF`）。
 4. **強いグラデーション・ガラス・ブラー・グロス禁止**：マット塗り。`linear-gradient` / `radial-gradient` / `backdrop-filter` / `blur()` / `sheen` を使わない。
-5. **意味のない多色使い禁止**：色は 12 和顔料 + ニュートラル + 状態専用の semantic signal（danger/success/warning）のみ（任意 `#RRGGBB` アクセント禁止）。1 画面の顔料ファミリーは面積加重で最大 2。並列カードは 1 カード = 1 顔料。
+5. **意味のない多色使い禁止**：色は無彩色の黒（`black` / `#000000`）+ 和顔料 12 色 + ニュートラル + 状態専用の semantic signal（danger/success/warning）のみ（任意 `#RRGGBB` アクセント禁止）。1 画面の顔料ファミリーは面積加重で最大 2。並列カードは 1 カード = 1 顔料。
 6. **装飾だけの ALL-CAPS 英語キッカー禁止**：`M PLUS Rounded 1c`（数値・日付・ID・HEX・コード等の実データ用）を飾り見出しに使わない。
 7. **自作 SVG アイコン乱立＆Shadow DOM 封じ込め禁止**：UI アイコンおよび `EmptyState` のアイコンは **`@phosphor-icons/react` の `weight="bold"`** を直接使う（手書き SVG アイコンを書かない）。`<I484Art>` は外部 SVG（`i484-svg-art` 等）のサニタイズ展開専用とし、Light DOM に展開する。状態遷移で幅を変えない。
 
 ## 3. 制作手順
 
-1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 ニュートラル土台（`light` / `dark`）と必要な場合のみ 12 和顔料からアクセントを選ぶ。4 層の密度設計は [references/grain-grammar.md](references/grain-grammar.md)。
+1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 ニュートラル土台（`light` / `dark`）と必要な場合のみ無彩色の黒・和顔料 12 色からアクセントを選ぶ。`accent` prop と `data-i484-accent` は和顔料 12 色の ID に加えて `"black"`（`I484_NEUTRAL_ACCENT`）を受け付け、Card / Stamp など和顔料を置ける場所すべてに `"black"` を指定できる（`I484_PALETTE` は 12 色の和顔料のみ）。4 層の密度設計は [references/grain-grammar.md](references/grain-grammar.md)。
 2. **P3 骨格の組み立て**：`SplitHero`、`CardDeck`（`alignRows` / `keyboardNavigation`）、`Card` + `CardBand` + `CardSpecFooter`、`SpecGrid`、`IndexRail` 等から選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・区切り線・エッジ強調には `--i484-accent` ではなく `--i484-accent-ui` を使う。`oudo` / `kihada` は墨文字ペア。WCAG AA（4.5:1）を守る。
 4. **5 語彙モーションと 3 部作連携**：触れる（**ぐにっ**）→ 運ぶ（**すーっ**）→ 収まる（**すとんっ**）／決まる（**かちっ**）／連なる（**ころっ**）。詳細は [references/motion-spec.md](references/motion-spec.md)、[references/trilogy-bridges.md](references/trilogy-bridges.md)。
-5. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS・パレット・旧トークンを検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × 12 顔料 × `@media print` × mobile 390 を検証する。
+5. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS・パレット・旧トークンを検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × 無彩色の黒 + 和顔料 12 色 × `@media print` × mobile 390 を検証する。
+
+### レイアウト連続性（連動性の仕組み）
+
+動的リストや状態切替で高さが変わる領域は、親子のレイアウトを別々にアニメーションさせず、必ず次の 3 点でひと続きの「すーっ」にします。
+
+1. **動的リスト（追加・削除・並べ替え）** — `<GrainList>` と安定した key 付きの `<GrainListItem>` で包みます。スワイプで解除できるカードには `<SwipeDismissCard managedLayout />` を指定し、手動の height / marginBottom 縮小を止めて `<GrainList>` の `gap` と FLIP（`layout="position"`）へ収縮を委ねます。
+2. **状態切替・可変高さの領域** — リスト ⇄ `EmptyState`、インラインの `UndoToastGrain`、条件付きパネルなどは `<AutoHeightGrain>` で包み、外側の高さ変化を滑らかに追従させます。
+3. **共通のイージング** — 兄弟要素とコンテナのレイアウト連動はすべて `I484_SPRING_GLIDE`（すーっ、`bounce: 0`）で揃えます。`will-change` を足したり、独自の `height` / `margin` トランジションを併用したりしません。
+
+```tsx
+<AutoHeightGrain>
+  {items.length === 0 ? (
+    <EmptyState title="指摘はすべて解消" />
+  ) : (
+    <GrainList ariaLabel="指摘" gap="sm">
+      {items.map((item) => (
+        <GrainListItem key={item.id}>
+          <SwipeDismissCard managedLayout onDismiss={() => dismiss(item.id)}>
+            {item.title}
+          </SwipeDismissCard>
+        </GrainListItem>
+      ))}
+    </GrainList>
+  )}
+  <UndoToastGrain
+    inline
+    message={undoIssue ? `「${undoIssue.title}」を確認済み` : ""}
+    onDismiss={clearUndo}
+    onUndo={undo}
+    open={undoOpen}
+  />
+</AutoHeightGrain>
+```
 
 ## 4. 審美 3 問ゲート（完了前チェック）
 
@@ -60,7 +93,7 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 
 ### References
 
-- [references/grain-grammar.md](references/grain-grammar.md) — ニュートラル 4 層、12 和顔料、4 層密度ガイド、書体設計、モバイルタッチ衛生
+- [references/grain-grammar.md](references/grain-grammar.md) — ニュートラル 4 層、無彩色の黒（`"black"`）+ 和顔料 12 色、4 層密度ガイド、書体設計、モバイルタッチ衛生
 - [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント＆フックの完全カタログ
 - [references/motion-spec.md](references/motion-spec.md) — 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）、View Transitions、Reduced Motion / Print
 - [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` トークン対応表
@@ -68,4 +101,4 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 ### Scripts
 
 - [scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) — 依存ゼロの Node ESM 静的監査（`transition: all`・ホバーズーム・グラデーション/blur・パレット外れ色・旧モーション/ティントトークン）
-- [scripts/qa-ui.mjs](scripts/qa-ui.mjs) — Playwright ESM 実画面 QA（light/dark × 12 顔料 × print × 390px、パレット/コントラスト/4 層階層、スクリーンショット＋コンタクトシート）
+- [scripts/qa-ui.mjs](scripts/qa-ui.mjs) — Playwright ESM 実画面 QA（light/dark × 無彩色の黒 + 和顔料 12 色 × print × 390px、パレット/コントラスト/4 層階層、スクリーンショット＋コンタクトシート）

@@ -3,47 +3,6 @@
  * GPU-composited (transform / opacity / CSS Grid 0fr-1fr) & 44px touch targets
  * ============================================================================ */
 
-@keyframes sigKachi {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(0.96);
-  }
-  70% {
-    transform: scale(1.02);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes sigCascadeIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.9);
-  }
-  68% {
-    opacity: 1;
-    transform: translate3d(0, 1.5px, 0) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes sigCascadeDrop {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.88);
-  }
-}
-
 @keyframes sigSparkFly {
   0% {
     opacity: 0;
@@ -159,7 +118,7 @@
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
   transition: transform var(--i484-dur-confirm) var(--i484-ease-confirm);
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .holdBtnDanger.holdBtnConfirmed {
@@ -254,7 +213,7 @@
 .reactionBtnActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .reactionIconWrap {
@@ -311,12 +270,7 @@
 .ratingBtnLit {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
-  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
-}
-
-.ratingBtnLead {
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide) both;
+  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) both;
   animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
@@ -504,13 +458,13 @@
 }
 
 .kororoStackItem {
-  animation: sigCascadeIn var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) both;
   animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
 .kororoStackDropping {
   pointer-events: none;
-  animation: sigCascadeDrop 160ms var(--i484-ease-glide) both;
+  animation: global(i484-cascade-drop) 160ms var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-drop-step)
   );
@@ -591,6 +545,10 @@
   margin-bottom: 0;
 }
 
+.swipeSlotManaged {
+  margin-bottom: 0;
+}
+
 .swipeShell {
   position: relative;
   overflow: hidden;
@@ -632,7 +590,7 @@
 .swipeConfirmPillArmed {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide) both;
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide) both;
 }
 
 .swipeCard {
@@ -884,7 +842,7 @@
 .confirmSwapArmed {
   color: var(--i484-status-ink);
   background-color: var(--i484-danger);
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .confirmCancelCol {
@@ -945,7 +903,7 @@
 .statusPillDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
-  animation: sigKachi var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
 }
 
 .statusPillError {
@@ -1167,7 +1125,6 @@
   .reactionBtnActive,
   .reactionSpark,
   .ratingBtnLit,
-  .ratingBtnLead,
   .kororoStackItem,
   .kororoStackDropping,
   .bloomPetal,

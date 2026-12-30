@@ -1,4 +1,4 @@
-import { Package } from "@phosphor-icons/react";
+import { Check, Package, Warning, X } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
@@ -210,6 +210,17 @@ function CardAccentSolidDemo() {
           </p>
         </CardBody>
       </Card>
+      <Card accent="black" surface="accent" surfaceFill="solid">
+        <CardHeader>
+          <strong>solid 面（黒）</strong>
+          <Badge tone="neutral">black</Badge>
+        </CardHeader>
+        <CardBody>
+          <p style={{ margin: 0, fontSize: "0.8125rem", lineHeight: 1.6 }}>
+            accent="black" はグローバルなアクセントに関係なく、ライトで黒・ダークで白に反転します。
+          </p>
+        </CardBody>
+      </Card>
     </DemoGrid>
   );
 }
@@ -415,7 +426,7 @@ const cardPage: CatalogPage = {
       id: "accent-solid",
       title: "アクセント面とソリッド面",
       description:
-        'surfaceFill="subtle" の中立面と、surfaceFill="solid" のマット顔料面（自動コントラスト反転）を並べます。',
+        'surfaceFill="subtle" の中立面と、surfaceFill="solid" のマット顔料面・"black" アクセント面（自動コントラスト反転）を並べます。',
       code: `<Card accent="ai" surface="accent" surfaceFill="subtle">
   <CardHeader>
     <strong>subtle 面</strong>
@@ -443,6 +454,16 @@ const cardPage: CatalogPage = {
   </CardHeader>
   <CardBody>
     <p>カードごとに data-i484-accent で和顔料を上書きできます。</p>
+  </CardBody>
+</Card>
+
+<Card accent="black" surface="accent" surfaceFill="solid">
+  <CardHeader>
+    <strong>solid 面（黒）</strong>
+    <Badge tone="neutral">black</Badge>
+  </CardHeader>
+  <CardBody>
+    <p>accent="black" はグローバルなアクセントに関係なくライトで黒・ダークで白に反転します。</p>
   </CardBody>
 </Card>`,
       render: () => <CardAccentSolidDemo />,
@@ -511,7 +532,8 @@ const cardPage: CatalogPage = {
     {
       name: "accent",
       type: "I484AccentId",
-      description: "カード単位の和顔料上書き（data-i484-accent）",
+      description:
+        'カード単位のアクセント上書き（data-i484-accent）。"black" または和顔料 12 色の ID を受け付けます',
     },
     {
       name: "accentEdge",
@@ -604,7 +626,7 @@ const cardPage: CatalogPage = {
     'variant="package" は padding 0 です。本文の余白は CardBody、フッターは CardSpecFooter が担当します。',
     "パッケージ内の CardMedia は margin: 12px 12px 0 を持ちます。",
     "CardSplit と span={2} の折り返しは CardDeck の container query（600px）で制御されます。",
-    'surface="accent" + surfaceFill="solid" は data-i484-accent の顔料に応じてインク色を自動反転します。',
+    'surface="accent" + surfaceFill="solid" は data-i484-accent の顔料または "black" に応じてインク色を自動反転します。',
     "Card は高さ 100% なので、グリッドや CardDeck の行内で高さが揃います。",
   ],
   related: ["card-deck", "card-detail-sheet", "empty-state"],
@@ -1966,10 +1988,20 @@ function StampTonesDemo() {
         ))}
       </DemoRow>
       <DemoRow>
-        <Stamp code="01" label="確認済" tone="accent" />
+        <Stamp
+          code={<Check aria-hidden="true" size={12} weight="bold" />}
+          label="確認済"
+          tone="accent"
+        />
+        <Stamp code="01" label="受付" tone="accent" />
+        <Stamp
+          code={<Warning aria-hidden="true" size={12} weight="bold" />}
+          label="未確認"
+          tone="warning"
+        />
+        <Stamp code={<X aria-hidden="true" size={12} weight="bold" />} label="却下" tone="danger" />
         <Stamp code="OK" label="保存完了" tone="success" />
-        <Stamp code="WARN" label="未確認" tone="warning" />
-        <Stamp code="NG" label="却下" tone="danger" />
+        <Stamp code="NG" label="差し戻し" tone="danger" />
         <Stamp code="INK" label="確定" tone="ink" />
       </DemoRow>
     </DemoCol>
@@ -2017,7 +2049,7 @@ const stampPage: CatalogPage = {
       id: "tones",
       title: "トーンの一覧",
       description:
-        "accent / neutral / success / warning / danger / ink の 6 トーンと、code 付きの表示です。",
+        "accent / neutral / success / warning / danger / ink の 6 トーンと、code に文字列または Phosphor アイコンを渡した表示です。",
       code: `<Stamp tone="accent" label="新着" />
 <Stamp tone="neutral" label="控えめ" />
 <Stamp tone="success" label="成功" />
@@ -2025,9 +2057,12 @@ const stampPage: CatalogPage = {
 <Stamp tone="danger" label="エラー" />
 <Stamp tone="ink" label="確定" />
 
-<Stamp code="01" label="確認済" tone="accent" />
+<Stamp code={<Check aria-hidden="true" size={12} weight="bold" />} label="確認済" tone="accent" />
+<Stamp code="01" label="受付" tone="accent" />
+<Stamp code={<Warning aria-hidden="true" size={12} weight="bold" />} label="未確認" tone="warning" />
+<Stamp code={<X aria-hidden="true" size={12} weight="bold" />} label="却下" tone="danger" />
 <Stamp code="OK" label="保存完了" tone="success" />
-<Stamp code="NG" label="却下" tone="danger" />`,
+<Stamp code="NG" label="差し戻し" tone="danger" />`,
       render: () => <StampTonesDemo />,
     },
     {
@@ -2056,8 +2091,9 @@ const stampPage: CatalogPage = {
     },
     {
       name: "code",
-      type: "string",
-      description: 'ラベルの前に置く短いコードセル（例: "01"、"OK"）',
+      type: "ReactNode",
+      description:
+        'ラベルの前に置く反転コードセル（例: "01"、"OK"、Phosphor の weight="bold" アイコン）',
     },
     {
       name: "label",
@@ -2087,14 +2123,14 @@ const stampPage: CatalogPage = {
     },
   ],
   a11y: [
-    "インラインの <span> として描画され、暗黙のロールはありません。code と label のテキストがそのまま読み上げ順になります（例: 「01 確認済」）。",
+    'インラインの <span> として描画され、暗黙のロールはありません。code と label の内容がそのまま読み上げ順になります（例: 「01 確認済」）。code にアイコンを渡す場合は aria-hidden="true" を付け、状態はラベルで伝えてください。',
     "色トーンだけで状態を伝えず、必ずテキストラベルを入れてください。",
     "かちっ確定ロックは装飾のモーションで、情報は伝えません。動きを止めたい場合は animate={false} を指定できます。I484Provider の reducedMotion 設定下では transform 系の動きが抑止されます。",
     "label も children も省略すると空枠だけが残るため、必ず内容を渡してください。",
   ],
   notes: [
     "label が指定されている場合は children より優先されます。",
-    "tone / code / 文字列ラベルが変わると内部 key が変わり、ポップ着地が再再生されます。ReactNode ラベルでは key が変わらないため再生されません。",
+    "tone / 文字列または数値の code / 文字列ラベルが変わると内部 key が変わり、ポップ着地が再再生されます。ReactNode の code・ラベルでは key が変わらないため再生されません。",
     "ネイティブ HTML 属性は className 以外転送されません。",
     "二重枠は外側 1.5px・内側 1px のボーダーで描画されます。",
   ],

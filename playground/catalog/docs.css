@@ -485,13 +485,13 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 }
 
 .docs-swatchMono {
-  color: var(--docs-bg);
-  background: var(--docs-fg);
-  border-color: var(--docs-fg);
+  color: #ffffff;
+  background: #000000;
 }
 
-.docs-swatchMono svg {
-  mix-blend-mode: difference;
+html[data-i484-theme="dark"] .docs-swatchMono {
+  color: #000000;
+  background: #ffffff;
 }
 
 .docs-chipBtn {
@@ -1468,13 +1468,13 @@ body .docs-settingsPopover [class*="popoverTitle"] {
 }
 
 .docs-themeSwatchMono {
-  color: var(--docs-bg);
-  background: var(--docs-fg);
-  border-color: var(--docs-fg);
+  color: #ffffff;
+  background: #000000;
 }
 
-.docs-themeSwatchMono svg {
-  mix-blend-mode: difference;
+html[data-i484-theme="dark"] .docs-themeSwatchMono {
+  color: #000000;
+  background: #ffffff;
 }
 
 .docs-themeCurrent {

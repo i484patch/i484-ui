@@ -6,9 +6,10 @@
  *  2. `highLightness` flag matches `ink === "#161616"`.
  *  3. Neutral light/dark ink and muted text meet WCAG AA (>= 4.5:1) on bg/surface/subtle.
  *  4. Dedicated semantic signal colors meet WCAG AA on light (#FFFFFF) and dark (#1C1C1C) surfaces.
- *  5. tokens.css defines all 12 pigment tokens + accent roles, neutral v2 tokens, and no legacy
- *     tint / removed-pigment selectors.
- *  6. Accent-UI text (45% pigment + 55% base ink) meets WCAG AA on light/dark surfaces.
+ *  5. Neutral pure-black accent (#000000 light / #FFFFFF dark) and hover states meet WCAG AA.
+ *  6. tokens.css defines all 12 pigment tokens + accent roles (including [data-i484-accent="black"]),
+ *     neutral v2 tokens, and no legacy tint / removed-pigment selectors.
+ *  7. Accent-UI text (45% pigment + 55% base ink) meets WCAG AA on light/dark surfaces.
  */
 
 import { readFileSync } from "node:fs";
@@ -92,6 +93,9 @@ const failures = [];
 if (pigments.length !== 12) {
   failures.push(`Expected 12 pigments in I484_PALETTE, found ${pigments.length}`);
 }
+if (!paletteSrc.includes('export const I484_DEFAULT_ACCENT = "#000000" as const;')) {
+  failures.push('I484_DEFAULT_ACCENT must be "#000000" (standalone pure-black neutral accent)');
+}
 const foundIds = pigments.map((p) => p.id);
 for (const id of EXPECTED_IDS) {
   if (!foundIds.includes(id)) {
@@ -146,6 +150,59 @@ for (const p of pigments) {
   }
 }
 
+const neutralAccentPairs = [
+  { label: "neutral accent light ink #FFFFFF on #000000", fg: "#FFFFFF", bg: "#000000" },
+  { label: "neutral accent dark ink #000000 on #FFFFFF", fg: "#000000", bg: "#FFFFFF" },
+  {
+    label: "neutral accent light hover ink #FFFFFF on hover bg",
+    fg: "#FFFFFF",
+    bg: mixHex("#000000", "#FFFFFF", 88),
+  },
+  {
+    label: "neutral accent dark hover ink #000000 on hover bg",
+    fg: "#000000",
+    bg: mixHex("#FFFFFF", "#000000", 88),
+  },
+];
+for (const pair of neutralAccentPairs) {
+  const ratio = contrastRatio(pair.fg, pair.bg);
+  if (ratio < 4.5) {
+    failures.push(`${pair.label}: ${ratio.toFixed(2)}:1 < 4.5:1`);
+  }
+}
+
+const rolesLayer = tokensCss.slice(
+  tokensCss.indexOf("@layer i484.roles"),
+  tokensCss.indexOf("@layer i484.derived"),
+);
+const neutralRoleChecks = [
+  {
+    label: "default light neutral accent roles",
+    pattern:
+      /:where\(:root, \[data-i484-theme\]\)\s*\{\s*--_i484-accent-src:\s*#000000;\s*--_i484-accent-ink-src:\s*#ffffff;\s*--i484-accent-hover-target:\s*#ffffff;/,
+  },
+  {
+    label: "dark neutral accent roles",
+    pattern:
+      /\[data-i484-theme="dark"\]\s*\{\s*--_i484-accent-src:\s*#ffffff;\s*--_i484-accent-ink-src:\s*#000000;\s*--i484-accent-hover-target:\s*#000000;/,
+  },
+  {
+    label: 'black accent light role ([data-i484-accent="black"])',
+    pattern:
+      /\[data-i484-accent="black"\]\s*\{\s*--_i484-accent-src:\s*#000000;\s*--_i484-accent-ink-src:\s*#ffffff;\s*--i484-accent-hover-target:\s*#ffffff;/,
+  },
+  {
+    label: 'black accent dark role ([data-i484-accent="black"] in dark theme)',
+    pattern:
+      /\[data-i484-theme="dark"\] \[data-i484-accent="black"\],\s*\[data-i484-theme="dark"\]\[data-i484-accent="black"\]\s*\{\s*--_i484-accent-src:\s*#ffffff;\s*--_i484-accent-ink-src:\s*#000000;\s*--i484-accent-hover-target:\s*#000000;/,
+  },
+];
+for (const check of neutralRoleChecks) {
+  if (!check.pattern.test(rolesLayer)) {
+    failures.push(`tokens.css missing ${check.label}`);
+  }
+}
+
 const neutralPairs = [
   { label: "light ink on bg", fg: "#121212", bg: "#FFFFFF" },
   { label: "light muted on bg", fg: "#595959", bg: "#FFFFFF" },
@@ -196,6 +253,7 @@ for (const token of [
 }
 
 const removedIds = [
+  "sumi",
   "enji",
   "suna",
   "nibi",
@@ -243,5 +301,5 @@ if (failures.length > 0) {
 
 const minPigmentRatio = Math.min(...pigments.map((p) => contrastRatio(p.hex, p.ink)));
 console.log(
-  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), 7 neutral pairs, 6 semantic pairs, accent-ui and neutral tokens.css verified.`,
+  `PASS: ${pigments.length} pigments (min contrast ${minPigmentRatio.toFixed(2)}:1 >= 4.5:1), neutral pure-black light/dark + black accent role + hover verified, 7 neutral pairs, 6 semantic pairs, accent-ui and neutral tokens.css verified.`,
 );

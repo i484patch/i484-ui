@@ -3,11 +3,11 @@
  * i484-ui Playwright Visual & Runtime QA Script (ESM) — Hard Nata v2
  *
  * Verifies a running i484-ui app/playground across:
- *   - Base themes: light / dark with neutral ink default and pigment accents (shu / kihada)
+ *   - Base themes: light / dark with neutral black default and pigment accents (shu / kihada)
  *   - Print media: @media print (emulated via Playwright, verifying print-hide & zero box-shadow)
  *   - Viewports: desktop (1440px) & mobile (390px) by default
  *   - Assertions: zero console errors, zero uncaught pageerrors, zero horizontal overflow,
- *     no legacy tint attributes, 12-pigment palette allowlist, WCAG AA text contrast,
+ *     no legacy tint attributes, 12-pigment palette allowlist (+ neutral black accent), WCAG AA text contrast,
  *     4-layer neutral hierarchy tokens, and no shadow leakage in print
  *   - Optional screenshots + compact contact sheet when --out is provided
  *

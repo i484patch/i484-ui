@@ -240,7 +240,8 @@
   align-items: center;
   width: 44px;
   height: 24px;
-  padding: 2px;
+  box-sizing: border-box;
+  padding: 3px;
   cursor: pointer;
   background-color: var(--i484-foot-bg);
   border-color: var(--i484-stock-line);

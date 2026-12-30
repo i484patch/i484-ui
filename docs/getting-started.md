@@ -56,7 +56,7 @@ export function App() {
 
 `I484Provider` wires:
 
-- theme state (`theme` / `accent`, controlled or uncontrolled; default accent is neutral ink `#121212`),
+- theme state (`theme` / `accent`, controlled or uncontrolled; default accent is neutral black `#000000`, flipping to `#FFFFFF` in dark mode),
 - `LazyMotion features={domMax}` and `MotionConfig reducedMotion`,
 - View Transitions (`startTransition`),
 - i18n (`locale`, `dir`, `messages`) and `lang`/`dir` synchronization on `<html>`,
@@ -89,19 +89,19 @@ Region-scoped overrides work without JavaScript:
 
 ## Entry points
 
-| Subpath                                  | Contents                                                              |
-| :--------------------------------------- | :-------------------------------------------------------------------- |
-| `@i484patch/i484-ui`                     | React components, hooks, tokens, motion constants, types              |
-| `@i484patch/i484-ui/tokens`              | 12-pigment palette, theme definitions, WCAG contrast helpers          |
-| `@i484patch/i484-ui/motion`              | 5-vocabulary motion springs, transitions, variants                    |
-| `@i484patch/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                           |
-| `@i484patch/i484-ui/tokens.css`          | Framework-agnostic token layer                                        |
-| `@i484patch/i484-ui/print.css`           | Print utilities                                                       |
-| `@i484patch/i484-ui/fonts.css`           | Bundled font faces (`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`) |
-| `@i484patch/i484-ui/tokens.json`         | W3C DTCG token export                                                 |
-| `@i484patch/i484-ui/tokens.figma.json`   | Tokens Studio (Figma plugin) single-set export                        |
-| `@i484patch/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                          |
-| `@i484patch/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                           |
+| Subpath                                  | Contents                                                                            |
+| :--------------------------------------- | :---------------------------------------------------------------------------------- |
+| `@i484patch/i484-ui`                     | React components, hooks, tokens, motion constants, types                            |
+| `@i484patch/i484-ui/tokens`              | 12-pigment palette + neutral black accent, theme definitions, WCAG contrast helpers |
+| `@i484patch/i484-ui/motion`              | 5-vocabulary motion springs, transitions, variants                                  |
+| `@i484patch/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                                         |
+| `@i484patch/i484-ui/tokens.css`          | Framework-agnostic token layer                                                      |
+| `@i484patch/i484-ui/print.css`           | Print utilities                                                                     |
+| `@i484patch/i484-ui/fonts.css`           | Bundled font faces (`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`)               |
+| `@i484patch/i484-ui/tokens.json`         | W3C DTCG token export                                                               |
+| `@i484patch/i484-ui/tokens.figma.json`   | Tokens Studio (Figma plugin) single-set export                                      |
+| `@i484patch/i484-ui/bridges/svg-art.css` | `i484-svg-art` colour bridge                                                        |
+| `@i484patch/i484-ui/bridges/slides.css`  | `i484-slides` colour bridge                                                         |
 
 ## Scripts (contributors)
 

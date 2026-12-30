@@ -1,33 +1,20 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import { flushSync } from "react-dom";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
 import { I484_DEFAULT_ACCENT, isI484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useIsomorphicLayoutEffect } from "../utils/use-isomorphic-layout-effect.ts";
+import type { I484TransitionKind, I484TransitionOrigin } from "../utils/view-transition.ts";
+import { runRootTransition } from "../utils/view-transition.ts";
 import type { I484Direction, I484Messages } from "./i18n.tsx";
 import { I484I18nContext, useI484I18nValue } from "./i18n.tsx";
 
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+export type { I484TransitionKind, I484TransitionOrigin } from "../utils/view-transition.ts";
 
 export type I484AccentValue = I484AccentId | typeof I484_DEFAULT_ACCENT;
-export type I484TransitionKind = "pigment" | "base";
-
-export interface I484TransitionOrigin {
-  clientX: number;
-  clientY: number;
-}
 
 export interface I484ThemeContextValue {
   accent: I484AccentValue;
@@ -58,11 +45,11 @@ export function useOptionalI484Theme(): I484ThemeContextValue | null {
 }
 
 export interface I484ProviderProps {
-  /** Controlled 12 Matte Pigment preset id (e.g. "ai", "fukamidori", "shu") or neutral ink default */
+  /** Controlled accent: neutral black ("black" / "#000000") or a 12 matte pigment id (e.g. "ai", "shu") */
   accent?: I484AccentValue;
   children: ReactNode;
   className?: string;
-  /** Uncontrolled initial accent (default: neutral ink "#121212") */
+  /** Uncontrolled initial accent (default: neutral black "#000000") */
   defaultAccent?: I484AccentValue;
   /** Uncontrolled initial theme (default: "light") */
   defaultTheme?: I484ThemeId;
@@ -84,75 +71,6 @@ export interface I484ProviderProps {
   dir?: I484Direction;
   /** Partial message overrides merged over the locale's built-in messages */
   messages?: I484Messages;
-}
-
-function runRootTransition(
-  kind: I484TransitionKind,
-  updater: () => void,
-  reducedMotion: boolean,
-  soakTimerRef: { current: number | null },
-  transitionGenRef: { current: number },
-  origin?: I484TransitionOrigin,
-): void {
-  if (typeof document === "undefined" || typeof window === "undefined") {
-    updater();
-    return;
-  }
-  const root = document.documentElement;
-  const prefersReduced =
-    reducedMotion ||
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
-    root.dataset.i484ReducedMotion === "true";
-
-  if (prefersReduced) {
-    updater();
-    return;
-  }
-
-  if (soakTimerRef.current !== null) {
-    window.clearTimeout(soakTimerRef.current);
-    soakTimerRef.current = null;
-  }
-  if (kind === "base") {
-    delete root.dataset.i484Soaking;
-  } else {
-    root.dataset.i484Soaking = "true";
-    soakTimerRef.current = window.setTimeout(() => {
-      delete root.dataset.i484Soaking;
-      soakTimerRef.current = null;
-    }, 400);
-  }
-
-  const docWithVT = document as Document & {
-    startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-  };
-  if (typeof docWithVT.startViewTransition !== "function") {
-    updater();
-    return;
-  }
-
-  const gen = transitionGenRef.current + 1;
-  transitionGenRef.current = gen;
-
-  const vx = origin ? origin.clientX : window.innerWidth / 2;
-  const vy = origin ? origin.clientY : window.innerHeight / 2;
-  const maxR = Math.hypot(
-    Math.max(vx, window.innerWidth - vx),
-    Math.max(vy, window.innerHeight - vy),
-  );
-  root.style.setProperty("--i484-vt-x", `${Math.round(vx)}px`);
-  root.style.setProperty("--i484-vt-y", `${Math.round(vy)}px`);
-  root.style.setProperty("--i484-vt-r", `${Math.ceil(maxR)}px`);
-  root.dataset.i484Transition = kind;
-
-  const transition = docWithVT.startViewTransition(() => {
-    flushSync(updater);
-  });
-  transition?.finished.finally(() => {
-    if (transitionGenRef.current === gen) {
-      delete root.dataset.i484Transition;
-    }
-  });
 }
 
 export function I484Provider({

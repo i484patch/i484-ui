@@ -4,17 +4,25 @@
 
 `src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒 20 種（カタログでは `BottomSheet` / `ThumbSnapSheet` をオーバーレイに分類し 18 種として表示）・フック・サブパスの一覧です。
 
+## レイアウト連続性（連動性の仕組み）
+
+動的リストや状態切替の高さ変化は、次の 3 点でひと続きの「すーっ」に揃えます。
+
+1. **動的リスト（追加・削除・並べ替え）** — `<GrainList>` + 安定した key 付きの `<GrainListItem>` で包みます。スワイプ解除カードには `<SwipeDismissCard managedLayout />` を組み合わせ、手動の高さ詰めを止めて `gap` と FLIP に収縮を委ねます。
+2. **状態切替・可変高さの領域** — リスト ⇄ `EmptyState`、インラインの `UndoToastGrain`、条件付きパネルなどは `<AutoHeightGrain>` で包みます。
+3. **共通のイージング** — 兄弟・コンテナのレイアウト連動はすべて `I484_SPRING_GLIDE`（すーっ、`bounce: 0`）で揃え、`will-change` は宣言しません。
+
 ---
 
 ## 1. テーマ・プロバイダー＆操作バー
 
-| エクスポート                                       | 用途                                                                                                                  | 主要 Props / API                                                                                                                                                                                                                   |
-| :------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `I484Provider`                                     | ルートプロバイダー。`<html>` 同期、`<LazyMotion features={domMax}>`、`<MotionConfig>`、View Transitions、Pigment Soak | `theme ("light"\|"dark")`, `accent` (12 和顔料または無彩墨 `#121212`), `defaultTheme`, `defaultAccent` (既定 `#121212`), `onThemeChange`, `onAccentChange`, `printMode ("default"\|"paper-safe")`, `reducedMotion`, `syncDocument` |
-| `useI484Theme` / `useOptionalI484Theme`            | テーマ状態と切替関数を取得するフック                                                                                  | `{ theme, accent, reducedMotion, setTheme, setAccent, setReducedMotion, startTransition }`                                                                                                                                         |
-| `ThemeBar`                                         | 1 行コンパクトなテーマ切替バー（2 土台・12 和顔料）                                                                   | `theme`, `accent`, `onThemeChange`, `onAccentChange`, `useViewTransition`                                                                                                                                                          |
-| `PigmentPicker` / `AccentPicker` / `ThemeControls` | 和顔料 12 色ピッカー・テーマ操作群                                                                                    | `PigmentPicker`: `value`, `onChange`, `layout` / `AccentPicker`: `value`, `onValueChange`, `showHex`, `compact` / `ThemeControls`: `theme`, `accent`, callbacks                                                                    |
-| `SwatchStrip`                                      | 12 色連結の顔料帯（`layoutId` 選択枠＋和名/HEX セル）                                                                 | `value`, `onValueChange`, `accents`, `showActiveName`, `size ("sm"\|"md")`                                                                                                                                                         |
+| エクスポート                                       | 用途                                                                                                                  | 主要 Props / API                                                                                                                                                                                                                                                            |
+| :------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `I484Provider`                                     | ルートプロバイダー。`<html>` 同期、`<LazyMotion features={domMax}>`、`<MotionConfig>`、View Transitions、Pigment Soak | `theme ("light"\|"dark")`, `accent` (無彩色の黒 `"black"` / `#000000`（ダーク時 `#FFFFFF`）または和顔料 12 色), `defaultTheme`, `defaultAccent` (既定 `#000000`), `onThemeChange`, `onAccentChange`, `printMode ("default"\|"paper-safe")`, `reducedMotion`, `syncDocument` |
+| `useI484Theme` / `useOptionalI484Theme`            | テーマ状態と切替関数を取得するフック                                                                                  | `{ theme, accent, reducedMotion, setTheme, setAccent, setReducedMotion, startTransition }`                                                                                                                                                                                  |
+| `ThemeBar`                                         | 1 行コンパクトなテーマ切替バー（2 土台・無彩色の黒 + 和顔料 12 色）                                                   | `theme`, `accent`, `onThemeChange`, `onAccentChange`, `useViewTransition`                                                                                                                                                                                                   |
+| `PigmentPicker` / `AccentPicker` / `ThemeControls` | 無彩色の黒（`"black"`）+ 和顔料 12 色を選ぶピッカー（`ThemeControls` は土台テーマ切替付き）                           | `PigmentPicker`: `value`, `onChange`, `layout` / `AccentPicker`: `value`, `onValueChange`, `showHex`, `compact` / `ThemeControls`: `theme`, `accent`, callbacks                                                                                                             |
+| `SwatchStrip`                                      | 無彩色の黒 + 和顔料 12 色の連結帯（`layoutId` 選択枠＋和名/HEX セル）                                                 | `value`, `onValueChange`, `accents`, `showActiveName`, `size ("sm"\|"md")`                                                                                                                                                                                                  |
 
 ---
 
@@ -25,6 +33,7 @@
 | `Card` / `CardBand` / `CardHeader` / `CardBody` / `CardWell` / `CardFooter` / `CardSpecFooter` / `CardSplit` / `CardMedia` | 粒立ちカード一式。`CardWell` は内側の枠なしウェル、`CardMedia` はホバーズーム禁止                                                                              | `Card`: `variant`, `surface`, `surfaceFill ("solid"\|"subtle")`, `accent`, `elevated`, `span`, `transitionId`, `interactive`, `selected`, `tone ("surface"\|"bg"\|"subtle")` |
 | `CardDeck` / `useDeckNavigation`                                                                                           | レスポンシブ並列格子（`@container i484-deck`・CSS subgrid 行整列・2D キーボードナビ）                                                                          | `minCardWidth`, `maxColumns`, `density`, `packing`, `rhythm`, `alignRows`, `keyboardNavigation`                                                                              |
 | `CardDetailSheet`                                                                                                          | カードから引き抜く詳細シート（View Transitions / `I484_SPRING_GLIDE` 対応）                                                                                    | `open`, `onOpenChange`, `transitionId`, `accent`, `onPrev`, `onNext`                                                                                                         |
+| `GrainList` / `GrainListItem`                                                                                              | 動的リストのレイアウト連続性コンテナ（`LayoutGroup` + `AnimatePresence` `popLayout` + `layout="position"` + `I484_SPRING_GLIDE`、`will-change` なし）          | `GrainList`: `gap ("sm"\|"md"\|"lg")`, `as ("div"\|"ul"\|"ol")`, `ariaLabel` / `GrainListItem`: `as ("div"\|"li")`                                                           |
 | `ArtFrame` / `I484Art` / `prepareI484ArtSvg`                                                                               | 静止額装フレーム＆外部 SVG（`i484-svg-art` 等）の Light DOM 展開（自動サニタイズ＋`useId()` 名前空間化）。空状態アイコンは Phosphor `weight="bold"` を直接使用 | `I484Art`: `svg`, `fit`, `aspectRatio`, `reveal`, `label`                                                                                                                    |
 | `SplitHero` / `SlideEmbed` / `CameraStage`                                                                                 | `i484-slides` 比率一致 2 分割ヒーロー、スライド埋め込み、空間カメラ解説ステージ                                                                                | `SplitHero`: `ratio`, `bleedSide`, `bleedTone`, `lead`, `media` / `CameraStage`: `stops`, `activeIndex`                                                                      |
 
@@ -60,41 +69,41 @@
 
 5 語彙モーション（ぐにっ / すーっ / すとんっ / かちっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
 
-|  #   | コンポーネント      | モーション連句             | 用途・特徴                                                                    |
-| :--: | :------------------ | :------------------------- | :---------------------------------------------------------------------------- |
-| S-01 | `HoldConfirmButton` | ぐにっ → すーっ → かちっ   | 破壊的操作の長押し確定（iOS/Android 選択・コールアウト完全抑止）              |
-| S-02 | `ConfirmSwapButton` | ぐにっ → すとんっ          | 2 段階安全確認（キャンセル列展開・自動リセット）                              |
-| S-03 | `CollapseGrain`     | すーっ                     | CSS Grid `0fr ↔ 1fr` による滑らかな折りたたみ                                 |
-| S-04 | `BottomSheet`       | すーっ                     | モバイル親指操作向けボトムシート                                              |
-| S-05 | `StatusPill`        | すーっ + かちっ            | 待機時はコンパクト粒、進行・完了・エラー時だけ横へ伸長                        |
-| S-06 | `KororoStack`       | すーっ → ころっ            | 上限 6 粒のカスケード展開＆下向き粒こぼれコンテナ                             |
-| S-07 | `KachiReaction`     | ぐにっ → かちっ            | 4 粒スパーク＋桁ズレなしカウンター付きリアクション粒                          |
-| S-08 | `KororoRating`      | ころっ → かちっ            | `44px` 粒が左から波打って点灯するレーティング                                 |
-| S-09 | `DetentSlider`      | すーっ → すとんっ          | 連続磁気追従ドラッグ＋離して `すとんっ` 着地する目盛りスライダー              |
-| S-10 | `FlipGrainCard`     | ぐにっ → すーっ → すとんっ | `1px` 枠キューブのまま表裏反転する 3D カード                                  |
-| S-11 | `SwipeDismissCard`  | ぐにっ → かちっ → すーっ   | DOM ref 追従スワイプ＋閾値完了粒 `かちっ`＋WAAPI 実測高さ詰め（0px ジャンプ） |
-| S-12 | `KineticCounter`    | すーっ + すとんっ          | `M PLUS Rounded 1c` tabular-nums の桁独立縦ロールカウンター                   |
-| S-13 | `ThumbBloomAction`  | ぐにっ → ころっ → かちっ   | 親指タップで扇状に展開するアクション粒                                        |
-| S-14 | `PeelRevealCard`    | ぐにっ → すーっ            | タップ／左スワイプでめくれるリビール粒                                        |
-| S-15 | `UndoToastGrain`    | すとんっ + すーっ → かちっ | WAAPI `scaleX` 残時間ゲージ付き取り消しトースト（ホバー停止なし）             |
-| S-16 | `CompareCurtain`    | すーっ + ぐにっ → すとんっ | `clip-path`＋`pan-y` 対応の 2 面スライド比較カーテン                          |
-| S-17 | `ElasticOtpInput`   | ぐにっ → かちっ → ころっ   | 透過単一 `input`＋レスポンシブ 6 粒キューブ（完了時ころっ点灯）               |
-| S-18 | `BatchActionTray`   | かちっ → ころっ → すーっ   | 複数選択で浮上する一括操作トレイ                                              |
-| S-19 | `ThumbSnapSheet`    | すーっ → すとんっ → ころっ | 2 段階デテント吸着ボトムシート                                                |
-| S-20 | `AutoHeightGrain`   | すーっ                     | `ResizeObserver` で中身サイズ変化に滑らか追従するコンテナ                     |
+|  #   | コンポーネント      | モーション連句             | 用途・特徴                                                                                                                   |
+| :--: | :------------------ | :------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| S-01 | `HoldConfirmButton` | ぐにっ → すーっ → かちっ   | 破壊的操作の長押し確定（iOS/Android 選択・コールアウト完全抑止）                                                             |
+| S-02 | `ConfirmSwapButton` | ぐにっ → すとんっ          | 2 段階安全確認（キャンセル列展開・自動リセット）                                                                             |
+| S-03 | `CollapseGrain`     | すーっ                     | CSS Grid `0fr ↔ 1fr` による滑らかな折りたたみ                                                                                |
+| S-04 | `BottomSheet`       | すーっ                     | モバイル親指操作向けボトムシート                                                                                             |
+| S-05 | `StatusPill`        | すーっ + かちっ            | 待機時はコンパクト粒、進行・完了・エラー時だけ横へ伸長                                                                       |
+| S-06 | `KororoStack`       | すーっ → ころっ            | 上限 6 粒のカスケード展開＆下向き粒こぼれコンテナ                                                                            |
+| S-07 | `KachiReaction`     | ぐにっ → かちっ            | 4 粒スパーク＋桁ズレなしカウンター付きリアクション粒                                                                         |
+| S-08 | `KororoRating`      | ころっ → かちっ            | `44px` 粒が左から波打って点灯するレーティング                                                                                |
+| S-09 | `DetentSlider`      | すーっ → すとんっ          | 連続磁気追従ドラッグ＋離して `すとんっ` 着地する目盛りスライダー                                                             |
+| S-10 | `FlipGrainCard`     | ぐにっ → すーっ → すとんっ | `1px` 枠キューブのまま表裏反転する 3D カード                                                                                 |
+| S-11 | `SwipeDismissCard`  | ぐにっ → かちっ → すーっ   | DOM ref 追従スワイプ＋閾値完了粒 `かちっ`＋WAAPI 実測高さ詰め（0px ジャンプ）。`managedLayout` で `GrainList` の FLIP へ委譲 |
+| S-12 | `KineticCounter`    | すーっ + すとんっ          | `M PLUS Rounded 1c` tabular-nums の桁独立縦ロールカウンター                                                                  |
+| S-13 | `ThumbBloomAction`  | ぐにっ → ころっ → かちっ   | 親指タップで扇状に展開するアクション粒                                                                                       |
+| S-14 | `PeelRevealCard`    | ぐにっ → すーっ            | タップ／左スワイプでめくれるリビール粒                                                                                       |
+| S-15 | `UndoToastGrain`    | すとんっ + すーっ → かちっ | WAAPI `scaleX` 残時間ゲージ付き取り消しトースト（ホバー停止なし）                                                            |
+| S-16 | `CompareCurtain`    | すーっ + ぐにっ → すとんっ | `clip-path`＋`pan-y` 対応の 2 面スライド比較カーテン                                                                         |
+| S-17 | `ElasticOtpInput`   | ぐにっ → かちっ → ころっ   | 透過単一 `input`＋レスポンシブ 6 粒キューブ（完了時ころっ点灯）                                                              |
+| S-18 | `BatchActionTray`   | かちっ → ころっ → すーっ   | 複数選択で浮上する一括操作トレイ                                                                                             |
+| S-19 | `ThumbSnapSheet`    | すーっ → すとんっ → ころっ | 2 段階デテント吸着ボトムシート                                                                                               |
+| S-20 | `AutoHeightGrain`   | すーっ                     | `ResizeObserver` で中身サイズ変化に滑らか追従するコンテナ                                                                    |
 
 ---
 
 ## 6. サブパスエクスポート（`package.json`）
 
 - `@i484patch/i484-ui` — React コンポーネント・フック・トークン・モーション一式
-- `@i484patch/i484-ui/tokens` — `I484_DEFAULT_ACCENT`, `I484_PALETTE`, `I484_THEMES`, `getRelativeLuminance`, `isI484AccentId`
+- `@i484patch/i484-ui/tokens` — `I484_DEFAULT_ACCENT`, `I484_NEUTRAL_ACCENT`, `I484_PALETTE`, `I484_THEMES`, `getRelativeLuminance`, `isI484AccentId`, `isI484PigmentId`, `I484PigmentId`, `I484NeutralAccentId`, `I484AccentId`
 - `@i484patch/i484-ui/motion` — 5 語彙モーション定数・スプリング・`I484_CASCADE`・`I484_VARIANTS`
 - `@i484patch/i484-ui/styles.css` — React コンポーネント用スタイル一式（`tokens.css` 内包）
 - `@i484patch/i484-ui/tokens.css` — フレームワーク非依存トークン層単体
 - `@i484patch/i484-ui/fonts.css` — 同梱フォント（`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`）
 - `@i484patch/i484-ui/print.css` — 印刷専用ユーティリティ層単体
-- `@i484patch/i484-ui/bridges/svg-art.css` — `i484-svg-art` ブリッジ（2 土台 × 12 和顔料）
+- `@i484patch/i484-ui/bridges/svg-art.css` — `i484-svg-art` ブリッジ（2 土台 × 無彩色の黒 + 和顔料 12 色）
 - `@i484patch/i484-ui/bridges/slides.css` — `i484-slides` トークン一括ブリッジ
 
 ---

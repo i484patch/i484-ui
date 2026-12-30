@@ -1,15 +1,14 @@
 import { Check } from "@phosphor-icons/react";
 
 import { useI484Theme } from "../../../src/components/provider.tsx";
-import { I484_PALETTE, isI484AccentId } from "../../../src/tokens/palette.ts";
+import { I484_NEUTRAL_ACCENT, I484_PALETTE, isI484PigmentId } from "../../../src/tokens/palette.ts";
 import type { CatalogPage } from "../types.ts";
 import { CodeBlock, DocSection } from "../ui.tsx";
 
 const INSTALL_COMMAND =
   "pnpm add @i484patch/i484-ui @base-ui/react @phosphor-icons/react motion react react-dom";
-
-const MONO_LIGHT = "#121212" as const;
-const MONO_DARK = "#f5f5f5" as const;
+const MONO_LIGHT = "#000000" as const;
+const MONO_DARK = "#ffffff" as const;
 
 function StartBody() {
   return (
@@ -28,9 +27,11 @@ function StartBody() {
           系システムフォント、数値・データは M PLUS Rounded 1c（SIL OFL 1.1）で表示しています。
         </p>
         <p>
-          テーマ（ライト / ダーク）と 12
-          種の和顔料のアクセントカラーを組み合わせて配色を調整できます。 既定のアクセントはインク
-          #121212 のモノクロです。詳しくは「テーマと色」を参照してください。
+          テーマ（ライト / ダーク）と無彩色の黒（<code>black</code> / #000000、ダーク時
+          #FFFFFF）＋和顔料 12
+          色のアクセントカラーを組み合わせて配色を調整できます。既定のアクセントは無彩色の黒
+          #000000（ダーク時 #FFFFFF）で、<code>black</code> は和顔料と同じように Card や Stamp の
+          accent にも指定できます。詳しくは「テーマと色」を参照してください。
         </p>
       </DocSection>
       <DocSection title="インストール">
@@ -59,35 +60,45 @@ export function App() {
 
 function ThemeBody() {
   const ctx = useI484Theme();
-  const activeId = isI484AccentId(ctx.accent) ? ctx.accent : null;
-  const selected = activeId ? I484_PALETTE.find((item) => item.id === activeId) : undefined;
+  const activePigmentId = isI484PigmentId(ctx.accent) ? ctx.accent : null;
+  const selected = activePigmentId
+    ? I484_PALETTE.find((item) => item.id === activePigmentId)
+    : undefined;
   const monoDisplayHex = ctx.theme === "dark" ? MONO_DARK : MONO_LIGHT;
-  const isMono = activeId === null;
-  const currentLabel = selected ? `${selected.name} ${selected.hex}` : `モノクロ ${monoDisplayHex}`;
+  const isMono = activePigmentId === null;
+  const currentLabel = selected
+    ? `${selected.name} ${selected.hex}`
+    : `無彩色の黒 ${monoDisplayHex}`;
 
   return (
     <div className="docs-themePage">
       <p style={{ margin: 0 }}>
-        既定のアクセントカラーはインク #121212 のモノクロです。右上の「テーマ」からライト / ダーク、
-        12 種の和顔料を選択できます。
+        既定のアクセントカラーは無彩色の黒 <code>black</code>（#000000、ダーク時
+        #FFFFFF）です。右上の「テーマ」からライト / ダーク、無彩色の黒と和顔料 12 色を選択できます。
+        <code>black</code> は <code>data-i484-accent=&quot;black&quot;</code> として Card や Stamp
+        など和顔料を受け付ける場所すべてに置けます。
       </p>
       <p style={{ margin: 0 }}>
-        下の 12 色の和顔料スウォッチをクリックすると、アクセントカラーをその場で試せます。RTL
+        下の無彩色の黒と和顔料 12
+        色のスウォッチをクリックすると、アクセントカラーをその場で試せます。I484_PALETTE は 12
+        色の和顔料のみを保ち、無彩色の黒は I484_NEUTRAL_ACCENT として別枠です。RTL
         表示はコンポーネントのデモにのみ適用され、このページ自体は LTR のままです。
       </p>
       <fieldset aria-label="アクセントカラー" className="docs-themeSwatches">
         <button
-          aria-label="モノクロ"
+          aria-label={`黒（無彩）（${MONO_LIGHT}）`}
           aria-pressed={isMono}
           className="docs-themeSwatch docs-themeSwatchMono"
-          onClick={() => ctx.startTransition("pigment", () => ctx.setAccent(MONO_LIGHT))}
-          title="モノクロ"
+          onClick={() =>
+            ctx.startTransition("pigment", () => ctx.setAccent(I484_NEUTRAL_ACCENT.id))
+          }
+          title={`黒（無彩） ${MONO_LIGHT}（id: black / ダーク時 ${MONO_DARK}）`}
           type="button"
         >
           {isMono ? <Check aria-hidden="true" size={14} weight="bold" /> : null}
         </button>
         {I484_PALETTE.map((swatch) => {
-          const active = activeId === swatch.id;
+          const active = activePigmentId === swatch.id;
           return (
             <button
               aria-label={`${swatch.name}（${swatch.hex}）`}
@@ -125,9 +136,21 @@ export const startPages: CatalogPage[] = [
     title: "テーマと色",
     subtitle: "Themes & Pigments",
     group: "foundations",
-    description: "12 種の和顔料からアクセントカラーを試せます。",
-    keywords: ["theme", "color", "テーマ", "色", "palette", "pigment", "顔料"],
-    components: ["I484_PALETTE", "I484Provider"],
+    description:
+      '無彩色の黒（"black" / #000000、ダーク時 #FFFFFF）と和顔料 12 色からアクセントカラーを試せます。',
+    keywords: [
+      "theme",
+      "color",
+      "テーマ",
+      "色",
+      "palette",
+      "pigment",
+      "顔料",
+      "黒",
+      "無彩色",
+      "12色",
+    ],
+    components: ["I484_PALETTE", "I484_NEUTRAL_ACCENT", "I484Provider"],
     body: () => <ThemeBody />,
   },
 ];

@@ -409,7 +409,7 @@ function ToastBannerDemo() {
           バナーを閉じる
         </Button>
       </DemoRow>
-      <ToastBanner accent="seiji" code="✓" message={message} />
+      <ToastBanner accent="seiji" message={message} />
       <output style={READOUT_STYLE}>表示状態: {message ?? "非表示"}</output>
     </DemoCol>
   );
@@ -1382,7 +1382,7 @@ const goNext = () => {
     subtitle: "トースト通知",
     group: "overlays",
     description:
-      "画面右下に積み重なるミニバンド通知の ToastProvider / useToast と、単発表示の ToastBanner。tone と code で成功・警告・危険を伝え、自動消滅と手動クローズに対応します。",
+      "画面右下に積み重なるミニバンド通知の ToastProvider / useToast と、単発表示の ToastBanner。tone に応じた Phosphor アイコンと色で成功・警告・危険を伝え、自動消滅と手動クローズに対応します。",
     components: ["ToastProvider", "ToastBanner"],
     keywords: ["Toast", "トースト", "通知", "ToastProvider", "useToast", "ToastBanner"],
     examples: [
@@ -1419,10 +1419,11 @@ const goNext = () => {
       {
         id: "banner",
         title: "単発の ToastBanner",
-        description: "message に文字列を渡すと表示し、null で非表示にします。",
+        description:
+          "message に文字列を渡すと表示し、null で非表示にします。左セルは既定で Phosphor の Check アイコンを表示します。",
         code: `const [message, setMessage] = useState<string | null>(null);
 
-<ToastBanner accent="seiji" code="✓" message={message} />
+<ToastBanner accent="seiji" message={message} />
 <Button onClick={() => setMessage("レポートを書き出しました")} variant="secondary">
   バナーを表示
 </Button>
@@ -1457,9 +1458,10 @@ const goNext = () => {
       },
       {
         name: "code",
-        type: "string",
-        defaultValue: '"✓"',
-        description: "ToastBanner の左セルに表示する 1 文字程度のコード。",
+        type: "ReactNode",
+        defaultValue: '<Check size={14} weight="bold" />',
+        description:
+          'ToastBanner の左セルに表示するアイコン。Phosphor Icons の weight="bold" な 14px アイコンを想定し、漢字や文字列は渡しません。',
       },
       {
         name: "accent",
@@ -1470,7 +1472,7 @@ const goNext = () => {
         name: "useToast().toast",
         type: "(input: ToastInput) => string",
         description:
-          "トーストを追加して id を返します。input は message 必須で、tone / code / accent / duration を指定できます。",
+          "トーストを追加して id を返します。input は message 必須で、tone（省略時は accent の Phosphor アイコン）/ code（左セルのアイコン。文字列ではなく Phosphor アイコンを渡す）/ accent / duration を指定できます。",
       },
       {
         name: "useToast().dismiss / dismissAll",
@@ -1487,6 +1489,7 @@ const goNext = () => {
     notes: [
       "useToast は ToastProvider の外で呼ぶとエラーを投げます。通知を使う部分を必ず ToastProvider で包んでください。",
       'ToastInput では message が必須で、tone の既定値は "accent" です。duration を省略すると ToastProvider の duration が使われます。',
+      'toastCell は 28px の正方形で、Phosphor Icons の weight="bold" なアイコン表示を前提としています。漢字や複数文字を code に押し込まず、tone の既定アイコンに任せるか Phosphor アイコンを渡してください。',
       "max を超えると古いトーストのタイマーを解除して破棄し、新しいトーストを残します。",
       "ToastBanner はタイマーを持たない単発表示で、親が message を null にすることで非表示になります。",
     ],
@@ -1779,14 +1782,14 @@ const items: CommandItem[] = [
     ],
     a11y: [
       "Base UI Dialog ベースのモーダルで、フォーカスはシート内に保持され、Esc と背景クリックで閉じられます。",
-      "ヘッダーの「全画面」「半開き」ボタンでデテントを切り替えられるため、ドラッグなしでもキーボード操作できます。",
+      "ヘッダーの全画面／半開き切り替えボタンでデテントを切り替えられるため、ドラッグなしでもキーボード操作できます。",
       "閉じるボタンは i18n の「閉じる」を aria-label に持ち、ハンドルバーは aria-hidden です。",
       "フルスクリーン時の追記 fullContent は full のときだけ DOM に現れます。",
     ],
     notes: [
       "デテントはコンポーネント内部の状態（half / full）で、detent という props は存在しません。閉じると half にリセットされます。",
       "ドラッグしきい値は上へ 60px 超で full、下へ 90px 超で full から half、half から閉じる、です。",
-      "ヘッダーの切り替えボタンの文言は i18n の「全画面」「半開き」キーから取得されます。",
+      "ヘッダーの切り替えボタンは ArrowsOutSimple / ArrowsInSimple アイコンで表示し、aria-label と title は i18n の「全画面」「半開き」キーから取得されます。",
       "SnapDetent 型はエクスポートされていますが、現行の props では外部から指定しません。",
     ],
     related: ["bottom-sheet", "drawer", "dialog"],

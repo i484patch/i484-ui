@@ -15,7 +15,7 @@ import styles from "./scale-progress.module.css";
 export interface ScaleProgressProps {
   accent?: I484AccentId;
   className?: string;
-  /** Flip the right cell to a Pop checkmark stamp upon reaching 100% (default: true) */
+  /** Flip the right cell to a checkmark stamp upon reaching 100% (default: true) */
   completeStamp?: boolean;
   label?: string;
   max?: number;

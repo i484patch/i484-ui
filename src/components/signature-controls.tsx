@@ -3,6 +3,7 @@ import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
 
 import styles from "./signature-grains.module.css";
@@ -285,22 +286,6 @@ export interface KororoRatingProps {
   value?: number;
 }
 
-function isReducedMotionActive(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-  if (
-    typeof document !== "undefined" &&
-    document.documentElement.dataset.i484ReducedMotion === "true"
-  ) {
-    return true;
-  }
-  return (
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 function playRatingWave(
   buttons: readonly (HTMLButtonElement | null)[],
   resolved: number,
@@ -310,7 +295,7 @@ function playRatingWave(
     prev.cancel();
   }
   animsRef.current = [];
-  if (resolved <= 0 || isReducedMotionActive()) {
+  if (resolved <= 0 || prefersReducedMotion()) {
     return;
   }
   for (let i = 0; i < resolved; i += 1) {
@@ -434,7 +419,7 @@ function playThumbSettle(
 ) {
   animRef.current?.cancel();
   animRef.current = null;
-  if (!el || typeof el.animate !== "function" || isReducedMotionActive()) {
+  if (!el || typeof el.animate !== "function" || prefersReducedMotion()) {
     return;
   }
   const sx = strong ? 1.06 : 1.03;

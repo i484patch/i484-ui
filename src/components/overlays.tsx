@@ -3,7 +3,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, Check, X } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ReactElement, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
@@ -515,11 +515,16 @@ export function Tooltip({
 /* --- Toast (P3 Mini Band Notification) --- */
 export interface ToastBannerProps {
   accent?: I484AccentId;
-  code?: string;
+  /** Square-cell icon, designed for a Phosphor bold icon rather than text (default: Check). */
+  code?: ReactNode;
   message: string | null;
 }
 
-export function ToastBanner({ accent, code = "✓", message }: ToastBannerProps) {
+export function ToastBanner({
+  accent,
+  code = <Check aria-hidden="true" size={14} weight="bold" />,
+  message,
+}: ToastBannerProps) {
   return (
     <div className={styles.toastHost}>
       <AnimatePresence>

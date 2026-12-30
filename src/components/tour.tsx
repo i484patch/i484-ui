@@ -1,8 +1,9 @@
 import { X } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
+import { useIsomorphicLayoutEffect } from "../utils/use-isomorphic-layout-effect.ts";
 import { Button, IconButton } from "./button.tsx";
 import { useI484T } from "./i18n.tsx";
 
@@ -49,8 +50,6 @@ const VIEWPORT_MARGIN = 12;
 const TARGET_GAP = 12;
 const FALLBACK_CARD_WIDTH = 320;
 const FALLBACK_CARD_HEIGHT = 180;
-
-const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function clampIndex(value: number, total: number): number {
   if (total <= 0 || !Number.isFinite(value)) {

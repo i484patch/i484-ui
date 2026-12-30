@@ -1,8 +1,9 @@
-import { Check, Info, Warning, X, XCircle } from "@phosphor-icons/react";
+import { Check, Info, Moon, Sun, Warning, X, XCircle } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import {
   createContext,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -13,7 +14,7 @@ import {
 
 import { I484_SPRING_GLIDE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import type { I484AccentId, I484ThemeId } from "../tokens/palette.ts";
-import { I484_PALETTE, I484_THEMES } from "../tokens/palette.ts";
+import { I484_ACCENT_OPTIONS, I484_THEMES, isNeutralAccentValue } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
 
@@ -93,7 +94,8 @@ export type ToastTone = "accent" | "success" | "warning" | "danger";
 
 export interface ToastInput {
   accent?: I484AccentId;
-  code?: string;
+  /** Square-cell icon, designed for a Phosphor bold icon rather than text (default: tone icon). */
+  code?: ReactNode;
   duration?: number;
   message: string;
   tone?: ToastTone;
@@ -259,7 +261,7 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-/* --- AccentPicker (12 Japanese Matte Pigments Selector) --- */
+/* --- AccentPicker (Neutral Black + 12 Japanese Matte Pigments Selector) --- */
 export interface AccentPickerProps {
   className?: string;
   compact?: boolean;
@@ -276,42 +278,46 @@ export function AccentPicker({
   className,
 }: AccentPickerProps) {
   const t = useI484T();
+  const accentDefs = I484_ACCENT_OPTIONS;
   return (
     <fieldset
-      aria-label={t("pigmentsAria", "和顔料12色")}
+      aria-label={t("pigmentsAria", "和顔料アクセント")}
       className={cn(styles.accentGrid, compact && styles.accentGridCompact, className)}
     >
-      {I484_PALETTE.map((item) => {
+      {accentDefs.map((item) => {
         const active = item.id === value;
+        const isNeutral = isNeutralAccentValue(item.id);
         return (
-          <button
-            aria-pressed={active}
-            className={cn(
-              styles.accentBtn,
-              active && styles.accentBtnActive,
-              compact && styles.accentBtnCompact,
-            )}
-            data-i484-accent={item.id}
-            key={item.id}
-            onClick={() => onValueChange(item.id)}
-            title={`${item.name} (${item.hex})`}
-            type="button"
-          >
-            <span
-              aria-hidden="true"
-              className={styles.accentSwatch}
-              style={{ backgroundColor: item.hex }}
-            />
-            <span className={styles.accentName}>{item.name}</span>
-            {showHex ? <span className={styles.accentHex}>{item.hex}</span> : null}
-          </button>
+          <Fragment key={item.id}>
+            <button
+              aria-pressed={active}
+              className={cn(
+                styles.accentBtn,
+                active && styles.accentBtnActive,
+                compact && styles.accentBtnCompact,
+              )}
+              data-i484-accent={item.id}
+              onClick={() => onValueChange(item.id)}
+              title={`${item.name} (${item.hex})`}
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(styles.accentSwatch, isNeutral && styles.accentSwatchNeutral)}
+                style={isNeutral ? undefined : { backgroundColor: item.hex }}
+              />
+              <span className={styles.accentName}>{item.name}</span>
+              {showHex ? <span className={styles.accentHex}>{item.hex}</span> : null}
+            </button>
+            {isNeutral ? <span aria-hidden="true" className={styles.accentDivider} /> : null}
+          </Fragment>
         );
       })}
     </fieldset>
   );
 }
 
-/* --- ThemeControls (2 Base Themes + 12 Pigments) --- */
+/* --- ThemeControls (2 Base Themes + Neutral Black + 12 Pigments) --- */
 export interface ThemeControlsProps {
   accent: I484AccentId;
   className?: string;
@@ -333,25 +339,28 @@ export function ThemeControls({
   return (
     <div className={cn(styles.themeControls, className)}>
       <div className={styles.themeBarRow}>
-        <div className={styles.themeGroup}>
-          <span className={styles.themeGroupLabel}>{t("themeBase", "土台")}</span>
-          <div className={styles.railGroup}>
-            {I484_THEMES.map((item) => {
-              const active = item.id === theme;
-              return (
-                <button
-                  aria-pressed={active}
-                  className={cn(styles.railBtn, active && styles.railBtnActive)}
-                  key={item.id}
-                  onClick={() => onThemeChange(item.id)}
-                  type="button"
-                >
-                  {item.name}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <fieldset aria-label={t("themeBaseAria", "土台テーマ")} className={styles.railGroup}>
+          {I484_THEMES.map((item) => {
+            const active = item.id === theme;
+            return (
+              <button
+                aria-label={item.name}
+                aria-pressed={active}
+                className={cn(styles.railBtn, active && styles.railBtnActive)}
+                key={item.id}
+                onClick={() => onThemeChange(item.id)}
+                title={item.name}
+                type="button"
+              >
+                {item.id === "light" ? (
+                  <Sun aria-hidden="true" size={14} weight="bold" />
+                ) : (
+                  <Moon aria-hidden="true" size={14} weight="bold" />
+                )}
+              </button>
+            );
+          })}
+        </fieldset>
       </div>
 
       <AccentPicker onValueChange={onAccentChange} showHex={showHex} value={accent} />
