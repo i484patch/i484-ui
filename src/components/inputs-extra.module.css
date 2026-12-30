@@ -14,15 +14,18 @@
   border: 0;
   border-radius: var(--i484-radius-outer);
   transition:
-    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) ease,
     color var(--i484-dur-fast) ease,
     box-shadow var(--i484-dur-fast) ease;
 }
 
 .chip:active:not(.chipDisabled) {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition:
+    transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .chip::after {
@@ -196,7 +199,7 @@
 }
 
 .searchWrap:focus-within {
-  border-color: var(--i484-accent);
+  border-color: var(--i484-accent-ui);
   box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
@@ -618,5 +621,23 @@
   .dropFileRemove {
     width: 44px;
     height: 44px;
+  }
+
+  .chip {
+    overflow: visible;
+  }
+
+  .chipRemoveBtn {
+    position: relative;
+  }
+
+  .chipRemoveBtn::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
   }
 }

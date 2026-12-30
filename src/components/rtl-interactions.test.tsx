@@ -100,15 +100,15 @@ describe("DetentSlider RTL interactions", () => {
     );
     const slider = screen.getByRole("slider");
     const rail = container.querySelector(".detentRail") as HTMLElement;
-    const thumb = container.querySelector(".detentThumb") as HTMLElement;
+    const thumbTrack = container.querySelector(".detentThumbTrack") as HTMLElement;
     mockRect(rail, 0, 200);
 
     // Physical x=50 (25% from the left) is 75% from the inline-start in RTL.
     firePointer(slider, "pointerdown", { clientX: 50, pointerId: 1 });
     expect(slider).toHaveAttribute("aria-valuenow", "75");
     expect(onValueChange).toHaveBeenLastCalledWith(75);
-    expect(thumb.getAttribute("style")).toContain("inset-inline-start");
-    expect(thumb.getAttribute("style")).not.toContain("left:");
+    expect(thumbTrack.getAttribute("style")).toContain("translate3d(25%");
+    expect(thumbTrack.getAttribute("style")).not.toContain("left:");
   });
 
   it("preserves LTR keyboard and pointer mapping", async () => {
@@ -330,7 +330,8 @@ describe("RTL CSS transform overrides", () => {
     expect(rtlRuleBody(grainsCss, "peelCoverPeeled")).toContain(
       "transform: translate3d(calc(100% - 42px), 0, 0)",
     );
-    expect(grainsCss).toContain("transition: inset-inline-start");
+    expect(grainsCss).not.toContain("transition: inset-inline-start");
+    expect(grainsCss).toContain(".detentThumbTrack");
   });
 
   it("mirrors undo gauge and compare curtain geometry in signature-phase-b CSS", () => {

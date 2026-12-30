@@ -178,8 +178,13 @@
 }
 
 .dotGrid {
-  background-position: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23d4d4d4'/%3E%3C/svg%3E");
+  background-position: 0 0;
   background-size: 24px 24px;
+}
+
+:global([data-i484-theme="dark"]) .dotGrid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%233f3f3f'/%3E%3C/svg%3E");
 }
 
 .cameraCanvas {
@@ -197,6 +202,10 @@
     )
     scale(var(--i484-cam-scale, 1));
   transition: transform calc(var(--i484-dur-camera) * var(--i484-dur-scale)) var(--i484-ease);
+}
+
+.cameraInstant .cameraCanvas {
+  transition-duration: 0ms;
 }
 
 @container i484-camera-stage (max-width: 520px) {
@@ -286,7 +295,7 @@
 
 .hudDotActive::before {
   background-color: var(--i484-accent-ui);
-  transform: scale(1.2);
+  transform: scale(1.08);
 }
 
 .hudDot:focus-visible {

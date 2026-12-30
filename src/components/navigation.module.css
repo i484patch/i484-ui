@@ -34,7 +34,8 @@
   border-radius: var(--i484-radius-sm);
   transition:
     color var(--i484-dur-fast) var(--i484-ease-glide),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -46,6 +47,16 @@
 
 .tabBtn[data-active] {
   color: var(--i484-ink);
+}
+
+.tabBtn:active:not([data-disabled]) {
+  background-color: var(--i484-ghost-active-bg);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.tabBtn:active .tabActiveBg {
+  background-color: var(--i484-grain-hover);
+  box-shadow: var(--i484-press-recess-shadow);
 }
 
 .tabBtn:focus-visible {
@@ -62,6 +73,9 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-sm);
   box-shadow: var(--i484-control-shadow);
+  transition:
+    background-color calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .tabLabel {
@@ -121,7 +135,9 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  transition: background-color var(--i484-dur-fast) ease;
+  transition:
+    background-color var(--i484-dur-fast) ease,
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -133,6 +149,11 @@
 .accTrigger:focus-visible {
   outline: 2px solid var(--i484-accent-ui);
   outline-offset: -2px;
+}
+
+.accTrigger:active:not([data-disabled]) {
+  background-color: var(--i484-foot-act-bg);
+  box-shadow: var(--i484-press-recess-shadow);
 }
 
 .accIndex {

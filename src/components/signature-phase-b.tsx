@@ -9,14 +9,30 @@ import {
 import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { I484_DURATION } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import {
+  computeReleaseVelocity,
+  eventTimeStamp,
+  GESTURE_EASE_EXIT_CSS,
+  GESTURE_EASE_SETTLE_CSS,
+  GESTURE_SNAP_VELOCITY,
+  pushPointerSample,
+  type PointerSample,
+  readTranslateY,
+  rubberBand,
+} from "../utils/gesture.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
+import { useOptionalI484Theme } from "./provider.tsx";
 import { KineticCounter } from "./signature-controls.tsx";
 
 import styles from "./signature-phase-b.module.css";
 
+const UNDO_EXIT_MS = 110;
+
 /* ============================================================================
- * 1. UndoToastGrain (すとんっ + すーっ WAAPI gauge -> ぐにっ -> かちっ)
+ * 1. UndoToastGrain (ぴたっ + すーっ WAAPI gauge -> くっ -> こりっ)
  * ============================================================================ */
 export interface UndoToastGrainProps {
   className?: string;
@@ -45,9 +61,25 @@ export function UndoToastGrain({
   const gaugeRef = useRef<HTMLSpanElement | null>(null);
   const animRef = useRef<Animation | null>(null);
   const onDismissRef = useRef(onDismiss);
+  const [rendered, setRendered] = useState(open);
   useEffect(() => {
     onDismissRef.current = onDismiss;
   }, [onDismiss]);
+
+  useEffect(() => {
+    if (open) {
+      if (rendered) {
+        return;
+      }
+      const openTimer = window.setTimeout(() => setRendered(true), 0);
+      return () => window.clearTimeout(openTimer);
+    }
+    if (!rendered) {
+      return;
+    }
+    const timer = window.setTimeout(() => setRendered(false), UNDO_EXIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, rendered]);
 
   useEffect(() => {
     if (!open || typeof message !== "string") {
@@ -79,14 +111,21 @@ export function UndoToastGrain({
     };
   }, [durationMs, message, open]);
 
-  if (!open) {
+  if (!rendered) {
     return null;
   }
+
+  const exiting = !open;
 
   return (
     <output
       aria-live="polite"
-      className={cn(styles.undoToast, !inline && styles.undoToastFixed, className)}
+      className={cn(
+        styles.undoToast,
+        !inline && styles.undoToastFixed,
+        exiting && styles.undoToastExiting,
+        className,
+      )}
     >
       <span className={styles.undoToastMsg}>{message}</span>
       <button
@@ -106,7 +145,7 @@ export function UndoToastGrain({
 }
 
 /* ============================================================================
- * 2. CompareCurtain (すーっ + ぐにっ -> すとんっ + 0ms arrow keys)
+ * 2. CompareCurtain (すーっ + くっ -> ぴたっ + 0ms arrow keys)
  * ============================================================================ */
 export interface CompareCurtainProps {
   after: ReactNode;
@@ -260,7 +299,7 @@ export function CompareCurtain({
 }
 
 /* ============================================================================
- * 3. ElasticOtpInput (ぐにっ -> かちっ -> ころっ 6粒完了)
+ * 3. ElasticOtpInput (くっ -> こりっ -> ころっ 6粒完了)
  * ============================================================================ */
 export interface ElasticOtpInputProps {
   ariaLabel?: string;
@@ -364,7 +403,7 @@ export function ElasticOtpInput({
 }
 
 /* ============================================================================
- * 4. BatchActionTray (かちっ -> ころっ -> ぐにっ -> すーっ)
+ * 4. BatchActionTray (こりっ -> ころっ -> くっ -> すーっ)
  * ============================================================================ */
 export interface BatchActionItem {
   danger?: boolean;
@@ -407,7 +446,11 @@ export function BatchActionTray({
       )}
     >
       <div className={styles.batchTrayInner}>
-        <div className={styles.batchTrayBar} role="toolbar">
+        <div
+          aria-label={t("batchTrayAria", "一括操作")}
+          className={styles.batchTrayBar}
+          role="toolbar"
+        >
           <span className={styles.batchTrayCount}>
             <KineticCounter suffix={resolvedCountSuffix} value={count} />
           </span>
@@ -448,7 +491,7 @@ export function BatchActionTray({
 }
 
 /* ============================================================================
- * 5. ThumbSnapSheet (すーっ -> すとんっ 2-detent half/full -> ころっ)
+ * 5. ThumbSnapSheet (すーっ -> ぴたっ 2-detent half/full -> ころっ)
  * ============================================================================ */
 export type SnapDetent = "half" | "full";
 
@@ -472,12 +515,18 @@ export function ThumbSnapSheet({
 }: ThumbSnapSheetProps) {
   const t = useI484T();
   const dir = useI484Direction();
+  const providerReducedMotion = Boolean(useOptionalI484Theme()?.reducedMotion);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [detent, setDetent] = useState<SnapDetent>("half");
   const popupRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
   const startYRef = useRef(0);
-  const deltaYRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
+  const rawDeltaRef = useRef(0);
+  const liveOffsetRef = useRef<number | null>(null);
+  const lastPointerRef = useRef({ x: 0, y: 0 });
+  const samplesRef = useRef<PointerSample[]>([]);
+  const animRef = useRef<Animation | null>(null);
   const rafRef = useRef<number | null>(null);
 
   const isOpen = controlledOpen ?? uncontrolledOpen;
@@ -486,35 +535,64 @@ export function ThumbSnapSheet({
     ? t("snapSheetCollapse", "半開き")
     : t("snapSheetExpand", "全画面");
 
-  const clearInlineTransform = useCallback(() => {
+  const baseOffsetFor = useCallback((target: SnapDetent) => {
+    if (typeof window === "undefined") {
+      return 0;
+    }
+    return target === "full" ? 0 : window.innerHeight * 0.4;
+  }, []);
+
+  const stopDragLoop = useCallback(() => {
     if (rafRef.current !== null) {
       window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+  }, []);
+
+  const clearInlineTransform = useCallback(() => {
+    stopDragLoop();
     draggingRef.current = false;
-    deltaYRef.current = 0;
+    rawDeltaRef.current = 0;
+    liveOffsetRef.current = null;
     const popup = popupRef.current;
     if (popup) {
       popup.style.transition = "";
       popup.style.transform = "";
     }
-  }, []);
+  }, [stopDragLoop]);
 
-  useEffect(() => clearInlineTransform, [clearInlineTransform]);
+  useEffect(
+    () => () => {
+      stopDragLoop();
+      animRef.current?.cancel();
+      animRef.current = null;
+    },
+    [stopDragLoop],
+  );
 
-  function setOpen(next: boolean) {
+  function setOpen(next: boolean, options?: { preserveInlineTransform?: boolean }) {
     if (controlledOpen === undefined) {
       setUncontrolledOpen(next);
     }
     if (!next) {
-      clearInlineTransform();
+      if (options?.preserveInlineTransform) {
+        stopDragLoop();
+        draggingRef.current = false;
+        rawDeltaRef.current = 0;
+        liveOffsetRef.current = null;
+      } else {
+        clearInlineTransform();
+      }
       setDetent("half");
+    } else if (popupRef.current && liveOffsetRef.current === null) {
+      popupRef.current.style.transition = "";
+      popupRef.current.style.transform = "";
     }
     onOpenChange?.(next);
   }
 
-  function scheduleDrag(deltaY: number) {
-    deltaYRef.current = deltaY;
+  function scheduleLiveOffset(offset: number) {
+    liveOffsetRef.current = offset;
     if (rafRef.current !== null) {
       return;
     }
@@ -524,15 +602,151 @@ export function ThumbSnapSheet({
       if (!(popup && draggingRef.current)) {
         return;
       }
-      const baseOffset = detent === "full" ? 0 : window.innerHeight * 0.4;
-      const nextOffset = Math.max(0, baseOffset + deltaYRef.current);
       popup.style.transition = "none";
-      popup.style.transform = `translate3d(0, ${nextOffset}px, 0)`;
+      popup.style.transform = `translate3d(0, ${liveOffsetRef.current ?? offset}px, 0)`;
     });
   }
 
+  function animateFromLiveToOffset(targetOffset: number, nextDetent?: SnapDetent) {
+    const popup = popupRef.current;
+    const from = liveOffsetRef.current;
+    if (nextDetent) {
+      setDetent(nextDetent);
+    }
+    if (from === null || Math.abs(from - targetOffset) < 0.5) {
+      clearInlineTransform();
+      return;
+    }
+    if (
+      !popup ||
+      typeof popup.animate !== "function" ||
+      prefersReducedMotion(popup) ||
+      providerReducedMotion
+    ) {
+      clearInlineTransform();
+      return;
+    }
+    stopDragLoop();
+    animRef.current?.cancel();
+    popup.style.transition = "none";
+    popup.style.transform = `translate3d(0, ${from}px, 0)`;
+    const anim = popup.animate(
+      [
+        { transform: `translate3d(0, ${from}px, 0)` },
+        { transform: `translate3d(0, ${targetOffset}px, 0)` },
+      ],
+      {
+        duration: I484_DURATION.settle * 1000,
+        easing: GESTURE_EASE_SETTLE_CSS,
+        fill: "forwards",
+      },
+    );
+    animRef.current = anim;
+    anim.finished
+      .then(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+        const el = popupRef.current;
+        if (el) {
+          el.style.transition = "";
+          el.style.transform = "";
+        }
+        liveOffsetRef.current = null;
+        anim.cancel();
+      })
+      .catch(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+      });
+  }
+
+  function dismissFromLive() {
+    const popup = popupRef.current;
+    const from = liveOffsetRef.current;
+    if (
+      !popup ||
+      from === null ||
+      typeof popup.animate !== "function" ||
+      prefersReducedMotion(popup) ||
+      providerReducedMotion
+    ) {
+      clearInlineTransform();
+      setOpen(false);
+      return;
+    }
+    stopDragLoop();
+    animRef.current?.cancel();
+    popup.style.transition = "none";
+    popup.style.transform = `translate3d(0, ${from}px, 0)`;
+    const anim = popup.animate(
+      [{ transform: `translate3d(0, ${from}px, 0)` }, { transform: "translate3d(0, 100%, 0)" }],
+      {
+        duration: I484_DURATION.exit * 1000,
+        easing: GESTURE_EASE_EXIT_CSS,
+        fill: "forwards",
+      },
+    );
+    animRef.current = anim;
+    anim.finished
+      .then(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+        const el = popupRef.current;
+        if (el) {
+          el.style.transition = "none";
+          el.style.transform = "translate3d(0, 100%, 0)";
+          liveOffsetRef.current = null;
+          anim.cancel();
+          setOpen(false, { preserveInlineTransform: true });
+          return;
+        }
+        liveOffsetRef.current = null;
+        anim.cancel();
+        setOpen(false);
+      })
+      .catch(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+      });
+  }
+
+  function releaseDrag(velocityY: number) {
+    const dy = rawDeltaRef.current;
+    stopDragLoop();
+    draggingRef.current = false;
+    if (detent === "full") {
+      if (velocityY > GESTURE_SNAP_VELOCITY || dy > 90) {
+        dismissFromLive();
+        return;
+      }
+      animateFromLiveToOffset(baseOffsetFor("full"));
+      return;
+    }
+    let intent: "full" | "close" | null = null;
+    if (Math.abs(velocityY) > GESTURE_SNAP_VELOCITY) {
+      intent = velocityY < 0 ? "full" : "close";
+    } else if (dy < -60) {
+      intent = "full";
+    } else if (dy > 90) {
+      intent = "close";
+    }
+    if (intent === "full") {
+      animateFromLiveToOffset(baseOffsetFor("full"), "full");
+      return;
+    }
+    if (intent === "close") {
+      dismissFromLive();
+      return;
+    }
+    animateFromLiveToOffset(baseOffsetFor("half"));
+  }
+
   return (
-    <BaseDialog.Root onOpenChange={setOpen} open={isOpen}>
+    <BaseDialog.Root onOpenChange={(next) => setOpen(next)} open={isOpen}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.snapBackdrop} dir={dir} />
@@ -543,34 +757,56 @@ export function ThumbSnapSheet({
         >
           <div
             className={styles.snapHandleArea}
-            onPointerCancel={clearInlineTransform}
+            onPointerCancel={() => {
+              if (!draggingRef.current) {
+                return;
+              }
+              draggingRef.current = false;
+              animateFromLiveToOffset(baseOffsetFor(detent));
+            }}
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {
+                // Ignore synthetic pointer events without an active pointerId
+              }
+              stopDragLoop();
+              animRef.current?.cancel();
+              animRef.current = null;
+              const popup = popupRef.current;
+              const currentOffset = readTranslateY(popup, baseOffsetFor(detent));
+              dragStartOffsetRef.current = currentOffset;
+              liveOffsetRef.current = currentOffset;
+              if (popup) {
+                popup.style.transition = "none";
+                popup.style.transform = `translate3d(0, ${currentOffset}px, 0)`;
+              }
               startYRef.current = e.clientY;
-              deltaYRef.current = 0;
+              rawDeltaRef.current = 0;
+              lastPointerRef.current = { x: e.clientX, y: e.clientY };
+              samplesRef.current = [{ x: e.clientX, y: e.clientY, t: eventTimeStamp(e) }];
               draggingRef.current = true;
             }}
             onPointerMove={(e) => {
               if (!draggingRef.current) {
                 return;
               }
-              scheduleDrag(e.clientY - startYRef.current);
+              lastPointerRef.current = { x: e.clientX, y: e.clientY };
+              pushPointerSample(samplesRef.current, e.clientX, e.clientY, eventTimeStamp(e));
+              const dy = e.clientY - startYRef.current;
+              rawDeltaRef.current = dy;
+              const rawOffset = dragStartOffsetRef.current + dy;
+              const maxOffset = typeof window === "undefined" ? 0 : window.innerHeight;
+              scheduleLiveOffset(rubberBand(rawOffset, 0, maxOffset));
             }}
-            onPointerUp={() => {
+            onPointerUp={(e) => {
               if (!draggingRef.current) {
                 return;
               }
-              const dy = deltaYRef.current;
-              clearInlineTransform();
-              if (dy < -60) {
-                setDetent("full");
-              } else if (dy > 90) {
-                if (detent === "full") {
-                  setDetent("half");
-                } else {
-                  setOpen(false);
-                }
-              }
+              const last = lastPointerRef.current;
+              pushPointerSample(samplesRef.current, last.x, last.y, eventTimeStamp(e));
+              const { vy } = computeReleaseVelocity(samplesRef.current);
+              releaseDrag(vy);
             }}
           >
             <span aria-hidden="true" className={styles.snapHandleBar} />

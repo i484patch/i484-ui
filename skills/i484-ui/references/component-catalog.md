@@ -2,7 +2,7 @@
 
 > **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは v2 時点の補助一覧です。
 
-`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒 20 種（カタログでは `BottomSheet` / `ThumbSnapSheet` をオーバーレイに分類し 18 種として表示）・フック・サブパスの一覧です。
+`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 26 種）・フック・サブパスの一覧です。
 
 ## レイアウト連続性（連動性の仕組み）
 
@@ -45,10 +45,10 @@
 | :---------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
 | `Button` / `IconButton`                                                 | 有粒（`primary` / `secondary` / `danger`）・単独復帰（`soft`）・無面（`ghost`）の 5 バリアント              | `variant`, `size ("sm"\|"md"\|"lg")`                                                   |
 | `StatusButton` / `KororoLoader`                                         | 幅不変の状態遷移ボタン（`idle` / `loading` / `done` / `error`）＆3 粒カスケードローダー（回転スピナー代替） | `StatusButton`: `state` / `KororoLoader`: `size ("sm"\|"md"\|"lg")`, `label`           |
-| `CopyButton`                                                            | 幅不変・その場 `かちっ` 確定 → `すとんっ` 復帰のコピーボタン                                                | `value`, `label`, `copiedLabel`                                                        |
+| `CopyButton`                                                            | 幅不変・その場 `こりっ` 確定 → `ぴたっ` 復帰のコピーボタン                                                  | `value`, `label`, `copiedLabel`                                                        |
 | `SegmentedControl` / `ToggleGroup`                                      | 静かな溝（`--i484-track-shadow`）の中で有粒が `すーっ` と滑走する切替器                                     | `options`, `value`, `onValueChange`, `size`, `fullWidth`, `accent`                     |
 | `Field` / `Input` / `Textarea` / `SearchInput` / `NumberInput`          | フォーム入力一式（`Field` は `status` エラーシェイク／正常チェック対応、`SearchInput` はクリア `×` 付き）   | `Field`: `label`, `hint`, `error`, `status`, `counter`                                 |
-| `Checkbox` / `Switch` / `RadioGroup` / `Select` / `Combobox` / `Slider` | 日常トグル（`かちっ`）と選択系（`Menu`/`Select` は `ころっ` 展開）                                          | `Checkbox`: `checked`, `indeterminate` / `Select`: `options`, `value`, `onValueChange` |
+| `Checkbox` / `Switch` / `RadioGroup` / `Select` / `Combobox` / `Slider` | 日常トグル（`こりっ`）と選択系（`Menu`/`Select` は `ころっ` 展開）                                          | `Checkbox`: `checked`, `indeterminate` / `Select`: `options`, `value`, `onValueChange` |
 | `FilterChip` / `FileDropzone`                                           | `FilterChip` は未選択＝破線 `1px` スロット → 選択＝実線 `1px` 有粒へ変身                                    | `FilterChip`: `selected`, `onClick`, `onRemove`, `count`, `dot`                        |
 
 ---
@@ -65,32 +65,32 @@
 
 ---
 
-## 5. シグネチャー粒（ライブラリ 20 / カタログ 18 コンポーネント）
+## 5. シグネチャー粒（カタログ 26 コンポーネント）
 
-5 語彙モーション（ぐにっ / すーっ / すとんっ / かちっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
+6 語彙モーション（くっ / すーっ / ぴたっ / こりっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
 
-|  #   | コンポーネント      | モーション連句             | 用途・特徴                                                                                                                   |
-| :--: | :------------------ | :------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| S-01 | `HoldConfirmButton` | ぐにっ → すーっ → かちっ   | 破壊的操作の長押し確定（iOS/Android 選択・コールアウト完全抑止）                                                             |
-| S-02 | `ConfirmSwapButton` | ぐにっ → すとんっ          | 2 段階安全確認（キャンセル列展開・自動リセット）                                                                             |
-| S-03 | `CollapseGrain`     | すーっ                     | CSS Grid `0fr ↔ 1fr` による滑らかな折りたたみ                                                                                |
-| S-04 | `BottomSheet`       | すーっ                     | モバイル親指操作向けボトムシート                                                                                             |
-| S-05 | `StatusPill`        | すーっ + かちっ            | 待機時はコンパクト粒、進行・完了・エラー時だけ横へ伸長                                                                       |
-| S-06 | `KororoStack`       | すーっ → ころっ            | 上限 6 粒のカスケード展開＆下向き粒こぼれコンテナ                                                                            |
-| S-07 | `KachiReaction`     | ぐにっ → かちっ            | 4 粒スパーク＋桁ズレなしカウンター付きリアクション粒                                                                         |
-| S-08 | `KororoRating`      | ころっ → かちっ            | `44px` 粒が左から波打って点灯するレーティング                                                                                |
-| S-09 | `DetentSlider`      | すーっ → すとんっ          | 連続磁気追従ドラッグ＋離して `すとんっ` 着地する目盛りスライダー                                                             |
-| S-10 | `FlipGrainCard`     | ぐにっ → すーっ → すとんっ | `1px` 枠キューブのまま表裏反転する 3D カード                                                                                 |
-| S-11 | `SwipeDismissCard`  | ぐにっ → かちっ → すーっ   | DOM ref 追従スワイプ＋閾値完了粒 `かちっ`＋WAAPI 実測高さ詰め（0px ジャンプ）。`managedLayout` で `GrainList` の FLIP へ委譲 |
-| S-12 | `KineticCounter`    | すーっ + すとんっ          | `M PLUS Rounded 1c` tabular-nums の桁独立縦ロールカウンター                                                                  |
-| S-13 | `ThumbBloomAction`  | ぐにっ → ころっ → かちっ   | 親指タップで扇状に展開するアクション粒                                                                                       |
-| S-14 | `PeelRevealCard`    | ぐにっ → すーっ            | タップ／左スワイプでめくれるリビール粒                                                                                       |
-| S-15 | `UndoToastGrain`    | すとんっ + すーっ → かちっ | WAAPI `scaleX` 残時間ゲージ付き取り消しトースト（ホバー停止なし）                                                            |
-| S-16 | `CompareCurtain`    | すーっ + ぐにっ → すとんっ | `clip-path`＋`pan-y` 対応の 2 面スライド比較カーテン                                                                         |
-| S-17 | `ElasticOtpInput`   | ぐにっ → かちっ → ころっ   | 透過単一 `input`＋レスポンシブ 6 粒キューブ（完了時ころっ点灯）                                                              |
-| S-18 | `BatchActionTray`   | かちっ → ころっ → すーっ   | 複数選択で浮上する一括操作トレイ                                                                                             |
-| S-19 | `ThumbSnapSheet`    | すーっ → すとんっ → ころっ | 2 段階デテント吸着ボトムシート                                                                                               |
-| S-20 | `AutoHeightGrain`   | すーっ                     | `ResizeObserver` で中身サイズ変化に滑らか追従するコンテナ                                                                    |
+|  #   | コンポーネント      | モーション連句           | 用途・特徴                                                                                                                   |
+| :--: | :------------------ | :----------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| S-01 | `HoldConfirmButton` | くっ → すーっ → こりっ   | 破壊的操作の長押し確定（iOS/Android 選択・コールアウト完全抑止）                                                             |
+| S-02 | `ConfirmSwapButton` | くっ → ぴたっ            | 2 段階安全確認（キャンセル列展開・自動リセット）                                                                             |
+| S-03 | `CollapseGrain`     | すーっ                   | CSS Grid `0fr ↔ 1fr` による滑らかな折りたたみ                                                                                |
+| S-04 | `BottomSheet`       | すーっ                   | モバイル親指操作向けボトムシート                                                                                             |
+| S-05 | `StatusPill`        | すーっ + こりっ          | 待機時はコンパクト粒、進行・完了・エラー時だけ横へ伸長                                                                       |
+| S-06 | `KororoStack`       | すーっ → ころっ          | 上限 6 粒のカスケード展開＆下向き粒こぼれコンテナ                                                                            |
+| S-07 | `KachiReaction`     | くっ → こりっ            | 4 粒スパーク＋桁ズレなしカウンター付きリアクション粒                                                                         |
+| S-08 | `KororoRating`      | ころっ → こりっ          | `44px` 粒が左から波打って点灯するレーティング                                                                                |
+| S-09 | `DetentSlider`      | すーっ → ぴたっ          | 連続磁気追従ドラッグ＋離して `ぴたっ` 着地する目盛りスライダー                                                               |
+| S-10 | `FlipGrainCard`     | くっ → すーっ → ぴたっ   | `1px` 枠キューブのまま表裏反転する 3D カード                                                                                 |
+| S-11 | `SwipeDismissCard`  | くっ → こりっ → すーっ   | DOM ref 追従スワイプ＋閾値完了粒 `こりっ`＋WAAPI 実測高さ詰め（0px ジャンプ）。`managedLayout` で `GrainList` の FLIP へ委譲 |
+| S-12 | `KineticCounter`    | すーっ + ぴたっ          | `M PLUS Rounded 1c` tabular-nums の桁独立縦ロールカウンター                                                                  |
+| S-13 | `ThumbBloomAction`  | くっ → ころっ → こりっ   | 親指タップで扇状に展開するアクション粒                                                                                       |
+| S-14 | `PeelRevealCard`    | くっ → すーっ            | タップ／左スワイプでめくれるリビール粒                                                                                       |
+| S-15 | `UndoToastGrain`    | ぴたっ + すーっ → こりっ | WAAPI `scaleX` 残時間ゲージ付き取り消しトースト（ホバー停止なし）                                                            |
+| S-16 | `CompareCurtain`    | すーっ + くっ → ぴたっ   | `clip-path`＋`pan-y` 対応の 2 面スライド比較カーテン                                                                         |
+| S-17 | `ElasticOtpInput`   | くっ → こりっ → ころっ   | 透過単一 `input`＋レスポンシブ 6 粒キューブ（完了時ころっ点灯）                                                              |
+| S-18 | `BatchActionTray`   | こりっ → ころっ → すーっ | 複数選択で浮上する一括操作トレイ                                                                                             |
+| S-19 | `ThumbSnapSheet`    | すーっ → ぴたっ → ころっ | 2 段階デテント吸着ボトムシート                                                                                               |
+| S-20 | `AutoHeightGrain`   | すーっ                   | `ResizeObserver` で中身サイズ変化に滑らか追従するコンテナ                                                                    |
 
 ---
 
@@ -98,7 +98,7 @@
 
 - `@i484patch/i484-ui` — React コンポーネント・フック・トークン・モーション一式
 - `@i484patch/i484-ui/tokens` — `I484_DEFAULT_ACCENT`, `I484_NEUTRAL_ACCENT`, `I484_PALETTE`, `I484_THEMES`, `getRelativeLuminance`, `isI484AccentId`, `isI484PigmentId`, `I484PigmentId`, `I484NeutralAccentId`, `I484AccentId`
-- `@i484patch/i484-ui/motion` — 5 語彙モーション定数・スプリング・`I484_CASCADE`・`I484_VARIANTS`
+- `@i484patch/i484-ui/motion` — 6 語彙モーション定数・スプリング・`I484_CASCADE`・`I484_VARIANTS`
 - `@i484patch/i484-ui/styles.css` — React コンポーネント用スタイル一式（`tokens.css` 内包）
 - `@i484patch/i484-ui/tokens.css` — フレームワーク非依存トークン層単体
 - `@i484patch/i484-ui/fonts.css` — 同梱フォント（`Source Han Sans JP Heavy` / `M PLUS Rounded 1c`）

@@ -71,16 +71,19 @@
     --i484-radius-inner: var(--i484-radius-sm);
     --i484-radius-outer: var(--i484-radius-control);
 
-    /* --- Motion: 5-Vocabulary Hard Nata (ぐにっ / すーっ / すとんっ / かちっ / ころっ) --- */
+    /* --- Motion: 6-Vocabulary Hard Nata / コリコリ感
+     * くっ Press / こりっ Detent / すーっ Glide / ぴたっ Settle / ぱつっ Exit / ころっ Cascade
+     * --- */
     --i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1);
-    --i484-ease-settle: cubic-bezier(0.22, 1.12, 0.36, 1);
-    --i484-ease-confirm: cubic-bezier(0.25, 1.06, 0.35, 1);
+    --i484-ease-settle: cubic-bezier(0.2, 1.01, 0.3, 1);
+    --i484-ease-detent: cubic-bezier(0.22, 1.04, 0.32, 1);
+    --i484-ease-exit: cubic-bezier(0.2, 0.9, 0.3, 1);
     --i484-ease: var(--i484-ease-glide);
     --i484-dur-fade: 70ms;
-    --i484-dur-press: 80ms;
+    --i484-dur-press: 60ms;
     --i484-dur-exit: 110ms;
     --i484-dur-fast: 140ms;
-    --i484-dur-confirm: 160ms;
+    --i484-dur-detent: 120ms;
     --i484-dur-modal: 190ms;
     --i484-dur-base: 220ms;
     --i484-dur-settle: 220ms;
@@ -90,8 +93,8 @@
     --i484-cascade-drop-step: 22ms;
     --i484-cascade-max: 5;
     --i484-dur-scale: 1;
-    --i484-press-y: 0px;
-    --i484-press-scale: 0.98;
+    --i484-press-y: 1px;
+    --i484-press-scale: 0.985;
     --i484-accent-hover-target: var(--i484-base-bg);
 
     /* --- Spatial Layout Scale --- */
@@ -160,6 +163,7 @@
     --i484-base-bg: #ffffff;
     --i484-base-surface: #ffffff;
     --i484-base-subtle: #f7f7f7;
+    --i484-base-float: #ffffff;
     --i484-base-ink: #121212;
     --i484-base-muted: #595959;
     --i484-base-hairline: #e5e5e5;
@@ -205,6 +209,7 @@
     --i484-base-bg: #121212;
     --i484-base-surface: #1c1c1c;
     --i484-base-subtle: #141414;
+    --i484-base-float: #242424;
     --i484-base-ink: #f5f5f5;
     --i484-base-muted: #a3a3a3;
     --i484-base-hairline: #2e2e2e;
@@ -362,7 +367,7 @@
     --i484-grain-selected: var(--i484-base-selected);
     --i484-well: var(--i484-subtle);
     --i484-well-hover: var(--i484-base-subtle-hover);
-    --i484-float: var(--i484-surface);
+    --i484-float: var(--i484-base-float);
 
     --i484-border: var(--i484-hairline);
     --i484-border-strong: var(--i484-hairline-strong);
@@ -507,7 +512,7 @@
     --i484-dur-fast: 0ms;
     --i484-dur-base: 0ms;
     --i484-dur-settle: 0ms;
-    --i484-dur-confirm: 0ms;
+    --i484-dur-detent: 0ms;
     --i484-dur-panel: 0ms;
     --i484-dur-modal: 0ms;
     --i484-dur-exit: 0ms;
@@ -534,7 +539,7 @@
       --i484-dur-fast: 0ms;
       --i484-dur-base: 0ms;
       --i484-dur-settle: 0ms;
-      --i484-dur-confirm: 0ms;
+      --i484-dur-detent: 0ms;
       --i484-dur-panel: 0ms;
       --i484-dur-modal: 0ms;
       --i484-dur-exit: 0ms;
@@ -561,7 +566,7 @@
       --i484-dur-fast: 0ms;
       --i484-dur-base: 0ms;
       --i484-dur-settle: 0ms;
-      --i484-dur-confirm: 0ms;
+      --i484-dur-detent: 0ms;
       --i484-dur-panel: 0ms;
       --i484-dur-modal: 0ms;
       --i484-dur-exit: 0ms;
@@ -610,6 +615,7 @@
       --i484-base-bg: #ffffff;
       --i484-base-surface: #ffffff;
       --i484-base-subtle: #f7f7f7;
+      --i484-base-float: #ffffff;
       --i484-base-ink: #121212;
       --i484-base-muted: #595959;
       --i484-base-hairline: #e5e5e5;
@@ -663,7 +669,7 @@
 }
 
 /* ============================================================================
- * View Transitions & GPU-Composited 5-Vocabulary Motion Keyframes
+ * View Transitions & GPU-Composited 6-Vocabulary Motion Keyframes
  * ============================================================================ */
 
 @keyframes i484-vt-circle {
@@ -704,7 +710,7 @@
   }
   68% {
     opacity: 1;
-    transform: translate3d(0, 1.5px, 0) scale(1.02);
+    transform: translate3d(0, 1px, 0) scale(1.005);
   }
   100% {
     opacity: 1;
@@ -723,7 +729,7 @@
   }
 }
 
-@keyframes i484-confirm-lock {
+@keyframes i484-detent-lock {
   0% {
     transform: scale(1);
   }

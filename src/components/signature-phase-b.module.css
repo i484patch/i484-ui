@@ -3,30 +3,26 @@
  * UndoToastGrain / CompareCurtain / ElasticOtpInput / BatchActionTray / ThumbSnapSheet
  * ============================================================================ */
 
-@keyframes pbShake {
+@keyframes pbRecoil {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
-  22% {
-    transform: translate3d(-5px, 0, 0);
+  25% {
+    transform: translate3d(-4px, 0, 0);
   }
-  48% {
-    transform: translate3d(5px, 0, 0);
+  50% {
+    transform: translate3d(3px, 0, 0);
   }
-  74% {
-    transform: translate3d(-3px, 0, 0);
+  75% {
+    transform: translate3d(-1px, 0, 0);
   }
 }
 
 @keyframes pbFloatIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.95);
-  }
-  70% {
-    opacity: 1;
-    transform: translate3d(0, -1.5px, 0) scale(1.015);
+    transform: translate3d(0, 8px, 0) scale(0.96);
   }
   100% {
     opacity: 1;
@@ -34,8 +30,19 @@
   }
 }
 
+@keyframes pbExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+  }
+}
+
 /* ============================================================================
- * 1. UndoToastGrain (すとんっ + すーっ WAAPI gauge -> ぐにっ -> かちっ)
+ * 1. UndoToastGrain (ぴたっ + すーっ WAAPI gauge -> くっ -> こりっ)
  * ============================================================================ */
 .undoToast {
   position: relative;
@@ -58,6 +65,11 @@
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
   animation: pbFloatIn var(--i484-dur-settle) var(--i484-ease-glide) both;
+}
+
+.undoToastExiting {
+  pointer-events: none;
+  animation: pbExit var(--i484-dur-exit) var(--i484-ease-exit) forwards;
 }
 
 .undoToastFixed {
@@ -91,12 +103,17 @@
   background-color: var(--i484-accent);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  transition: transform var(--i484-dur-confirm) var(--i484-ease-confirm);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .undoToastBtn:active {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
+}
+
+.undoToastBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 .undoToastGauge {
@@ -115,7 +132,7 @@
 }
 
 /* ============================================================================
- * 2. CompareCurtain (すーっ + ぐにっ -> すとんっ + 0ms arrow keys)
+ * 2. CompareCurtain (すーっ + くっ -> ぴたっ + 0ms arrow keys)
  * ============================================================================ */
 .curtainWrap {
   position: relative;
@@ -205,7 +222,7 @@
 
 .curtainKnobDragging {
   transform: translate3d(-50%, -50%, 0) scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  transition: transform var(--i484-dur-press) var(--i484-ease-glide);
 }
 
 :global([dir="rtl"]) .curtainKnobDragging {
@@ -238,7 +255,7 @@
 }
 
 /* ============================================================================
- * 3. ElasticOtpInput (ぐにっ -> かちっ -> ころっ 6粒完了)
+ * 3. ElasticOtpInput (くっ -> こりっ -> ころっ 6粒完了)
  * ============================================================================ */
 .otpWrap {
   position: relative;
@@ -252,7 +269,7 @@
 }
 
 .otpWrapError {
-  animation: pbShake 240ms var(--i484-ease-glide);
+  animation: pbRecoil var(--i484-dur-press) var(--i484-ease-exit);
 }
 
 .otpHiddenInput {
@@ -311,23 +328,23 @@
   border: 1px solid var(--i484-border);
   border-radius: var(--i484-radius-control);
   transition:
-    border-color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease,
-    transform var(--i484-dur-confirm) var(--i484-ease-confirm);
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    transform var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .otpCellFocused {
   background-color: var(--i484-grain);
   border-color: var(--i484-accent-ui);
   box-shadow: 0 0 0 2px var(--i484-accent-ui);
-  transform: scale(0.98);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
 }
 
 .otpCellFilled {
   background-color: var(--i484-grain);
   border-color: var(--i484-grain-outline);
   box-shadow: var(--i484-control-shadow);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
+  animation: global(i484-detent-lock) var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .otpCellComplete {
@@ -343,7 +360,7 @@
 }
 
 /* ============================================================================
- * 4. BatchActionTray (かちっ -> ころっ -> ぐにっ -> すーっ)
+ * 4. BatchActionTray (こりっ -> ころっ -> くっ -> すーっ)
  * ============================================================================ */
 .batchTrayShell {
   display: grid;
@@ -352,7 +369,7 @@
   opacity: 0;
   transition:
     grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
-    opacity var(--i484-dur-exit) ease;
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .batchTrayOpen {
@@ -423,13 +440,21 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
+}
+
+.batchTrayOpen .batchTrayActionBtn {
   animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) backwards;
   animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
 .batchTrayActionBtn:active {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
+}
+
+.batchTrayActionBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 .batchTrayActionDanger {
@@ -438,7 +463,7 @@
 }
 
 /* ============================================================================
- * 5. ThumbSnapSheet (すーっ -> すとんっ 2-detent half/full -> ころっ)
+ * 5. ThumbSnapSheet (すーっ -> ぴたっ 2-detent half/full -> ころっ)
  * ============================================================================ */
 .snapBackdrop {
   position: fixed;
@@ -446,12 +471,16 @@
   z-index: 50;
   background-color: var(--i484-backdrop);
   opacity: 1;
-  transition: opacity var(--i484-dur-fast) var(--i484-ease-glide);
+  transition: opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
 .snapBackdrop[data-starting-style],
 .snapBackdrop[data-ending-style] {
   opacity: 0;
+}
+
+.snapBackdrop[data-ending-style] {
+  transition: opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .snapPopup {
@@ -475,7 +504,7 @@
   border-radius: var(--i484-radius-card) var(--i484-radius-card) 0 0;
   box-shadow: var(--i484-float-shadow);
   transform: translate3d(0, 40dvh, 0);
-  transition: transform var(--i484-dur-panel) var(--i484-ease-settle);
+  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
 .snapPopupFull {
@@ -485,6 +514,10 @@
 .snapPopup[data-starting-style],
 .snapPopup[data-ending-style] {
   transform: translate3d(0, 100%, 0);
+}
+
+.snapPopup[data-ending-style] {
+  transition: transform var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .snapHandleArea {
@@ -543,7 +576,7 @@
   border: 0;
   border-radius: var(--i484-radius-control);
   transition:
-    transform var(--i484-dur-press) var(--i484-ease-glide),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -560,7 +593,13 @@
 .snapBtn:active {
   background-color: var(--i484-ghost-active-bg);
   box-shadow: var(--i484-press-recess-shadow);
-  transform: scale(0.95);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+.snapBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 .snapBody {

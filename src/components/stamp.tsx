@@ -1,7 +1,7 @@
 import { m } from "motion/react";
 import type { ReactNode } from "react";
 
-import { I484_SPRING_CONFIRM } from "../tokens/motion.ts";
+import { I484_SPRING_DETENT } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 
@@ -11,7 +11,7 @@ export type StampTone = "accent" | "neutral" | "success" | "warning" | "danger" 
 
 export interface StampProps {
   accent?: I484AccentId;
-  /** Play crisp かちっ confirm lock animation on mount/change (default: true) */
+  /** Play crisp こりっ confirm lock animation on mount/change (default: true) */
   animate?: boolean;
   children?: ReactNode;
   className?: string;
@@ -43,7 +43,7 @@ export function Stamp({
       data-i484-accent={accent}
       initial={animate ? { opacity: 0, scale: 0.96 } : false}
       key={animate ? keyVal : undefined}
-      transition={I484_SPRING_CONFIRM}
+      transition={I484_SPRING_DETENT}
     >
       {code ? <span className={styles.code}>{code}</span> : null}
       {body !== undefined && body !== null ? <span className={styles.label}>{body}</span> : null}

@@ -32,9 +32,9 @@
 
 ![i484-ui ダーク × 黄蘗（Card コンポーネント）](./docs/assets/03-dark-kihada.webp)
 
-### 02. 5 語彙のマットモーション＆シグネチャー＋豊富なライブラリ部品
+### 02. 6 語彙のマットモーション＆シグネチャー＋豊富なライブラリ部品
 
-硬質なナタデココのような密度を、短い時間・小さな収まり・GPU 合成優先で引き締めた 5 語彙体系（ぐにっ / すーっ / すとんっ / かちっ / ころっ ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `KororoLoader` で待機を表します。シグネチャー 18 種（`#/components/signature` のギャラリーで一覧表示。`BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
+硬質なナタデココのような密度を、短い時間・小さな収まり・GPU 合成優先で引き締めた 6 語彙体系（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `KororoLoader` で待機を表します。シグネチャー 26 種（`#/docs/signature` のギャラリーで一覧表示）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
 ![i484-ui シグネチャーギャラリー](./docs/assets/02-motion-catalog.webp)
 
@@ -130,7 +130,7 @@ export function App() {
 - **データ表示**：`DataGrid`, `Table`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Badge`, `Avatar`, `Stamp`, `Alert`, `EmptyState`, `Skeleton`, `CardSkeleton`, `Progress`, `ScaleProgress`, `RollingValue`, `SpecGrid`, `SpecRow`, `SpecList`
 - **ナビゲーション**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Menu`, `CommandPalette`
 - **オーバーレイ・フィードバック**：`Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `BottomSheet`, `ThumbSnapSheet`, `Popover`, `Tooltip`, `ToastProvider` / `useToast` / `ToastBanner`, `ImagePreview`, `Tour`
-- **シグネチャー（カタログ 18 種）**：`HoldConfirmButton`, `ConfirmSwapButton`, `CollapseGrain`, `StatusPill`, `KororoStack`, `KachiReaction`, `KororoRating`, `DetentSlider`, `FlipGrainCard`, `SwipeDismissCard`, `KineticCounter`, `ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`, `ElasticOtpInput`, `BatchActionTray`, `AutoHeightGrain`（`BottomSheet` / `ThumbSnapSheet` はオーバーレイ系として掲載）
+- **シグネチャー（カタログ 26 種）**：`KororoLoader`, `HoldConfirmButton`, `ConfirmSwapButton`, `KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider`, `ElasticOtpInput`, `CardDeck`, `ArtFrame`, `Stamp`, `FlipGrainCard`, `SwipeDismissCard`, `PeelRevealCard`, `CompareCurtain`, `ScaleProgress`, `SpecGrid`, `KororoStack`, `KororoRating`, `KineticCounter`, `IndexRail`, `ThumbSnapSheet`, `BatchActionTray`, `PigmentPicker`, `CameraStage`
 - **テーマ・プレゼン**：`ThemeBar`, `ThemeControls`, `PigmentPicker`, `AccentPicker`, `SwatchStrip`, `SlideEmbed`, `CameraStage`, `ArtFrame`, `I484Art`, `Watermark`, `Carousel`, `ToastProvider`
 
 ---
@@ -144,7 +144,7 @@ export function App() {
 | 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
 | エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
 | デザイントークン | ニュートラル 4 層 + 無彩色の黒 + 和顔料 12 色・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                     |
-| モーション       | 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                          |
+| モーション       | 6 語彙（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                     |
 | テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
 | 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484patch/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                            |
 

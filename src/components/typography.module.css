@@ -156,9 +156,14 @@
   text-decoration-line: none;
 }
 
-.underlineHover:hover,
 .underlineHover:focus-visible {
   text-decoration-line: underline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .underlineHover:hover {
+    text-decoration-line: underline;
+  }
 }
 
 .underlineNone {

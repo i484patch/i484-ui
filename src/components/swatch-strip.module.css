@@ -1,4 +1,4 @@
-/* --- SwatchStrip (Neutral Black + 12-Pigment Strip + 2px Hover Lift + Glide Active Ring) --- */
+/* --- SwatchStrip (Neutral Black + 12-Pigment Strip + Glide Active Ring) --- */
 
 .wrap {
   display: inline-flex;
@@ -33,7 +33,6 @@
   cursor: pointer;
   border: 0;
   border-radius: 0;
-  transition: transform var(--i484-dur-fast) var(--i484-ease);
 }
 
 .neutralSwatch {
@@ -81,7 +80,6 @@
 @media (hover: hover) and (pointer: fine) {
   .swatch:hover {
     z-index: 2;
-    transform: translateY(-2px);
   }
 }
 

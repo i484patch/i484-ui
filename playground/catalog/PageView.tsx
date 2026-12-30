@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { lazy, Suspense } from "react";
 
 import { GROUP_MAP } from "./groups.ts";
-import { PAGES_BY_GROUP, pagePath } from "./registry.ts";
+import { pagePath } from "./registry.ts";
 import type { CatalogPage, ExampleDef } from "./types.ts";
 import { CodeBlock } from "./ui.tsx";
 
@@ -137,17 +137,8 @@ export function PageView({
 }) {
   const group = GROUP_MAP.get(page.group);
   const body = page.body?.();
-  const isSignatureGallery = page.group === "signature" && page.slug === "signature";
-  const signatureGalleryMeta =
-    page.group === "signature"
-      ? (PAGES_BY_GROUP.get("signature") ?? []).find((entry) => entry.slug === "signature")
-      : undefined;
-  const eyebrow =
-    group && page.group === "signature" && !isSignatureGallery && signatureGalleryMeta ? (
-      <a href={pagePath(signatureGalleryMeta)}>{group.label}</a>
-    ) : group && group.label !== page.title ? (
-      group.label
-    ) : null;
+  const isSignatureGallery = page.group === "docs" && page.slug === "signature";
+  const eyebrow = group && group.label !== page.title ? group.label : null;
   const hasFolds =
     (page.props?.length ?? 0) > 0 || (page.a11y?.length ?? 0) > 0 || (page.notes?.length ?? 0) > 0;
 
@@ -160,6 +151,7 @@ export function PageView({
             <h1 className="docs-pageTitle" tabIndex={-1}>
               {page.title}
             </h1>
+            {page.signature ? <span className="docs-signatureTag">SIGNATURE</span> : null}
             {page.subtitle ? <span className="docs-pageSubtitle">{page.subtitle}</span> : null}
           </div>
           {page.description ? (

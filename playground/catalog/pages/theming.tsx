@@ -386,6 +386,7 @@ export const themingPages: CatalogPage[] = [
     title: "PigmentPicker",
     subtitle: "和顔料ピッカー",
     group: "theming",
+    signature: true,
     description:
       '無彩色の黒（"black" / #000000）と和顔料 12 色を選ぶピッカーです。value / onChange を省略すると I484Provider のアクセントへ自動接続し、選択リングのすーっ移動とチェックの 2 拍アニメーションでフィードバックします。',
     components: ["PigmentPicker"],
@@ -557,6 +558,7 @@ export const themingPages: CatalogPage[] = [
     title: "SwatchStrip",
     subtitle: "スウォッチストリップ",
     group: "theming",
+    signature: false,
     description:
       '無彩色の黒（"black"）と和顔料 12 色を 0px 間隔の帯状に並べ、選択中の色名と hex を横に表示するスウォッチストリップです。黒は 1px の区切り線で独立し、矢印キーで選択とフォーカスを移動できます。',
     components: ["SwatchStrip"],
@@ -797,6 +799,7 @@ export const themingPages: CatalogPage[] = [
     title: "CameraStage",
     subtitle: "カメラステージ",
     group: "theming",
+    signature: true,
     description:
       "24px のドットグリッド上で、子コンテンツをカメラの視点（パン・ズーム）で切り替える 2D ステージです。HUD のドット・矢印ボタンとキーボードで視点を移動できます。",
     components: ["CameraStage"],

@@ -113,6 +113,7 @@ function parseRouteHash(routeHash: string): { section: string; slug: string } | 
 }
 
 const LEGACY_ROUTE_ALIASES: Readonly<Record<string, string>> = {
+  "#/components/signature": "#/docs/signature",
   "#/docs/installation": "#/docs/introduction",
   "#/docs/theming": "#/foundations/colors",
   "#/docs/i18n-rtl": "#/docs/introduction",
@@ -235,6 +236,9 @@ function SidebarNav({
           onClick={onNavigate}
         >
           {page.title}
+          {page.signature ? (
+            <span aria-hidden="true" className="docs-navSignatureDot" title="Signature" />
+          ) : null}
         </a>
       </li>
     );
@@ -250,39 +254,6 @@ function SidebarNav({
           const pages = PAGES_BY_GROUP.get(group.id) ?? [];
           if (pages.length === 0) {
             return null;
-          }
-          if (group.id === "signature") {
-            const galleryPage = pages.find((page) => page.slug === "signature");
-            if (!galleryPage) {
-              return null;
-            }
-            const componentCount = pages.filter((page) => page.slug !== "signature").length;
-            return (
-              <div className="docs-navGroup" key={group.id}>
-                <a
-                  aria-current={
-                    current?.group === "signature"
-                      ? current.slug === "signature"
-                        ? "page"
-                        : "true"
-                      : undefined
-                  }
-                  className="docs-navGroupLink"
-                  href={pagePath(galleryPage)}
-                  onClick={onNavigate}
-                >
-                  <span className="docs-navGroupTitle">{group.label}</span>
-                  <span className="docs-navGroupMeta">
-                    <span aria-hidden="true" className="docs-navCount">
-                      {componentCount}
-                    </span>
-                    <span aria-hidden="true" className="docs-navArrow">
-                      →
-                    </span>
-                  </span>
-                </a>
-              </div>
-            );
           }
           const activeGroup = current ? GROUP_MAP.get(current.group)?.id === group.id : false;
           const expanded = groupOpen[group.id] ?? activeGroup;
@@ -533,13 +504,13 @@ export function CatalogApp() {
       scrollPositionsRef.current.set(currentRouteRef.current, previousScroll);
       currentRouteRef.current = route.routeHash;
       const activeLink = document.querySelector<HTMLElement>(
-        ".docs-sidebar .docs-navLink[aria-current='page'], .docs-sidebar .docs-navGroupLink[aria-current='page']",
+        ".docs-sidebar .docs-navLink[aria-current='page']",
       );
       activeLink?.scrollIntoView({ block: "nearest" });
       const savedScroll = scrollPositionsRef.current.get(route.routeHash);
       const restore =
         savedScroll !== undefined &&
-        (historyNavRef.current || route.routeHash === "#/components/signature");
+        (historyNavRef.current || route.routeHash === "#/docs/signature");
       historyNavRef.current = false;
       pendingScrollRef.current = {
         hash: route.routeHash,
@@ -727,9 +698,8 @@ export function CatalogApp() {
         itemPage.subtitle ?? "",
         ...(itemPage.keywords ?? []),
         ...(itemPage.aliases ?? []),
-        ...(isComponentPage && !(itemPage.group === "signature" && itemPage.slug === "signature")
-          ? (itemPage.components ?? [])
-          : []),
+        ...(isComponentPage ? (itemPage.components ?? []) : []),
+        ...(itemPage.signature ? ["signature", "シグネチャー"] : []),
         ...(EXTRA_SEARCH_TERMS[path] ?? []),
         group?.label ?? "",
       ];

@@ -146,10 +146,10 @@ function AccordionBasicDemo() {
           },
           {
             value: "motion",
-            title: "モーションの5語彙",
+            title: "モーションの6語彙",
             content: (
               <p style={mutedTextStyle}>
-                ぐにっ / すーっ / すとんっ / かちっ / ころっの5語彙を使い分けます。
+                くっ / すーっ / ぴたっ / こりっ / ころっの6語彙を使い分けます。
               </p>
             ),
           },
@@ -853,8 +853,8 @@ export function Example() {
         },
         {
           value: "motion",
-          title: "モーションの5語彙",
-          content: <p>ぐにっ / すーっ / すとんっ / かちっ / ころっの5語彙を使い分けます。</p>,
+          title: "モーションの6語彙",
+          content: <p>くっ / すーっ / ぴたっ / こりっ / ころっの6語彙を使い分けます。</p>,
         },
       ]}
       multiple
@@ -1194,6 +1194,7 @@ export function Example() {
     title: "IndexRail",
     subtitle: "セクション切替レール",
     group: "navigation",
+    signature: true,
     components: ["IndexRail"],
     description:
       "番号付きの項目を横並びまたは縦並びにしたセクション切替レールです。active インジケータがすーっと滑走し、項目ごとに和顔料アクセントを指定できます。",

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
 import { useI484I18n } from "./i18n.tsx";
+import { useOptionalI484Theme } from "./provider.tsx";
 
 import styles from "./carousel.module.css";
 
@@ -75,7 +76,9 @@ export function Carousel({
   const regionRef = useRef<HTMLElement | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const reducedMotion = usePrefersReducedMotion();
+  const themeContext = useOptionalI484Theme();
+  const osReducedMotion = usePrefersReducedMotion();
+  const reducedMotion = Boolean(themeContext?.reducedMotion) || osReducedMotion;
 
   useEffect(() => {
     const clamped = clampSlideIndex(indexRef.current, count);

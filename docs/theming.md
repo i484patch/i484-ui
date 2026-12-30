@@ -100,10 +100,11 @@ Full definitions live in `src/tokens/tokens.css`.
 
 ## Motion tokens
 
-- ぐにっ (`--i484-press-scale: 0.98`, `--i484-dur-press: 80ms`)
+- くっ (`--i484-press-y: 1px`, `--i484-press-scale: 0.985`, `--i484-dur-press: 60ms`)
+- こりっ (`--i484-ease-detent: cubic-bezier(0.22, 1.04, 0.32, 1)`, `--i484-dur-detent: 120ms`, crisp lock)
 - すーっ (`--i484-ease-glide: cubic-bezier(0.2, 0.9, 0.3, 1)`, bounce 0)
-- すとんっ (`--i484-ease-settle`, bounce 0.07–0.14 max)
-- かちっ (`--i484-ease-confirm`, crisp lock, bounce <= 0.14)
+- ぴたっ (`--i484-ease-settle: cubic-bezier(0.2, 1.01, 0.3, 1)`, <1% overshoot)
+- ぱつっ (`--i484-ease-exit: cubic-bezier(0.2, 0.9, 0.3, 1)`, `--i484-dur-exit: 110ms`)
 - ころっ (`--i484-cascade-step: 30ms`, max 6 grains)
 
 ## Print

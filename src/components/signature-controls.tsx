@@ -2,6 +2,7 @@ import { Check, Heart, Star, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactNode } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { I484_DURATION, I484_EASE_DETENT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
@@ -9,7 +10,7 @@ import { useI484Direction, useI484T } from "./i18n.tsx";
 import styles from "./signature-grains.module.css";
 
 /* ============================================================================
- * 1. KineticCounter (すーっ + すとんっ, zero width shift)
+ * 1. KineticCounter (すーっ + ぴたっ, zero width shift)
  * ============================================================================ */
 export interface KineticCounterProps {
   className?: string;
@@ -18,7 +19,49 @@ export interface KineticCounterProps {
   value: number;
 }
 
-const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+function KineticDigit({ digit, position }: { digit: string; position: number }) {
+  const [currentDigit, setCurrentDigit] = useState(digit);
+  const [roll, setRoll] = useState<{ from: string; to: string } | null>(null);
+
+  if (currentDigit !== digit) {
+    setCurrentDigit(digit);
+    setRoll({ from: currentDigit, to: digit });
+  }
+
+  const activeRoll = roll && roll.to === digit ? roll : null;
+
+  if (!activeRoll) {
+    return (
+      <span className={styles.counterDigitMask}>
+        <span className={styles.counterDigitCell}>{digit}</span>
+      </span>
+    );
+  }
+
+  let delta = Number(activeRoll.to) - Number(activeRoll.from);
+  if (delta > 5) {
+    delta -= 10;
+  } else if (delta < -5) {
+    delta += 10;
+  }
+  const down = delta >= 0;
+  const cells = down ? [activeRoll.from, activeRoll.to] : [activeRoll.to, activeRoll.from];
+
+  return (
+    <span className={styles.counterDigitMask}>
+      <span
+        className={cn(
+          styles.counterDigitRoll,
+          down ? styles.counterDigitRollDown : styles.counterDigitRollUp,
+        )}
+        key={`${position}-${activeRoll.from}-${activeRoll.to}`}
+      >
+        <span className={styles.counterDigitCell}>{cells[0]}</span>
+        <span className={styles.counterDigitCell}>{cells[1]}</span>
+      </span>
+    </span>
+  );
+}
 
 export function KineticCounter({ value, prefix, suffix, className }: KineticCounterProps) {
   const chars = String(value).split("");
@@ -28,7 +71,8 @@ export function KineticCounter({ value, prefix, suffix, className }: KineticCoun
       {prefix ? <span className={styles.counterStatic}>{prefix}</span> : null}
       {chars.map((ch, idx) => {
         const digit = Number(ch);
-        const posKey = `pos-${chars.length - idx}`;
+        const position = chars.length - idx;
+        const posKey = `pos-${position}`;
         if (Number.isNaN(digit)) {
           return (
             <span className={styles.counterStatic} key={posKey}>
@@ -36,20 +80,7 @@ export function KineticCounter({ value, prefix, suffix, className }: KineticCoun
             </span>
           );
         }
-        return (
-          <span className={styles.counterDigitMask} key={posKey}>
-            <span
-              className={styles.counterDigitTrack}
-              style={{ transform: `translate3d(0, -${digit * 10}%, 0)` }}
-            >
-              {DIGITS.map((d) => (
-                <span className={styles.counterDigitCell} key={d}>
-                  {d}
-                </span>
-              ))}
-            </span>
-          </span>
-        );
+        return <KineticDigit digit={ch} key={posKey} position={position} />;
       })}
       {suffix ? <span className={styles.counterStatic}>{suffix}</span> : null}
     </span>
@@ -57,7 +88,7 @@ export function KineticCounter({ value, prefix, suffix, className }: KineticCoun
 }
 
 /* ============================================================================
- * 2. HoldConfirmButton (ぐーっ -> かちっ)
+ * 2. HoldConfirmButton (くっ -> こりっ)
  * ============================================================================ */
 export interface HoldConfirmButtonProps {
   className?: string;
@@ -122,6 +153,19 @@ export function HoldConfirmButton({
     }
   }, [clearTimers, phase]);
 
+  useEffect(() => {
+    if (phase !== "holding") {
+      return;
+    }
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        cancelHold();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, [cancelHold, phase]);
+
   let activeLabel = idleLabel;
   if (phase === "holding") {
     activeLabel = resolvedHoldingLabel;
@@ -142,6 +186,7 @@ export function HoldConfirmButton({
         className,
       )}
       disabled={disabled}
+      onBlur={cancelHold}
       onContextMenu={(e) => e.preventDefault()}
       onKeyDown={(e) => {
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
@@ -198,7 +243,7 @@ export function HoldConfirmButton({
 }
 
 /* ============================================================================
- * 3. KachiReaction (ぐにっ -> かちっ + 4 sparks + KineticCounter)
+ * 3. KachiReaction (くっ -> こりっ + 4 sparks + KineticCounter)
  * ============================================================================ */
 export interface KachiReactionProps {
   active?: boolean;
@@ -232,15 +277,47 @@ export function KachiReaction({
     count === undefined ? resolvedLabel : `${resolvedLabel} ${String(count)}`;
   const [uncontrolled, setUncontrolled] = useState(defaultActive);
   const [sparkEpoch, setSparkEpoch] = useState(0);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const lockAnimRef = useRef<Animation | null>(null);
   const isActive = controlledActive ?? uncontrolled;
+
+  useEffect(
+    () => () => {
+      lockAnimRef.current?.cancel();
+    },
+    [],
+  );
 
   function toggle() {
     const next = !isActive;
     if (controlledActive === undefined) {
       setUncontrolled(next);
     }
-    if (next) {
+    const button = buttonRef.current;
+    const reduced = prefersReducedMotion(button);
+    if (next && !reduced) {
       setSparkEpoch((n) => n + 1);
+      if (button && typeof button.animate === "function") {
+        lockAnimRef.current?.cancel();
+        const anim = button.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(0.96)", offset: 0.35 },
+            { transform: "scale(1.008)", offset: 0.7 },
+            { transform: "scale(1)" },
+          ],
+          {
+            duration: I484_DURATION.detent * 1000,
+            easing: `cubic-bezier(${I484_EASE_DETENT.join(", ")})`,
+          },
+        );
+        lockAnimRef.current = anim;
+        anim.onfinish = () => {
+          if (lockAnimRef.current === anim) {
+            lockAnimRef.current = null;
+          }
+        };
+      }
     }
     onActiveChange?.(next);
   }
@@ -251,6 +328,7 @@ export function KachiReaction({
       aria-pressed={isActive}
       className={cn(styles.reactionBtn, isActive && styles.reactionBtnActive, className)}
       onClick={toggle}
+      ref={buttonRef}
       type="button"
     >
       <span className={styles.reactionIconWrap}>
@@ -275,7 +353,7 @@ export function KachiReaction({
 }
 
 /* ============================================================================
- * 4. KororoRating (ころっ -> かちっ)
+ * 4. KororoRating (ころっ -> こりっ)
  * ============================================================================ */
 export interface KororoRatingProps {
   ariaLabel?: string;
@@ -284,52 +362,6 @@ export interface KororoRatingProps {
   max?: number;
   onValueChange?: (value: number) => void;
   value?: number;
-}
-
-function playRatingWave(
-  buttons: readonly (HTMLButtonElement | null)[],
-  resolved: number,
-  animsRef: { current: Animation[] },
-) {
-  for (const prev of animsRef.current) {
-    prev.cancel();
-  }
-  animsRef.current = [];
-  if (resolved <= 0 || prefersReducedMotion()) {
-    return;
-  }
-  for (let i = 0; i < resolved; i += 1) {
-    const btn = buttons[i];
-    if (!btn || typeof btn.animate !== "function") {
-      continue;
-    }
-    const isLead = i === resolved - 1;
-    const anim = btn.animate(
-      isLead
-        ? [
-            { transform: "scale(1)" },
-            { transform: "scale(0.96)", offset: 0.35 },
-            { transform: "scale(1.02)", offset: 0.7 },
-            { transform: "scale(1)" },
-          ]
-        : [
-            { opacity: 0.6, transform: "translate3d(0, -6px, 0) scale(0.94)" },
-            {
-              opacity: 1,
-              transform: "translate3d(0, 1px, 0) scale(1.02)",
-              offset: 0.68,
-            },
-            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
-          ],
-      {
-        duration: isLead ? 160 : 180,
-        delay: i * 30,
-        easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
-        fill: "backwards",
-      },
-    );
-    animsRef.current.push(anim);
-  }
 }
 
 export function KororoRating({
@@ -343,8 +375,6 @@ export function KororoRating({
   const t = useI484T();
   const resolvedAriaLabel = ariaLabel ?? t("ratingLabel", "評価");
   const [uncontrolled, setUncontrolled] = useState(defaultValue);
-  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const waveAnimsRef = useRef<Animation[]>([]);
   const current = controlledValue ?? uncontrolled;
 
   const select = useCallback(
@@ -354,7 +384,6 @@ export function KororoRating({
       if (controlledValue === undefined) {
         setUncontrolled(resolved);
       }
-      playRatingWave(btnRefs.current, resolved, waveAnimsRef);
       onValueChange?.(resolved);
     },
     [controlledValue, current, max, onValueChange],
@@ -377,9 +406,7 @@ export function KororoRating({
             className={cn(styles.ratingBtn, lit && styles.ratingBtnLit)}
             key={n}
             onClick={() => select(n)}
-            ref={(el) => {
-              btnRefs.current[idx] = el;
-            }}
+            style={{ ["--i484-i" as string]: idx }}
             type="button"
           >
             <Star size={18} weight={lit ? "fill" : "bold"} />
@@ -391,7 +418,7 @@ export function KororoRating({
 }
 
 /* ============================================================================
- * 5. DetentSlider (すーっ -> すとんっ, continuous magnetic drag + elastic settle)
+ * 5. DetentSlider (1:1 drag + crisp detent notch snap, 0ms keyboard path)
  * ============================================================================ */
 export interface DetentSliderProps {
   className?: string;
@@ -403,39 +430,6 @@ export interface DetentSliderProps {
   step?: number;
   unit?: string;
   value?: number;
-}
-
-function magneticDetentPct(rawRatio: number, tickCount: number): number {
-  const segments = Math.max(1, tickCount - 1);
-  const pos = rawRatio * segments;
-  const pulled = pos - Math.sin(pos * Math.PI * 2) * 0.08;
-  return Math.min(100, Math.max(0, (pulled / segments) * 100));
-}
-
-function playThumbSettle(
-  el: HTMLDivElement | null,
-  strong: boolean,
-  animRef: { current: Animation | null },
-) {
-  animRef.current?.cancel();
-  animRef.current = null;
-  if (!el || typeof el.animate !== "function" || prefersReducedMotion()) {
-    return;
-  }
-  const sx = strong ? 1.06 : 1.03;
-  const sy = strong ? 0.96 : 0.98;
-  animRef.current = el.animate(
-    [
-      { transform: "translateY(-50%) scale(1, 1)" },
-      { transform: `translateY(-50%) scale(${sx}, ${sy})`, offset: 0.35 },
-      { transform: "translateY(-50%) scale(0.98, 1.02)", offset: 0.7 },
-      { transform: "translateY(-50%) scale(1, 1)" },
-    ],
-    {
-      duration: 180,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    },
-  );
 }
 
 export function DetentSlider({
@@ -457,11 +451,11 @@ export function DetentSlider({
   const [dragging, setDragging] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
-  const thumbRef = useRef<HTMLDivElement | null>(null);
+  const thumbTrackRef = useRef<HTMLDivElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
   const dragRectRef = useRef<DOMRect | null>(null);
-  const thumbAnimRef = useRef<Animation | null>(null);
+  const [keyboardMode, setKeyboardMode] = useState(false);
   const [dragPct, setDragPct] = useState<number>(0);
   const current = controlledValue ?? uncontrolled;
 
@@ -471,7 +465,7 @@ export function DetentSlider({
   const ticks = Array.from({ length: tickCount }, (_, i) => i);
 
   const commitValue = useCallback(
-    (next: number, strongSettle = true) => {
+    (next: number) => {
       const snapped = Math.round((Math.min(max, Math.max(min, next)) - min) / step) * step + min;
       if (snapped === current) {
         return;
@@ -479,21 +473,24 @@ export function DetentSlider({
       if (controlledValue === undefined) {
         setUncontrolled(snapped);
       }
-      playThumbSettle(thumbRef.current, strongSettle, thumbAnimRef);
       onValueChange?.(snapped);
     },
     [controlledValue, current, max, min, onValueChange, step],
   );
 
-  const applyVisualPct = useCallback((visualPct: number) => {
-    setDragPct(visualPct);
-    if (thumbRef.current) {
-      thumbRef.current.style.insetInlineStart = `${visualPct}%`;
-    }
-    if (fillRef.current) {
-      fillRef.current.style.transform = `scaleX(${visualPct / 100})`;
-    }
-  }, []);
+  const applyVisualPct = useCallback(
+    (visualPct: number) => {
+      setDragPct(visualPct);
+      if (thumbTrackRef.current) {
+        const physicalPct = isRtl ? 100 - visualPct : visualPct;
+        thumbTrackRef.current.style.transform = `translate3d(${physicalPct}%, 0, 0)`;
+      }
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleX(${visualPct / 100})`;
+      }
+    },
+    [isRtl],
+  );
 
   const updateFromPointer = useCallback(
     (e: PointerEvent<HTMLDivElement>, continuous: boolean) => {
@@ -508,16 +505,10 @@ export function DetentSlider({
       }
       const physicalRatio = (e.clientX - rect.left) / rect.width;
       const ratio = Math.min(1, Math.max(0, isRtl ? 1 - physicalRatio : physicalRatio));
-      const nextSnapped = Math.round((min + ratio * (max - min) - min) / step) * step + min;
-      const snappedPct = max > min ? ((nextSnapped - min) / (max - min)) * 100 : 0;
-      if (continuous) {
-        applyVisualPct(magneticDetentPct(ratio, tickCount));
-      } else {
-        setDragPct(snappedPct);
-      }
-      commitValue(min + ratio * (max - min), !continuous);
+      applyVisualPct(ratio * 100);
+      commitValue(min + ratio * (max - min));
     },
-    [applyVisualPct, commitValue, isRtl, max, min, step, tickCount],
+    [applyVisualPct, commitValue, isRtl, max, min],
   );
 
   const endDrag = useCallback(() => {
@@ -528,7 +519,6 @@ export function DetentSlider({
     dragRectRef.current = null;
     setDragging(false);
     applyVisualPct(pct);
-    playThumbSettle(thumbRef.current, true, thumbAnimRef);
   }, [applyVisualPct, pct]);
 
   return (
@@ -546,10 +536,12 @@ export function DetentSlider({
         aria-valuenow={current}
         className={cn(
           styles.detentTrack,
+          keyboardMode && styles.detentTrackKeyboard,
           dragging && styles.detentTrackActive,
           dragging && styles.detentTrackDragging,
         )}
         onKeyDown={(e) => {
+          setKeyboardMode(true);
           let delta = 0;
           const horizontalSign = isRtl ? -1 : 1;
           if (e.key === "ArrowRight") {
@@ -563,11 +555,12 @@ export function DetentSlider({
           }
           if (delta !== 0) {
             e.preventDefault();
-            commitValue(current + delta, true);
+            commitValue(current + delta);
           }
         }}
         onPointerCancel={endDrag}
         onPointerDown={(e) => {
+          setKeyboardMode(false);
           e.currentTarget.setPointerCapture(e.pointerId);
           draggingRef.current = true;
           setDragging(true);
@@ -602,14 +595,18 @@ export function DetentSlider({
             })}
           </div>
           <div
-            className={styles.detentThumb}
-            ref={thumbRef}
-            style={{ insetInlineStart: `${shownPct}%` }}
+            className={styles.detentThumbTrack}
+            ref={thumbTrackRef}
+            style={{
+              transform: `translate3d(${isRtl ? 100 - shownPct : shownPct}%, 0, 0)`,
+            }}
           >
-            <span className={styles.detentFloatingVal}>
-              {current}
-              {unit}
-            </span>
+            <div className={styles.detentThumb}>
+              <span className={styles.detentFloatingVal}>
+                {current}
+                {unit}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -618,7 +615,7 @@ export function DetentSlider({
 }
 
 /* ============================================================================
- * 11. ConfirmSwapButton (ぐにっ -> すとんっ / 2-step safe confirm)
+ * 11. ConfirmSwapButton (くっ -> ぴたっ / 2-step safe confirm)
  * ============================================================================ */
 export interface ConfirmSwapButtonProps {
   autoResetMs?: number;
@@ -708,7 +705,7 @@ export function ConfirmSwapButton({
 }
 
 /* ============================================================================
- * 12. StatusPill (すーっ + すとんっ / expanding dynamic status grain)
+ * 12. StatusPill (すーっ + ぴたっ / expanding dynamic status grain)
  * ============================================================================ */
 export type StatusPillTone = "idle" | "active" | "done" | "error";
 

@@ -282,7 +282,7 @@
 
 .comboInput:focus {
   background-color: var(--i484-surface);
-  border-color: var(--i484-accent);
+  border-color: var(--i484-accent-ui);
   box-shadow: 0 0 0 2px var(--i484-accent-ui);
 }
 
@@ -299,6 +299,32 @@
   cursor: pointer;
   background: transparent;
   border: 0;
+  border-radius: var(--i484-radius-sm);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
+}
+
+.comboTrigger:active:not(:disabled) {
+  background-color: var(--i484-ghost-active-bg);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.comboTrigger:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .comboTrigger::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
 }
 
 .comboPositioner {
@@ -320,21 +346,40 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-settle) var(--i484-ease-settle),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
-.comboPopup[data-starting-style] {
+.comboPopup[data-starting-style],
+.comboPopup[data-ending-style] {
   opacity: 0;
-  transform: translateY(-4px) scale(0.92);
+  transform: scale(0.95);
+}
+
+.comboPopup[data-side="bottom"][data-starting-style],
+.comboPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.comboPopup[data-side="top"][data-starting-style],
+.comboPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.comboPopup[data-side="left"][data-starting-style],
+.comboPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.comboPopup[data-side="right"][data-starting-style],
+.comboPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .comboPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(-3px) scale(0.95);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .comboList {

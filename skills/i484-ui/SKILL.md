@@ -1,11 +1,11 @@
 ---
 name: i484-ui
-description: Build clean, modular React or framework-agnostic UIs using @i484patch/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, neutral black accent #000000 / dark #FFFFFF + 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 5-vocabulary motion: ぐにっ / すーっ / すとんっ / かちっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
+description: Build clean, modular React or framework-agnostic UIs using @i484patch/i484-ui (Hard Nata de Coco v2 design system: neutral 4-layer surfaces, 2 base themes, neutral black accent #000000 / dark #FFFFFF + 12 Japanese matte pigments, solid matte accents, 8/6/4px rounded-cube geometry, Source Han Sans JP Heavy + Yu Gothic + M PLUS Rounded 1c house fonts, @phosphor-icons/react, and 6-vocabulary motion: くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ). Use when building or extending personal web apps, dashboards, portfolios, or design-system surfaces aligned with the i484 family (i484-ui / i484-docs / i484-slides / i484-svg-art).
 ---
 
 # i484-ui
 
-`@i484patch/i484-ui` を用いて、**Hard Nata de Coco v2**（無彩色の黒 `black` / `#000000`（ダーク時 `#FFFFFF`）＋和顔料 12 色 × ニュートラル 4 層 × 5 語彙モーション）の UI を設計・実装するためのスキルです。
+`@i484patch/i484-ui` を用いて、**Hard Nata de Coco v2**（無彩色の黒 `black` / `#000000`（ダーク時 `#FFFFFF`）＋和顔料 12 色 × ニュートラル 4 層 × 6 語彙モーション）の UI を設計・実装するためのスキルです。
 
 ## 1. モード判定（React Mode vs Token-Only Mode）
 
@@ -47,10 +47,10 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 1. **基盤・テーマ設計**：React Mode / Token-Only Mode を決め、2 ニュートラル土台（`light` / `dark`）と必要な場合のみ無彩色の黒・和顔料 12 色からアクセントを選ぶ。`accent` prop と `data-i484-accent` は和顔料 12 色の ID に加えて `"black"`（`I484_NEUTRAL_ACCENT`）を受け付け、Card / Stamp など和顔料を置ける場所すべてに `"black"` を指定できる（`I484_PALETTE` は 12 色の和顔料のみ）。4 層の密度設計は [references/grain-grammar.md](references/grain-grammar.md)。
 2. **P3 骨格の組み立て**：`SplitHero`、`CardDeck`（`alignRows` / `keyboardNavigation`）、`Card` + `CardBand` + `CardSpecFooter`、`SpecGrid`、`IndexRail` 等から選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・区切り線・エッジ強調には `--i484-accent` ではなく `--i484-accent-ui` を使う。`oudo` / `kihada` は墨文字ペア。WCAG AA（4.5:1）を守る。
-4. **5 語彙モーションと 3 部作連携**：触れる（**ぐにっ**）→ 運ぶ（**すーっ**）→ 収まる（**すとんっ**）／決まる（**かちっ**）／連なる（**ころっ**）。詳細は [references/motion-spec.md](references/motion-spec.md)、[references/trilogy-bridges.md](references/trilogy-bridges.md)。
+4. **6 語彙モーションと 3 部作連携**：触れる（**くっ**）→ 決まる（**こりっ**）→ 運ぶ（**すーっ**）→ 収まる（**ぴたっ**）／抜ける（**ぱつっ**）／連なる（**ころっ**）。詳細は [references/motion-spec.md](references/motion-spec.md)、[references/trilogy-bridges.md](references/trilogy-bridges.md)。
 5. **引き算チェック（distill）**：初版仕上げ時に `impeccable` の `distill` / `clarify` の観点で、
    - 自明な操作の補足文・見出しの言い換えリード文・カードの入れ子・重複メタを削る。
-   - 見た目の美学（4 層サーフェス・硬い影・8/6/4px 角丸・純黒＋和顔料 12 色・5 語彙モーション）は `i484-ui` を優先し、`impeccable` 既定のソフト影・ピル型・blur で上書きしない。
+   - 見た目の美学（4 層サーフェス・硬い影・8/6/4px 角丸・純黒＋和顔料 12 色・6 語彙モーション）は `i484-ui` を優先し、`impeccable` 既定のソフト影・ピル型・blur で上書きしない。
 6. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS・パレット・旧トークンを検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × 無彩色の黒 + 和顔料 12 色 × `@media print` × mobile 390 を検証する。
 
 ### レイアウト連続性（連動性の仕組み）
@@ -89,7 +89,7 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 ## 4. 審美 3 問ゲート（完了前チェック）
 
 1. **「構造を 1 色に落としても情報が読めるか？」** — モノクロ既定でも 4 層の密度差・ヘアライン・余白だけで階層と操作対象が明確か。
-2. **「すべての動きに 5 語彙の理由があるか？」** — ぐにっ / すーっ / すとんっ / かちっ / ころっに分類でき、無駄な跳ね・回転・ズームがないか。
+2. **「すべての動きに 6 語彙の理由があるか？」** — くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっに分類でき、無駄な跳ね・回転・ズームがないか。
 3. **「`dark`・`kihada`・`@media print` の最悪条件で崩れないか？」** — コントラスト、4 層の順序、印刷時の影・画面専用 UI の消え方を確認したか。
 
 ## 5. リファレンス＆スクリプト一覧
@@ -98,7 +98,7 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 
 - [references/grain-grammar.md](references/grain-grammar.md) — ニュートラル 4 層、無彩色の黒（`"black"`）+ 和顔料 12 色、4 層密度ガイド、書体設計、モバイルタッチ衛生
 - [references/component-catalog.md](references/component-catalog.md) — 全エクスポートコンポーネント＆フックの完全カタログ
-- [references/motion-spec.md](references/motion-spec.md) — 5 語彙（ぐにっ / すーっ / すとんっ / かちっ / ころっ）、View Transitions、Reduced Motion / Print
+- [references/motion-spec.md](references/motion-spec.md) — 6 語彙（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ）、View Transitions、Reduced Motion / Print
 - [references/trilogy-bridges.md](references/trilogy-bridges.md) — `i484-ui` × `bridges/svg-art.css` × `bridges/slides.css` × `i484-svg-art` × `i484-slides` トークン対応表
 
 ### Scripts

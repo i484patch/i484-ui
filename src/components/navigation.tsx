@@ -4,7 +4,7 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { CaretDown } from "@phosphor-icons/react";
 import { m } from "motion/react";
 import type { ReactNode } from "react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
@@ -43,9 +43,13 @@ export function Tabs({
   const layoutGroupId = useId();
   const [internal, setInternal] = useState(defaultValue ?? items[0]?.value ?? "");
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [keyboardChange, setKeyboardChange] = useState(false);
+  const modalityRef = useRef<"pointer" | "keyboard">("pointer");
   const active = value ?? internal;
 
   function handleChange(next: string) {
+    const keyboard = modalityRef.current === "keyboard";
+    setKeyboardChange(keyboard);
     const prevIdx = items.findIndex((item) => item.value === active);
     const nextIdx = items.findIndex((item) => item.value === next);
     if (prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) {
@@ -60,6 +64,13 @@ export function Tabs({
   return (
     <BaseTabs.Root
       className={cn(styles.tabsRoot, className)}
+      onKeyDownCapture={() => {
+        modalityRef.current = "keyboard";
+      }}
+      onPointerDownCapture={() => {
+        modalityRef.current = "pointer";
+        setKeyboardChange(false);
+      }}
       onValueChange={(next) => handleChange(String(next))}
       value={active}
     >
@@ -73,7 +84,7 @@ export function Tabs({
                   aria-hidden="true"
                   className={styles.tabActiveBg}
                   layoutId={`i484-tab-bg-${layoutGroupId}`}
-                  transition={I484_SPRING_GLIDE}
+                  transition={keyboardChange ? { duration: 0 } : I484_SPRING_GLIDE}
                 />
               ) : null}
               <span className={styles.tabLabel}>{item.label}</span>
@@ -82,14 +93,14 @@ export function Tabs({
         })}
       </BaseTabs.List>
       {animateHeight ? (
-        <AutoHeightGrain>
+        <AutoHeightGrain instant={keyboardChange}>
           {items.map((item) => (
             <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
               <m.div
                 animate={{ opacity: 1, x: 0 }}
-                initial={{ opacity: 0, x: direction * 8 }}
+                initial={keyboardChange ? false : { opacity: 0, x: direction * 8 }}
                 key={active}
-                transition={I484_TRANSITION_FAST}
+                transition={keyboardChange ? { duration: 0 } : I484_TRANSITION_FAST}
               >
                 {item.content}
               </m.div>
@@ -101,9 +112,9 @@ export function Tabs({
           <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
             <m.div
               animate={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: direction * 8 }}
+              initial={keyboardChange ? false : { opacity: 0, x: direction * 8 }}
               key={active}
-              transition={I484_TRANSITION_FAST}
+              transition={keyboardChange ? { duration: 0 } : I484_TRANSITION_FAST}
             >
               {item.content}
             </m.div>

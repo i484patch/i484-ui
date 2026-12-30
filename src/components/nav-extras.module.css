@@ -33,7 +33,12 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
-  animation: navExtrasMenuIn var(--i484-dur-fast) var(--i484-ease-glide) both;
+  animation: navExtrasMenuIn var(--i484-dur-fast) var(--i484-ease-settle) both;
+}
+
+.menuPopupClosing {
+  pointer-events: none;
+  animation: navExtrasMenuOut var(--i484-dur-exit) var(--i484-ease-exit) forwards;
 }
 
 @keyframes navExtrasMenuIn {
@@ -45,6 +50,18 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes navExtrasMenuOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale(0.98);
   }
 }
 
@@ -522,7 +539,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .menuPopup {
+  .menuPopup,
+  .menuPopupClosing {
     animation: none;
   }
 

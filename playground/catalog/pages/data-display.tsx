@@ -1201,6 +1201,7 @@ const columns: DataGridColumn<Row>[] = [
     slug: "scale-progress",
     title: "ScaleProgress",
     group: "data-display",
+    signature: true,
     description:
       "目盛り線と目標しきい値マーカーを備えた進捗バー。100% に到達すると右端の値セルがチェックスタンプに切り替わります。",
     keywords: ["ScaleProgress", "progress", "ticks", "threshold", "stamp", "進捗", "目盛り"],
@@ -1336,6 +1337,7 @@ const columns: DataGridColumn<Row>[] = [
     slug: "spec-grid",
     title: "SpecGrid / SpecRow",
     group: "data-display",
+    signature: true,
     description:
       "仕様シート向けの数値グリッド。SpecGrid は items 配列か SpecRow の子要素から構成でき、コード・増減デルタ・等幅表示・数値ローリングを備えます。",
     keywords: ["SpecGrid", "SpecRow", "spec", "delta", "metrics", "仕様", "グリッド"],
@@ -1459,6 +1461,7 @@ const columns: DataGridColumn<Row>[] = [
     slug: "spec-list",
     title: "SpecList",
     group: "data-display",
+    signature: false,
     description:
       "ラベル幅を揃えたキー・バリューの仕様リスト。ラベル列の幅を数値または CSS 値で指定でき、値ごとに等幅表示を選べます。",
     keywords: ["SpecList", "spec", "key value", "labelWidth", "mono", "仕様リスト", "定義リスト"],

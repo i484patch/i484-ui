@@ -22,15 +22,6 @@
   }
 }
 
-/* Card-tuned dense single-overshoot spring (subtler bounce ~0.08) */
-@supports (transition-timing-function: linear(0, 1)) {
-  .card {
-    transition-timing-function:
-      linear(0, 0.42 16%, 0.82 32%, 1.018 52%, 1.012 64%, 1.003 78%, 1), var(--i484-ease-glide),
-      var(--i484-ease-glide);
-  }
-}
-
 .cardElevated {
   background-color: var(--i484-float);
   box-shadow: var(--i484-float-shadow);
@@ -81,10 +72,10 @@
   cursor: pointer;
 }
 
-/* ぐにっ: uniform 0.98x press */
+/* くっ: 1px physical bottom-out + 0.985x press, compressing the hard shadow */
 .cardInteractive:active {
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: scale(var(--i484-press-scale));
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
   transition-timing-function: var(--i484-ease-glide);
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
@@ -473,7 +464,7 @@
 .skeleton {
   background-color: color-mix(in srgb, var(--i484-border) 55%, var(--i484-bg));
   border-radius: var(--i484-radius-inner);
-  animation: i484-pulse 1.6s ease-in-out infinite;
+  animation: i484-pulse 1.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

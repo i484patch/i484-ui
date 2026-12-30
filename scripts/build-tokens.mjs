@@ -165,8 +165,9 @@ function buildDTCG(palette, motion) {
         defaultAccent: palette.I484_DEFAULT_ACCENT,
         springs: {
           glide: motion.I484_SPRING_GLIDE,
+          detent: motion.I484_SPRING_DETENT,
           settle: motion.I484_SPRING_SETTLE,
-          confirm: motion.I484_SPRING_CONFIRM,
+          settleCard: motion.I484_SPRING_SETTLE_CARD,
         },
       },
     },

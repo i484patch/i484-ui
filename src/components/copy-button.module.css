@@ -1,6 +1,12 @@
 /* --- CopyButton (width locked to max of idle/copied labels; zero layout shift) --- */
 .copyBtn {
   overflow: hidden;
+  transform: scale(1);
+  transition:
+    transform var(--i484-dur-detent) var(--i484-ease-detent),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    background-color var(--i484-dur-detent) var(--i484-ease-detent),
+    color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .copySlot {
@@ -24,53 +30,37 @@
   pointer-events: none;
 }
 
-@keyframes copyKachi {
-  0% {
-    transform: scale(0.94);
-  }
-  58% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes copyReturnSettle {
-  0% {
-    transform: scale(0.95);
-  }
-  62% {
-    transform: scale(1.025);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 .copyBtnDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
   border-color: var(--i484-success);
-  animation: copyKachi calc(var(--i484-dur-confirm) * var(--i484-dur-scale)) var(--i484-ease-glide);
+  box-shadow: var(--i484-grain-shadow-selected);
+  transform: scale(1.02);
 }
 
 .copyBtnReturn {
-  animation: copyReturnSettle calc(var(--i484-dur-settle) * var(--i484-dur-scale))
-    var(--i484-ease-glide);
+  transform: scale(0.99);
+  transition:
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .copyBtn,
   .copyBtnDone,
   .copyBtnReturn {
-    animation: none;
+    transition: none;
   }
 }
 
-.copyBtnDone:hover:not(:disabled) {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-success);
-  border-color: var(--i484-success);
+@media (hover: hover) and (pointer: fine) {
+  .copyBtnDone:hover:not(:disabled) {
+    color: var(--i484-status-ink);
+    background-color: var(--i484-success);
+    border-color: var(--i484-success);
+  }
 }
 
 .copyCheckSvg {

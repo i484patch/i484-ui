@@ -59,7 +59,7 @@ const HEX_COLOR_RE = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
 const BANNED_EFFECT_RE =
   /(?:repeating-)?(?:linear|radial|conic)-gradient\s*\(|(?:-webkit-)?backdrop-filter\s*:|\bfilter\s*:[^;]*\bblur\s*\(|(?:^|[;{\s])(?:--i484-(?:surface-)?sheen|gloss(?:y)?)\b/i;
 const OLD_MOTION_RE =
-  /--i484-(?:ease|dur)-(?:purun|kyupon|pop)(?:-modal)?\b|--i484-pororon-[a-z-]+|\bI484_(?:SPRING|EASE)_(?:PURUN|KYUPON|POP)\b|\bI484_PORORON\b|\bI484_KYUPON_KEYFRAMES\b|\bI484_MOTION\.(?:purun|purunCard|kyupon|kyuponKeyframes|pororon|pop)\b|\bI484_VARIANTS\.(?:popSnap|popFloat|pororonItem)\b|\b(?:pororon|kyupon|purun)\b|ぷるん|きゅぽん|ポロロン|むにっ/i;
+  /--i484-(?:ease|dur)-(?:purun|kyupon|pop|confirm)(?:-modal)?\b|--i484-pororon-[a-z-]+|\bI484_(?:SPRING|EASE)_(?:PURUN|KYUPON|POP|CONFIRM)\b|\bI484_PORORON\b|\bI484_(?:KYUPON|CONFIRM)_(?:KEYFRAMES)\b|\bI484_MOTION\.(?:purun|purunCard|kyupon|kyuponKeyframes|pororon|pop|confirm|confirmKeyframes)\b|\bI484_VARIANTS\.(?:popSnap|popFloat|pororonItem)\b|\bi484-(?:confirm)-lock\b|\b(?:pororon|kyupon|purun)\b|ぷるん|きゅぽん|ポロロン|むにっ/i;
 const OLD_TINT_RE =
   /\bI484TintStrength\b|\bdata-i484-tint\b|\bsetTint\b|\bonTintChange\b|\bdefaultTint\b|\bshowTint\b|--i484-tint-[a-z-]+/i;
 const REMOVED_PIGMENT_RE =
@@ -225,7 +225,7 @@ function auditFile(filePath, strictHex) {
         line: i + 1,
         rule: "no-legacy-motion",
         message:
-          "Legacy motion token/vocabulary detected — use ぐにっ / すーっ / すとんっ / かちっ / ころっ tokens.",
+          "Legacy motion token/vocabulary detected — use くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ tokens.",
         snippet: trimmed,
       });
     }

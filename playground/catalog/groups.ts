@@ -79,12 +79,6 @@ export const CATALOG_GROUPS: readonly CatalogGroupDef[] = [
     section: "components",
     description: "テーマ操作、色スウォッチ、スライド・カメラ埋め込み",
   },
-  {
-    id: "signature",
-    label: "シグネチャー",
-    section: "components",
-    description: "粒の動きと操作感をまとめて見渡すギャラリー",
-  },
 ] as const;
 
 export const GROUP_MAP = new Map(CATALOG_GROUPS.map((group) => [group.id, group]));
@@ -102,5 +96,4 @@ export const COMPONENT_GROUP_ORDER = [
   "overlays",
   "tree",
   "theming",
-  "signature",
 ] as const;

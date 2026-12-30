@@ -50,7 +50,7 @@ const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "components/tree-view", title: "TreeView" },
   { path: "components/theme-bar", title: "ThemeBar" },
   { path: "components/hold-confirm-button", title: "HoldConfirmButton" },
-  { path: "components/signature", title: "シグネチャー" },
+  { path: "docs/signature", title: "シグネチャー" },
 ];
 
 test.describe("i484-ui catalog", () => {
@@ -123,6 +123,9 @@ test.describe("i484-ui catalog", () => {
     await expect(page.getByRole("option").first()).toContainText("テーマと色");
     await input.fill("色");
     await expect(page.getByRole("option").first()).toContainText("テーマと色");
+    await input.fill("signature");
+    await expect(page.getByRole("option", { name: /シグネチャー/u })).toBeVisible();
+    await expect(page.getByRole("option", { name: /HoldConfirmButton/u })).toBeVisible();
     await input.fill("zzzzzzzz");
     await expect(page.getByText("一致するコマンドがありません")).toBeVisible();
     expect(await runAxe(page), "empty command palette axe").toEqual([]);
@@ -312,9 +315,14 @@ test.describe("i484-ui catalog", () => {
     expect(preset.width).toBeGreaterThanOrEqual(44);
     expect(preset.height).toBeGreaterThanOrEqual(44);
 
-    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
-    const galleryButton = await size(page.locator(".docs-galleryStage button").first());
+    await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    const holdCard = page
+      .locator(".docs-galleryCard")
+      .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
+    const holdButton = holdCard.locator(".docs-galleryStage button").first();
+    await expect(holdButton).toBeVisible();
+    const galleryButton = await size(holdButton);
     expect(galleryButton.width).toBeGreaterThanOrEqual(44);
     expect(galleryButton.height).toBeGreaterThanOrEqual(44);
   });
@@ -395,15 +403,32 @@ test.describe("i484-ui catalog", () => {
     await dialog.getByRole("link", { name: /シグネチャー/u }).click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    expect(page.url()).toMatch(/#\/components\/signature$/u);
+    expect(page.url()).toMatch(/#\/docs\/signature$/u);
   });
 
-  test("signature category opens the gallery overview and links to detail pages", async ({
+  test("signature gallery groups all signature pages and links to detail pages", async ({
     page,
   }) => {
-    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
+    await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryGroupTitle")).toHaveText([
+      "アクション・状態",
+      "レイアウト",
+      "フォーム",
+      "カード・メディア",
+      "データ表示",
+      "ナビゲーション",
+      "オーバーレイ・通知",
+      "テーマ・演出",
+    ]);
+    expect(
+      await page
+        .locator(".docs-galleryGroup")
+        .evaluateAll((groups) =>
+          groups.map((group) => group.querySelectorAll(".docs-galleryCard").length),
+        ),
+    ).toEqual([5, 2, 2, 7, 5, 1, 2, 2]);
     const skeleton = await page.locator(".docs-galleryCard").evaluateAll((cards) => ({
       heights: [...new Set(cards.map((card) => Math.round(card.getBoundingClientRect().height)))],
       heads: [
@@ -434,14 +459,25 @@ test.describe("i484-ui catalog", () => {
           ),
         ),
     ).toBe(false);
-    await expect(page.locator(".docs-sidebar .docs-navGroupLink")).toHaveAttribute(
-      "href",
-      "#/components/signature",
-    );
-    await page.locator(".docs-galleryName").first().click();
+    expect(
+      await page
+        .locator(".docs-sidebar .docs-navUtility .docs-navLink")
+        .evaluateAll((links) => links.map((link) => link.textContent?.trim())),
+    ).toEqual(["はじめに", "シグネチャー", "テーマと色"]);
+    await expect(
+      page.locator('.docs-sidebar .docs-navUtility .docs-navLink[href="#/docs/signature"]'),
+    ).toHaveAttribute("href", "#/docs/signature");
+    await page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]').click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("HoldConfirmButton");
-    await expect(page.locator(".docs-pageEyebrow a")).toHaveText("シグネチャー");
-    await page.locator(".docs-pageEyebrow a").click();
+    await expect(page.locator(".docs-signatureTag")).toHaveText("SIGNATURE");
+    await expect(page.locator(".docs-pageEyebrow")).toHaveText("アクション・状態");
+    await expect(
+      page.locator('.docs-sidebar .docs-navSignatureDot[title="Signature"]'),
+    ).toHaveCount(5);
+    await expect(
+      page.locator(".docs-sidebar .docs-navLink[aria-current='page'] .docs-navSignatureDot"),
+    ).toHaveCount(1);
+    await page.goBack();
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     await expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
@@ -459,16 +495,13 @@ test.describe("i484-ui catalog", () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     const savedScroll = await page.evaluate(() => window.scrollY);
-    await expect(
-      page
-        .locator(".docs-galleryCard")
-        .last()
-        .getByRole("button", { name: "長い内容に切り替える" }),
-    ).toBeVisible();
-    await page.locator(".docs-galleryName").last().click();
-    await expect(page.locator(".docs-pageTitle")).toHaveText("AutoHeightGrain");
+    const lastCard = page.locator(".docs-galleryCard").last();
+    await expect(lastCard.locator(".docs-galleryName")).toContainText("CameraStage");
+    await expect(lastCard.locator(".docs-galleryStage button").first()).toBeVisible();
+    await lastCard.locator(".docs-galleryName").click();
+    await expect(page.locator(".docs-pageTitle")).toHaveText("CameraStage");
     await page.goBack();
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
   });
 
@@ -542,12 +575,16 @@ test.describe("i484-ui catalog", () => {
     await expect(page.locator(".docs-pageTitle")).toHaveText("テーマと色");
     expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
-    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(18);
+    await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
-    const holdButton = page.locator(".docs-galleryCard").first().locator("button").first();
+    const holdCard = page
+      .locator(".docs-galleryCard")
+      .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
+    const holdButton = holdCard.locator(".docs-galleryStage button").first();
+    await holdCard.scrollIntoViewIfNeeded();
     const holdBox = await holdButton.boundingBox();
     expect(holdBox).not.toBeNull();
     if (holdBox) {
@@ -558,5 +595,12 @@ test.describe("i484-ui catalog", () => {
     }
     await expect(holdButton).toHaveAttribute("aria-label", "削除を確定");
     expect(await runAxe(page), "hold confirm confirmed axe").toEqual([]);
+  });
+
+  test("legacy signature route alias resolves to the docs gallery", async ({ page }) => {
+    await page.goto("/#/components/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
+    expect(page.url()).toMatch(/#\/docs\/signature$/u);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
   });
 });

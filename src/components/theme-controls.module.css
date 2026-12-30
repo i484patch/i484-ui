@@ -1,4 +1,4 @@
-/* --- PigmentPicker & ThemeBar (P3 Official Theme Controls with Glide -> Confirm 2-Beat Motion) --- */
+/* --- PigmentPicker & ThemeBar (P3 Official Theme Controls with Glide -> Detent 2-Beat Motion) --- */
 
 .pigmentPicker {
   display: flex;
@@ -60,7 +60,7 @@
 }
 
 .pigmentChip:active {
-  transform: scale(var(--i484-press-scale));
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
   transition-timing-function: var(--i484-ease-glide);
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
@@ -170,7 +170,10 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  transition: color var(--i484-dur-fast) var(--i484-ease);
+  transition:
+    color var(--i484-dur-fast) var(--i484-ease),
+    background-color var(--i484-dur-fast) var(--i484-ease),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .segmentBtn + .segmentBtn {
@@ -187,11 +190,21 @@
   color: var(--i484-accent-ink);
 }
 
+.segmentBtn:active:not(.segmentBtnActive) {
+  background-color: var(--i484-foot-act-bg);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.segmentBtn:active .segmentBg {
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
 .segmentBg {
   position: absolute;
   inset: 0;
   z-index: 0;
   background-color: var(--i484-accent);
+  transition: box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @media (hover: hover) and (pointer: fine) {

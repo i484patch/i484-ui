@@ -1,29 +1,32 @@
 /**
- * i484-ui Motion Presets — 5-Vocabulary "Hard Nata de Coco"
+ * i484-ui Motion Presets — 6-Vocabulary "Hard Nata de Coco / コリコリ感"
  * Matte, dense, tightly damped motion for high-density rounded grains:
- * - ぐにっ (Press): zero-delay 0.98x uniform dip on contact (80ms)
- * - すーっ (Glide): zero-bounce smooth glide for large surfaces, panels, and fast exits
- * - すとんっ (Settle): single small settle for everyday returns (bounce 0.07–0.14 max)
- * - かちっ (Confirm): crisp lock without strong bounce (bounce <= 0.14)
+ * - くっ (Press): 60ms physical 1px bottom-out + 0.985x uniform dip
+ * - こりっ (Detent): crisp high-stiffness lock (120ms, near-zero overshoot)
+ * - すーっ (Glide): zero-bounce smooth glide for large surfaces and layout moves
+ * - ぴたっ (Settle): high-density landing with <1% overshoot
+ * - ぱつっ (Exit): 110ms zero-lingering clean exit
  * - ころっ (Cascade): user-triggered grain cascade (30ms stagger, max 6 grains)
  */
 export const I484_EASE_GLIDE = [0.2, 0.9, 0.3, 1] as const;
-export const I484_EASE_SETTLE = [0.22, 1.12, 0.36, 1] as const;
-export const I484_EASE_CONFIRM = [0.25, 1.06, 0.35, 1] as const;
+export const I484_EASE_SETTLE = [0.2, 1.01, 0.3, 1] as const;
+export const I484_EASE_DETENT = [0.22, 1.04, 0.32, 1] as const;
+export const I484_EASE_EXIT = [0.2, 0.9, 0.3, 1] as const;
 export const I484_EASE = I484_EASE_GLIDE;
 
-export const I484_PRESS_SCALE = 0.98 as const;
+export const I484_PRESS_SCALE = 0.985 as const;
+export const I484_PRESS_Y = 1 as const;
 
-export const I484_CONFIRM_KEYFRAMES = {
+export const I484_DETENT_KEYFRAMES = {
   scale: [1, 0.96, 1.02, 1],
 } as const;
 
 export const I484_DURATION = {
   fade: 0.07,
-  press: 0.08,
+  press: 0.06,
   exit: 0.11,
+  detent: 0.12,
   fast: 0.14,
-  confirm: 0.16,
   modal: 0.19,
   settle: 0.22,
   panel: 0.26,
@@ -33,25 +36,26 @@ export const I484_DURATION = {
   cascadeDropStep: 0.022,
 } as const;
 
-/** すとんっ (Settle): single small settle for buttons, chips, toasts, drops */
+/** ぴたっ (Settle): high-density landing with <1% overshoot */
 export const I484_SPRING_SETTLE = {
   type: "spring",
-  visualDuration: 0.22,
-  bounce: 0.14,
+  visualDuration: 0.2,
+  bounce: 0.04,
 } as const;
 
-/** すとんっ・粒 (Settle Card): tighter bounce for larger grain surfaces (cards) */
+/** ぴたっ・粒 (Settle Card): firm near-zero-overshoot settle for larger grains */
 export const I484_SPRING_SETTLE_CARD = {
   type: "spring",
-  visualDuration: 0.24,
-  bounce: 0.07,
+  visualDuration: 0.22,
+  bounce: 0.02,
 } as const;
 
-/** かちっ (Confirm): crisp lock for toggles, checks, saves, favorites */
-export const I484_SPRING_CONFIRM = {
+/** こりっ (Detent): crisp high-stiffness lock for toggles, checks, saves, favorites */
+export const I484_SPRING_DETENT = {
   type: "spring",
-  visualDuration: 0.18,
-  bounce: 0.08,
+  stiffness: 560,
+  damping: 34,
+  mass: 0.7,
 } as const;
 
 /** すーっ (Glide): zero-bounce spring for large surfaces, dialogs, drawers, layout shifts */
@@ -83,7 +87,7 @@ export const I484_CASCADE = {
   exitTransition: (index: number) =>
     ({
       duration: I484_DURATION.exit,
-      ease: I484_EASE_GLIDE,
+      ease: I484_EASE_EXIT,
       delay: Math.min(Math.max(0, index), CASCADE_MAX_INDEX) * I484_DURATION.cascadeDropStep,
     }) as const,
 } as const;
@@ -105,12 +109,12 @@ export const I484_PAGE_TRANSITION = {
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.22, ease: I484_EASE_GLIDE },
+    transition: { duration: I484_DURATION.settle, ease: I484_EASE_SETTLE },
   },
   exit: {
     opacity: 0,
     y: -6,
-    transition: { duration: 0.11, ease: I484_EASE_GLIDE },
+    transition: { duration: I484_DURATION.exit, ease: I484_EASE_EXIT },
   },
 } as const;
 
@@ -131,10 +135,10 @@ export const I484_TRANSITION_PANEL = {
 
 export const I484_TRANSITION_EXIT = {
   duration: I484_DURATION.exit,
-  ease: I484_EASE_GLIDE,
+  ease: I484_EASE_EXIT,
 } as const;
 
-/** Shared Motion variants for 5-Vocabulary grammar */
+/** Shared Motion variants for 6-Vocabulary grammar */
 export const I484_VARIANTS = {
   /** Tab/page horizontal glide shift (すーっ) */
   glideShift: {
@@ -142,13 +146,13 @@ export const I484_VARIANTS = {
     animate: { opacity: 1, x: 0 },
     exit: { opacity: 0, x: -8 },
   },
-  /** Checkmark, badge, stamp crisp snap-in (かちっ / すとんっ) */
+  /** Checkmark, badge, stamp crisp snap-in (こりっ / ぴたっ) */
   settleSnap: {
     initial: { opacity: 0, scale: 0.9 },
     animate: { opacity: 1, scale: 1 },
     exit: { opacity: 0, scale: 0.94 },
   },
-  /** Toast, popover, newly added grain float-in (すとんっ) */
+  /** Toast, popover, newly added grain float-in (ぴたっ) */
   settleFloat: {
     initial: { opacity: 0, y: 8, scale: 0.96 },
     animate: { opacity: 1, y: 0, scale: 1 },
@@ -165,13 +169,14 @@ export const I484_VARIANTS = {
 /** High-level motion grammar helpers */
 export const I484_MOTION = {
   pressScale: I484_PRESS_SCALE,
+  pressY: I484_PRESS_Y,
   glide: I484_SPRING_GLIDE,
+  detent: I484_SPRING_DETENT,
+  detentKeyframes: I484_DETENT_KEYFRAMES,
   settle: I484_SPRING_SETTLE,
   settleCard: I484_SPRING_SETTLE_CARD,
-  confirm: I484_SPRING_CONFIRM,
-  confirmKeyframes: I484_CONFIRM_KEYFRAMES,
-  cascade: I484_CASCADE,
   exit: I484_TRANSITION_EXIT,
+  cascade: I484_CASCADE,
   combo: {
     parent: I484_SPRING_GLIDE,
     accent: (delay: number = I484_DURATION.comboDelay) =>

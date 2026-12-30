@@ -9,6 +9,7 @@ import type {
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { I484_DURATION } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import { sanitizeHref } from "../utils/safe-url.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
@@ -27,6 +28,7 @@ function getEnabledMenuItems(popup: HTMLElement | null): HTMLButtonElement[] {
 interface PopupMenuProps {
   ariaLabel?: string;
   ariaLabelledBy?: string;
+  closing?: boolean;
   id?: string;
   items: readonly ContextMenuItem[];
   onClose: (restoreFocus: boolean) => void;
@@ -39,6 +41,7 @@ interface PopupMenuProps {
 function PopupMenu({
   ariaLabel,
   ariaLabelledBy,
+  closing = false,
   id,
   items,
   onClose,
@@ -54,6 +57,9 @@ function PopupMenu({
   }, [popupRef]);
 
   function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (closing) {
+      return;
+    }
     const popup = popupRef.current;
     if (!popup) {
       return;
@@ -142,7 +148,8 @@ function PopupMenu({
     <div
       aria-label={ariaLabelledBy ? undefined : ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      className={styles.menuPopup}
+      className={cn(styles.menuPopup, closing && styles.menuPopupClosing)}
+      data-closing={closing ? "true" : undefined}
       dir={dir}
       id={id}
       onKeyDown={handleKeyDown}
@@ -216,14 +223,42 @@ export function ContextMenu({ items, children, className, ariaLabel }: ContextMe
   const popupRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<MenuPosition | null>(null);
   const [openCount, setOpenCount] = useState(0);
+  const [closing, setClosing] = useState(false);
+  const closingRef = useRef(false);
+  const closeTimerRef = useRef<number | null>(null);
   const open = position !== null;
 
   const closeMenu = useCallback((restoreFocus: boolean) => {
-    setPosition(null);
-    if (restoreFocus) {
-      wrapperRef.current?.focus();
+    if (closingRef.current) {
+      if (restoreFocus) {
+        wrapperRef.current?.focus();
+      }
+      return;
     }
+    closingRef.current = true;
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(
+      () => {
+        closeTimerRef.current = null;
+        closingRef.current = false;
+        setClosing(false);
+        setPosition(null);
+        if (restoreFocus) {
+          wrapperRef.current?.focus();
+        }
+      },
+      Math.round(I484_DURATION.exit * 1000),
+    );
   }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!open) {
@@ -248,6 +283,12 @@ export function ContextMenu({ items, children, className, ariaLabel }: ContextMe
   }, [open, closeMenu]);
 
   function openAt(clientX: number, clientY: number) {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    closingRef.current = false;
+    setClosing(false);
     setPosition(clampMenuPosition(clientX, clientY, items.length));
     setOpenCount((count) => count + 1);
   }
@@ -287,6 +328,7 @@ export function ContextMenu({ items, children, className, ariaLabel }: ContextMe
       {position ? (
         <PopupMenu
           ariaLabel={ariaLabel ?? t("contextMenu", "コンテキストメニュー")}
+          closing={closing}
           items={items}
           key={openCount}
           onClose={closeMenu}
@@ -323,21 +365,49 @@ export function Menubar({ menus, ariaLabel, className }: MenubarProps) {
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [position, setPosition] = useState<MenuPosition | null>(null);
+  const [closing, setClosing] = useState(false);
+  const closingRef = useRef(false);
+  const closeTimerRef = useRef<number | null>(null);
   const open = openIndex !== null && position !== null;
 
   const closeMenu = useCallback(
     (restoreFocus: boolean) => {
       const previous = openIndex;
-      setOpenIndex(null);
-      setPosition(null);
-      if (restoreFocus && previous !== null) {
-        triggerRefs.current[previous]?.focus();
+      if (closingRef.current) {
+        if (restoreFocus && previous !== null) {
+          triggerRefs.current[previous]?.focus();
+        }
+        return;
       }
+      if (previous === null) {
+        return;
+      }
+      closingRef.current = true;
+      setClosing(true);
+      closeTimerRef.current = window.setTimeout(
+        () => {
+          closeTimerRef.current = null;
+          closingRef.current = false;
+          setClosing(false);
+          setOpenIndex(null);
+          setPosition(null);
+          if (restoreFocus) {
+            triggerRefs.current[previous]?.focus();
+          }
+        },
+        Math.round(I484_DURATION.exit * 1000),
+      );
     },
     [openIndex],
   );
 
   const openMenu = useCallback((index: number) => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    closingRef.current = false;
+    setClosing(false);
     const trigger = triggerRefs.current[index];
     const rect = trigger?.getBoundingClientRect();
     const viewportWidth = typeof window === "undefined" ? 1024 : window.innerWidth;
@@ -349,6 +419,15 @@ export function Menubar({ menus, ariaLabel, className }: MenubarProps) {
       y: top,
     });
   }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!open) {
@@ -446,7 +525,7 @@ export function Menubar({ menus, ariaLabel, className }: MenubarProps) {
         role="menubar"
       >
         {menus.map((menu, index) => {
-          const expanded = openIndex === index;
+          const expanded = openIndex === index && !closing;
           const triggerId = `${baseId}-trigger-${index}`;
           return (
             <button
@@ -478,6 +557,7 @@ export function Menubar({ menus, ariaLabel, className }: MenubarProps) {
       {open && openIndex !== null && activeMenu && position ? (
         <PopupMenu
           ariaLabelledBy={`${baseId}-trigger-${openIndex}`}
+          closing={closing}
           id={`${baseId}-menu-${openIndex}`}
           items={activeMenu.items}
           key={openIndex}

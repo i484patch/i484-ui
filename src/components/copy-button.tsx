@@ -2,7 +2,7 @@ import { Copy } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-import { I484_SPRING_CONFIRM, I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
+import { I484_SPRING_DETENT, I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
@@ -91,9 +91,9 @@ export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }:
             animate={{ opacity: 1, scale: 1 }}
             className={styles.copyActive}
             exit={{ opacity: 0, scale: 0.9, transition: I484_TRANSITION_EXIT }}
-            initial={{ opacity: 0, scale: copied ? 0.84 : 0.88 }}
+            initial={{ opacity: 0, scale: copied ? 0.9 : 0.92 }}
             key={copied ? "copied" : "idle"}
-            transition={copied ? I484_SPRING_CONFIRM : I484_SPRING_SETTLE}
+            transition={copied ? I484_SPRING_DETENT : I484_SPRING_SETTLE}
           >
             {copied ? (
               <svg

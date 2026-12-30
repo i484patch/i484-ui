@@ -273,11 +273,13 @@ export function CameraStage({
   const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
     clampIndex(defaultIndex, stops.length),
   );
+  const [instantCamera, setInstantCamera] = useState(false);
   const currentIndex = clampIndex(activeIndex ?? uncontrolledIndex, stops.length);
   const currentStop = stops[currentIndex];
 
   const selectIndex = useCallback(
-    (next: number) => {
+    (next: number, instant = false) => {
+      setInstantCamera(instant);
       const clamped = clampIndex(next, stops.length);
       if (activeIndex === undefined) {
         setUncontrolledIndex(clamped);
@@ -298,16 +300,16 @@ export function CameraStage({
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        selectIndex(currentIndex + 1);
+        selectIndex(currentIndex + 1, true);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        selectIndex(currentIndex - 1);
+        selectIndex(currentIndex - 1, true);
       } else if (event.key === "Home") {
         event.preventDefault();
-        selectIndex(0);
+        selectIndex(0, true);
       } else if (event.key === "End") {
         event.preventDefault();
-        selectIndex(stops.length - 1);
+        selectIndex(stops.length - 1, true);
       }
     }
     stage.addEventListener("keydown", handleKeyDown);
@@ -332,7 +334,12 @@ export function CameraStage({
           : t("cameraStage", "カメラステージ")
       }
       aria-roledescription="camera stage"
-      className={cn(styles.cameraStage, dotGrid && styles.dotGrid, className)}
+      className={cn(
+        styles.cameraStage,
+        dotGrid && styles.dotGrid,
+        instantCamera && styles.cameraInstant,
+        className,
+      )}
       data-i484-accent={accent}
       ref={stageRef}
       style={stageStyle}
@@ -365,19 +372,19 @@ export function CameraStage({
           </div>
           <div className={styles.hudArrows}>
             <button
-              aria-label="前の視点 (←)"
+              aria-label={t("cameraPrevious", "前の視点 (←)")}
               className={styles.hudBtn}
               disabled={currentIndex <= 0}
-              onClick={() => selectIndex(currentIndex - 1)}
+              onClick={() => selectIndex(currentIndex - 1, false)}
               type="button"
             >
               <CaretLeft aria-hidden="true" size={14} weight="bold" />
             </button>
             <button
-              aria-label="次の視点 (→)"
+              aria-label={t("cameraNext", "次の視点 (→)")}
               className={styles.hudBtn}
               disabled={currentIndex >= stops.length - 1}
-              onClick={() => selectIndex(currentIndex + 1)}
+              onClick={() => selectIndex(currentIndex + 1, false)}
               type="button"
             >
               <CaretRight aria-hidden="true" size={14} weight="bold" />

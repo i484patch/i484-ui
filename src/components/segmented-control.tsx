@@ -1,6 +1,6 @@
 import { m } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 
 import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
@@ -39,6 +39,8 @@ export function SegmentedControl<T extends string = string>({
 }: SegmentedControlProps<T>) {
   const groupId = useId();
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const modalityRef = useRef<"pointer" | "keyboard">("pointer");
+  const [keyboardChange, setKeyboardChange] = useState(false);
 
   function moveFocus(currentIndex: number, step: 1 | -1) {
     const total = options.length;
@@ -49,6 +51,7 @@ export function SegmentedControl<T extends string = string>({
       const nextIndex = (currentIndex + step * offset + total) % total;
       const candidate = options[nextIndex];
       if (candidate && !candidate.disabled) {
+        setKeyboardChange(modalityRef.current === "keyboard");
         onValueChange(candidate.value);
         buttonRefs.current[nextIndex]?.focus();
         return;
@@ -57,6 +60,8 @@ export function SegmentedControl<T extends string = string>({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    modalityRef.current = "keyboard";
+    setKeyboardChange(true);
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       moveFocus(index, 1);
@@ -76,6 +81,10 @@ export function SegmentedControl<T extends string = string>({
         className,
       )}
       data-i484-accent={accent}
+      onPointerDownCapture={() => {
+        modalityRef.current = "pointer";
+        setKeyboardChange(false);
+      }}
     >
       {options.map((opt, idx) => {
         const isActive = opt.value === value;
@@ -87,6 +96,9 @@ export function SegmentedControl<T extends string = string>({
             disabled={opt.disabled}
             key={opt.value}
             onClick={() => {
+              if (modalityRef.current !== "keyboard") {
+                setKeyboardChange(false);
+              }
               if (!(opt.disabled || isActive)) {
                 onValueChange(opt.value);
               }
@@ -103,7 +115,7 @@ export function SegmentedControl<T extends string = string>({
                 aria-hidden="true"
                 className={styles.activeGrain}
                 layoutId={`i484-seg-${groupId}`}
-                transition={I484_SPRING_GLIDE}
+                transition={keyboardChange ? { duration: 0 } : I484_SPRING_GLIDE}
               />
             ) : null}
             <span className={styles.content}>

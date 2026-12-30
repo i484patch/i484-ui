@@ -620,7 +620,7 @@ const cardPage: CatalogPage = {
     "CardBand の選択時チェック（selectedIndex）は aria-hidden の装飾です。選択状態はテキストや aria 属性でも伝える必要があります。",
     "CardSpecFooter.action はボタンではなくテキストです。操作が必要なら CardFooter に Button を置くか、親 Card にロールとキーボード操作を設定してください。",
     "CardMedia 内の装飾ブロックには aria-hidden を付け、画像には alt を渡します。CardBand → CardBody → Footer の DOM 順がそのまま読み上げ順になります。",
-    "interactive な Card の focus-visible は 2px のアクセントアウトラインで表示され、押下時は scale の「ぐにっ」が付きます。",
+    "interactive な Card の focus-visible は 2px のアクセントアウトラインで表示され、押下時は 1px 沈み込み + 0.985x の「くっ」が付きます。",
   ],
   notes: [
     'variant="package" は padding 0 です。本文の余白は CardBody、フッターは CardSpecFooter が担当します。',
@@ -658,7 +658,7 @@ const DECK_DEMO_ITEMS: readonly DeckDemoItem[] = [
     code: "M-02",
     accent: "shu",
     title: "モーション",
-    summary: "5 語彙の弾みを定義。",
+    summary: "6 語彙の弾みを定義。",
   },
   {
     id: "card",
@@ -813,6 +813,7 @@ const cardDeckPage: CatalogPage = {
   title: "CardDeck",
   subtitle: "レスポンシブなカードグリッド",
   group: "cards",
+  signature: true,
   description:
     "CardDeck は Card を並べるためのグリッドです。children を直接並べるモードと、items / renderCard でデータから生成するモードの 2 通りがあり、列数・密度・リズム・2D キーボードナビゲーション・レイアウトアニメーションを制御できます。",
   components: ["CardDeck"],
@@ -1668,6 +1669,7 @@ const artFramePage: CatalogPage = {
   title: "ArtFrame",
   subtitle: "額縁付きメディアプレート",
   group: "cards",
+  signature: true,
   description:
     "ArtFrame は画像・動画・SVG を額縁とマットで整える情報ファーストのプレートです。比率・マットの厚さ・フォーカス位置・キャプションを指定でき、ホバーズームやパララックスは持ちません。",
   components: ["ArtFrame"],
@@ -1872,6 +1874,7 @@ const i484ArtPage: CatalogPage = {
   title: "I484Art",
   subtitle: "テーマ追従のインライン SVG アート",
   group: "cards",
+  signature: false,
   description:
     'I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。独自 SVG 文字列を DOMPurify でサニタイズ＆ID 名前空間化して Light DOM に展開します（空状態のアイコンには @phosphor-icons/react の weight="bold" を直接渡してください）。',
   components: ["I484Art", "prepareI484ArtSvg"],
@@ -2018,7 +2021,7 @@ function StampPopDemo() {
         <Stamp accent="fukamidori" code="A" label="顔料上書き" tone="accent" />
       </DemoRow>
       <Button onClick={() => setRound((n) => n + 1)} size="sm" variant="secondary">
-        もう一度かちっと再生（{round}）
+        もう一度こりっと再生（{round}）
       </Button>
     </DemoCol>
   );
@@ -2029,8 +2032,9 @@ const stampPage: CatalogPage = {
   title: "Stamp",
   subtitle: "反転コードセル型の規格スタンプ",
   group: "cards",
+  signature: true,
   description:
-    "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「かちっ」とした確定ロックを再生します。",
+    "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「こりっ」とした確定ロックを再生します。",
   components: ["Stamp"],
   keywords: [
     "stamp",
@@ -2069,7 +2073,7 @@ const stampPage: CatalogPage = {
       id: "pop",
       title: "アニメーション・アクセント",
       description:
-        "key を変えると「かちっ」確定ロックを再生します。animate={false} で静的表示、accent で顔料を上書きできます。",
+        "key を変えると「こりっ」確定ロックを再生します。animate={false} で静的表示、accent で顔料を上書きできます。",
       code: `const [round, setRound] = useState(1);
 
 <Stamp key={round} code="OK" label="検証済み" />
@@ -2077,7 +2081,7 @@ const stampPage: CatalogPage = {
 <Stamp accent="fukamidori" code="A" label="顔料上書き" tone="accent" />
 
 <Button onClick={() => setRound((n) => n + 1)} size="sm" variant="secondary">
-  もう一度かちっと再生
+  もう一度こりっと再生
 </Button>`,
       render: () => <StampPopDemo />,
     },
@@ -2109,7 +2113,7 @@ const stampPage: CatalogPage = {
       name: "animate",
       type: "boolean",
       defaultValue: "true",
-      description: "マウント・変化時に「かちっ」確定ロック（0.96 → 1）を再生する",
+      description: "マウント・変化時に「こりっ」確定ロック（0.96 → 1）を再生する",
     },
     {
       name: "accent",
@@ -2125,7 +2129,7 @@ const stampPage: CatalogPage = {
   a11y: [
     'インラインの <span> として描画され、暗黙のロールはありません。code と label の内容がそのまま読み上げ順になります（例: 「01 確認済」）。code にアイコンを渡す場合は aria-hidden="true" を付け、状態はラベルで伝えてください。',
     "色トーンだけで状態を伝えず、必ずテキストラベルを入れてください。",
-    "かちっ確定ロックは装飾のモーションで、情報は伝えません。動きを止めたい場合は animate={false} を指定できます。I484Provider の reducedMotion 設定下では transform 系の動きが抑止されます。",
+    "こりっ確定ロックは装飾のモーションで、情報は伝えません。動きを止めたい場合は animate={false} を指定できます。I484Provider の reducedMotion 設定下では transform 系の動きが抑止されます。",
     "label も children も省略すると空枠だけが残るため、必ず内容を渡してください。",
   ],
   notes: [

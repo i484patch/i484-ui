@@ -1,11 +1,25 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { Check, Plus, X } from "@phosphor-icons/react";
+import { CaretLeft, CaretRight, Check, Plus, X } from "@phosphor-icons/react";
 import type { PointerEvent, ReactElement, ReactNode } from "react";
 import { Children, isValidElement, useCallback, useEffect, useRef, useState } from "react";
 
+import { I484_DURATION } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import {
+  computeReleaseVelocity,
+  eventTimeStamp,
+  GESTURE_EASE_EXIT_CSS,
+  GESTURE_EASE_SETTLE_CSS,
+  GESTURE_FLING_VELOCITY,
+  GESTURE_SNAP_VELOCITY,
+  pushPointerSample,
+  type PointerSample,
+  readTranslateY,
+  rubberBand,
+} from "../utils/gesture.ts";
 import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
+import { useOptionalI484Theme } from "./provider.tsx";
 
 import styles from "./signature-grains.module.css";
 
@@ -61,7 +75,7 @@ export function KororoStack({
 }
 
 /* ============================================================================
- * 7. FlipGrainCard (ぐにっ -> くるん -> すとんっ)
+ * 7. FlipGrainCard (くっ -> くるん -> ぴたっ)
  * ============================================================================ */
 export interface FlipGrainCardProps {
   ariaLabel?: string;
@@ -122,7 +136,7 @@ export function FlipGrainCard({
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (ぐにっ -> すーっ -> かちっ -> すーっ / キャンセル: すとんっ)
+ * 8. SwipeDismissCard (くっ -> すーっ -> こりっ -> すーっ / キャンセル: ぴたっ)
  * ============================================================================ */
 export interface SwipeDismissCardProps {
   children: ReactNode;
@@ -137,6 +151,7 @@ export interface SwipeDismissCardProps {
 const SWIPE_RIGHT_RUBBER = 0.16;
 const SWIPE_OVER_RUBBER = 0.28;
 const SWIPE_DEADZONE_PX = 4;
+const SWIPE_DISTANCE_PX = 76;
 
 function mapSwipeOffset(rawDx: number, thresholdPx: number): number {
   if (rawDx > 0) {
@@ -163,7 +178,7 @@ export function SwipeDismissCard({
   children,
   dismissLabel,
   managedLayout = false,
-  thresholdPx = 76,
+  thresholdPx = SWIPE_DISTANCE_PX,
   onDismiss,
   className,
 }: SwipeDismissCardProps) {
@@ -175,6 +190,8 @@ export function SwipeDismissCard({
   const slotRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
+  const samplesRef = useRef<PointerSample[]>([]);
+  const lastPointerRef = useRef({ x: 0, y: 0 });
 
   const dragRef = useRef<SwipeDragState>({
     active: false,
@@ -218,50 +235,39 @@ export function SwipeDismissCard({
     [directionFactor, thresholdPx],
   );
 
-  const settleBack = useCallback(
-    (fromX: number) => {
-      const cardEl = cardRef.current;
-      const pillEl = pillRef.current;
-      if (pillEl) {
-        pillEl.style.opacity = "0";
-        pillEl.style.transform = "scale(0.82)";
+  const settleBack = useCallback((fromX: number) => {
+    const cardEl = cardRef.current;
+    const pillEl = pillRef.current;
+    if (pillEl) {
+      pillEl.style.opacity = "0";
+      pillEl.style.transform = "scale(0.82)";
+    }
+    if (!cardEl) {
+      return;
+    }
+    settleAnimRef.current?.cancel();
+    if (prefersReducedMotion(cardEl) || Math.abs(fromX) < 1) {
+      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+      return;
+    }
+    const anim = cardEl.animate(
+      [
+        { transform: `translate3d(${fromX}px, 0, 0) scale(0.985)` },
+        { transform: "translate3d(0, 0, 0) scale(1)" },
+      ],
+      {
+        duration: I484_DURATION.settle * 1000,
+        easing: GESTURE_EASE_SETTLE_CSS,
+      },
+    );
+    settleAnimRef.current = anim;
+    anim.onfinish = () => {
+      cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+      if (settleAnimRef.current === anim) {
+        settleAnimRef.current = null;
       }
-      if (!cardEl) {
-        return;
-      }
-      settleAnimRef.current?.cancel();
-      if (prefersReducedMotion() || Math.abs(fromX) < 1) {
-        cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
-        return;
-      }
-      const logicalFromX = fromX * directionFactor;
-      const overshoot = (logicalFromX < 0 ? 4 : -3) * directionFactor;
-      const restX = -1 * directionFactor;
-      const anim = cardEl.animate(
-        [
-          { transform: `translate3d(${fromX}px, 0, 0) scale(0.985)` },
-          {
-            transform: `translate3d(${overshoot}px, 0, 0) scale(1.01)`,
-            offset: 0.56,
-          },
-          { transform: `translate3d(${restX}px, 0, 0) scale(0.996)`, offset: 0.82 },
-          { transform: "translate3d(0, 0, 0) scale(1)" },
-        ],
-        {
-          duration: 260,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        },
-      );
-      settleAnimRef.current = anim;
-      anim.onfinish = () => {
-        cardEl.style.transform = "translate3d(0, 0, 0) scale(1)";
-        if (settleAnimRef.current === anim) {
-          settleAnimRef.current = null;
-        }
-      };
-    },
-    [directionFactor],
-  );
+    };
+  }, []);
 
   const runDismiss = useCallback(
     async (via: "swipe" | "button") => {
@@ -275,7 +281,7 @@ export function SwipeDismissCard({
       const cardEl = cardRef.current;
       const pillEl = pillRef.current;
 
-      if (!(slotEl && cardEl) || prefersReducedMotion()) {
+      if (!(slotEl && cardEl) || prefersReducedMotion(cardEl)) {
         onDismiss();
         return;
       }
@@ -283,7 +289,7 @@ export function SwipeDismissCard({
       const startX = dragRef.current.offsetX;
       const exitX = via === "swipe" ? startX - 44 * directionFactor : 0;
 
-      // Phase 1: かちっ -> すーっ (粒が静かに抜ける)
+      // Phase 1: ぱつっ (110ms clean exit) — 粒が静かに抜ける
       const phaseOne = cardEl.animate(
         [
           {
@@ -296,8 +302,8 @@ export function SwipeDismissCard({
           },
         ],
         {
-          duration: 150,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          duration: I484_DURATION.exit * 1000,
+          easing: GESTURE_EASE_EXIT_CSS,
           fill: "forwards",
         },
       );
@@ -309,8 +315,8 @@ export function SwipeDismissCard({
             { transform: "scale(0.86)", opacity: 0 },
           ],
           {
-            duration: 140,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: I484_DURATION.exit * 1000,
+            easing: GESTURE_EASE_EXIT_CSS,
             fill: "forwards",
           },
         );
@@ -353,7 +359,7 @@ export function SwipeDismissCard({
         {
           delay: 65,
           duration: 210,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          easing: GESTURE_EASE_SETTLE_CSS,
           fill: "forwards",
         },
       );
@@ -386,6 +392,8 @@ export function SwipeDismissCard({
       offsetX: 0,
       armed: false,
     };
+    lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    samplesRef.current = [{ x: e.clientX, y: e.clientY, t: eventTimeStamp(e) }];
     syncVisual(0, true);
   }
 
@@ -410,6 +418,8 @@ export function SwipeDismissCard({
     const logicalDx = rawDx * directionFactor;
     const nextX = mapSwipeOffset(logicalDx, thresholdPx) * directionFactor;
     d.offsetX = nextX;
+    lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    pushPointerSample(samplesRef.current, e.clientX, e.clientY, eventTimeStamp(e));
     syncVisual(nextX, true);
 
     const nextArmed = -logicalDx >= thresholdPx;
@@ -425,7 +435,11 @@ export function SwipeDismissCard({
       return;
     }
     d.active = false;
-    if (d.armed) {
+    const last = lastPointerRef.current;
+    pushPointerSample(samplesRef.current, last.x, last.y, eventTimeStamp(e));
+    const { vx } = computeReleaseVelocity(samplesRef.current);
+    const logicalVelocityX = vx * directionFactor;
+    if (d.armed || (d.engaged && logicalVelocityX < -GESTURE_FLING_VELOCITY)) {
       runDismiss("swipe");
     } else {
       const fromX = d.offsetX;
@@ -478,7 +492,7 @@ export function SwipeDismissCard({
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (ぐにっ -> ころっ -> かちっ)
+ * 9. ThumbBloomAction (くっ -> ころっ -> こりっ)
  * ============================================================================ */
 export interface ThumbBloomItem {
   icon: ReactNode;
@@ -497,14 +511,48 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
   const t = useI484T();
   const resolvedAriaLabel = ariaLabel ?? t("bloomActionAria", "アクションを展開");
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const count = Math.max(1, items.length);
   const spreadDeg = count <= 3 ? 110 : 136;
   const startDeg = -90 - spreadDeg / 2;
   const radius = 64;
 
+  function closeMenu(returnFocus = true) {
+    setOpen(false);
+    if (returnFocus) {
+      triggerRef.current?.focus();
+    }
+  }
+
+  function handleMenuKeyDown(e: {
+    key: string;
+    preventDefault: () => void;
+    stopPropagation: () => void;
+  }) {
+    if (e.key === "Escape" && open) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu();
+    }
+  }
+
   return (
     <div className={cn(styles.bloomAnchor, className)}>
+      <button
+        aria-expanded={open}
+        aria-label={resolvedAriaLabel}
+        className={cn(styles.bloomTrigger, open && styles.bloomTriggerOpen)}
+        onClick={() => setOpen((v) => !v)}
+        onKeyDown={handleMenuKeyDown}
+        ref={triggerRef}
+        type="button"
+      >
+        <span className={styles.bloomTriggerIcon}>
+          <Plus size={20} weight="bold" />
+        </span>
+      </button>
+
       {open
         ? items.map((item, idx) => {
             const angleDeg = count === 1 ? -90 : startDeg + (spreadDeg / (count - 1)) * idx;
@@ -518,8 +566,9 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
                 key={item.id}
                 onClick={() => {
                   item.onSelect();
-                  setOpen(false);
+                  closeMenu();
                 }}
+                onKeyDown={handleMenuKeyDown}
                 style={{
                   ["--bx" as string]: `${bx}px`,
                   ["--by" as string]: `${by}px`,
@@ -533,24 +582,12 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
             );
           })
         : null}
-
-      <button
-        aria-expanded={open}
-        aria-label={resolvedAriaLabel}
-        className={cn(styles.bloomTrigger, open && styles.bloomTriggerOpen)}
-        onClick={() => setOpen((v) => !v)}
-        type="button"
-      >
-        <span className={styles.bloomTriggerIcon}>
-          <Plus size={20} weight="bold" />
-        </span>
-      </button>
     </div>
   );
 }
 
 /* ============================================================================
- * 10. PeelRevealCard (めくっ -> すーっ, tap & swipe friendly)
+ * 10. PeelRevealCard (くっ -> すーっ -> ぴたっ / rigid slide-cover slab)
  * ============================================================================ */
 export interface PeelRevealCardProps {
   className?: string;
@@ -574,7 +611,7 @@ export function PeelRevealCard({
   const t = useI484T();
   const dir = useI484Direction();
   const isRtl = dir === "rtl";
-  const resolvedTabLabel = tabLabel ?? t("peelTabLabel", "めくる");
+  const resolvedTabLabel = tabLabel ?? t("peelTabLabel", "カバーを開閉");
   const [uncontrolled, setUncontrolled] = useState(defaultPeeled);
   const isPeeled = controlledPeeled ?? uncontrolled;
   const startX = useRef<number | null>(null);
@@ -628,7 +665,17 @@ export function PeelRevealCard({
         type="button"
       >
         <div>{cover}</div>
-        <span className={styles.peelCornerTab}>{resolvedTabLabel}</span>
+        <span
+          aria-label={resolvedTabLabel}
+          className={styles.peelCornerTab}
+          title={resolvedTabLabel}
+        >
+          {isRtl ? (
+            <CaretRight aria-hidden="true" size={14} weight="bold" />
+          ) : (
+            <CaretLeft aria-hidden="true" size={14} weight="bold" />
+          )}
+        </span>
       </button>
     </div>
   );
@@ -676,44 +723,72 @@ export function BottomSheet({
 }: BottomSheetProps) {
   const t = useI484T();
   const dir = useI484Direction();
+  const providerReducedMotion = Boolean(useOptionalI484Theme()?.reducedMotion);
   const resolvedCloseAriaLabel = closeAriaLabel ?? t("close", "閉じる");
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const popupRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
   const startYRef = useRef(0);
-  const dragYRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
+  const rawDeltaRef = useRef(0);
+  const liveOffsetRef = useRef<number | null>(null);
+  const lastPointerRef = useRef({ x: 0, y: 0 });
+  const samplesRef = useRef<PointerSample[]>([]);
+  const animRef = useRef<Animation | null>(null);
   const rafRef = useRef<number | null>(null);
 
   const isOpen = controlledOpen ?? uncontrolledOpen;
 
-  const resetPopupTransform = useCallback(() => {
+  const stopDragLoop = useCallback(() => {
     if (rafRef.current !== null) {
       window.cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    dragYRef.current = 0;
+  }, []);
+
+  const resetPopupTransform = useCallback(() => {
+    stopDragLoop();
+    rawDeltaRef.current = 0;
+    liveOffsetRef.current = null;
     draggingRef.current = false;
     const popup = popupRef.current;
     if (popup) {
       popup.style.transition = "";
       popup.style.transform = "";
     }
-  }, []);
+  }, [stopDragLoop]);
 
-  useEffect(() => resetPopupTransform, [resetPopupTransform]);
+  useEffect(
+    () => () => {
+      stopDragLoop();
+      animRef.current?.cancel();
+      animRef.current = null;
+    },
+    [stopDragLoop],
+  );
 
-  function setOpen(next: boolean) {
+  function setOpen(next: boolean, options?: { preserveInlineTransform?: boolean }) {
     if (controlledOpen === undefined) {
       setUncontrolledOpen(next);
     }
     if (!next) {
-      resetPopupTransform();
+      if (options?.preserveInlineTransform) {
+        stopDragLoop();
+        rawDeltaRef.current = 0;
+        liveOffsetRef.current = null;
+        draggingRef.current = false;
+      } else {
+        resetPopupTransform();
+      }
+    } else if (popupRef.current && liveOffsetRef.current === null) {
+      popupRef.current.style.transition = "";
+      popupRef.current.style.transform = "";
     }
     onOpenChange?.(next);
   }
 
-  function applyDragY(nextY: number) {
-    dragYRef.current = nextY;
+  function scheduleLiveOffset(offset: number) {
+    liveOffsetRef.current = offset;
     if (rafRef.current !== null) {
       return;
     }
@@ -722,41 +797,181 @@ export function BottomSheet({
       const popup = popupRef.current;
       if (popup && draggingRef.current) {
         popup.style.transition = "none";
-        popup.style.transform = `translate3d(0, ${dragYRef.current}px, 0)`;
+        popup.style.transform = `translate3d(0, ${liveOffsetRef.current ?? offset}px, 0)`;
       }
     });
   }
 
+  function animateToRest() {
+    const popup = popupRef.current;
+    const from = liveOffsetRef.current;
+    if (from === null || Math.abs(from) < 0.5) {
+      resetPopupTransform();
+      return;
+    }
+    if (
+      !popup ||
+      typeof popup.animate !== "function" ||
+      prefersReducedMotion(popup) ||
+      providerReducedMotion
+    ) {
+      resetPopupTransform();
+      return;
+    }
+    stopDragLoop();
+    animRef.current?.cancel();
+    popup.style.transition = "none";
+    popup.style.transform = `translate3d(0, ${from}px, 0)`;
+    const anim = popup.animate(
+      [{ transform: `translate3d(0, ${from}px, 0)` }, { transform: "translate3d(0, 0, 0)" }],
+      {
+        duration: I484_DURATION.settle * 1000,
+        easing: GESTURE_EASE_SETTLE_CSS,
+        fill: "forwards",
+      },
+    );
+    animRef.current = anim;
+    anim.finished
+      .then(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+        const el = popupRef.current;
+        if (el) {
+          el.style.transition = "";
+          el.style.transform = "";
+        }
+        liveOffsetRef.current = null;
+        anim.cancel();
+      })
+      .catch(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+      });
+  }
+
+  function dismissFromLive() {
+    const popup = popupRef.current;
+    const from = liveOffsetRef.current;
+    if (
+      !popup ||
+      from === null ||
+      typeof popup.animate !== "function" ||
+      prefersReducedMotion(popup) ||
+      providerReducedMotion
+    ) {
+      resetPopupTransform();
+      setOpen(false);
+      return;
+    }
+    stopDragLoop();
+    animRef.current?.cancel();
+    popup.style.transition = "none";
+    popup.style.transform = `translate3d(0, ${from}px, 0)`;
+    const anim = popup.animate(
+      [{ transform: `translate3d(0, ${from}px, 0)` }, { transform: "translate3d(0, 100%, 0)" }],
+      {
+        duration: I484_DURATION.exit * 1000,
+        easing: GESTURE_EASE_EXIT_CSS,
+        fill: "forwards",
+      },
+    );
+    animRef.current = anim;
+    anim.finished
+      .then(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+        const el = popupRef.current;
+        if (el) {
+          el.style.transition = "none";
+          el.style.transform = "translate3d(0, 100%, 0)";
+          liveOffsetRef.current = null;
+          anim.cancel();
+          setOpen(false, { preserveInlineTransform: true });
+          return;
+        }
+        liveOffsetRef.current = null;
+        anim.cancel();
+        setOpen(false);
+      })
+      .catch(() => {
+        if (animRef.current === anim) {
+          animRef.current = null;
+        }
+      });
+  }
+
+  function releaseDrag(velocityY: number) {
+    const dy = rawDeltaRef.current;
+    stopDragLoop();
+    draggingRef.current = false;
+    if (velocityY > GESTURE_SNAP_VELOCITY || dy > 72) {
+      dismissFromLive();
+      return;
+    }
+    animateToRest();
+  }
+
   return (
-    <BaseDialog.Root onOpenChange={setOpen} open={isOpen}>
+    <BaseDialog.Root onOpenChange={(next) => setOpen(next)} open={isOpen}>
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.sheetBackdrop} dir={dir} />
         <BaseDialog.Popup className={styles.sheetPopup} dir={dir} ref={popupRef}>
           <div
             className={styles.sheetHandleArea}
-            onPointerCancel={resetPopupTransform}
+            onPointerCancel={() => {
+              if (!draggingRef.current) {
+                return;
+              }
+              draggingRef.current = false;
+              animateToRest();
+            }}
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId);
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {
+                // Ignore synthetic pointer events without an active pointerId
+              }
+              stopDragLoop();
+              animRef.current?.cancel();
+              animRef.current = null;
+              const popup = popupRef.current;
+              const currentOffset = readTranslateY(popup, 0);
+              dragStartOffsetRef.current = currentOffset;
+              liveOffsetRef.current = currentOffset;
+              if (popup) {
+                popup.style.transition = "none";
+                popup.style.transform = `translate3d(0, ${currentOffset}px, 0)`;
+              }
               startYRef.current = e.clientY;
-              dragYRef.current = 0;
+              rawDeltaRef.current = 0;
+              lastPointerRef.current = { x: e.clientX, y: e.clientY };
+              samplesRef.current = [{ x: e.clientX, y: e.clientY, t: eventTimeStamp(e) }];
               draggingRef.current = true;
             }}
             onPointerMove={(e) => {
               if (!draggingRef.current) {
                 return;
               }
-              applyDragY(Math.max(0, e.clientY - startYRef.current));
+              lastPointerRef.current = { x: e.clientX, y: e.clientY };
+              pushPointerSample(samplesRef.current, e.clientX, e.clientY, eventTimeStamp(e));
+              const dy = e.clientY - startYRef.current;
+              rawDeltaRef.current = dy;
+              const rawOffset = dragStartOffsetRef.current + dy;
+              const maxOffset = typeof window === "undefined" ? 0 : window.innerHeight;
+              scheduleLiveOffset(rubberBand(rawOffset, 0, maxOffset));
             }}
-            onPointerUp={() => {
+            onPointerUp={(e) => {
               if (!draggingRef.current) {
                 return;
               }
-              const finalY = dragYRef.current;
-              resetPopupTransform();
-              if (finalY > 72) {
-                setOpen(false);
-              }
+              const last = lastPointerRef.current;
+              pushPointerSample(samplesRef.current, last.x, last.y, eventTimeStamp(e));
+              const { vy } = computeReleaseVelocity(samplesRef.current);
+              releaseDrag(vy);
             }}
           >
             <span aria-hidden="true" className={styles.sheetHandleBar} />
@@ -788,15 +1003,23 @@ export function BottomSheet({
 export interface AutoHeightGrainProps {
   children: ReactNode;
   className?: string;
+  /** Skip the height transition (keyboard-origin instant updates) */
+  instant?: boolean;
 }
 
-export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
+export function AutoHeightGrain({ children, className, instant = false }: AutoHeightGrainProps) {
   const innerRef = useRef<HTMLDivElement | null>(null);
   const lastHeightRef = useRef<number | null>(null);
+  const lastInlineSizeRef = useRef<number | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
+  const instantRef = useRef(instant);
   const [height, setHeight] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   const [animating, setAnimating] = useState(false);
+
+  useEffect(() => {
+    instantRef.current = instant;
+  }, [instant]);
 
   useEffect(() => {
     const el = innerRef.current;
@@ -806,7 +1029,16 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
 
     let measuredOnce = false;
     let rafId: number | null = null;
-    const observer = new ResizeObserver(() => {
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      const inlineSize =
+        entry?.contentRect.width ?? el.getBoundingClientRect().width ?? el.clientWidth;
+      const widthChanged =
+        lastInlineSizeRef.current !== null &&
+        Math.abs(lastInlineSizeRef.current - inlineSize) >= 0.5;
+      if (lastInlineSizeRef.current === null || widthChanged) {
+        lastInlineSizeRef.current = inlineSize;
+      }
       const next = Math.ceil(el.getBoundingClientRect().height);
       if (!measuredOnce) {
         measuredOnce = true;
@@ -819,11 +1051,12 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
         return;
       }
       if (lastHeightRef.current !== null && Math.abs(lastHeightRef.current - next) < 1) {
+        lastHeightRef.current = next;
         return;
       }
       lastHeightRef.current = next;
       setHeight(next);
-      if (!prefersReducedMotion()) {
+      if (!instantRef.current && !widthChanged && !prefersReducedMotion(el)) {
         setAnimating(true);
         if (fallbackTimerRef.current !== null) {
           window.clearTimeout(fallbackTimerRef.current);
@@ -832,6 +1065,12 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
           fallbackTimerRef.current = null;
           setAnimating(false);
         }, 320);
+      } else {
+        setAnimating(false);
+        if (fallbackTimerRef.current !== null) {
+          window.clearTimeout(fallbackTimerRef.current);
+          fallbackTimerRef.current = null;
+        }
       }
     });
 
@@ -862,7 +1101,7 @@ export function AutoHeightGrain({ children, className }: AutoHeightGrainProps) {
     <div
       className={cn(
         styles.autoHeightWrap,
-        !ready && styles.autoHeightNoTransition,
+        (!ready || instant) && styles.autoHeightNoTransition,
         animating && styles.autoHeightClip,
         className,
       )}

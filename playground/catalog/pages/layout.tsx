@@ -1622,6 +1622,7 @@ function ScrollAreaListDemo() {
     slug: "split-hero",
     title: "SplitHero",
     group: "layout",
+    signature: true,
     description:
       "lead と media を比率付きの 2 ペインに分けるスプリットヒーロー。5 種類の比率、左右のメディア配置、4 トーンのブリード面、コンテナクエリによる 1 カラム折り返しを備えます。",
     keywords: ["SplitHero", "hero", "ヒーロー", "split", "比率", "ブリード", "コンテナクエリ"],
@@ -2114,6 +2115,7 @@ function ScrollAreaListDemo() {
     slug: "grain-list",
     title: "GrainList / GrainListItem",
     group: "layout",
+    signature: true,
     description:
       "追加・削除・並べ替えのある動的リストを、Motion の LayoutGroup と AnimatePresence (popLayout) で途切れなくつなぐレイアウトコンテナです。各行を GrainListItem で包み、SwipeDismissCard と組み合わせるときは managedLayout を有効にします。",
     keywords: [

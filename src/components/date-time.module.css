@@ -285,6 +285,11 @@
   outline-offset: 2px;
 }
 
+.datePickerTrigger:active:not(:disabled):not([data-disabled]) {
+  background-color: var(--i484-well-hover);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
 .datePickerTrigger:disabled {
   cursor: not-allowed;
   opacity: 0.46;
@@ -366,23 +371,43 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
+  transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    opacity var(--i484-dur-fade) ease,
-    transform var(--i484-dur-fast) var(--i484-ease-glide);
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
-.datePickerPopup[data-starting-style] {
+.datePickerPopup[data-starting-style],
+.datePickerPopup[data-ending-style] {
   opacity: 0;
-  transform: translate3d(0, -4px, 0) scale(0.97);
+  transform: scale(0.95);
+}
+
+.datePickerPopup[data-side="bottom"][data-starting-style],
+.datePickerPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.datePickerPopup[data-side="top"][data-starting-style],
+.datePickerPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.datePickerPopup[data-side="left"][data-starting-style],
+.datePickerPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.datePickerPopup[data-side="right"][data-starting-style],
+.datePickerPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .datePickerPopup[data-ending-style] {
-  opacity: 0;
-  transform: translate3d(0, -3px, 0) scale(0.98);
   transition:
-    opacity var(--i484-dur-fade) ease,
-    transform var(--i484-dur-exit) var(--i484-ease-glide);
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .datePickerPopup .calendar {

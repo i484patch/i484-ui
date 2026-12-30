@@ -185,7 +185,7 @@ const DRAWER_CARDS = [
   {
     id: "guide-3",
     title: "動きの語彙",
-    body: "すーっと、すとんっ、かちっ。5 つの語彙から必要な動きだけを選びます。",
+    body: "すーっと、ぴたっ、こりっ。5 つの語彙から必要な動きだけを選びます。",
   },
 ] as const;
 
@@ -1708,6 +1708,7 @@ const items: CommandItem[] = [
     title: "ThumbSnapSheet",
     subtitle: "スナップシート",
     group: "overlays",
+    signature: true,
     description:
       "ハンドル操作で half / full の 2 デテントを切り替えるスナップシート。上スワイプで全画面、下スワイプで半開き・閉じるに遷移し、full 時のみ fullContent を表示します。",
     components: ["ThumbSnapSheet"],

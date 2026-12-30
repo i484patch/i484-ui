@@ -1,11 +1,7 @@
+import { Check } from "@phosphor-icons/react";
 import { AnimatePresence, m } from "motion/react";
 
-import {
-  I484_EASE_GLIDE,
-  I484_SPRING_GLIDE,
-  I484_SPRING_SETTLE,
-  I484_VARIANTS,
-} from "../tokens/motion.ts";
+import { I484_SPRING_GLIDE, I484_SPRING_SETTLE, I484_VARIANTS } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { useI484T } from "./i18n.tsx";
@@ -101,24 +97,7 @@ export function ScaleProgress({
                 transition={I484_SPRING_SETTLE}
                 variants={I484_VARIANTS.settleSnap}
               >
-                <svg
-                  aria-hidden="true"
-                  className={styles.doneCheckSvg}
-                  fill="none"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  width="14"
-                >
-                  <m.path
-                    animate={{ pathLength: 1 }}
-                    d="M2.5 7.4L5.6 10.5L11.5 3.8"
-                    initial={{ pathLength: 0 }}
-                    stroke="currentColor"
-                    strokeLinecap="square"
-                    strokeWidth="2"
-                    transition={{ duration: 0.18, ease: I484_EASE_GLIDE }}
-                  />
-                </svg>
+                <Check aria-hidden="true" size={14} weight="bold" />
               </m.span>
             ) : (
               <span className={styles.valueText} key="val">

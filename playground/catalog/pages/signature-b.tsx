@@ -68,7 +68,7 @@ function CollapseGrainBasicDemo() {
           <strong style={TITLE_STYLE}>粒立ちの補足情報</strong>
           <p style={{ ...HINT_STYLE, margin: 0 }}>
             grid-template-rows を 0fr から 1fr
-            へ切り替えるため、開閉時に中の文字が歪まず、周囲の骨格も すーっと滑らかに伸縮します。
+            へ切り替えるため、開閉時に中の文字が歪まず、周囲の骨格も すーっと滑らかに追従します。
           </p>
         </div>
       </CollapseGrain>
@@ -134,7 +134,7 @@ function FlipGrainCardUncontrolledDemo() {
           <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={HINT_STYLE}>表面</span>
             <strong style={TITLE_STYLE}>タップして裏面を見る</strong>
-            <span style={HINT_STYLE}>ぐにっ → すーっ → すとんっ</span>
+            <span style={HINT_STYLE}>くっ → すーっ → ぴたっ</span>
           </span>
         }
         back={
@@ -403,13 +403,12 @@ function PeelRevealCardDemo() {
             <span style={HINT_STYLE}>スワイプでカバーを戻せます</span>
           </span>
         }
-        tabLabel="めくる"
       />
       <DemoRow>
         <Button disabled={!peeled} onClick={() => setPeeled(false)} size="sm" variant="soft">
           カバーを戻す
         </Button>
-        <span style={HINT_STYLE}>状態: {peeled ? "めくれている" : "カバー表示中"}</span>
+        <span style={HINT_STYLE}>状態: {peeled ? "スライド済み" : "カバー表示中"}</span>
       </DemoRow>
     </DemoCol>
   );
@@ -786,7 +785,8 @@ export const signatureBPages: CatalogPage[] = [
     slug: "collapse-grain",
     title: "CollapseGrain",
     subtitle: "歪まない高さ開閉コンテナ",
-    group: "signature",
+    group: "layout",
+    signature: false,
     description:
       "CSS Grid の grid-template-rows を 0fr ↔ 1fr で切り替える、高さ開閉用のコンテナです。開閉トリガーは内蔵せず、呼び出し側のボタンと aria-expanded を組み合わせて使います。",
     components: ["CollapseGrain"],
@@ -828,7 +828,7 @@ export const signatureBPages: CatalogPage[] = [
     >
       <strong>粒立ちの補足情報</strong>
       <p style={{ margin: "6px 0 0", fontSize: "0.75rem", color: "var(--i484-muted)" }}>
-        開閉時に中の文字が歪まず、周囲の骨格も滑らかに伸縮します。
+        開閉時に中の文字が歪まず、周囲の骨格も滑らかに追従します。
       </p>
     </div>
   </CollapseGrain>
@@ -887,9 +887,10 @@ export const signatureBPages: CatalogPage[] = [
     slug: "flip-grain-card",
     title: "FlipGrainCard",
     subtitle: "表裏反転キューブカード",
-    group: "signature",
+    group: "cards",
+    signature: true,
     description:
-      "front と back の 2 面を 1 枚のカードとして重ね、タップや Enter / Space で 3D 反転するカードです。制御 flipped と非制御 defaultFlipped の両方に対応します。",
+      "front と back の 2 面を厚みのある 1 枚のキューブとして重ね、タップや Enter / Space で硬質に 3D 反転するカードです。押し込み → 回転 → デテント着地の順で、接地した硬い影が戻ります。制御 flipped と非制御 defaultFlipped の両方に対応します。",
     components: ["FlipGrainCard"],
     keywords: [
       "flip",
@@ -916,7 +917,7 @@ export const signatureBPages: CatalogPage[] = [
   front={
     <span>
       <strong>タップして裏面を見る</strong>
-      <span>ぐにっ → くるん → すとんっ</span>
+      <span>くっ → くるん → ぴたっ</span>
     </span>
   }
   back={
@@ -996,7 +997,8 @@ export const signatureBPages: CatalogPage[] = [
       "フォーカス時は accent-ui の 2px アウトラインを表示。prefers-reduced-motion: reduce では flip の transition-duration が 0.01ms になります。",
     ],
     notes: [
-      "反転は rotateY(180deg) と backface-visibility: hidden による 3D 変形。外側に perspective: 900px を確保しています。",
+      "反転は rotateY(180deg) と backface-visibility: hidden による 3D 変形。表面と裏面を translateZ(1px) で前後に置き、外側の perspective: 900px と detent イージングで硬質なキューブ回転に見せています。",
+      "押下中はカード全体が 1px 沈み 0.985 倍に縮み、離すと 220ms で反転して硬い接地影が戻ります。",
       "2 面とも absolute 配置で、カードの高さは min-height: 132px が基準です。内容が極端に多いと枠からはみ出すため、要約と詳細のように分量を揃えてください。",
       "flipped を渡している間は内部 state を使わず、onFlippedChange のみで変更を通知します。",
     ],
@@ -1006,7 +1008,8 @@ export const signatureBPages: CatalogPage[] = [
     slug: "swipe-dismiss-card",
     title: "SwipeDismissCard",
     subtitle: "スワイプ解除＋骨格詰めカード",
-    group: "signature",
+    group: "cards",
+    signature: true,
     description:
       "左へのポインタースワイプ（RTL では右）でカードを解除できるインタラクションです。解除ボタンも内蔵し、確定後は実測高さを 0px まで縮めてから onDismiss を呼びます。",
     components: ["SwipeDismissCard"],
@@ -1123,7 +1126,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "ドラッグ中は React を再描画せず ref 経由で transform を直接更新。prefers-reduced-motion: reduce では復帰・縮小アニメーションを省略して即座に onDismiss を呼びます。",
     ],
     notes: [
-      "確定すると 150ms のフェード（かちっ）に続き、実測 height と margin-bottom を 210ms で 0px に縮めてから onDismiss を呼びます。リスト側で即座に state から除去しても高さの跳ねは出ません。",
+      "確定すると 110ms のぱつっ exit に続き、実測 height と margin-bottom を 210ms で 0px に縮めてから onDismiss を呼びます。リスト側で即座に state から除去しても高さの跳ねは出ません。",
       "GrainList / GrainListItem と組み合わせる場合は managedLayout を true にします。手動の高さ詰めと swipeSlot の margin-bottom を止め、親のレイアウト連続性（gap + FLIP + AutoHeightGrain）へ収縮を任せます。",
       "カード本体には user-select: none・-webkit-touch-callout: none・tap highlight 透明が適用されます。",
       "onDismiss 後は呼び出し側でリストから除去するか、key を変えて再マウントしてください。",
@@ -1133,10 +1136,11 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   {
     slug: "thumb-bloom-action",
     title: "ThumbBloomAction",
-    subtitle: "親指扇 bloom アクション",
-    group: "signature",
+    subtitle: "親指扇アクション",
+    group: "actions",
+    signature: true,
     description:
-      "＋ トリガーをタップすると、登録したアクション粒が扇状にころっと展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
+      "＋ トリガーをタップすると、登録したアクション粒が扇状に硬質なころっで展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
     components: ["ThumbBloomAction"],
     keywords: [
       "thumb",
@@ -1226,13 +1230,13 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       },
     ],
     a11y: [
-      "＋ トリガーは 48×48px のボタンで、aria-expanded と aria-label により展開状態を通知します。",
-      "展開した各粒ボタンは 44×44px で、aria-label と title に items[].label を持ちます。Tab で移動し、Enter / Space で選択できます。",
-      "項目を選ぶとメニューが閉じて aria-expanded=false に戻ります。閉じた後はトリガーへフォーカスを戻す実装が親指・キーボード双方で安心です。",
-      "Escape キーでの閉じる処理は内蔵していないため、必要なら呼び出し側でキーハンドリングを追加してください。",
+      "＋ トリガーは 48×48px のボタンで、aria-expanded と aria-label により展開状態を通知します。DOM 順もトリガーが先なので、Tab はトリガーの次に展開した粒ボタンへ進みます。",
+      "展開した各粒ボタンは 44×44px で、aria-label と title に items[].label を持ちます。Enter / Space で選択できます。",
+      "項目を選ぶとメニューが閉じて aria-expanded=false に戻り、フォーカスはトリガーへ返ります。Escape でも閉じてフォーカスをトリガーへ戻します。",
     ],
     notes: [
       "粒ボタンの位置は CSS 変数 --bx / --by を計算してインライン指定し、--i484-i で展開のずらしを制御します。",
+      "粒の展開は scale(0.92) → 1 の硬質な 140ms、30ms ずらしのころっカスケードで、1% 未満のオーバーシュートに収まります。",
       "項目数が 3 以下なら扇の角度は 110°、4 件以上は 136°。半径は 64px 固定です。",
       "prefers-reduced-motion: reduce では粒の展開アニメーションが無効になり、最終位置に即時表示されます。",
     ],
@@ -1241,10 +1245,11 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   {
     slug: "peel-reveal-card",
     title: "PeelRevealCard",
-    subtitle: "和紙めくりリビール粒",
-    group: "signature",
+    subtitle: "硬質スライドカバーリビール粒",
+    group: "cards",
+    signature: true,
     description:
-      "カバー面をタップまたは左スワイプ（RTL は右）でめくり、下の reveal 面を見せるカードです。制御 peeled と非制御 defaultPeeled の両方に対応します。",
+      "カバー面をタップまたは左スワイプ（RTL は右）で横へスライドさせ、下の reveal 面を見せるカードです。硬質なシャッターのように くっ → すーっ → ぴたっ と止まり、制御 peeled と非制御 defaultPeeled の両方に対応します。",
     components: ["PeelRevealCard"],
     keywords: [
       "peel",
@@ -1253,7 +1258,8 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "card",
       "swipe",
       "tap",
-      "めくる",
+      "スライド",
+      "シャッター",
       "開示",
       "カバー",
       "カード",
@@ -1262,15 +1268,14 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     examples: [
       {
         id: "controlled",
-        title: "タップ / スワイプでめくる",
+        title: "タップ / スワイプでスライド開閉",
         description:
-          "カバーをタップするかスワイプすると開きます。めくれた状態で逆向きにスワイプするか、下のボタンでカバーに戻せます。",
+          "カバーをタップするかスワイプすると横へスライドして開きます。開いた状態で逆向きにスワイプするか、下のボタンでカバーに戻せます。",
         code: `const [peeled, setPeeled] = useState(false);
 
 <PeelRevealCard
   peeled={peeled}
   onPeeledChange={setPeeled}
-  tabLabel="めくる"
   cover={
     <span>
       <strong>秘密のトークンを見る</strong>
@@ -1291,9 +1296,9 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       },
       {
         id: "default-peeled",
-        title: "初期からめくれた状態とタブ文言",
+        title: "初期からスライド済みの状態とグリップの aria-label",
         description:
-          "defaultPeeled で最初から reveal を見せ、tabLabel を「開く」に変更。key の更新で初期状態に戻します。",
+          "defaultPeeled で最初から reveal を見せ、グリップタブの aria-label を tabLabel で「開く」に変更。key の更新で初期状態に戻します。",
         code: `<PeelRevealCard
   key={round}
   defaultPeeled
@@ -1314,7 +1319,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         name: "cover",
         type: "ReactNode",
         description:
-          "必須。めくられるカバー面。カバー全体がボタンになるため、対話要素は入れずに渡してください。",
+          "必須。横へスライドするカバー面。カバー全体がボタンになるため、対話要素は入れずに渡してください。",
       },
       {
         name: "reveal",
@@ -1324,24 +1329,25 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       {
         name: "peeled",
         type: "boolean",
-        description: "制御用のめくり状態。指定すると defaultPeeled より優先されます。",
+        description: "制御用のスライド状態。指定すると defaultPeeled より優先されます。",
       },
       {
         name: "defaultPeeled",
         type: "boolean",
         defaultValue: "false",
-        description: "非制御時の初期めくり状態。",
+        description: "非制御時の初期スライド状態。",
       },
       {
         name: "onPeeledChange",
         type: "(peeled: boolean) => void",
-        description: "タップ・スワイプ・クリックでめくり状態が変わるたびに通知。",
+        description: "タップ・スワイプ・クリックでスライド状態が変わるたびに通知。",
       },
       {
         name: "tabLabel",
         type: "string",
-        defaultValue: '"めくる"',
-        description: "カバーの端に表示するアクセント色タブの文言。省略時は i18n の peelTabLabel。",
+        defaultValue: 'i18n 既定 "カバーを開閉"',
+        description:
+          "カバーの端に表示するアイコン付きグリップタブの aria-label / title。省略時は i18n の peelTabLabel。",
       },
       {
         name: "className",
@@ -1351,12 +1357,14 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     ],
     a11y: [
       'カバーは <button type="button"> で、aria-expanded={isPeeled} を持ち、タップ・クリック・Enter / Space で開閉できます。',
-      "左スワイプは 36px を超えると開き、めくれた状態で右スワイプすると閉じます（RTL では useI484Direction() により左右が反転）。タップだけで完結するためジェスチャーは補助です。",
+      "左スワイプは 36px を超えると開き、開いた状態で右スワイプすると閉じます（RTL では useI484Direction() により左右が反転）。タップだけで完結するためジェスチャーは補助です。",
       "カバーは touch-action: pan-y・user-select: none・-webkit-touch-callout: none で、縦スクロールやテキスト選択の誤動作を抑えます。",
+      "端のグリップタブは Phosphor の CaretLeft（RTL は CaretRight）を表示し、aria-label に peelTabLabel が入ります。",
       "reveal はカバーの下に常に DOM 上存在し、カバー状態でも読み上げ対象になります。内容を隠したい場合は呼び出し側で aria-hidden / inert を制御してください。",
     ],
     notes: [
-      "めくれたカバーは translate3d で端に 42px 残り、アクセント色のタブが見えます。transform は GPU 合成されます。",
+      "スライドしたカバーは translate3d で端に 42px 残り、1px の内側エッジとアクセント色のアイコングリップが見えます。transform は GPU 合成されます。",
+      "カバーの移動は 220ms の硬質グライドで中間に overshoot せず、押下中は 1px 沈みます。",
       "prefers-reduced-motion: reduce では .peelCover の transition-duration が 0.01ms になり即時切り替えになります。",
       "ポインタースワイプは onPointerDown / onPointerUp のみを見ており、pointer capture は使いません。カバー外で指を離すとキャンセル扱いになります。",
     ],
@@ -1365,10 +1373,11 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
   {
     slug: "compare-curtain",
     title: "CompareCurtain",
-    subtitle: "2 面スライド比較カーテン",
-    group: "signature",
+    subtitle: "2 面分割比較スライダー",
+    group: "cards",
+    signature: true,
     description:
-      "before 面を after 面の上に重ね、分割線をドラッグまたは矢印キーで動かして 2 つの表示を比較するスライダーです。4–96% の範囲にクランプされます。",
+      "before 面を after 面の上に重ね、硬質な分割線をドラッグまたは矢印キーで動かして 2 つの表示を比較するスプリットスライダーです。4–96% の範囲にクランプされます。",
     components: ["CompareCurtain"],
     keywords: [
       "compare",
@@ -1378,7 +1387,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "before-after",
       "split",
       "比較",
-      "カーテン",
+      "分割",
       "スライダー",
       "前後",
       "motion",
@@ -1484,11 +1493,12 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     a11y: [
       'ノブは role="slider"・tabIndex={0}・aria-valuemin={4}・aria-valuemax={96}・aria-valuenow={split} を持ち、aria-label 既定は「2面比較スライダー」です。',
       "キーボードは ArrowLeft / ArrowRight で 5% ずつ（RTL では物理方向が反転）、Home で 10、End で 90 に移動します。",
-      "ポインター操作は setPointerCapture で 1:1 追従し、ドラッグ中はかちっ系の沈み込みを表示。touch-action: pan-y で縦スクロールを妨げません。",
+      "ポインター操作は setPointerCapture で 1:1 追従し、ドラッグ中はこりっ系の沈み込みを表示。touch-action: pan-y で縦スクロールを妨げません。",
       'before 面は aria-hidden="true" の重ね層なので、読み上げでは after 面の内容とラベルが対象になります。aria-valuetext は未設定で、値は 4–96 の数値として読み上げられます。',
     ],
     notes: [
       "分割線の描画は CSS 変数 --split に対する clip-path で、before 面は pointer-events: none です。",
+      "分割線のノブはドラッグ中に 0.985 倍まで沈み、硬質グライドのプレスで戻ります。",
       "ドラッグ・キーボードのどちらでも 4–96% にクランプされるため、両端で面が完全に消えることはありません。",
       "prefers-reduced-motion: reduce では .curtainKnob の transition-duration が 0.01ms になります。",
     ],
@@ -1498,7 +1508,8 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     slug: "batch-action-tray",
     title: "BatchActionTray",
     subtitle: "複数選択アクション・トレイ",
-    group: "signature",
+    group: "overlays",
+    signature: true,
     description:
       "count が 1 以上のときだけ浮上し、選択件数と一括操作ボタンを並べるトレイです。既定は画面下部固定ですが、inline で親要素内に収めて表示できます。",
     components: ["BatchActionTray"],
@@ -1629,11 +1640,11 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     a11y: [
       'count=0 のときルートが aria-hidden="true" になり、操作ボタンの tabIndex は -1。count>0 で開き、role="toolbar" のバーと tabIndex=0 のボタンが操作可能になります。',
       "onClear 指定時の × ボタンには i18n の aria-label「選択を解除」が付き、アイコンは装飾として扱われます。",
-      'role="toolbar" には aria-label が付かないため、複数のツールバーが並ぶ画面では周囲の見出しやランドマークで区別してください。',
+      'role="toolbar" には i18n の aria-label（既定は「一括操作」）が付きます。複数のツールバーが並ぶ画面では周囲の見出しやランドマークでも区別してください。',
       "件数は KineticCounter でロール表示されますが、aria-live は持たないため、件数変化を読み上げたい場合は呼び出し側で status 領域を併設してください。",
     ],
     notes: [
-      "開閉は grid-template-rows の 0fr ↔ 1fr と opacity、操作ボタンは --i484-i によるころっ風の時間差で現れます。",
+      "開閉は grid-template-rows の 0fr ↔ 1fr と opacity、操作ボタンは .batchTrayOpen のときだけ --i484-i による 30ms ずらしのころっカスケードで現れます（開くたびに再生）。",
       "操作ボタンの最小高は 36px、クリアボタンはアイコンのみです。モバイルで押しやすくしたい場合はボタン数を絞ってください。",
       "prefers-reduced-motion: reduce では操作ボタンの animation が none、シェルの transition-duration が 0.01ms になります。",
     ],
@@ -1643,9 +1654,10 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     slug: "auto-height-grain",
     title: "AutoHeightGrain",
     subtitle: "高さ追従の滑らかコンテナ",
-    group: "signature",
+    group: "layout",
+    signature: false,
     description:
-      "ResizeObserver で内側のコンテンツ高を実測し、外側の height を CSS transition で追従させる汎用コンテナです。内容の追加・削除や折り返しの変化で高さが滑らかに伸縮します。",
+      "ResizeObserver で内側のコンテンツ高を実測し、外側の height を CSS transition で追従させる汎用コンテナです。内容の追加・削除や折り返しの変化で高さが滑らかに追従し、幅だけが変わった通知ではアニメーションを省略します。",
     components: ["AutoHeightGrain"],
     keywords: [
       "auto-height",
@@ -1656,7 +1668,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "transition",
       "高さ",
       "追従",
-      "伸縮",
+      "幅変更",
       "コンテナ",
       "motion",
     ],
@@ -1665,7 +1677,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
         id: "toggle",
         title: "短い内容と長い内容の切り替え",
         description:
-          "ボタンで内容を切り替えると、パネルの高さが実測値に合わせて滑らかに伸縮します。",
+          "ボタンで内容を切り替えると、パネルの高さが実測値に合わせて滑らかに追従します。",
         code: `const [expanded, setExpanded] = useState(false);
 
 <Button onClick={() => setExpanded((v) => !v)} size="sm" variant={expanded ? "soft" : "primary"}>

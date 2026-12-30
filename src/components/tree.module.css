@@ -92,10 +92,12 @@
   -webkit-touch-callout: none;
 }
 
-.toggleBtn:hover:not(:disabled) {
-  color: var(--i484-ink);
-  background-color: var(--i484-ghost-hover-bg);
-  box-shadow: var(--i484-ghost-hover-ring);
+@media (hover: hover) and (pointer: fine) {
+  .toggleBtn:hover:not(:disabled) {
+    color: var(--i484-ink);
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
 }
 
 .toggleBtn:active:not(:disabled) {
@@ -241,8 +243,10 @@
   border: 0;
 }
 
-.selectControl:hover {
-  border-color: var(--i484-stock-line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .selectControl:hover {
+    border-color: var(--i484-stock-line-strong);
+  }
 }
 
 .selectControl:focus-within {
@@ -335,10 +339,12 @@
   -webkit-touch-callout: none;
 }
 
-.clearBtn:hover:not(:disabled) {
-  color: var(--i484-ink);
-  background-color: var(--i484-ghost-hover-bg);
-  box-shadow: var(--i484-ghost-hover-ring);
+@media (hover: hover) and (pointer: fine) {
+  .clearBtn:hover:not(:disabled) {
+    color: var(--i484-ink);
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
 }
 
 .clearBtn:active:not(:disabled) {

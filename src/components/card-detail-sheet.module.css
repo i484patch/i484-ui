@@ -178,7 +178,8 @@
 }
 
 .iconBtn:active:not(:disabled) {
-  transform: scale(var(--i484-press-scale));
+  box-shadow: var(--i484-press-recess-shadow);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 

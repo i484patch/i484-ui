@@ -103,12 +103,13 @@
   }
 }
 
-.option:hover {
-  background-color: var(--i484-stock-hover);
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    background-color: var(--i484-stock-hover);
+  }
 }
 
-.optionActive,
-.optionActive:hover {
+.optionActive {
   background-color: var(--i484-grain-selected);
   border-color: var(--i484-grain-outline);
   box-shadow: var(--i484-control-shadow);

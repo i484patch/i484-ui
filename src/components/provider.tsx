@@ -1,4 +1,5 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
@@ -31,6 +32,14 @@ export interface I484ThemeContextValue {
 }
 
 const I484ThemeContext = createContext<I484ThemeContextValue | null>(null);
+const I484TooltipWarmGroupContext = createContext(false);
+
+/** Shared warm-group delay for tooltips rendered inside I484Provider. */
+export const I484_TOOLTIP_WARM_DELAY = 240;
+
+export function useI484TooltipWarmGroup(): boolean {
+  return useContext(I484TooltipWarmGroupContext);
+}
 
 export function useI484Theme(): I484ThemeContextValue {
   const ctx = useContext(I484ThemeContext);
@@ -190,20 +199,24 @@ export function I484Provider({
         <DirectionProvider direction={i18n.dir}>
           <LazyMotion features={domMax}>
             <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
-              <div
-                className={cn("i484-root", className)}
-                data-i484-accent={!syncDocument && isPreset ? accent : undefined}
-                data-i484-print={
-                  !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
-                }
-                data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
-                data-i484-theme={syncDocument ? undefined : theme}
-                dir={i18n.dir}
-                lang={locale}
-                style={style}
-              >
-                {children}
-              </div>
+              <BaseTooltip.Provider closeDelay={0} delay={I484_TOOLTIP_WARM_DELAY} timeout={400}>
+                <I484TooltipWarmGroupContext.Provider value={true}>
+                  <div
+                    className={cn("i484-root", className)}
+                    data-i484-accent={!syncDocument && isPreset ? accent : undefined}
+                    data-i484-print={
+                      !syncDocument && printMode === "paper-safe" ? "paper-safe" : undefined
+                    }
+                    data-i484-reduced-motion={!syncDocument && reducedMotion ? "true" : undefined}
+                    data-i484-theme={syncDocument ? undefined : theme}
+                    dir={i18n.dir}
+                    lang={locale}
+                    style={style}
+                  >
+                    {children}
+                  </div>
+                </I484TooltipWarmGroupContext.Provider>
+              </BaseTooltip.Provider>
             </MotionConfig>
           </LazyMotion>
         </DirectionProvider>

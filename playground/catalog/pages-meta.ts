@@ -102,6 +102,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "lead と media を比率付きの 2 ペインに分けるスプリットヒーロー。5 種類の比率、左右のメディア配置、4 トーンのブリード面、コンテナクエリによる 1 カラム折り返しを備えます。",
     group: "layout",
+    signature: true,
     components: ["SplitHero"],
     keywords: ["SplitHero", "hero", "ヒーロー", "split", "比率", "ブリード", "コンテナクエリ"],
     module: "layout",
@@ -143,6 +144,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "追加・削除・並べ替えのある動的リストを、Motion の LayoutGroup と AnimatePresence (popLayout) で途切れなくつなぐレイアウトコンテナです。各行を GrainListItem で包み、SwipeDismissCard と組み合わせるときは managedLayout を有効にします。",
     group: "layout",
+    signature: true,
     components: ["GrainList", "GrainListItem"],
     keywords: [
       "GrainList",
@@ -286,6 +288,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "回転スピナーの代わりに 3 粒の立方体がころっと連鎖するローディング表示です。label を渡すと output 要素として読み上げ対象になります。",
     group: "actions",
+    signature: true,
     components: ["KororoLoader"],
     keywords: ["loader", "loading", "spinner", "ローダー", "読み込み中", "ころっ", "output"],
     module: "actions",
@@ -296,7 +299,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "SegmentedControl",
     subtitle: "セグメント選択",
     description:
-      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がすとんっと移動し、矢印キーで選択とフォーカスを移動できます。",
+      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がぴたっと移動し、矢印キーで選択とフォーカスを移動できます。",
     group: "actions",
     components: ["SegmentedControl"],
     keywords: [
@@ -703,6 +706,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "CardDeck は Card を並べるためのグリッドです。children を直接並べるモードと、items / renderCard でデータから生成するモードの 2 通りがあり、列数・密度・リズム・2D キーボードナビゲーション・レイアウトアニメーションを制御できます。",
     group: "cards",
+    signature: true,
     components: ["CardDeck"],
     keywords: [
       "card-deck",
@@ -790,6 +794,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "ArtFrame は画像・動画・SVG を額縁とマットで整える情報ファーストのプレートです。比率・マットの厚さ・フォーカス位置・キャプションを指定でき、ホバーズームやパララックスは持ちません。",
     group: "cards",
+    signature: true,
     components: ["ArtFrame"],
     keywords: [
       "art-frame",
@@ -813,6 +818,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       'I484Art はテーマの和顔料に追従するインライン SVG アートのコンテナです。独自 SVG 文字列を DOMPurify でサニタイズ＆ID 名前空間化して Light DOM に展開します（空状態のアイコンには @phosphor-icons/react の weight="bold" を直接渡してください）。',
     group: "cards",
+    signature: false,
     components: ["I484Art", "prepareI484ArtSvg"],
     keywords: [
       "i484-art",
@@ -833,8 +839,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "Stamp",
     subtitle: "反転コードセル型の規格スタンプ",
     description:
-      "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「かちっ」とした確定ロックを再生します。",
+      "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「こりっ」とした確定ロックを再生します。",
     group: "cards",
+    signature: true,
     components: ["Stamp"],
     keywords: [
       "stamp",
@@ -1000,6 +1007,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "目盛り線と目標しきい値マーカーを備えた進捗バー。100% に到達すると右端の値セルがチェックスタンプに切り替わります。",
     group: "data-display",
+    signature: true,
     components: ["ScaleProgress"],
     keywords: ["ScaleProgress", "progress", "ticks", "threshold", "stamp", "進捗", "目盛り"],
     module: "data-display",
@@ -1022,6 +1030,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "仕様シート向けの数値グリッド。SpecGrid は items 配列か SpecRow の子要素から構成でき、コード・増減デルタ・等幅表示・数値ローリングを備えます。",
     group: "data-display",
+    signature: true,
     components: ["SpecGrid", "SpecRow"],
     keywords: ["SpecGrid", "SpecRow", "spec", "delta", "metrics", "仕様", "グリッド"],
     module: "data-display",
@@ -1033,6 +1042,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "ラベル幅を揃えたキー・バリューの仕様リスト。ラベル列の幅を数値または CSS 値で指定でき、値ごとに等幅表示を選べます。",
     group: "data-display",
+    signature: false,
     components: ["SpecList"],
     keywords: ["SpecList", "spec", "key value", "labelWidth", "mono", "仕様リスト", "定義リスト"],
     module: "data-display",
@@ -1140,6 +1150,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "番号付きの項目を横並びまたは縦並びにしたセクション切替レールです。active インジケータがすーっと滑走し、項目ごとに和顔料アクセントを指定できます。",
     group: "navigation",
+    signature: true,
     components: ["IndexRail"],
     keywords: [
       "インデックス",
@@ -1341,6 +1352,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "ハンドル操作で half / full の 2 デテントを切り替えるスナップシート。上スワイプで全画面、下スワイプで半開き・閉じるに遷移し、full 時のみ fullContent を表示します。",
     group: "overlays",
+    signature: true,
     components: ["ThumbSnapSheet"],
     keywords: ["ThumbSnapSheet", "スナップシート", "デテント", "ボトムシート", "スワイプ"],
     module: "overlays",
@@ -1437,6 +1449,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       '無彩色の黒（"black" / #000000）と和顔料 12 色を選ぶピッカーです。value / onChange を省略すると I484Provider のアクセントへ自動接続し、選択リングのすーっ移動とチェックの 2 拍アニメーションでフィードバックします。',
     group: "theming",
+    signature: true,
     components: ["PigmentPicker"],
     keywords: [
       "pigment",
@@ -1482,6 +1495,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       '無彩色の黒（"black"）と和顔料 12 色を 0px 間隔の帯状に並べ、選択中の色名と hex を横に表示するスウォッチストリップです。黒は 1px の区切り線で独立し、矢印キーで選択とフォーカスを移動できます。',
     group: "theming",
+    signature: false,
     components: ["SwatchStrip"],
     keywords: [
       "swatch",
@@ -1525,6 +1539,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     description:
       "24px のドットグリッド上で、子コンテンツをカメラの視点（パン・ズーム）で切り替える 2D ステージです。HUD のドット・矢印ボタンとキーボードで視点を移動できます。",
     group: "theming",
+    signature: true,
     components: ["CameraStage"],
     keywords: ["camera", "stage", "pan", "zoom", "hud", "カメラ", "パン", "ズーム", "視点"],
     module: "theming",
@@ -1535,27 +1550,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "シグネチャー",
     subtitle: "Signature Grains",
     description: "粒の動きと操作感をまとめて試す。",
-    group: "signature",
-    components: [
-      "HoldConfirmButton",
-      "ConfirmSwapButton",
-      "StatusPill",
-      "KororoStack",
-      "KachiReaction",
-      "KororoRating",
-      "DetentSlider",
-      "KineticCounter",
-      "UndoToastGrain",
-      "ElasticOtpInput",
-      "CollapseGrain",
-      "FlipGrainCard",
-      "SwipeDismissCard",
-      "ThumbBloomAction",
-      "PeelRevealCard",
-      "CompareCurtain",
-      "BatchActionTray",
-      "AutoHeightGrain",
-    ],
+    group: "docs",
     keywords: ["signature", "シグネチャー", "motion", "モーション", "ギャラリー", "粒", "操作"],
     module: "signature-gallery",
     exportName: "signatureGalleryPages",
@@ -1566,7 +1561,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "長押し確定ボタン",
     description:
       "押し続けて確定する、誤操作を防ぐための長押し確定ボタンです。pointerdown / keydown で保持を開始し、holdMs 保持すると onConfirm が呼ばれて確定表示へ移り、約 1.3 秒後に待機状態へ自動で戻ります。",
-    group: "signature",
+    group: "actions",
+    signature: true,
     components: ["HoldConfirmButton"],
     keywords: [
       "hold",
@@ -1588,7 +1584,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "2 段階確認スワップボタン",
     description:
       "1 回目の押下で確認状態に切り替わり、2 回目で実行する 2 段階確認ボタンです。確認状態ではキャンセル用の × ボタンが展開し、autoResetMs 経過で自動的に待機状態へ戻ります。",
-    group: "signature",
+    group: "actions",
+    signature: true,
     components: ["ConfirmSwapButton"],
     keywords: ["confirm", "swap", "two step", "2段階", "確認", "キャンセル", "autoResetMs", "削除"],
     module: "signature-a",
@@ -1599,8 +1596,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "StatusPill",
     subtitle: "状態ピル",
     description:
-      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のかちっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
-    group: "signature",
+      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のこりっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
+    group: "data-display",
+    signature: false,
     components: ["StatusPill"],
     keywords: ["status", "pill", "状態", "進捗", "完了", "エラー", "tone", "detail", "aria-live"],
     module: "signature-a",
@@ -1612,7 +1610,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "ころっ積み重ね",
     description:
       "子要素を順番に「ころっ」と時間差で表示するスタックです。triggerKey を変えるとカスケードを再生し、dropping を true にすると逆順で下へこぼれる退場アニメーションになります。",
-    group: "signature",
+    group: "data-display",
+    signature: true,
     components: ["KororoStack"],
     keywords: [
       "kororo",
@@ -1631,10 +1630,11 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "kachi-reaction",
     title: "KachiReaction",
-    subtitle: "かちっリアクション",
+    subtitle: "こりっリアクション",
     description:
-      "「いいね」などのリアクションを切り替えるボタンです。押すと「かちっ」と弾み、4 粒のスパークが散って、count を渡すと KineticCounter で件数がくるっと切り替わります。",
-    group: "signature",
+      "「いいね」などのリアクションを切り替えるボタンです。押すと「こりっ」と弾み、4 粒のスパークが 140ms で硬質に弾けて、count を渡すと KineticCounter で件数が最短 1 ステップで切り替わります。",
+    group: "actions",
+    signature: true,
     components: ["KachiReaction"],
     keywords: [
       "reaction",
@@ -1655,7 +1655,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "ころっ評価",
     description:
       "星を押して 1〜max の評価を選ぶ評価コンポーネントです。選んだ星までが「ころっ」と時間差で点灯し、同じ星をもう一度押すと 0 に戻ります。",
-    group: "signature",
+    group: "data-display",
+    signature: true,
     components: ["KororoRating"],
     keywords: ["rating", "star", "評価", "星", "スター", "max", "aria-pressed", "fieldset"],
     module: "signature-a",
@@ -1666,8 +1667,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "DetentSlider",
     subtitle: "刻みスライダー",
     description:
-      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は磁石のように連続追従し、離すと最も近い step へ「すーっ」と収まって「すとんっ」と着地します。",
-    group: "signature",
+      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は 1:1 で追従し、離すと最も近い step へ硬質にスナップします。キーボード操作は 0ms で即時反映されます。",
+    group: "forms",
+    signature: true,
     components: ["DetentSlider"],
     keywords: [
       "slider",
@@ -1676,7 +1678,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
       "スライダー",
       "刻み",
       "音量",
-      "磁石",
+      "スナップ",
+      "1:1",
       "role=slider",
       "unit",
     ],
@@ -1688,8 +1691,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "KineticCounter",
     subtitle: "キネティックカウンター",
     description:
-      "数値の数字だけを縦方向に滑らせて切り替えるカウンターです。各桁を固定高さのマスクに閉じ込めることで、同じ桁数内での更新時に横幅が揺れないようにしています。",
-    group: "signature",
+      "変わった桁だけを最短 1 ステップで硬質に転がすカウンターです。各桁を固定高さのマスクに閉じ込めることで、同じ桁数内での更新時に横幅が揺れないようにしています。",
+    group: "data-display",
+    signature: true,
     components: ["KineticCounter"],
     keywords: [
       "counter",
@@ -1711,7 +1715,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "元に戻すトースト",
     description:
       "元に戻す操作を備えたトースト通知です。表示中は下部のゲージが durationMs かけて減っていき、時間切れで onDismiss、元に戻すボタンで onUndo が呼ばれます。",
-    group: "signature",
+    group: "overlays",
+    signature: false,
     components: ["UndoToastGrain"],
     keywords: [
       "toast",
@@ -1729,10 +1734,11 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "elastic-otp-input",
     title: "ElasticOtpInput",
-    subtitle: "伸縮 OTP 入力",
+    subtitle: "硬質セル OTP 入力",
     description:
       "1 つのネイティブ入力に文字を集約し、見た目は桁ごとのセルで表示する OTP 入力です。全角数字を半角へ正規化し、桁がそろうと「ころっ」と完了表示になって onComplete が呼ばれます。",
-    group: "signature",
+    group: "forms",
+    signature: true,
     components: ["ElasticOtpInput"],
     keywords: [
       "otp",
@@ -1753,7 +1759,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "歪まない高さ開閉コンテナ",
     description:
       "CSS Grid の grid-template-rows を 0fr ↔ 1fr で切り替える、高さ開閉用のコンテナです。開閉トリガーは内蔵せず、呼び出し側のボタンと aria-expanded を組み合わせて使います。",
-    group: "signature",
+    group: "layout",
+    signature: false,
     components: ["CollapseGrain"],
     keywords: [
       "collapse",
@@ -1778,8 +1785,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "FlipGrainCard",
     subtitle: "表裏反転キューブカード",
     description:
-      "front と back の 2 面を 1 枚のカードとして重ね、タップや Enter / Space で 3D 反転するカードです。制御 flipped と非制御 defaultFlipped の両方に対応します。",
-    group: "signature",
+      "front と back の 2 面を厚みのある 1 枚のキューブとして重ね、タップや Enter / Space で硬質に 3D 反転するカードです。押し込み → 回転 → デテント着地の順で、接地した硬い影が戻ります。制御 flipped と非制御 defaultFlipped の両方に対応します。",
+    group: "cards",
+    signature: true,
     components: ["FlipGrainCard"],
     keywords: [
       "flip",
@@ -1804,7 +1812,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "スワイプ解除＋骨格詰めカード",
     description:
       "左へのポインタースワイプ（RTL では右）でカードを解除できるインタラクションです。解除ボタンも内蔵し、確定後は実測高さを 0px まで縮めてから onDismiss を呼びます。",
-    group: "signature",
+    group: "cards",
+    signature: true,
     components: ["SwipeDismissCard"],
     keywords: [
       "swipe",
@@ -1826,10 +1835,11 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "thumb-bloom-action",
     title: "ThumbBloomAction",
-    subtitle: "親指扇 bloom アクション",
+    subtitle: "親指扇アクション",
     description:
-      "＋ トリガーをタップすると、登録したアクション粒が扇状にころっと展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
-    group: "signature",
+      "＋ トリガーをタップすると、登録したアクション粒が扇状に硬質なころっで展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
+    group: "actions",
+    signature: true,
     components: ["ThumbBloomAction"],
     keywords: [
       "thumb",
@@ -1851,10 +1861,11 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "peel-reveal-card",
     title: "PeelRevealCard",
-    subtitle: "和紙めくりリビール粒",
+    subtitle: "硬質スライドカバーリビール粒",
     description:
-      "カバー面をタップまたは左スワイプ（RTL は右）でめくり、下の reveal 面を見せるカードです。制御 peeled と非制御 defaultPeeled の両方に対応します。",
-    group: "signature",
+      "カバー面をタップまたは左スワイプ（RTL は右）で横へスライドさせ、下の reveal 面を見せるカードです。硬質なシャッターのように くっ → すーっ → ぴたっ と止まり、制御 peeled と非制御 defaultPeeled の両方に対応します。",
+    group: "cards",
+    signature: true,
     components: ["PeelRevealCard"],
     keywords: [
       "peel",
@@ -1863,7 +1874,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
       "card",
       "swipe",
       "tap",
-      "めくる",
+      "スライド",
+      "シャッター",
       "開示",
       "カバー",
       "カード",
@@ -1875,10 +1887,11 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "compare-curtain",
     title: "CompareCurtain",
-    subtitle: "2 面スライド比較カーテン",
+    subtitle: "2 面分割比較スライダー",
     description:
-      "before 面を after 面の上に重ね、分割線をドラッグまたは矢印キーで動かして 2 つの表示を比較するスライダーです。4–96% の範囲にクランプされます。",
-    group: "signature",
+      "before 面を after 面の上に重ね、硬質な分割線をドラッグまたは矢印キーで動かして 2 つの表示を比較するスプリットスライダーです。4–96% の範囲にクランプされます。",
+    group: "cards",
+    signature: true,
     components: ["CompareCurtain"],
     keywords: [
       "compare",
@@ -1888,7 +1901,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
       "before-after",
       "split",
       "比較",
-      "カーテン",
+      "分割",
       "スライダー",
       "前後",
       "motion",
@@ -1902,7 +1915,8 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     subtitle: "複数選択アクション・トレイ",
     description:
       "count が 1 以上のときだけ浮上し、選択件数と一括操作ボタンを並べるトレイです。既定は画面下部固定ですが、inline で親要素内に収めて表示できます。",
-    group: "signature",
+    group: "overlays",
+    signature: true,
     components: ["BatchActionTray"],
     keywords: [
       "batch",
@@ -1925,8 +1939,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
     title: "AutoHeightGrain",
     subtitle: "高さ追従の滑らかコンテナ",
     description:
-      "ResizeObserver で内側のコンテンツ高を実測し、外側の height を CSS transition で追従させる汎用コンテナです。内容の追加・削除や折り返しの変化で高さが滑らかに伸縮します。",
-    group: "signature",
+      "ResizeObserver で内側のコンテンツ高を実測し、外側の height を CSS transition で追従させる汎用コンテナです。内容の追加・削除や折り返しの変化で高さが滑らかに追従し、幅だけが変わった通知ではアニメーションを省略します。",
+    group: "layout",
+    signature: false,
     components: ["AutoHeightGrain"],
     keywords: [
       "auto-height",
@@ -1937,7 +1952,7 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
       "transition",
       "高さ",
       "追従",
-      "伸縮",
+      "幅変更",
       "コンテナ",
       "motion",
     ],

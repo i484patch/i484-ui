@@ -106,8 +106,8 @@ export function Field({
               animate={{ opacity: 1, scale: 1 }}
               aria-hidden="true"
               className={styles.fieldValidMark}
-              exit={{ opacity: 0, scale: 0.6 }}
-              initial={{ opacity: 0, scale: 0.6 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              initial={{ opacity: 0, scale: 0.92 }}
               key="valid"
               transition={I484_SPRING_SETTLE}
             >
@@ -381,7 +381,7 @@ export function RadioGroup({
               id={itemId}
               value={opt.value}
             >
-              <BaseRadio.Indicator className={styles.radioIndicator} />
+              <BaseRadio.Indicator className={styles.radioIndicator} keepMounted />
             </BaseRadio.Root>
             <span className={styles.controlText}>{opt.label}</span>
           </label>

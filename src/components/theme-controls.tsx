@@ -42,6 +42,12 @@ export function PigmentPicker({
   const ringId = useId();
   const activeAccent = value ?? ctx?.accent ?? I484_DEFAULT_ACCENT;
   const neutralActive = isNeutralAccentValue(activeAccent) || !isI484AccentId(activeAccent);
+  const neutralAria = t("pigmentNeutralAria", "黒（無彩）（{value}）", {
+    value: I484_DEFAULT_ACCENT,
+  });
+  const neutralTitle = t("pigmentNeutralTitle", "黒（無彩） {value}（ダーク時 #FFFFFF）", {
+    value: I484_DEFAULT_ACCENT,
+  });
 
   const selectAccent = (next: I484AccentValue, event: MouseEvent<HTMLButtonElement>) => {
     const origin = { clientX: event.clientX, clientY: event.clientY };
@@ -58,11 +64,11 @@ export function PigmentPicker({
       className={cn(layout === "grid" ? styles.pigmentPickerGrid : styles.pigmentPicker, className)}
     >
       <button
-        aria-label={`黒（無彩）（${I484_DEFAULT_ACCENT}）`}
+        aria-label={neutralAria}
         aria-pressed={neutralActive}
         className={cn(styles.pigmentChip, styles.neutralChip)}
         onClick={(event) => selectAccent(I484_DEFAULT_ACCENT, event)}
-        title={`黒（無彩） ${I484_DEFAULT_ACCENT}（ダーク時 #FFFFFF）`}
+        title={neutralTitle}
         type="button"
       >
         {neutralActive ? (

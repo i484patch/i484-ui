@@ -5,31 +5,46 @@
 
 @keyframes sigSparkFly {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.85);
   }
-  30% {
+  55% {
     opacity: 1;
     transform: translate3d(var(--sx), var(--sy), 0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(calc(var(--sx) * 1.45), calc(var(--sy) * 1.45), 0) scale(0.35);
+    transform: translate3d(var(--sx), var(--sy), 0) scale(1);
   }
 }
 
 @keyframes sigBloomItem {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.5);
+    transform: translate3d(0, 0, 0) scale(0.92);
   }
-  70% {
+  30% {
     opacity: 1;
-    transform: translate3d(calc(var(--bx) * 1.05), calc(var(--by) * 1.05), 0) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(var(--bx), var(--by), 0) scale(1.005);
   }
   100% {
     opacity: 1;
     transform: translate3d(var(--bx), var(--by), 0) scale(1);
+  }
+}
+
+@keyframes sigRatingSnap {
+  0% {
+    transform: scale(0.9);
+  }
+  70% {
+    transform: scale(1.005);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
@@ -64,7 +79,7 @@
 }
 
 /* ============================================================================
- * 1. HoldConfirmButton (ぐーっ -> かちっ)
+ * 1. HoldConfirmButton (くっ -> こりっ)
  * ============================================================================ */
 .holdBtn {
   position: relative;
@@ -89,8 +104,9 @@
   box-shadow: var(--i484-control-shadow);
   transition:
     transform var(--i484-dur-settle) var(--i484-ease-settle),
-    color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 @supports (corner-shape: squircle) {
@@ -110,15 +126,18 @@
 }
 
 .holdBtnHolding {
-  transform: scale(0.975);
-  transition: transform var(--i484-dur-press) ease-out;
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition:
+    transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .holdBtnConfirmed {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
-  transition: transform var(--i484-dur-confirm) var(--i484-ease-confirm);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
+  transition: transform var(--i484-dur-detent) var(--i484-ease-detent);
+  animation: global(i484-detent-lock) var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .holdBtnDanger.holdBtnConfirmed {
@@ -127,11 +146,13 @@
 
 .holdGauge {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  bottom: 0;
   z-index: 0;
+  height: 3px;
   pointer-events: none;
   background-color: var(--i484-accent);
-  opacity: 0.2;
+  opacity: 1;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 140ms var(--i484-ease-glide);
@@ -143,7 +164,6 @@
 
 .holdBtnDanger .holdGauge {
   background-color: var(--i484-danger);
-  opacity: 0.22;
 }
 
 .holdBtnHolding .holdGauge {
@@ -152,7 +172,7 @@
 }
 
 .holdBtnConfirmed .holdGauge {
-  opacity: 0;
+  opacity: 1;
   transform: scaleX(1);
 }
 
@@ -173,7 +193,7 @@
 }
 
 /* ============================================================================
- * 2. KachiReaction (ぐにっ -> かちっ + 4 sparks + rolling count)
+ * 2. KachiReaction (くっ -> こりっ + 4 sparks + rolling count)
  * ============================================================================ */
 .reactionBtn {
   position: relative;
@@ -195,9 +215,10 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
-    background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .reactionBtn:focus-visible {
@@ -206,14 +227,19 @@
 }
 
 .reactionBtn:active {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  box-shadow: 0 0 0 transparent;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .reactionBtnActive {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
+  transition:
+    transform var(--i484-dur-detent) var(--i484-ease-detent),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    background-color var(--i484-dur-detent) var(--i484-ease-detent),
+    color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .reactionIconWrap {
@@ -228,14 +254,15 @@
   width: 6px;
   height: 6px;
   pointer-events: none;
-  background-color: var(--i484-accent);
+  background-color: var(--i484-accent-ink);
   border: 1px solid var(--i484-grain-outline);
   border-radius: 2px;
-  animation: sigSparkFly 360ms var(--i484-ease-glide) forwards;
+  opacity: 0;
+  animation: sigSparkFly 140ms var(--i484-ease-detent) forwards;
 }
 
 /* ============================================================================
- * 3. KororoRating (ころっ -> かちっ)
+ * 3. KororoRating (ころっ -> こりっ)
  * ============================================================================ */
 .ratingGroup {
   display: inline-flex;
@@ -258,8 +285,8 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .ratingBtn:focus-visible {
@@ -270,12 +297,12 @@
 .ratingBtnLit {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: global(i484-cascade-in) var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: sigRatingSnap var(--i484-dur-detent) var(--i484-ease-detent) both;
   animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
 /* ============================================================================
- * 4. DetentSlider (カチッ -> すとんっ)
+ * 4. DetentSlider (こりっ -> ぴたっ)
  * ============================================================================ */
 .detentWrap {
   display: flex;
@@ -348,30 +375,44 @@
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: 2px;
-  transition: background-color var(--i484-dur-fast) ease;
+  transition: background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .detentTickActive {
   background-color: var(--i484-accent);
 }
 
+.detentThumbTrack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--i484-dur-detent) var(--i484-ease-detent);
+}
+
 .detentThumb {
   position: absolute;
   top: 50%;
+  left: 0;
   width: 24px;
   height: 24px;
-  margin-inline-start: -12px;
+  margin-left: -12px;
   pointer-events: none;
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-sm);
   box-shadow: var(--i484-control-shadow);
-  transform: translateY(-50%) scale(1);
-  transition: inset-inline-start var(--i484-dur-settle) var(--i484-ease-settle);
+  transform: translateY(-50%);
 }
 
 .detentTrackDragging .detentFill,
-.detentTrackDragging .detentThumb {
+.detentTrackDragging .detentThumbTrack {
+  transition: none;
+}
+
+.detentTrackKeyboard .detentFill,
+.detentTrackKeyboard .detentThumbTrack,
+.detentTrackKeyboard .detentFloatingVal {
   transition: none;
 }
 
@@ -393,12 +434,12 @@
   opacity: 0;
   transform: translate(-50%, 4px) scale(0.92);
   transition:
-    opacity var(--i484-dur-fast) ease,
+    opacity var(--i484-dur-fast) var(--i484-ease-glide),
     transform var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .detentTrackActive .detentFill,
-.detentTrackActive .detentThumb {
+.detentTrackActive .detentThumbTrack {
   transition: none;
 }
 
@@ -408,7 +449,7 @@
 }
 
 /* ============================================================================
- * 5. KineticCounter (すーっ + すとんっ, zero width shift)
+ * 5. KineticCounter (すーっ + ぴたっ, zero width shift)
  * ============================================================================ */
 .counterWrap {
   display: inline-flex;
@@ -426,10 +467,38 @@
   vertical-align: bottom;
 }
 
-.counterDigitTrack {
+.counterDigitRoll {
   display: flex;
   flex-direction: column;
-  transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
+  animation-duration: var(--i484-dur-detent);
+  animation-timing-function: var(--i484-ease-detent);
+  animation-fill-mode: both;
+}
+
+.counterDigitRollDown {
+  animation-name: counterRollDown;
+}
+
+.counterDigitRollUp {
+  animation-name: counterRollUp;
+}
+
+@keyframes counterRollDown {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes counterRollUp {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .counterDigitCell {
@@ -471,7 +540,7 @@
 }
 
 /* ============================================================================
- * 7. FlipGrainCard (ぐにっ -> くるん -> すとんっ)
+ * 7. FlipGrainCard (くっ -> くるん -> ぴたっ)
  * ============================================================================ */
 .flipScene {
   width: 100%;
@@ -493,7 +562,8 @@
   background: transparent;
   border: 0;
   transform-style: preserve-3d;
-  transition: transform calc(var(--i484-dur-panel) * var(--i484-dur-scale)) var(--i484-ease-glide);
+  transition: transform calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-detent);
+  will-change: transform;
 }
 
 .flipCardBtn:focus-visible {
@@ -502,8 +572,22 @@
   border-radius: var(--i484-radius-card);
 }
 
+.flipCardBtn:active {
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+.flipCardBtn:active .flipFace {
+  background-color: var(--i484-grain-hover);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
 .flipCardFlipped {
   transform: rotateY(180deg);
+}
+
+.flipCardFlipped:active {
+  transform: rotateY(180deg) translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
 }
 
 .flipFace {
@@ -517,24 +601,33 @@
   background-color: var(--i484-grain);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-grain-shadow);
+  box-shadow:
+    var(--i484-grain-shadow),
+    0 2px 0 var(--i484-grain-outline);
   backface-visibility: hidden;
   visibility: visible;
-  transition: visibility 0s linear 0s;
+  transform: translateZ(1px);
+  transition:
+    visibility 0s linear 0s,
+    background-color calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .flipFaceBack {
   background-color: var(--i484-grain-selected);
-  transform: rotateY(180deg);
+  box-shadow:
+    var(--i484-grain-shadow-selected),
+    0 2px 0 var(--i484-grain-outline);
+  transform: rotateY(180deg) translateZ(1px);
 }
 
 .flipFaceHidden {
   visibility: hidden;
-  transition: visibility 0s linear calc(var(--i484-dur-panel) * var(--i484-dur-scale));
+  transition: visibility 0s linear calc(var(--i484-dur-base) * var(--i484-dur-scale));
 }
 
 /* ============================================================================
- * 8. SwipeDismissCard (ぐにっ -> すーっ -> かちっ -> すーっ / キャンセル: すとんっ)
+ * 8. SwipeDismissCard (くっ -> すーっ -> こりっ -> すーっ / キャンセル: ぴたっ)
  * ============================================================================ */
 .swipeSlot {
   width: 100%;
@@ -583,14 +676,14 @@
   opacity: 0;
   transform: scale(0.82);
   transition:
-    color var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .swipeConfirmPillArmed {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide) both;
+  animation: global(i484-detent-lock) var(--i484-dur-detent) var(--i484-ease-detent) both;
 }
 
 .swipeCard {
@@ -637,22 +730,25 @@
   border: 0;
   border-radius: var(--i484-radius-sm);
   transition:
-    transform var(--i484-dur-press) var(--i484-ease-glide),
-    color var(--i484-dur-fast) ease,
-    box-shadow var(--i484-dur-fast) ease,
-    background-color var(--i484-dur-fast) ease;
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
+    color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
-.swipeDismissBtn:hover {
-  color: var(--i484-ink);
-  background-color: var(--i484-ghost-hover-bg);
-  box-shadow: var(--i484-ghost-hover-ring);
+@media (hover: hover) and (pointer: fine) {
+  .swipeDismissBtn:hover {
+    color: var(--i484-ink);
+    background-color: var(--i484-ghost-hover-bg);
+    box-shadow: var(--i484-ghost-hover-ring);
+  }
 }
 
 .swipeDismissBtn:active {
   background-color: var(--i484-ghost-active-bg);
   box-shadow: var(--i484-press-recess-shadow);
-  transform: scale(0.94);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .swipeDismissBtn:focus-visible {
@@ -661,7 +757,7 @@
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (ぐにっ -> ころっ -> かちっ)
+ * 9. ThumbBloomAction (くっ -> ころっ -> こりっ)
  * ============================================================================ */
 .bloomAnchor {
   position: relative;
@@ -688,12 +784,22 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-control-shadow);
-  transition: transform var(--i484-dur-confirm) var(--i484-ease-confirm);
+  transition:
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .bloomTrigger:active {
-  transform: scale(0.92);
-  transition: transform var(--i484-dur-press) ease-out;
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition:
+    transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
+}
+
+.bloomTrigger:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 .bloomTriggerIcon {
@@ -723,13 +829,19 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-float-shadow);
-  animation: sigBloomItem var(--i484-dur-base) var(--i484-ease-glide) both;
+  animation: sigBloomItem var(--i484-dur-fast) var(--i484-ease-glide) both;
   animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
 }
 
 .bloomPetal:active {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.bloomPetal:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -774,7 +886,30 @@
   background-color: var(--i484-grain);
   border: 0;
   transform: translate3d(0, 0, 0);
-  transition: transform 280ms var(--i484-ease-glide);
+  transition:
+    transform calc(var(--i484-dur-base) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    background-color calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
+}
+
+.peelCover::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 1px;
+  pointer-events: none;
+  content: "";
+  background-color: var(--i484-grain-outline);
+}
+
+.peelCover:active {
+  background-color: var(--i484-grain-hover);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.peelCover:not(.peelCoverPeeled):active {
+  transform: translate3d(0, var(--i484-press-y), 0) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .peelCoverPeeled {
@@ -785,17 +920,23 @@
   transform: translate3d(calc(100% - 42px), 0, 0);
 }
 
+.peelCoverPeeled:active {
+  transform: translate3d(calc(-100% + 42px), var(--i484-press-y), 0);
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+:global([dir="rtl"]) .peelCoverPeeled:active {
+  transform: translate3d(calc(100% - 42px), var(--i484-press-y), 0);
+}
+
 .peelCornerTab {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  min-width: 32px;
+  width: 32px;
   height: 32px;
-  font-family: var(--i484-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  font-weight: var(--i484-weight-bold);
+  padding: 0;
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
   border: 1px solid var(--i484-grain-outline);
@@ -803,7 +944,7 @@
 }
 
 /* ============================================================================
- * 11. ConfirmSwapButton (ぐにっ -> すとんっ / 2-step safe confirm)
+ * 11. ConfirmSwapButton (くっ -> ぴたっ / 2-step safe confirm)
  * ============================================================================ */
 .confirmSwapWrap {
   display: inline-flex;
@@ -830,19 +971,26 @@
   box-shadow: var(--i484-control-shadow);
   transition:
     transform var(--i484-dur-settle) var(--i484-ease-settle),
-    background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .confirmSwapBtn:active {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .confirmSwapArmed {
   color: var(--i484-status-ink);
   background-color: var(--i484-danger);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
+  box-shadow: var(--i484-grain-shadow-selected);
+  transition:
+    transform var(--i484-dur-detent) var(--i484-ease-detent),
+    box-shadow var(--i484-dur-detent) var(--i484-ease-detent),
+    background-color var(--i484-dur-detent) var(--i484-ease-detent),
+    color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .confirmCancelCol {
@@ -851,7 +999,7 @@
   opacity: 0;
   transition:
     grid-template-columns var(--i484-dur-base) var(--i484-ease-glide),
-    opacity var(--i484-dur-fast) ease;
+    opacity var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .confirmCancelColOpen {
@@ -876,10 +1024,23 @@
   background-color: var(--i484-well);
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
+  transition:
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
+}
+
+.confirmCancelBtn:active {
+  background-color: var(--i484-well-hover);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
+.confirmCancelBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 /* ============================================================================
- * 12. StatusPill (すーっ + すとんっ / expanding dynamic status grain)
+ * 12. StatusPill (すーっ + ぴたっ / expanding dynamic status grain)
  * ============================================================================ */
 .statusPill {
   display: inline-flex;
@@ -896,14 +1057,16 @@
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
   transition:
-    background-color var(--i484-dur-fast) ease,
-    color var(--i484-dur-fast) ease;
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .statusPillDone {
   color: var(--i484-status-ink);
   background-color: var(--i484-success);
-  animation: global(i484-confirm-lock) var(--i484-dur-confirm) var(--i484-ease-glide);
+  transition:
+    background-color var(--i484-dur-detent) var(--i484-ease-detent),
+    color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .statusPillError {
@@ -930,7 +1093,7 @@
   opacity: 0;
   transition:
     grid-template-columns var(--i484-dur-base) var(--i484-ease-glide),
-    opacity var(--i484-dur-fast) ease;
+    opacity var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .statusDetailColOpen {
@@ -955,7 +1118,7 @@
   opacity: 0;
   transition:
     grid-template-rows var(--i484-dur-base) var(--i484-ease-glide),
-    opacity var(--i484-dur-fast) ease;
+    opacity var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
 .collapseGridOpen {
@@ -977,12 +1140,16 @@
   z-index: 50;
   background-color: var(--i484-backdrop);
   opacity: 1;
-  transition: opacity var(--i484-dur-fast) var(--i484-ease-glide);
+  transition: opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
 .sheetBackdrop[data-starting-style],
 .sheetBackdrop[data-ending-style] {
   opacity: 0;
+}
+
+.sheetBackdrop[data-ending-style] {
+  transition: opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .sheetPopup {
@@ -1012,6 +1179,10 @@
 .sheetPopup[data-starting-style],
 .sheetPopup[data-ending-style] {
   transform: translate3d(0, 100%, 0);
+}
+
+.sheetPopup[data-ending-style] {
+  transition: transform var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .sheetHandleArea {
@@ -1058,7 +1229,7 @@
   border: 0;
   border-radius: var(--i484-radius-control);
   transition:
-    transform var(--i484-dur-press) var(--i484-ease-glide),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
@@ -1075,7 +1246,13 @@
 .sheetCloseBtn:active {
   background-color: var(--i484-ghost-active-bg);
   box-shadow: var(--i484-press-recess-shadow);
-  transform: scale(0.95);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
+}
+
+.sheetCloseBtn:focus-visible {
+  outline: 2px solid var(--i484-accent-ui);
+  outline-offset: 2px;
 }
 
 .sheetBody {
@@ -1140,8 +1317,7 @@
   .swipeConfirmPill,
   .swipeDismissBtn,
   .peelCover,
-  .counterDigitTrack,
-  .detentThumb,
+  .detentThumbTrack,
   .detentFill,
   .confirmCancelCol,
   .statusDetailCol,
@@ -1154,5 +1330,17 @@
 
   .flipFaceHidden {
     transition-delay: 0ms;
+  }
+
+  .counterDigitRoll {
+    animation: none;
+  }
+
+  .counterDigitRollDown {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .counterDigitRollUp {
+    transform: translate3d(0, 0, 0);
   }
 }

@@ -93,7 +93,7 @@ Region-scoped overrides work without JavaScript:
 | :--------------------------------------- | :---------------------------------------------------------------------------------- |
 | `@i484patch/i484-ui`                     | React components, hooks, tokens, motion constants, types                            |
 | `@i484patch/i484-ui/tokens`              | 12-pigment palette + neutral black accent, theme definitions, WCAG contrast helpers |
-| `@i484patch/i484-ui/motion`              | 5-vocabulary motion springs, transitions, variants                                  |
+| `@i484patch/i484-ui/motion`              | 6-vocabulary motion springs, transitions, variants                                  |
 | `@i484patch/i484-ui/styles.css`          | All component styles + bundled `tokens.css`                                         |
 | `@i484patch/i484-ui/tokens.css`          | Framework-agnostic token layer                                                      |
 | `@i484patch/i484-ui/print.css`           | Print utilities                                                                     |

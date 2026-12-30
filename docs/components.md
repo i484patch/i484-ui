@@ -16,7 +16,7 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `useI484Theme` / `useOptionalI484Theme`                                                                | Theme state & `startTransition(kind, updater, origin?)`                                                                    | `{ theme, accent, setTheme, setAccent, setReducedMotion, startTransition }`                                                          |
 | `useI484I18n` / `useI484T` / `useI484Locale` / `useI484Direction`                                      | Locale, messages, formatters (`formatNumber`, `formatDate`), resolved direction                                            | `createI484I18n(locale, dir?, messages?)` also exported                                                                              |
 | `I484_DEFAULT_ACCENT` / `I484_NEUTRAL_ACCENT` / `I484_PALETTE` / `I484_THEMES` / `I484_PIGMENT_GROUPS` | 12 pigments (`I484_PALETTE`) + neutral black accent (`"black"` / `#000000`, dark `#FFFFFF`), 2 base themes, pigment groups | `isI484AccentId`, `isI484PigmentId`, `getI484AccentDef`, `getContrastRatio`, `getRelativeLuminance` from `@i484patch/i484-ui/tokens` |
-| `I484_MOTION`, springs, easings, durations                                                             | 5-vocabulary motion constants                                                                                              | also `@i484patch/i484-ui/motion`                                                                                                     |
+| `I484_MOTION`, springs, easings, durations                                                             | 6-vocabulary motion constants                                                                                              | also `@i484patch/i484-ui/motion`                                                                                                     |
 | `useDeckNavigation`                                                                                    | 2D keyboard navigation for custom decks                                                                                    | container ref + enabled option                                                                                                       |
 | `prepareI484ArtSvg`                                                                                    | DOMPurify-based SVG sanitizer + ID namespacing                                                                             | client-side; returns `""` outside DOM                                                                                                |
 
@@ -139,15 +139,15 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
 | `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
-## 9. Signature grains (カタログ分類 18 / ライブラリ分類 20)
+## 9. Signature grains (カタログ分類 26)
 
-`HoldConfirmButton` (press-and-hold confirm, keyboard Space/Enter hold), `ConfirmSwapButton`
-(two-stage confirm), `CollapseGrain` (grid 0fr↔1fr), `StatusPill`, `KororoStack`,
-`KachiReaction`, `KororoRating`, `DetentSlider` (`role="slider"`, arrow keys),
-`FlipGrainCard`, `SwipeDismissCard` (pointer swipe + dismiss button), `KineticCounter`,
-`ThumbBloomAction`, `PeelRevealCard`, `UndoToastGrain`, `CompareCurtain`
-(`role="slider"`, arrow/Home/End), `ElasticOtpInput` (single input + visual slots, one-time-code),
-`BatchActionTray`, `AutoHeightGrain`. `BottomSheet` と `ThumbSnapSheet` はオーバーレイ系に分類しています。
+`KororoLoader`, `HoldConfirmButton`, `ConfirmSwapButton`, `KachiReaction`, `ThumbBloomAction`,
+`SplitHero`, `GrainList`, `DetentSlider` (`role="slider"`, arrow keys), `ElasticOtpInput`
+(single input + visual slots, one-time-code), `CardDeck`, `ArtFrame`, `Stamp`, `FlipGrainCard`,
+`SwipeDismissCard` (pointer swipe + dismiss button), `PeelRevealCard`, `CompareCurtain`
+(`role="slider"`, arrow/Home/End), `ScaleProgress`, `SpecGrid`, `KororoStack`, `KororoRating`,
+`KineticCounter`, `IndexRail`, `ThumbSnapSheet`, `BatchActionTray`, `PigmentPicker`, `CameraStage`.
+`UndoToastGrain`, `SwatchStrip`, `SpecList`, `I484Art` などは通常コンポーネントとして掲載しています。
 
 All respect `prefers-reduced-motion`, touch hygiene (no accidental selection/callout/tap-flash)
 and expose keyboard/button alternatives for gesture-first behaviour.

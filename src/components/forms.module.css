@@ -184,7 +184,7 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
   transition:
-    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
+    transform var(--i484-dur-settle) var(--i484-ease-settle),
     background-color var(--i484-dur-fast) ease,
     border-color var(--i484-dur-fast) ease;
 }
@@ -201,8 +201,8 @@
 }
 
 .checkboxRoot:active:not([data-disabled]) {
-  transform: scale(var(--i484-press-scale));
-  transition: transform var(--i484-dur-press) ease-out;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .checkboxIndicator {
@@ -233,7 +233,7 @@
   stroke-dashoffset: 0;
 }
 
-/* Switch: GPU-only ぐにっ -> かちっ tactile block sliding on a rail */
+/* Switch: GPU-only くっ -> こりっ tactile block sliding on a rail */
 .switchRoot {
   position: relative;
   display: inline-flex;
@@ -270,7 +270,7 @@
   border-radius: var(--i484-radius-inner);
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    transform var(--i484-dur-confirm) var(--i484-ease-confirm),
+    transform var(--i484-dur-detent) var(--i484-ease-detent),
     background-color var(--i484-dur-fast) ease;
 }
 
@@ -280,13 +280,13 @@
 }
 
 .switchRoot:active:not([data-disabled]) .switchThumb {
-  transform: translate3d(0, 0, 0) scale(0.88);
-  transition: transform var(--i484-dur-press) ease-out;
+  transform: translate3d(0, var(--i484-press-y), 0) scale(var(--i484-press-scale));
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
-  transform: translate3d(20px, 0, 0) scale(0.88);
-  transition: transform var(--i484-dur-press) ease-out;
+  transform: translate3d(20px, var(--i484-press-y), 0) scale(var(--i484-press-scale));
+  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 :global([dir="rtl"]) .switchRoot[data-checked] .switchThumb {
@@ -294,7 +294,7 @@
 }
 
 :global([dir="rtl"]) .switchRoot[data-checked]:active:not([data-disabled]) .switchThumb {
-  transform: translate3d(-20px, 0, 0) scale(0.88);
+  transform: translate3d(-20px, var(--i484-press-y), 0) scale(var(--i484-press-scale));
 }
 
 /* RadioGroup */
@@ -323,7 +323,10 @@
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-inner);
-  transition: border-color var(--i484-dur-fast) ease;
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease,
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 .radioRoot:focus-visible {
@@ -335,23 +338,26 @@
   border-color: var(--i484-accent-ui);
 }
 
+.radioRoot:active:not([data-disabled]) {
+  background-color: var(--i484-ghost-active-bg);
+  box-shadow: var(--i484-press-recess-shadow);
+}
+
 .radioIndicator {
   width: 10px;
   height: 10px;
   background-color: var(--i484-accent);
   border-radius: 3px;
-  animation: i484-radio-pop var(--i484-dur-confirm) var(--i484-ease-confirm);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--i484-dur-detent) var(--i484-ease-detent),
+    transform var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
-@keyframes i484-radio-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.radioIndicator[data-unchecked] {
+  opacity: 0;
+  transform: scale(0.9);
 }
 
 /* Slider */
@@ -426,16 +432,26 @@
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
-  transition: border-color var(--i484-dur-fast) ease;
+  transition:
+    border-color var(--i484-dur-fast) ease,
+    background-color var(--i484-dur-fast) ease,
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
-.selectTrigger:hover {
-  border-color: var(--i484-stock-line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .selectTrigger:hover {
+    border-color: var(--i484-stock-line-strong);
+  }
 }
 
 .selectTrigger:focus-visible {
   outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
+}
+
+.selectTrigger:active:not(:disabled):not([data-disabled]) {
+  background-color: var(--i484-well-hover);
+  box-shadow: var(--i484-press-recess-shadow);
 }
 
 .selectValue {
@@ -469,24 +485,43 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-fast) var(--i484-ease-glide),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
-.selectPopup[data-starting-style] {
+.selectPopup[data-starting-style],
+.selectPopup[data-ending-style] {
   opacity: 0;
-  transform: translate3d(0, -4px, 0) scale(0.96);
+  transform: scale(0.95);
+}
+
+.selectPopup[data-side="bottom"][data-starting-style],
+.selectPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.selectPopup[data-side="top"][data-starting-style],
+.selectPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.selectPopup[data-side="left"][data-starting-style],
+.selectPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.selectPopup[data-side="right"][data-starting-style],
+.selectPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .selectPopup[data-ending-style] {
-  opacity: 0;
-  transform: translate3d(0, -3px, 0) scale(0.97);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease-glide),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 @keyframes selectCascadeIn {
@@ -515,7 +550,7 @@
   outline: none;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) ease;
-  animation: selectCascadeIn calc(var(--i484-dur-confirm) * var(--i484-dur-scale))
+  animation: selectCascadeIn calc(var(--i484-dur-detent) * var(--i484-dur-scale))
     var(--i484-ease-glide) backwards;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step) *

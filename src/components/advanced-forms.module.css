@@ -35,7 +35,8 @@
   box-shadow: var(--i484-control-shadow);
   transition:
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide);
+    background-color var(--i484-dur-fast) var(--i484-ease-glide),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -52,8 +53,10 @@
   border: 0;
 }
 
-.multiTrigger:hover:not(:disabled) {
-  border-color: var(--i484-stock-line-strong);
+@media (hover: hover) and (pointer: fine) {
+  .multiTrigger:hover:not(:disabled) {
+    border-color: var(--i484-stock-line-strong);
+  }
 }
 
 .multiTrigger:focus-visible {
@@ -63,6 +66,11 @@
 
 .multiTrigger[aria-expanded="true"] {
   border-color: var(--i484-accent-ui);
+}
+
+.multiTrigger:active:not(:disabled) {
+  background-color: var(--i484-well-hover);
+  box-shadow: var(--i484-press-recess-shadow);
 }
 
 .multiTrigger:disabled {
@@ -151,15 +159,43 @@
   border: var(--i484-border-width) solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
+  transform: translateY(0) scale(1);
+  transform-origin: var(--transform-origin);
   transition:
-    opacity var(--i484-dur-fade) var(--i484-ease-glide),
-    transform var(--i484-dur-fast) var(--i484-ease-glide);
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
 .panel[data-starting-style],
 .panel[data-ending-style] {
   opacity: 0;
-  transform: translate3d(0, -4px, 0) scale(0.98);
+  transform: scale(0.95);
+}
+
+.panel[data-side="bottom"][data-starting-style],
+.panel[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.panel[data-side="top"][data-starting-style],
+.panel[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.panel[data-side="left"][data-starting-style],
+.panel[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.panel[data-side="right"][data-starting-style],
+.panel[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
+}
+
+.panel[data-ending-style] {
+  transition:
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .optionList {
@@ -239,8 +275,8 @@
 }
 
 .checkboxInput:not(:disabled):active + .checkboxBox {
-  transform: scale(var(--i484-press-scale));
-  transition-duration: var(--i484-dur-press);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .optionLabel {
@@ -501,7 +537,10 @@
   border: var(--i484-border-width) solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-control-shadow);
-  transition: border-color var(--i484-dur-fast) var(--i484-ease-glide);
+  transition:
+    border-color var(--i484-dur-fast) var(--i484-ease-glide),
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -529,6 +568,12 @@
 .colorSwatch:focus-visible {
   outline: 2px solid var(--i484-accent-ui);
   outline-offset: 2px;
+}
+
+.colorSwatch:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .colorSwatch:disabled {
@@ -605,7 +650,7 @@
   box-shadow: var(--i484-control-shadow);
   transition:
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
-    transform var(--i484-dur-press) var(--i484-ease-glide);
+    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle);
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -627,7 +672,9 @@
 }
 
 .presetButton:active:not(:disabled) {
-  transform: scale(var(--i484-press-scale));
+  box-shadow: none;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
+  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .presetButton:disabled {

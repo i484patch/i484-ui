@@ -100,7 +100,7 @@ describe("signature components in English", () => {
     const bloom = screen.getByRole("button", { name: "Expand actions" });
     fireEvent.click(bloom);
     expect(screen.getByRole("button", { name: "Share" })).toBeInTheDocument();
-    expect(screen.getByText("Peel")).toBeInTheDocument();
+    expect(screen.getByLabelText("Toggle cover")).toBeInTheDocument();
 
     await expectNoAxeViolations(container);
   });
@@ -186,7 +186,7 @@ describe("signature component Japanese defaults", () => {
     expect(screen.getByRole("button", { name: "選択を解除" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^カードを表裏反転/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "アクションを展開" })).toBeInTheDocument();
-    expect(screen.getByText("めくる")).toBeInTheDocument();
+    expect(screen.getByLabelText("カバーを開閉")).toBeInTheDocument();
   });
 
   it("keeps the original Japanese BottomSheet labels", () => {
@@ -261,7 +261,7 @@ describe("signature component explicit prop overrides", () => {
     expect(screen.getByRole("button", { name: "Favorite" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Turn card/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "More actions" })).toBeInTheDocument();
-    expect(screen.getByText("Open")).toBeInTheDocument();
+    expect(screen.getByLabelText("Open")).toBeInTheDocument();
     expect(screen.getByRole("toolbar")).toHaveTextContent("picked");
   });
 });

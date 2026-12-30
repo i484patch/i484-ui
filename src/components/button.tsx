@@ -4,7 +4,7 @@ import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import {
-  I484_SPRING_CONFIRM,
+  I484_SPRING_DETENT,
   I484_SPRING_SETTLE,
   I484_TRANSITION_EXIT,
   I484_TRANSITION_FAST,
@@ -152,8 +152,8 @@ export function StatusButton({
           animate={{ opacity: 1, scale: 1 }}
           aria-hidden="true"
           className={styles.checkWrap}
-          initial={{ opacity: 0, scale: 0.64 }}
-          transition={I484_SPRING_CONFIRM}
+          initial={{ opacity: 0, scale: 0.92 }}
+          transition={I484_SPRING_DETENT}
         >
           <Check size={14} weight="bold" />
         </m.span>
@@ -164,7 +164,7 @@ export function StatusButton({
 
   let statusTransition: Transition = I484_TRANSITION_FAST;
   if (status === "done") {
-    statusTransition = I484_SPRING_CONFIRM;
+    statusTransition = I484_SPRING_DETENT;
   } else if (status === "idle") {
     statusTransition = I484_SPRING_SETTLE;
   }
@@ -177,6 +177,7 @@ export function StatusButton({
         styles[variant],
         styles[size],
         status === "done" && styles.statusDoneActive,
+        status === "loading" && styles.statusBtnLoading,
         className,
       )}
       disabled={disabled || status === "loading"}
@@ -205,7 +206,7 @@ export function StatusButton({
             animate={{ opacity: 1, scale: 1 }}
             className={styles.statusLabel}
             exit={{ opacity: 0, scale: 0.9, transition: I484_TRANSITION_EXIT }}
-            initial={{ opacity: 0, scale: status === "loading" ? 0.94 : 0.86 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             key={status}
             transition={statusTransition}
           >

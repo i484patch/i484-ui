@@ -1,3 +1,4 @@
+import { Star } from "@phosphor-icons/react";
 import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 
@@ -358,7 +359,8 @@ function KachiReactionDemo() {
         </span>
       </DemoRow>
       <span style={HINT_STYLE}>
-        押すと「かちっ」と弾み、4 粒のスパークが散ります。選択を解除するとカウントが 1 減ります。
+        押すと「こりっ」と弾み、4 粒のスパークが硬質に弾けます。選択を解除するとカウントが 1
+        減ります。
       </span>
     </DemoCol>
   );
@@ -374,7 +376,7 @@ function KachiReactionCustomDemo() {
         <KachiReaction
           active={active}
           count={active ? 128 : 127}
-          icon={<span aria-hidden="true">★</span>}
+          icon={<Star aria-hidden="true" size={16} weight="bold" />}
           label="お気に入りに追加"
           onActiveChange={(next) => {
             setActive(next);
@@ -464,8 +466,8 @@ function DetentSliderDemo() {
         value: {value}% / step: 25
       </span>
       <span style={HINT_STYLE}>
-        矢印キーで ±25 ずつ移動（RTL では増減方向が反転）、上下キーでも調整できます。トラックを
-        ドラッグすると磁石のように刻みへ吸着します。
+        矢印キーで ±25 ずつ移動（RTL では増減方向が反転）、上下キーでも調整できます。 ドラッグ中は
+        1:1 で追従し、離すと最寄りの刻みへ硬質にスナップします。
       </span>
     </DemoCol>
   );
@@ -523,8 +525,8 @@ function KineticCounterDemo() {
         </span>
       </DemoRow>
       <span style={HINT_STYLE}>
-        value を親の state
-        で制御しています。桁数が同じ間は横幅がほぼ揺れず、数字だけが縦に滑ります。
+        value を親の state で制御しています。桁数が同じ間は横幅がほぼ揺れず、変わった桁だけが最短 1
+        ステップで硬質に転がります。
       </span>
     </DemoCol>
   );
@@ -732,7 +734,8 @@ export const signatureAPages: CatalogPage[] = [
     slug: "hold-confirm-button",
     title: "HoldConfirmButton",
     subtitle: "長押し確定ボタン",
-    group: "signature",
+    group: "actions",
+    signature: true,
     description:
       "押し続けて確定する、誤操作を防ぐための長押し確定ボタンです。pointerdown / keydown で保持を開始し、holdMs 保持すると onConfirm が呼ばれて確定表示へ移り、約 1.3 秒後に待機状態へ自動で戻ります。",
     components: ["HoldConfirmButton"],
@@ -873,7 +876,8 @@ export const signatureAPages: CatalogPage[] = [
     slug: "confirm-swap-button",
     title: "ConfirmSwapButton",
     subtitle: "2 段階確認スワップボタン",
-    group: "signature",
+    group: "actions",
+    signature: true,
     description:
       "1 回目の押下で確認状態に切り替わり、2 回目で実行する 2 段階確認ボタンです。確認状態ではキャンセル用の × ボタンが展開し、autoResetMs 経過で自動的に待機状態へ戻ります。",
     components: ["ConfirmSwapButton"],
@@ -978,7 +982,7 @@ export const signatureAPages: CatalogPage[] = [
     notes: [
       "1 回目の押下では onConfirm は呼ばれません。autoResetMs の既定は 4000ms です。",
       "ボタン幅は idleLabel と confirmLabel の広い方に固定され、ラベル切替で横に揺れません。",
-      "armed 時のかちっアニメーションとキャンセル列の展開は prefers-reduced-motion で抑制されます。",
+      "armed 時のこりっアニメーションとキャンセル列の展開は prefers-reduced-motion で抑制されます。",
     ],
     related: ["hold-confirm-button", "undo-toast-grain"],
   },
@@ -986,9 +990,10 @@ export const signatureAPages: CatalogPage[] = [
     slug: "status-pill",
     title: "StatusPill",
     subtitle: "状態ピル",
-    group: "signature",
+    group: "data-display",
+    signature: false,
     description:
-      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のかちっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
+      "状態の粒（ドット）・ラベル・詳細を 1 行で示すステータス表示です。tone に応じて配色と完了時のこりっアニメーションが変わり、active / done / error のときに detail が横へ展開します。",
     components: ["StatusPill"],
     keywords: ["status", "pill", "状態", "進捗", "完了", "エラー", "tone", "detail", "aria-live"],
     examples: [
@@ -1095,7 +1100,8 @@ function StatusPillToneDemo() {
     slug: "kororo-stack",
     title: "KororoStack",
     subtitle: "ころっ積み重ね",
-    group: "signature",
+    group: "data-display",
+    signature: true,
     description:
       "子要素を順番に「ころっ」と時間差で表示するスタックです。triggerKey を変えるとカスケードを再生し、dropping を true にすると逆順で下へこぼれる退場アニメーションになります。",
     components: ["KororoStack"],
@@ -1254,10 +1260,11 @@ function StatusPillToneDemo() {
   {
     slug: "kachi-reaction",
     title: "KachiReaction",
-    subtitle: "かちっリアクション",
-    group: "signature",
+    subtitle: "こりっリアクション",
+    group: "actions",
+    signature: true,
     description:
-      "「いいね」などのリアクションを切り替えるボタンです。押すと「かちっ」と弾み、4 粒のスパークが散って、count を渡すと KineticCounter で件数がくるっと切り替わります。",
+      "「いいね」などのリアクションを切り替えるボタンです。押すと「こりっ」と弾み、4 粒のスパークが 140ms で硬質に弾けて、count を渡すと KineticCounter で件数が最短 1 ステップで切り替わります。",
     components: ["KachiReaction"],
     keywords: [
       "reaction",
@@ -1316,7 +1323,7 @@ function StatusPillToneDemo() {
           active={active}
           count={active ? 128 : 127}
           label="お気に入りに追加"
-          icon={<span aria-hidden="true">★</span>}
+          icon={<Star aria-hidden="true" size={16} weight="bold" />}
           onActiveChange={(next) => {
             setActive(next);
             setLog(next ? "お気に入りに追加しました" : "お気に入りを解除しました");
@@ -1381,7 +1388,7 @@ function StatusPillToneDemo() {
       "アクセシブル名は label（既定は i18n の「いいね」）で、aria-label として設定されます。スパークは aria-hidden の装飾です。",
       "count の数字は aria-label に含まれず、KineticCounter も aria-live ではないため読み上げられません。件数を伝える必要がある場合はボタン外に aria-live のテキストを置いてください。",
       'カスタム icon を渡す場合は装飾として aria-hidden="true" を付けてください。既定のハートは装飾として描画されます。',
-      "44px 以上のタップ領域と touch-action: manipulation を確保し、かちっ・スパークは prefers-reduced-motion で無効になります。",
+      "44px 以上のタップ領域と touch-action: manipulation を確保し、こりっ・スパークは prefers-reduced-motion で無効になります。",
     ],
     notes: [
       "active を渡すと制御コンポーネント、defaultActive は未制御時の初期値になります。",
@@ -1394,7 +1401,8 @@ function StatusPillToneDemo() {
     slug: "kororo-rating",
     title: "KororoRating",
     subtitle: "ころっ評価",
-    group: "signature",
+    group: "data-display",
+    signature: true,
     description:
       "星を押して 1〜max の評価を選ぶ評価コンポーネントです。選んだ星までが「ころっ」と時間差で点灯し、同じ星をもう一度押すと 0 に戻ります。",
     components: ["KororoRating"],
@@ -1494,12 +1502,12 @@ function StatusPillToneDemo() {
       'fieldset に aria-label（既定は i18n の「評価」）を付けてグループ化し、各星ボタンは aria-label="n / max" と aria-pressed を持ちます。',
       "各星は個別の button です。Tab で星を順に移動し、Enter / Space で選択します（矢印キーによるローミングフォーカスはありません）。",
       "同じ値を再度選ぶと 0 にリセットされる仕様です。制御時は onValueChange(0) を state に反映してください。",
-      "星ボタンは 44×44px、touch-action: manipulation。点灯ウェーブは WAAPI で 30ms 間隔、prefers-reduced-motion では再生しません。",
+      "星ボタンは 44×44px、touch-action: manipulation。点灯は CSS アニメーション 120ms を 30ms 間隔で遅延し、prefers-reduced-motion では再生しません。",
       "値の読み上げは各ボタンの aria-pressed と周囲のテキストで補います。評価値そのものを読み上げたい場合は外側に出力を置いてください。",
     ],
     notes: [
       "max は既定 5。value を渡すと制御、defaultValue は未制御の初期値です。",
-      "点灯ウェーブは先頭の星が 210ms、後続が 200ms で 30ms ずつ遅延します。max が大きいと遅延も増えます。",
+      "点灯は 120ms の硬質スナップを 30ms ずつ遅延します（--i484-i）。max が大きいと遅延も増えます。",
       "星の見た目は Phosphor の Star アイコン（点灯時 fill）です。",
     ],
     related: ["kachi-reaction", "kororo-stack"],
@@ -1508,9 +1516,10 @@ function StatusPillToneDemo() {
     slug: "detent-slider",
     title: "DetentSlider",
     subtitle: "刻みスライダー",
-    group: "signature",
+    group: "forms",
+    signature: true,
     description:
-      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は磁石のように連続追従し、離すと最も近い step へ「すーっ」と収まって「すとんっ」と着地します。",
+      "決まった刻みに吸着するスライダーです。ポインターのドラッグ中は 1:1 で追従し、離すと最も近い step へ硬質にスナップします。キーボード操作は 0ms で即時反映されます。",
     components: ["DetentSlider"],
     keywords: [
       "slider",
@@ -1519,7 +1528,8 @@ function StatusPillToneDemo() {
       "スライダー",
       "刻み",
       "音量",
-      "磁石",
+      "スナップ",
+      "1:1",
       "role=slider",
       "unit",
     ],
@@ -1636,7 +1646,7 @@ function StatusPillToneDemo() {
       "キーボードは ArrowLeft / ArrowRight で ±step（RTL では左右の増減が反転）、ArrowUp / ArrowDown でも ±step 移動します。Home / End / PageUp / PageDown は未実装です。",
       "ドラッグは pointer capture で追従し、トラックは 44px 高・touch-action: pan-y のため、縦スクロールを許可します。",
       "ドラッグ中の値バッジは視覚表示のみで、aria-valuetext は設定されません。unit を含めて読み上げたい場合は周囲のテキストで補ってください。",
-      "ツマミの着地アニメーションは WAAPI / CSS ともに prefers-reduced-motion で抑制されます。",
+      "ツマミと塗りは transform（translate3d / scaleX）だけで動き、キーボード操作は 0ms 即時、prefers-reduced-motion では CSS transition が 0.01ms になります。",
     ],
     notes: [
       "commitValue は min を基準に step へ丸め込み、min〜max にクランプします。現在値と同じ場合は onValueChange を呼びません。",
@@ -1649,9 +1659,10 @@ function StatusPillToneDemo() {
     slug: "kinetic-counter",
     title: "KineticCounter",
     subtitle: "キネティックカウンター",
-    group: "signature",
+    group: "data-display",
+    signature: true,
     description:
-      "数値の数字だけを縦方向に滑らせて切り替えるカウンターです。各桁を固定高さのマスクに閉じ込めることで、同じ桁数内での更新時に横幅が揺れないようにしています。",
+      "変わった桁だけを最短 1 ステップで硬質に転がすカウンターです。各桁を固定高さのマスクに閉じ込めることで、同じ桁数内での更新時に横幅が揺れないようにしています。",
     components: ["KineticCounter"],
     keywords: [
       "counter",
@@ -1701,7 +1712,7 @@ function StatusPillToneDemo() {
         id: "signed",
         title: "符号と単位",
         description:
-          "負の値や小数点など、数字以外の文字は静的な文字として表示され、数字部分だけが滑ります。",
+          "負の値や小数点など、数字以外の文字は静的な文字として表示され、数字部分だけが転がります。",
         code: `function KineticCounterSignedDemo() {
   const [temperature, setTemperature] = useState(-4);
 
@@ -1751,14 +1762,14 @@ function StatusPillToneDemo() {
     ],
     a11y: [
       "表示専用のインライン要素（span）で、キーボード操作・フォーカス・タップ領域を持ちません。数値を更新する操作は親側のボタンなどで用意してください。",
-      "aria-live や role は付きません。さらに各桁は 0〜9 の数字を縦に並べたトラックで描画されるため、読み上げでは全数字が含まれる可能性があります。値の読み上げが必要なら親側で aria-label / aria-live のテキストを別途用意してください。",
-      "数字トラックの変化は transform のみで、prefers-reduced-motion では transition-duration が 0.01ms になります。",
+      "aria-live や role は付きません。桁が変わった瞬間は前後の数字 2 つだけが DOM に並び、値の読み上げが必要なら親側で aria-label / aria-live のテキストを別途用意してください。",
+      "数字の変化は transform のみで、prefers-reduced-motion ではアニメーションを省略して新しい数字を即時表示します。",
       "数字は等幅フォント（tabular-nums）で描画され、レイアウトシフトを抑えます。ただし桁数が変わるとマスクの数が増減するため幅は変化します。",
     ],
     notes: [
       'value は数値必須。String(value) を 1 文字ずつ分割し、数字以外の文字（"-" や "." など）は静的な文字として表示します。',
       "prefix / suffix は前後に付加する文字列です。桁区切りや通貨記号の整形は呼び出し側で行います。",
-      "同じ桁数の範囲では横幅が変わらず、数字だけが切り替わります。",
+      "同じ桁数の範囲では横幅が変わらず、変わった桁だけが最短経路の 1 ステップで切り替わります（中間の数字は通りません）。",
     ],
     related: ["status-pill", "kachi-reaction"],
   },
@@ -1766,7 +1777,8 @@ function StatusPillToneDemo() {
     slug: "undo-toast-grain",
     title: "UndoToastGrain",
     subtitle: "元に戻すトースト",
-    group: "signature",
+    group: "overlays",
+    signature: false,
     description:
       "元に戻す操作を備えたトースト通知です。表示中は下部のゲージが durationMs かけて減っていき、時間切れで onDismiss、元に戻すボタンで onUndo が呼ばれます。",
     components: ["UndoToastGrain"],
@@ -1917,10 +1929,10 @@ function StatusPillToneDemo() {
       "元に戻すボタンはネイティブ button で、Tab で移動し Enter / Space で実行できます。ボタンの高さは 36px のため、モバイルで重要な操作なら余白を確保してください。",
       'ゲージ（残り時間）は aria-hidden="true" の装飾で、時間の経過は読み上げられません。自動消去する場合は、消える前に操作できる時間を十分に取ってください。',
       "元に戻すボタンを押してもトーストは自動で閉じません。onUndo 内で open を false にする必要があります。閉じる瞬間にフォーカスがボタン上にある場合、フォーカスは失われるため、親側でフォーカス戻しを検討してください。",
-      "inline=false の固定表示は下部に safe-area を考慮して配置されます。prefers-reduced-motion では CSS の浮上アニメーションが無効になりますが、残り時間ゲージの WAAPI は durationMs で進行します。",
+      "inline=false の固定表示は下部に safe-area を考慮して配置されます。prefers-reduced-motion では CSS の出入りアニメーションが無効になりますが、残り時間ゲージの WAAPI は durationMs で進行します。",
     ],
     notes: [
-      "open が false のときは null を返します。true の間だけ WAAPI のゲージが動き、finish 時に onDismiss を 1 回呼びます。",
+      "open が false になると 110ms のぱつっ exit を見せてからアンマウントします（途中で true に戻ると exit をキャンセル）。true の間だけ WAAPI のゲージが動き、finish 時に onDismiss を 1 回呼びます。",
       "onUndo はゲージのアニメーションをキャンセルしてから呼ばれます。open を false にしないと表示されたままになります。",
       "同じトーストを再表示するには、一度 open を false にしてから true に戻すか、再マウントしてください。",
     ],
@@ -1929,8 +1941,9 @@ function StatusPillToneDemo() {
   {
     slug: "elastic-otp-input",
     title: "ElasticOtpInput",
-    subtitle: "伸縮 OTP 入力",
-    group: "signature",
+    subtitle: "硬質セル OTP 入力",
+    group: "forms",
+    signature: true,
     description:
       "1 つのネイティブ入力に文字を集約し、見た目は桁ごとのセルで表示する OTP 入力です。全角数字を半角へ正規化し、桁がそろうと「ころっ」と完了表示になって onComplete が呼ばれます。",
     components: ["ElasticOtpInput"],
@@ -2049,7 +2062,8 @@ function StatusPillToneDemo() {
         name: "error",
         type: "boolean",
         defaultValue: "false",
-        description: "エラー表示。枠線が danger 色になりシェイクし、完了スタイルを抑止します。",
+        description:
+          "エラー表示。枠線が danger 色になり 60ms の硬質リコイルで応答し、完了スタイルを抑止します。",
       },
       {
         name: "ariaLabel",
@@ -2076,9 +2090,9 @@ function StatusPillToneDemo() {
     a11y: [
       '実際にフォーカスを受けるのは 1 つの input（opacity 0.001 で重ねたネイティブ入力）で、aria-label（既定は i18n の「認証コード」）、inputMode="numeric"、autoComplete="one-time-code"、maxLength を持ちます。スクリーンリーダーでは 1 つの認証コード入力として扱われます。',
       '桁ごとのセルは aria-hidden="true" の視覚表示で、フォーカス中のセルは枠線とアクセントカラーで示されます。Tab は入力全体で 1 停止です。',
-      "error は枠線とシェイクの視覚表現のみで、aria-invalid やエラーテキストは自動付与されません。呼び出し側でエラー説明を表示し、必要なら周囲に関連付けを用意してください。",
+      "error は枠線と 60ms の硬質リコイルの視覚表現のみで、aria-invalid やエラーテキストは自動付与されません。呼び出し側でエラー説明を表示し、必要なら周囲に関連付けを用意してください。",
       "onComplete は桁が maxLen に達した時点で呼ばれ、error=true でも発火します。完了の可否は呼び出し側で error を含めて判定してください。",
-      "入力セルは高さ 46px。エラーシェイクと粒のポップは prefers-reduced-motion で無効になります（キャレットの点滅は残ります）。",
+      "入力セルは高さ 46px。エラーリコイルと粒のポップは prefers-reduced-motion で無効になります（キャレットの点滅は残ります）。",
     ],
     notes: [
       "length は 4〜6 にクランプされ、既定は 6 です。6 桁を超える指定は 6、4 桁未満は 4 になります。",

@@ -34,6 +34,7 @@ const MODULE_ORDER = [
 ];
 
 const STRING_PROPS = ["slug", "title", "subtitle", "description", "group"];
+const BOOLEAN_PROPS = ["signature"];
 const ARRAY_PROPS = ["components", "aliases", "keywords"];
 
 function literalText(node) {
@@ -54,6 +55,20 @@ function unwrapExpression(node) {
     current = current.expression;
   }
   return current;
+}
+
+function resolveBoolean(node) {
+  const current = unwrapExpression(node);
+  if (!current) {
+    return undefined;
+  }
+  if (current.kind === ts.SyntaxKind.TrueKeyword) {
+    return true;
+  }
+  if (current.kind === ts.SyntaxKind.FalseKeyword) {
+    return false;
+  }
+  return undefined;
 }
 
 function getPropertyName(property) {
@@ -77,6 +92,12 @@ function collectPageObject(objectNode, context) {
       if (value !== undefined) {
         data[name] = value;
       }
+    } else if (BOOLEAN_PROPS.includes(name)) {
+      const value = resolveBoolean(property.initializer);
+      if (value === undefined) {
+        throw new Error(`${context.file}: metadata "${name}" must be a boolean literal`);
+      }
+      data[name] = value;
     } else if (ARRAY_PROPS.includes(name)) {
       const values = context.resolveStringArray(property.initializer);
       if (values && values.length > 0) {
@@ -259,6 +280,11 @@ for (const moduleName of MODULE_ORDER) {
     for (const key of STRING_PROPS) {
       if (meta[key] !== undefined) {
         generated += `    ${key}: ${JSON.stringify(meta[key])},\n`;
+      }
+    }
+    for (const key of BOOLEAN_PROPS) {
+      if (meta[key] !== undefined) {
+        generated += `    ${key}: ${meta[key]},\n`;
       }
     }
     for (const key of ARRAY_PROPS) {

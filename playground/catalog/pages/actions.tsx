@@ -721,6 +721,7 @@ export const actionsPages: CatalogPage[] = [
     title: "KororoLoader",
     subtitle: "ローディングインジケーター",
     group: "actions",
+    signature: true,
     description:
       "回転スピナーの代わりに 3 粒の立方体がころっと連鎖するローディング表示です。label を渡すと output 要素として読み上げ対象になります。",
     components: ["KororoLoader"],
@@ -800,7 +801,7 @@ export const actionsPages: CatalogPage[] = [
     subtitle: "セグメント選択",
     group: "actions",
     description:
-      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がすとんっと移動し、矢印キーで選択とフォーカスを移動できます。",
+      "凹んだトラック上で 1 つを選ぶ制御コンポーネントです。選択中の粒がぴたっと移動し、矢印キーで選択とフォーカスを移動できます。",
     components: ["SegmentedControl"],
     keywords: [
       "segmented",
@@ -909,7 +910,7 @@ export const actionsPages: CatalogPage[] = [
     ],
     notes: [
       "制御コンポーネントです。value と onValueChange の両方が必須です。",
-      "選択中項目は粒の移動に layout animation（すとんっ）を使います。",
+      "選択中項目は粒の移動に layout animation（ぴたっ）を使います。",
     ],
     related: ["toggle-group", "button"],
   },

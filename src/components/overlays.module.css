@@ -4,7 +4,7 @@
   z-index: 50;
   background-color: var(--i484-backdrop);
   transition:
-    opacity var(--i484-dur-settle) ease,
+    opacity var(--i484-dur-fast) var(--i484-ease-settle),
     background-color var(--i484-dur-base) var(--i484-ease);
 }
 
@@ -15,6 +15,10 @@
 .backdrop[data-starting-style],
 .backdrop[data-ending-style] {
   opacity: 0;
+}
+
+.backdrop[data-ending-style] {
+  transition: opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .dialogPopup {
@@ -64,7 +68,7 @@
   opacity: 0;
   transform: translate(-50%, calc(-50% + 4px)) scale(0.96);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease),
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
     opacity var(--i484-dur-fade) ease;
 }
 
@@ -107,7 +111,10 @@
 }
 
 .drawerPopup[data-ending-style] {
-  transition-duration: var(--i484-dur-exit);
+  transition:
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit),
+    background-color var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 :global([dir="rtl"]) .drawerPopup[data-starting-style],
@@ -188,6 +195,7 @@
 }
 
 .dialogCloseBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -214,7 +222,7 @@
 .dialogCloseBtn:active {
   background-color: var(--i484-ghost-active-bg);
   box-shadow: var(--i484-press-recess-shadow);
-  transform: scale(0.95);
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
@@ -313,8 +321,8 @@
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-settle) var(--i484-ease-settle),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
 .popoverPopup::after {
@@ -329,17 +337,36 @@
   border-radius: inherit;
 }
 
-.popoverPopup[data-starting-style] {
+.popoverPopup[data-starting-style],
+.popoverPopup[data-ending-style] {
   opacity: 0;
-  transform: translateY(-4px) scale(0.92);
+  transform: scale(0.95);
+}
+
+.popoverPopup[data-side="bottom"][data-starting-style],
+.popoverPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.popoverPopup[data-side="top"][data-starting-style],
+.popoverPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.popoverPopup[data-side="left"][data-starting-style],
+.popoverPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.popoverPopup[data-side="right"][data-starting-style],
+.popoverPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .popoverPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(-3px) scale(0.95);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 .popoverBand {
@@ -374,24 +401,43 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-float-shadow);
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease-glide),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-fast) var(--i484-ease-settle),
+    opacity var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
-.menuPopup[data-starting-style] {
+.menuPopup[data-starting-style],
+.menuPopup[data-ending-style] {
   opacity: 0;
-  transform: translate3d(0, -4px, 0) scale(0.96);
+  transform: scale(0.95);
+}
+
+.menuPopup[data-side="bottom"][data-starting-style],
+.menuPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.menuPopup[data-side="top"][data-starting-style],
+.menuPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.menuPopup[data-side="left"][data-starting-style],
+.menuPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.menuPopup[data-side="right"][data-starting-style],
+.menuPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .menuPopup[data-ending-style] {
-  opacity: 0;
-  transform: translate3d(0, -3px, 0) scale(0.97);
   transition:
-    transform var(--i484-dur-exit) var(--i484-ease-glide),
-    opacity var(--i484-dur-fade) ease;
+    transform var(--i484-dur-exit) var(--i484-ease-exit),
+    opacity var(--i484-dur-exit) var(--i484-ease-exit);
 }
 
 @keyframes menuCascadeIn {
@@ -418,12 +464,20 @@
   cursor: pointer;
   outline: none;
   border-radius: var(--i484-radius-inner);
-  animation: menuCascadeIn calc(var(--i484-dur-confirm) * var(--i484-dur-scale))
+  animation: menuCascadeIn calc(var(--i484-dur-detent) * var(--i484-dur-scale))
     var(--i484-ease-glide) backwards;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step) *
       var(--i484-dur-scale)
   );
+}
+
+.menuItem[data-highlighted] {
+  color: var(--i484-stock-ink);
+}
+
+.menuItem[data-highlighted]:not([data-i484-float="true"]) {
+  background-color: var(--i484-stock-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -471,10 +525,11 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-float-shadow);
+  transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
-    opacity var(--i484-dur-fast) var(--i484-ease),
-    transform var(--i484-dur-fast) var(--i484-ease);
+    opacity var(--i484-dur-fast) var(--i484-ease-settle),
+    transform var(--i484-dur-fast) var(--i484-ease-settle);
 }
 
 .tooltipShortcut {
@@ -487,17 +542,53 @@
   border-radius: var(--i484-radius-sm);
 }
 
-.tooltipPopup[data-starting-style] {
+.tooltipPopup[data-starting-style],
+.tooltipPopup[data-ending-style] {
   opacity: 0;
-  transform: translateY(3px) scale(0.95);
+  transform: scale(0.95);
+}
+
+.tooltipPopup[data-side="bottom"][data-starting-style],
+.tooltipPopup[data-side="bottom"][data-ending-style] {
+  transform: translateY(-4px) scale(0.95);
+}
+
+.tooltipPopup[data-side="top"][data-starting-style],
+.tooltipPopup[data-side="top"][data-ending-style] {
+  transform: translateY(4px) scale(0.95);
+}
+
+.tooltipPopup[data-side="left"][data-starting-style],
+.tooltipPopup[data-side="left"][data-ending-style] {
+  transform: translateX(4px) scale(0.95);
+}
+
+.tooltipPopup[data-side="right"][data-starting-style],
+.tooltipPopup[data-side="right"][data-ending-style] {
+  transform: translateX(-4px) scale(0.95);
 }
 
 .tooltipPopup[data-ending-style] {
-  opacity: 0;
-  transform: translateY(2px) scale(0.97);
   transition:
-    opacity var(--i484-dur-exit) ease-out,
-    transform var(--i484-dur-exit) ease-out;
+    opacity var(--i484-dur-exit) var(--i484-ease-exit),
+    transform var(--i484-dur-exit) var(--i484-ease-exit);
+}
+
+.tooltipPopup[data-instant],
+.tooltipPositioner[data-instant] {
+  transition: none;
+}
+
+@media (pointer: coarse) {
+  .dialogCloseBtn::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
 }
 
 .toastHost {

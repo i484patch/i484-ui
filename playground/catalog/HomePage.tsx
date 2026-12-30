@@ -10,12 +10,9 @@ const COMPONENT_GROUPS = CATALOG_GROUPS.filter((group) => group.section === "com
 const UTILITY_GROUPS = CATALOG_GROUPS.filter((group) => group.section !== "components");
 
 export function HomePage() {
-  const totalComponents = ALL_PAGES.filter((page) => {
-    const group = GROUP_MAP.get(page.group);
-    return (
-      group?.section === "components" && !(page.group === "signature" && page.slug === "signature")
-    );
-  }).length;
+  const totalComponents = ALL_PAGES.filter(
+    (page) => GROUP_MAP.get(page.group)?.section === "components",
+  ).length;
 
   return (
     <div className="docs-home">
@@ -43,12 +40,7 @@ export function HomePage() {
 
       <div className="docs-homeIndex">
         {COMPONENT_GROUPS.map((group) => {
-          const allPages = PAGES_BY_GROUP.get(group.id) ?? [];
-          const galleryPage =
-            group.id === "signature"
-              ? allPages.find((page) => page.slug === "signature")
-              : undefined;
-          const pages = allPages.filter((page) => page.slug !== galleryPage?.slug);
+          const pages = PAGES_BY_GROUP.get(group.id) ?? [];
           if (pages.length === 0) {
             return null;
           }
@@ -56,34 +48,19 @@ export function HomePage() {
           return (
             <section aria-labelledby={headingId} className="docs-homeGroup" key={group.id}>
               <h2 className="docs-homeGroupTitle" id={headingId}>
-                {galleryPage ? (
-                  <a className="docs-homeGroupLink" href={pagePath(galleryPage)}>
-                    {group.label}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                ) : (
-                  group.label
-                )}
+                {group.label}
                 <span aria-hidden="true" className="docs-homeGroupCount">
                   {pages.length}
                 </span>
               </h2>
               <ul className="docs-homeList">
-                {galleryPage ? (
-                  <li>
-                    <a className="docs-homeLink" href={pagePath(galleryPage)}>
-                      ギャラリーで見る
+                {pages.map((page) => (
+                  <li key={page.slug}>
+                    <a className="docs-homeLink" href={pagePath(page)}>
+                      {page.title}
                     </a>
                   </li>
-                ) : (
-                  pages.map((page) => (
-                    <li key={page.slug}>
-                      <a className="docs-homeLink" href={pagePath(page)}>
-                        {page.title}
-                      </a>
-                    </li>
-                  ))
-                )}
+                ))}
               </ul>
             </section>
           );

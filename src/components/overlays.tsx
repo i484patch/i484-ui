@@ -18,6 +18,7 @@ import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
 import { Button } from "./button.tsx";
 import { useI484Direction, useI484T } from "./i18n.tsx";
+import { I484_TOOLTIP_WARM_DELAY, useI484TooltipWarmGroup } from "./provider.tsx";
 import { RollingValue } from "./spec-grid.tsx";
 
 import styles from "./overlays.module.css";
@@ -206,6 +207,7 @@ export function Drawer({
   const t = useI484T();
   const dir = useI484Direction();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const [keyboardDeck, setKeyboardDeck] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
 
   function handleOpenChange(next: boolean) {
@@ -224,9 +226,11 @@ export function Drawer({
       }
       if (e.key === "ArrowLeft" && onPrev) {
         e.preventDefault();
+        setKeyboardDeck(true);
         onPrev();
       } else if (e.key === "ArrowRight" && onNext) {
         e.preventDefault();
+        setKeyboardDeck(true);
         onNext();
       }
     }
@@ -247,6 +251,7 @@ export function Drawer({
           className={cn(styles.drawerPopup, className)}
           data-i484-accent={accent}
           dir={dir}
+          onPointerDownCapture={() => setKeyboardDeck(false)}
         >
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
@@ -302,9 +307,9 @@ export function Drawer({
             ) : (
               <m.div
                 animate={{ opacity: 1, x: 0 }}
-                initial={{ opacity: 0, x: deckDirection * 16 }}
+                initial={keyboardDeck ? false : { opacity: 0, x: deckDirection * 16 }}
                 key={deckKey}
-                transition={I484_SPRING_GLIDE}
+                transition={keyboardDeck ? { duration: 0 } : I484_SPRING_GLIDE}
               >
                 {children}
               </m.div>
@@ -429,7 +434,9 @@ export function Menu({
                 disabled={item.disabled}
                 key={item.label}
                 onClick={item.onSelect}
+                onFocus={() => setHoveredIdx(idx)}
                 onMouseEnter={() => setHoveredIdx(idx)}
+                data-i484-float={hoveredIdx === idx ? "true" : undefined}
                 style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
               >
                 {hoveredIdx === idx ? (
@@ -470,44 +477,53 @@ export function Tooltip({
   shortcut,
   children,
   className,
-  delay = 240,
+  delay,
   open,
   onOpenChange,
   side,
 }: TooltipProps) {
   const tooltipId = useId();
   const dir = useI484Direction();
+  const hasWarmGroup = useI484TooltipWarmGroup();
   const [internalOpen, setInternalOpen] = useState(false);
   const isOpen = open ?? internalOpen;
-  return (
-    <BaseTooltip.Provider delay={delay}>
-      <BaseTooltip.Root
-        onOpenChange={(next) => {
-          setInternalOpen(next);
-          onOpenChange?.(next);
-        }}
-        open={open}
-      >
-        <BaseTooltip.Trigger aria-describedby={isOpen ? tooltipId : undefined} render={children} />
-        <BaseTooltip.Portal>
-          <BaseTooltip.Positioner
-            className={styles.tooltipPositioner}
+  const resolvedDelay = delay ?? I484_TOOLTIP_WARM_DELAY;
+  const needsLocalProvider = !hasWarmGroup || resolvedDelay !== I484_TOOLTIP_WARM_DELAY;
+  const tooltip = (
+    <BaseTooltip.Root
+      onOpenChange={(next) => {
+        setInternalOpen(next);
+        onOpenChange?.(next);
+      }}
+      open={open}
+    >
+      <BaseTooltip.Trigger aria-describedby={isOpen ? tooltipId : undefined} render={children} />
+      <BaseTooltip.Portal>
+        <BaseTooltip.Positioner
+          className={styles.tooltipPositioner}
+          dir={dir}
+          side={side}
+          sideOffset={8}
+        >
+          <BaseTooltip.Popup
+            className={cn(styles.tooltipPopup, className)}
             dir={dir}
-            side={side}
-            sideOffset={8}
+            id={tooltipId}
+            role="tooltip"
           >
-            <BaseTooltip.Popup
-              className={cn(styles.tooltipPopup, className)}
-              dir={dir}
-              id={tooltipId}
-              role="tooltip"
-            >
-              <span>{content}</span>
-              {shortcut ? <span className={styles.tooltipShortcut}>{shortcut}</span> : null}
-            </BaseTooltip.Popup>
-          </BaseTooltip.Positioner>
-        </BaseTooltip.Portal>
-      </BaseTooltip.Root>
+            <span>{content}</span>
+            {shortcut ? <span className={styles.tooltipShortcut}>{shortcut}</span> : null}
+          </BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
+  );
+  if (!needsLocalProvider) {
+    return tooltip;
+  }
+  return (
+    <BaseTooltip.Provider closeDelay={0} delay={resolvedDelay} timeout={400}>
+      {tooltip}
     </BaseTooltip.Provider>
   );
 }
@@ -547,7 +563,7 @@ export function ToastBanner({
             <span aria-hidden="true" className={styles.toastCell}>
               <m.span
                 animate={{ opacity: 1, scale: 1 }}
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 0, scale: 0.92 }}
                 transition={I484_MOTION.combo.accent(0.05)}
               >
                 {code}

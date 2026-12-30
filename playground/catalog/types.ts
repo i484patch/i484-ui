@@ -15,8 +15,7 @@ export type CatalogGroupId =
   | "navigation"
   | "overlays"
   | "tree"
-  | "theming"
-  | "signature";
+  | "theming";
 
 export interface CatalogGroupDef {
   id: string;
@@ -47,6 +46,8 @@ export interface CatalogPage {
   title: string;
   subtitle?: string;
   group: CatalogGroupId;
+  /** Marks flagship grain/interaction components highlighted in the catalog */
+  signature?: boolean;
   description: string;
   /** Public component/function names documented by this page (used by coverage checks) */
   components?: string[];

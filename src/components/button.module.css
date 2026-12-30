@@ -16,6 +16,7 @@
   border-radius: var(--i484-radius-control);
   transition:
     transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
+    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
 }
@@ -23,15 +24,6 @@
 @supports (corner-shape: squircle) {
   .btn {
     corner-shape: squircle;
-  }
-}
-
-/* Physics-based single-overshoot spring return (Modern Web Guidance) */
-@supports (transition-timing-function: linear(0, 1)) {
-  .btn {
-    transition-timing-function:
-      linear(0, 0.38 14%, 0.78 28%, 1.035 46%, 1.028 56%, 1.006 72%, 1.001 86%, 1),
-      var(--i484-ease-glide), var(--i484-ease-glide);
   }
 }
 
@@ -45,9 +37,10 @@
   opacity: 0.46;
 }
 
-/* ぐにっ: uniform 0.98x press (zero squash/stretch) */
+/* くっ: physical 1px bottom-out + 0.985x uniform press (hard shadow compressed) */
 .btn:active:not(:disabled) {
-  transform: scale(var(--i484-press-scale));
+  box-shadow: 0 0 0 transparent;
+  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
   transition-timing-function: var(--i484-ease-glide);
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
@@ -219,6 +212,11 @@
   overflow: hidden;
 }
 
+.statusBtnLoading:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
 .statusSlot {
   position: relative;
   display: grid;
@@ -290,8 +288,8 @@
   height: 5.5px;
   background-color: currentColor;
   border-radius: 1.5px;
-  animation: kororoGrainBounce calc(780ms * var(--i484-dur-scale)) var(--i484-ease-glide) infinite;
-  animation-delay: calc(var(--i484-i, 0) * 95ms * var(--i484-dur-scale));
+  animation: kororoGrainStep calc(420ms * var(--i484-dur-scale)) var(--i484-ease-glide) infinite;
+  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step) * var(--i484-dur-scale));
 }
 
 .kororoLoaderSm .kororoGrain {
@@ -306,27 +304,19 @@
   border-radius: 2px;
 }
 
-@keyframes kororoGrainBounce {
+@keyframes kororoGrainStep {
   0%,
   100% {
-    opacity: 0.42;
-    transform: translate3d(0, 0, 0) scale(0.88);
+    transform: translate3d(0, 0, 0);
   }
-  18% {
-    opacity: 0.72;
-    transform: translate3d(0, 1.5px, 0) scale(1.06, 0.86);
+  24% {
+    transform: translate3d(0, -4px, 0);
   }
-  42% {
-    opacity: 1;
-    transform: translate3d(0, -4.5px, 0) scale(0.96, 1.08);
+  48% {
+    transform: translate3d(0, 1px, 0);
   }
-  64% {
-    opacity: 0.92;
-    transform: translate3d(0, 0.5px, 0) scale(1.02, 0.98);
-  }
-  76% {
-    opacity: 0.48;
-    transform: translate3d(0, 0, 0) scale(0.9);
+  62% {
+    transform: translate3d(0, 0, 0);
   }
 }
 
