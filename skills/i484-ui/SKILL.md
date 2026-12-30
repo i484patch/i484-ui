@@ -48,7 +48,10 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 2. **P3 骨格の組み立て**：`SplitHero`、`CardDeck`（`alignRows` / `keyboardNavigation`）、`Card` + `CardBand` + `CardSpecFooter`、`SpecGrid`、`IndexRail` 等から選ぶ。詳細は [references/component-catalog.md](references/component-catalog.md)。
 3. **色と視認性の検証**：フォーカスリング・区切り線・エッジ強調には `--i484-accent` ではなく `--i484-accent-ui` を使う。`oudo` / `kihada` は墨文字ペア。WCAG AA（4.5:1）を守る。
 4. **5 語彙モーションと 3 部作連携**：触れる（**ぐにっ**）→ 運ぶ（**すーっ**）→ 収まる（**すとんっ**）／決まる（**かちっ**）／連なる（**ころっ**）。詳細は [references/motion-spec.md](references/motion-spec.md)、[references/trilogy-bridges.md](references/trilogy-bridges.md)。
-5. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS・パレット・旧トークンを検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × 無彩色の黒 + 和顔料 12 色 × `@media print` × mobile 390 を検証する。
+5. **引き算チェック（distill）**：初版仕上げ時に `impeccable` の `distill` / `clarify` の観点で、
+   - 自明な操作の補足文・見出しの言い換えリード文・カードの入れ子・重複メタを削る。
+   - 見た目の美学（4 層サーフェス・硬い影・8/6/4px 角丸・純黒＋和顔料 12 色・5 語彙モーション）は `i484-ui` を優先し、`impeccable` 既定のソフト影・ピル型・blur で上書きしない。
+6. **自動監査と実画面 QA**：[scripts/audit-tokens.mjs](scripts/audit-tokens.mjs) で禁止 CSS・パレット・旧トークンを検査し、[scripts/qa-ui.mjs](scripts/qa-ui.mjs) で `light` / `dark` × 無彩色の黒 + 和顔料 12 色 × `@media print` × mobile 390 を検証する。
 
 ### レイアウト連続性（連動性の仕組み）
 
