@@ -792,9 +792,9 @@ export const CATALOG_META: readonly CatalogPageMeta[] = [
   {
     slug: "stamp",
     title: "Stamp",
-    subtitle: "判子風のスタンプバッジ",
+    subtitle: "反転コードセル型の規格スタンプ",
     description:
-      "Stamp は 1.5px の二重枠を持つ判子風のスタンプバッジです。tone で色を切り替え、code と label を横並びにでき、マウント時に 1.35 → 1 の「すとんっ」とした着地を再生します。",
+      "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「かちっ」とした確定ロックを再生します。",
     group: "cards",
     components: ["Stamp"],
     keywords: [

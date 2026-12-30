@@ -1981,12 +1981,12 @@ function StampPopDemo() {
   return (
     <DemoCol>
       <DemoRow>
-        <Stamp key={round} code="OK" label="検証済み" rotate={-3} />
-        <Stamp animate={false} code="STATIC" label="静的表示" rotate={2} tone="neutral" />
+        <Stamp key={round} code="OK" label="検証済み" />
+        <Stamp animate={false} code="STATIC" label="静的表示" tone="neutral" />
         <Stamp accent="fukamidori" code="A" label="顔料上書き" tone="accent" />
       </DemoRow>
       <Button onClick={() => setRound((n) => n + 1)} size="sm" variant="secondary">
-        もう一度ポンと落とす（{round}）
+        もう一度かちっと再生（{round}）
       </Button>
     </DemoCol>
   );
@@ -1995,10 +1995,10 @@ function StampPopDemo() {
 const stampPage: CatalogPage = {
   slug: "stamp",
   title: "Stamp",
-  subtitle: "判子風のスタンプバッジ",
+  subtitle: "反転コードセル型の規格スタンプ",
   group: "cards",
   description:
-    "Stamp は 1.5px の二重枠を持つ判子風のスタンプバッジです。tone で色を切り替え、code と label を横並びにでき、マウント時に 1.35 → 1 の「すとんっ」とした着地を再生します。",
+    "Stamp は 1px 単線＋左コードセル反転の水平規格スタンプです。tone で色を切り替え、マウント・更新時に「かちっ」とした確定ロックを再生します。",
   components: ["Stamp"],
   keywords: [
     "stamp",
@@ -2032,17 +2032,17 @@ const stampPage: CatalogPage = {
     },
     {
       id: "pop",
-      title: "回転・アニメーション・アクセント",
+      title: "アニメーション・アクセント",
       description:
-        "key を変えるとポップ着地を再生します。animate={false} で静的表示、rotate で傾き、accent で顔料を上書きできます。",
+        "key を変えると「かちっ」確定ロックを再生します。animate={false} で静的表示、accent で顔料を上書きできます。",
       code: `const [round, setRound] = useState(1);
 
-<Stamp key={round} code="OK" label="検証済み" rotate={-3} />
-<Stamp animate={false} code="STATIC" label="静的表示" rotate={2} tone="neutral" />
+<Stamp key={round} code="OK" label="検証済み" />
+<Stamp animate={false} code="STATIC" label="静的表示" tone="neutral" />
 <Stamp accent="fukamidori" code="A" label="顔料上書き" tone="accent" />
 
 <Button onClick={() => setRound((n) => n + 1)} size="sm" variant="secondary">
-  もう一度ポンと落とす
+  もう一度かちっと再生
 </Button>`,
       render: () => <StampPopDemo />,
     },
@@ -2070,16 +2070,10 @@ const stampPage: CatalogPage = {
       description: "label 省略時のラベル内容",
     },
     {
-      name: "rotate",
-      type: "number",
-      defaultValue: "0",
-      description: "傾き角度（度、例: -3）",
-    },
-    {
       name: "animate",
       type: "boolean",
       defaultValue: "true",
-      description: "マウント・変化時に 1.35 → 1 のポップ着地アニメーションを再生する",
+      description: "マウント・変化時に「かちっ」確定ロック（0.96 → 1）を再生する",
     },
     {
       name: "accent",
@@ -2095,8 +2089,8 @@ const stampPage: CatalogPage = {
   a11y: [
     "インラインの <span> として描画され、暗黙のロールはありません。code と label のテキストがそのまま読み上げ順になります（例: 「01 確認済」）。",
     "色トーンだけで状態を伝えず、必ずテキストラベルを入れてください。",
-    "ポップ着地は装飾のモーションで、情報は伝えません。動きを止めたい場合は animate={false} を指定できます。I484Provider の reducedMotion 設定下では transform 系の動きが抑止されます。",
-    "label も children も省略すると空の内枠だけが残るため、必ず内容を渡してください。",
+    "かちっ確定ロックは装飾のモーションで、情報は伝えません。動きを止めたい場合は animate={false} を指定できます。I484Provider の reducedMotion 設定下では transform 系の動きが抑止されます。",
+    "label も children も省略すると空枠だけが残るため、必ず内容を渡してください。",
   ],
   notes: [
     "label が指定されている場合は children より優先されます。",

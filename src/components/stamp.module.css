@@ -1,103 +1,72 @@
-/* --- Stamp (Crisp Double-Bordered Editorial / Hanko Stamp + 1.35 -> 1 Pop Landing) --- */
+/* --- Stamp (Horizontal Inverted Code-Cell Specimen Tag + かちっ Confirm Lock) --- */
 
 .stamp {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 2px;
+  overflow: hidden;
   font-family: var(--i484-font-mono);
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  color: var(--i484-ink);
   white-space: nowrap;
-  border-style: solid;
-  border-width: 1.5px;
-  border-radius: var(--i484-radius-inner);
-}
-
-.inner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  min-height: 18px;
-  border-style: solid;
-  border-width: 1px;
+  background-color: var(--i484-grain);
+  border: 1px solid var(--stamp-border, var(--i484-grain-outline));
   border-radius: var(--i484-radius-sm);
+  box-shadow: var(--i484-control-shadow);
 }
 
 .code {
   display: inline-flex;
   align-items: center;
-  padding: 2px 5px;
-  border-inline-end: 1px solid currentColor;
+  justify-content: center;
+  padding: 4px 6px;
+  color: var(--stamp-solid-ink, var(--i484-bg));
+  background-color: var(--stamp-solid, var(--i484-ink));
 }
 
 .label {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
+  padding: 4px 8px;
 }
 
 .tone_accent {
-  color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
-  border-color: var(--i484-accent);
-}
-
-.tone_accent .inner {
-  border-color: color-mix(in srgb, var(--i484-accent-ink) 45%, transparent);
+  --stamp-border: var(--i484-accent-ui);
+  --stamp-solid: var(--i484-accent);
+  --stamp-solid-ink: var(--i484-accent-ink);
 }
 
 .tone_neutral {
-  color: var(--i484-stock-ink);
-  background-color: var(--i484-foot-bg);
-  border-color: var(--i484-stock-line-strong);
-}
-
-.tone_neutral .inner {
-  border-color: var(--i484-stock-line);
+  --stamp-border: var(--i484-grain-outline);
+  --stamp-solid: var(--i484-ink);
+  --stamp-solid-ink: var(--i484-bg);
 }
 
 .tone_success {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-success);
-  border-color: var(--i484-success);
-}
-
-.tone_success .inner {
-  border-color: color-mix(in srgb, var(--i484-status-ink) 45%, transparent);
+  --stamp-border: var(--i484-success-ui);
+  --stamp-solid: var(--i484-success);
+  --stamp-solid-ink: var(--i484-status-ink);
 }
 
 .tone_warning {
-  color: var(--i484-warning-ink);
-  background-color: var(--i484-warning);
-  border-color: var(--i484-warning);
-}
-
-.tone_warning .inner {
-  border-color: color-mix(in srgb, var(--i484-warning-ink) 38%, transparent);
+  --stamp-border: var(--i484-warning-ui);
+  --stamp-solid: var(--i484-warning);
+  --stamp-solid-ink: var(--i484-warning-ink);
 }
 
 .tone_danger {
-  color: var(--i484-status-ink);
-  background-color: var(--i484-danger);
-  border-color: var(--i484-danger);
-}
-
-.tone_danger .inner {
-  border-color: color-mix(in srgb, var(--i484-status-ink) 45%, transparent);
+  --stamp-border: var(--i484-danger-ui);
+  --stamp-solid: var(--i484-danger);
+  --stamp-solid-ink: var(--i484-status-ink);
 }
 
 .tone_ink {
-  color: var(--i484-grain);
-  background-color: var(--i484-ink);
-  border-color: var(--i484-ink);
-}
-
-.tone_ink .inner {
-  border-color: color-mix(in srgb, var(--i484-grain) 42%, transparent);
+  --stamp-border: var(--i484-ink);
+  --stamp-solid: var(--i484-ink);
+  --stamp-solid-ink: var(--i484-bg);
 }
