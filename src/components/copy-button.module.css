@@ -1,19 +1,61 @@
 /* --- CopyButton (width locked to max of idle/copied labels; zero layout shift) --- */
 .copyBtn {
-  overflow: hidden;
+  overflow: visible;
   transform: scale(1);
   transition:
     transform var(--i484-dur-detent) var(--i484-ease-detent),
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
+    box-shadow var(--i484-dur-detent) var(--i484-ease-detent),
     background-color var(--i484-dur-detent) var(--i484-ease-detent),
     color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .copySlot {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: clip;
+}
+
+/* ぱつっ: 1px outer hairline echo frame expanding +6px and vanishing at 140ms */
+.copyEcho {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--i484-accent-ui);
+  border-radius: var(--i484-radius-control);
+  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
+}
+
+/* ぱつっ: one rigid grain detaching +4px upward and vanishing */
+.copyGrain {
+  position: absolute;
+  top: 6px;
+  inset-inline-start: 13px;
+  z-index: 2;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  background-color: var(--i484-accent);
+  border-radius: 1px;
+  animation: i484-copy-grain var(--i484-dur-fast) var(--i484-ease-exit) forwards;
+}
+
+@keyframes i484-copy-grain {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .copySizer,
@@ -52,6 +94,12 @@
   .copyBtnDone,
   .copyBtnReturn {
     transition: none;
+  }
+
+  .copyEcho,
+  .copyGrain {
+    display: none;
+    animation: none;
   }
 }
 

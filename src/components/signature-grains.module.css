@@ -18,21 +18,27 @@
   }
 }
 
-@keyframes sigBloomItem {
+@keyframes sigBloomRollIn {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.92);
-  }
-  30% {
     opacity: 1;
-  }
-  75% {
-    opacity: 1;
-    transform: translate3d(var(--bx), var(--by), 0) scale(1.005);
+    transform: translate3d(var(--bloom-ox, 0px), var(--bloom-oy, 8px), 0)
+      rotate(var(--bloom-roll-start, -90deg));
   }
   100% {
     opacity: 1;
-    transform: translate3d(var(--bx), var(--by), 0) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes sigBloomRollOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bloom-ox, 0px), var(--bloom-oy, 8px), 0)
+      rotate(var(--bloom-roll-start, -90deg));
   }
 }
 
@@ -89,7 +95,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  overflow: hidden;
+  overflow: visible;
   font-family: var(--i484-font-sans);
   font-size: var(--i484-text-sm);
   font-weight: var(--i484-weight-bold);
@@ -144,6 +150,15 @@
   background-color: var(--i484-danger);
 }
 
+.holdGaugeClip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
 .holdGauge {
   position: absolute;
   inset-inline: 0;
@@ -174,6 +189,21 @@
 .holdBtnConfirmed .holdGauge {
   opacity: 1;
   transform: scaleX(1);
+}
+
+/* ぱつっ: 1px outer hairline echo frame on completion (accent / danger tone) */
+.holdEcho {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--i484-accent-ui);
+  border-radius: var(--i484-radius-control);
+  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
+}
+
+.holdBtnDanger .holdEcho {
+  border-color: var(--i484-danger);
 }
 
 .holdContent {
@@ -757,7 +787,7 @@
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (くっ -> ころっ -> こりっ)
+ * 9. ThumbBloomAction (くっ -> ころっ・ころっ -> ぴたっ / ぱつっ)
  * ============================================================================ */
 .bloomAnchor {
   position: relative;
@@ -813,8 +843,8 @@
 
 .bloomPetal {
   position: absolute;
-  bottom: 18px;
-  inset-inline-start: 50%;
+  bottom: calc(18px + var(--bloom-lift, 0px));
+  inset-inline-start: calc(50% + var(--bx, 0px));
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -829,8 +859,27 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
   box-shadow: var(--i484-float-shadow);
-  animation: sigBloomItem var(--i484-dur-fast) var(--i484-ease-glide) both;
-  animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step));
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  animation: sigBloomRollIn var(--i484-dur-settle) var(--i484-ease-settle)
+    calc(var(--i484-i, 0) * 35ms) both;
+  will-change: transform, opacity;
+}
+
+.bloomPetalClosing {
+  pointer-events: none;
+  animation: sigBloomRollOut var(--i484-dur-exit) var(--i484-ease-exit) both;
+}
+
+.bloomPetalReduced {
+  animation: none;
+  transform: none;
+}
+
+[data-i484-reduced-motion="true"] .bloomPetal,
+[data-i484-reduced-motion="true"] .bloomPetalClosing,
+[data-i484-reduced-motion="true"] .bloomPetalReduced {
+  animation: none;
+  transform: none;
 }
 
 .bloomPetal:active {
@@ -1298,6 +1347,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .holdEcho {
+    display: none;
+    animation: none;
+  }
+
   .holdBtnConfirmed,
   .reactionBtnActive,
   .reactionSpark,
@@ -1305,6 +1359,8 @@
   .kororoStackItem,
   .kororoStackDropping,
   .bloomPetal,
+  .bloomPetalClosing,
+  .bloomPetalReduced,
   .confirmSwapArmed,
   .statusPillDone,
   .swipeConfirmPillArmed {

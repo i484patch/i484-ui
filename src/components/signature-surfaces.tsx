@@ -492,7 +492,7 @@ export function SwipeDismissCard({
 }
 
 /* ============================================================================
- * 9. ThumbBloomAction (くっ -> ころっ -> こりっ)
+ * 9. ThumbBloomAction (くっ -> ころっ・ころっ -> ぴたっ / ぱつっ)
  * ============================================================================ */
 export interface ThumbBloomItem {
   icon: ReactNode;
@@ -507,22 +507,98 @@ export interface ThumbBloomActionProps {
   items: readonly ThumbBloomItem[];
 }
 
+type BloomPhase = "closed" | "open" | "closing";
+
+interface BloomOrigin {
+  reduced: boolean;
+  rtl: boolean;
+  x: number;
+  y: number;
+}
+
+const BLOOM_FALLBACK_ORIGIN: BloomOrigin = { reduced: false, rtl: false, x: 0, y: 8 };
+
 export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActionProps) {
   const t = useI484T();
   const resolvedAriaLabel = ariaLabel ?? t("bloomActionAria", "アクションを展開");
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<BloomPhase>("closed");
+  const [origin, setOrigin] = useState<BloomOrigin>(BLOOM_FALLBACK_ORIGIN);
+  const anchorRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const open = phase === "open";
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const count = Math.max(1, items.length);
   const spreadDeg = count <= 3 ? 110 : 136;
   const startDeg = -90 - spreadDeg / 2;
   const radius = 64;
 
+  function clearCloseTimer() {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }
+
+  function measureOrigin(): BloomOrigin {
+    const anchor = anchorRef.current;
+    const trigger = triggerRef.current;
+    const reduced = prefersReducedMotion(anchor);
+    if (!anchor || !trigger) {
+      return { ...BLOOM_FALLBACK_ORIGIN, reduced };
+    }
+    const anchorRect = anchor.getBoundingClientRect();
+    const triggerRect = trigger.getBoundingClientRect();
+    const rtl = window.getComputedStyle(anchor).direction === "rtl";
+    if (anchorRect.width === 0 && anchorRect.height === 0) {
+      return { ...BLOOM_FALLBACK_ORIGIN, reduced, rtl };
+    }
+    const baseCenterX = anchorRect.left + anchorRect.width / 2;
+    // Petal base slot is centered horizontally and sits 18px above the anchor bottom.
+    const baseCenterY = anchorRect.bottom - 40;
+    return {
+      reduced,
+      rtl,
+      x: triggerRect.left + triggerRect.width / 2 - baseCenterX,
+      y: triggerRect.top + triggerRect.height / 2 - baseCenterY,
+    };
+  }
+
+  function openMenu() {
+    clearCloseTimer();
+    setOrigin(measureOrigin());
+    setPhase("open");
+  }
+
   function closeMenu(returnFocus = true) {
-    setOpen(false);
     if (returnFocus) {
       triggerRef.current?.focus();
     }
+    if (phase === "closed") {
+      return;
+    }
+    if (phase === "closing") {
+      return;
+    }
+    if (origin.reduced || prefersReducedMotion(anchorRef.current)) {
+      clearCloseTimer();
+      setPhase("closed");
+      return;
+    }
+    setPhase("closing");
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      setPhase("closed");
+    }, I484_DURATION.exit * 1000);
   }
 
   function handleMenuKeyDown(e: {
@@ -538,12 +614,18 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
   }
 
   return (
-    <div className={cn(styles.bloomAnchor, className)}>
+    <div className={cn(styles.bloomAnchor, className)} ref={anchorRef}>
       <button
         aria-expanded={open}
         aria-label={resolvedAriaLabel}
         className={cn(styles.bloomTrigger, open && styles.bloomTriggerOpen)}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (open) {
+            closeMenu(false);
+          } else {
+            openMenu();
+          }
+        }}
         onKeyDown={handleMenuKeyDown}
         ref={triggerRef}
         type="button"
@@ -553,16 +635,29 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
         </span>
       </button>
 
-      {open
+      {phase !== "closed"
         ? items.map((item, idx) => {
             const angleDeg = count === 1 ? -90 : startDeg + (spreadDeg / (count - 1)) * idx;
             const rad = (angleDeg * Math.PI) / 180;
-            const bx = Math.round(Math.cos(rad) * radius);
+            const logicalBx = Math.round(Math.cos(rad) * radius);
             const by = Math.round(Math.sin(rad) * radius);
+            const directionFactor = origin.rtl ? -1 : 1;
+            const physicalBx = logicalBx * directionFactor;
+            // A cube rolling toward the inline-end starts tilted -90deg; toward the start +90deg.
+            const rollStartDeg = physicalBx >= 0 ? -90 : 90;
+            const originX = origin.x - physicalBx;
+            const originY = origin.y - by;
+            const closing = phase === "closing";
             return (
               <button
+                aria-hidden={closing || undefined}
                 aria-label={item.label}
-                className={styles.bloomPetal}
+                className={cn(
+                  styles.bloomPetal,
+                  closing && styles.bloomPetalClosing,
+                  origin.reduced && styles.bloomPetalReduced,
+                )}
+                disabled={closing}
                 key={item.id}
                 onClick={() => {
                   item.onSelect();
@@ -570,10 +665,15 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
                 }}
                 onKeyDown={handleMenuKeyDown}
                 style={{
-                  ["--bx" as string]: `${bx}px`,
+                  ["--bloom-lift" as string]: `${-by}px`,
+                  ["--bloom-ox" as string]: `${originX}px`,
+                  ["--bloom-oy" as string]: `${originY}px`,
+                  ["--bloom-roll-start" as string]: `${rollStartDeg}deg`,
+                  ["--bx" as string]: `${logicalBx}px`,
                   ["--by" as string]: `${by}px`,
                   ["--i484-i" as string]: idx,
                 }}
+                tabIndex={closing ? -1 : undefined}
                 title={item.label}
                 type="button"
               >

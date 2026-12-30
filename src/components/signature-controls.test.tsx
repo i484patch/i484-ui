@@ -52,4 +52,47 @@ describe("HoldConfirmButton", () => {
     }
     await expectNoAxeViolations(container);
   });
+
+  it("fires the 1px completion echo once when the hold confirms", () => {
+    vi.useFakeTimers();
+    const onConfirm = vi.fn();
+    const { container } = render(
+      <HoldConfirmButton holdMs={500} idleLabel="削除" onConfirm={onConfirm} tone="danger" />,
+    );
+    const button = screen.getByRole("button", { name: "削除" });
+
+    fireEvent.pointerDown(button, { pointerId: 1, pointerType: "mouse" });
+    expect(container.querySelector('[class*="holdEcho"]')).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    const echo = container.querySelector('[class*="holdEcho"]');
+    expect(echo).not.toBeNull();
+    expect(echo).toHaveAttribute("aria-hidden", "true");
+    expect(button).toHaveClass("holdBtnDanger");
+
+    act(() => {
+      vi.advanceTimersByTime(1300);
+    });
+    expect(container.querySelector('[class*="holdEcho"]')).toBeNull();
+  });
+
+  it("suppresses the HoldConfirmButton completion echo under reduced motion", () => {
+    vi.useFakeTimers();
+    const onConfirm = vi.fn();
+    document.documentElement.dataset.i484ReducedMotion = "true";
+    try {
+      const { container } = render(
+        <HoldConfirmButton holdMs={500} idleLabel="削除" onConfirm={onConfirm} />,
+      );
+      const button = screen.getByRole("button", { name: "削除" });
+      fireEvent.pointerDown(button, { pointerId: 1, pointerType: "mouse" });
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(container.querySelector('[class*="holdEcho"]')).toBeNull();
+    } finally {
+      delete document.documentElement.dataset.i484ReducedMotion;
+    }
+  });
 });

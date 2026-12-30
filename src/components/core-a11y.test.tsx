@@ -76,6 +76,20 @@ describe("Button, IconButton and KororoLoader", () => {
     expect(container.querySelectorAll("[aria-hidden='true']").length).toBeGreaterThan(0);
     await expectNoAxeViolations(container);
   });
+
+  it("renders KororoLoader idle, running and done states", async () => {
+    const { container } = render(
+      <>
+        <KororoLoader label="待機" state="idle" />
+        <KororoLoader label="実行中" state="running" />
+        <KororoLoader label="完了" state="done" />
+      </>,
+    );
+    expect(screen.getByRole("status", { name: "待機" })).toHaveAttribute("data-state", "idle");
+    expect(screen.getByRole("status", { name: "実行中" })).toHaveAttribute("data-state", "running");
+    expect(screen.getByRole("status", { name: "完了" })).toHaveAttribute("data-state", "done");
+    await expectNoAxeViolations(container);
+  });
 });
 
 describe("StatusButton", () => {
@@ -105,6 +119,37 @@ describe("StatusButton", () => {
 
     render(<StatusButton idleLabel="送信" status="done" />);
     expect(screen.getByRole("button", { name: "完了" })).toBeVisible();
+  });
+
+  it("fires the 1px completion echo only when transitioning into done", () => {
+    const { container, rerender } = render(<StatusButton idleLabel="保存" status="done" />);
+    expect(container.querySelector('[class*="statusEcho"]')).toBeNull();
+
+    rerender(<StatusButton idleLabel="保存" status="loading" />);
+    expect(container.querySelector('[class*="statusEcho"]')).toBeNull();
+
+    rerender(<StatusButton idleLabel="保存" status="done" />);
+    const echo = container.querySelector('[class*="statusEcho"]');
+    expect(echo).not.toBeNull();
+    expect(echo).toHaveAttribute("aria-hidden", "true");
+
+    const echoMarkup = echo?.outerHTML;
+    rerender(<StatusButton idleLabel="保存" status="done" />);
+    expect(container.querySelector('[class*="statusEcho"]')?.outerHTML).toBe(echoMarkup);
+
+    rerender(<StatusButton idleLabel="保存" status="idle" />);
+    expect(container.querySelector('[class*="statusEcho"]')).toBeNull();
+  });
+
+  it("suppresses the StatusButton completion echo under reduced motion", () => {
+    document.documentElement.dataset.i484ReducedMotion = "true";
+    try {
+      const { container, rerender } = render(<StatusButton idleLabel="保存" status="loading" />);
+      rerender(<StatusButton idleLabel="保存" status="done" />);
+      expect(container.querySelector('[class*="statusEcho"]')).toBeNull();
+    } finally {
+      delete document.documentElement.dataset.i484ReducedMotion;
+    }
   });
 });
 
@@ -386,6 +431,39 @@ describe("Accordion", () => {
       "false",
     );
   });
+
+  it("supports the deck variant with single-open strips and meta labels", async () => {
+    const user = userEvent.setup();
+    const deckItems = [
+      {
+        code: "01",
+        content: <p>甲殻の内容</p>,
+        meta: "CRUSTACEA",
+        title: "甲殻標本 A",
+        value: "one",
+      },
+      {
+        code: "02",
+        content: <p>鉱物の内容</p>,
+        meta: "MINERAL",
+        title: "鉱物標本 B",
+        value: "two",
+      },
+    ];
+    const { container } = render(
+      <Accordion defaultValue={["one"]} items={deckItems} variant="deck" />,
+    );
+    const first = screen.getByRole("button", { name: /甲殻標本 A/ });
+    const second = screen.getByRole("button", { name: /鉱物標本 B/ });
+    expect(first).toHaveAccessibleName(/CRUSTACEA/);
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(second).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(second);
+    expect(second).toHaveAttribute("aria-expanded", "true");
+    expect(first).toHaveAttribute("aria-expanded", "false");
+    await expectNoAxeViolations(container);
+  });
 });
 
 describe("Progress", () => {
@@ -462,6 +540,40 @@ describe("CopyButton", () => {
     expect(onCopied).toHaveBeenCalledWith("I484-SPEC");
     await screen.findByRole("button", { name: "コピー済み" });
     await expectNoAxeViolations(container);
+  });
+
+  it("forwards className and renders the echo frame and grain while copied", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const { container } = render(<CopyButton className="custom-copy" value="I484" />);
+    const button = screen.getByRole("button", { name: "コピー" });
+    expect(button).toHaveClass("custom-copy");
+    await userEvent.click(button);
+    await screen.findByRole("button", { name: "コピー済み" });
+    expect(button).toHaveClass("copyBtnDone");
+    expect(container.querySelector(".copyEcho")).toBeInTheDocument();
+    expect(container.querySelector(".copyGrain")).toBeInTheDocument();
+  });
+
+  it("suppresses the copy echo frame and grain under reduced motion", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    document.documentElement.dataset.i484ReducedMotion = "true";
+    try {
+      const { container } = render(<CopyButton value="I484" />);
+      await userEvent.click(screen.getByRole("button", { name: "コピー" }));
+      await screen.findByRole("button", { name: "コピー済み" });
+      expect(container.querySelector(".copyEcho")).toBeNull();
+      expect(container.querySelector(".copyGrain")).toBeNull();
+    } finally {
+      delete document.documentElement.dataset.i484ReducedMotion;
+    }
   });
 });
 

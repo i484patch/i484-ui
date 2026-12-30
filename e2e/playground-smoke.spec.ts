@@ -11,6 +11,19 @@ interface AxeViolation {
   nodes: unknown[];
 }
 
+function decomposeTransform(transform: string): { angle: number; tx: number; ty: number } {
+  const match = /matrix\(([^)]+)\)/u.exec(transform);
+  if (!match) {
+    return { angle: 0, tx: 0, ty: 0 };
+  }
+  const parts = (match[1] ?? "").split(",").map(Number);
+  const a = parts[0] ?? 1;
+  const b = parts[1] ?? 0;
+  const e = parts[4] ?? 0;
+  const f = parts[5] ?? 0;
+  return { angle: (Math.atan2(b, a) * 180) / Math.PI, tx: e, ty: f };
+}
+
 async function runAxe(page: Page): Promise<AxeViolation[]> {
   const hasAxe = await page.evaluate(
     () => typeof (window as unknown as { axe?: unknown }).axe !== "undefined",
@@ -316,7 +329,7 @@ test.describe("i484-ui catalog", () => {
     expect(preset.height).toBeGreaterThanOrEqual(44);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
     const holdCard = page
       .locator(".docs-galleryCard")
       .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
@@ -411,7 +424,7 @@ test.describe("i484-ui catalog", () => {
   }) => {
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
     await expect(page.locator(".docs-galleryGroupTitle")).toHaveText([
       "アクション・状態",
       "レイアウト",
@@ -428,7 +441,7 @@ test.describe("i484-ui catalog", () => {
         .evaluateAll((groups) =>
           groups.map((group) => group.querySelectorAll(".docs-galleryCard").length),
         ),
-    ).toEqual([5, 2, 2, 7, 5, 1, 2, 2]);
+    ).toEqual([9, 4, 4, 14, 10, 5, 3, 2]);
     const skeleton = await page.locator(".docs-galleryCard").evaluateAll((cards) => ({
       heights: [...new Set(cards.map((card) => Math.round(card.getBoundingClientRect().height)))],
       heads: [
@@ -473,7 +486,7 @@ test.describe("i484-ui catalog", () => {
     await expect(page.locator(".docs-pageEyebrow")).toHaveText("アクション・状態");
     await expect(
       page.locator('.docs-sidebar .docs-navSignatureDot[title="Signature"]'),
-    ).toHaveCount(5);
+    ).toHaveCount(9);
     await expect(
       page.locator(".docs-sidebar .docs-navLink[aria-current='page'] .docs-navSignatureDot"),
     ).toHaveCount(1);
@@ -501,7 +514,7 @@ test.describe("i484-ui catalog", () => {
     await lastCard.locator(".docs-galleryName").click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("CameraStage");
     await page.goBack();
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
   });
 
@@ -576,7 +589,7 @@ test.describe("i484-ui catalog", () => {
     expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
@@ -601,6 +614,154 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     expect(page.url()).toMatch(/#\/docs\/signature$/u);
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(26);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+  });
+
+  test("ThumbBloomAction cubes roll out from the trigger origin to 0deg and exit cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/#/components/thumb-bloom-action", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("ThumbBloomAction");
+    const titles = ["写真", "コピー", "送信", "共有"];
+
+    const openRun = await page.evaluate(async (petalTitles) => {
+      const trigger = document.querySelector<HTMLButtonElement>(
+        'button[aria-label="アクションを展開"]',
+      );
+      if (!trigger) throw new Error("ThumbBloomAction trigger not found");
+      const read = () =>
+        petalTitles.flatMap((title) => {
+          const element = document.querySelector<HTMLElement>(`button[title="${title}"]`);
+          if (!element) return [];
+          const style = window.getComputedStyle(element);
+          return [
+            {
+              animationDelay: style.animationDelay,
+              animationDuration: style.animationDuration,
+              opacity: Number(style.opacity),
+              title,
+              transform: style.transform,
+            },
+          ];
+        });
+      const frames: {
+        clicked: boolean;
+        petals: ReturnType<typeof read>;
+        t: number;
+      }[] = [];
+      const start = performance.now();
+      let clickedAt = -1;
+      while (performance.now() - start < 560) {
+        const t = performance.now() - start;
+        if (clickedAt < 0 && t > 30) {
+          trigger.click();
+          clickedAt = t;
+        }
+        frames.push({ clicked: clickedAt >= 0, petals: read(), t });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+      return frames;
+    }, titles);
+
+    const openFrames = openRun.filter((frame) => frame.clicked);
+    const settled = openFrames.at(-1)?.petals ?? [];
+    expect(settled).toHaveLength(4);
+    for (const petal of settled) {
+      expect(petal.transform).toBe("matrix(1, 0, 0, 1, 0, 0)");
+      expect(petal.opacity).toBe(1);
+    }
+    expect(
+      settled.map((petal) => Math.round(Number.parseFloat(petal.animationDelay) * 1000)),
+    ).toEqual([0, 35, 70, 105]);
+    expect(
+      settled.map((petal) => Math.round(Number.parseFloat(petal.animationDuration) * 1000)),
+    ).toEqual([220, 220, 220, 220]);
+
+    const anglesFor = (title: string) =>
+      openFrames.flatMap((frame) =>
+        frame.petals
+          .filter((petal) => petal.title === title)
+          .map((petal) => decomposeTransform(petal.transform).angle),
+      );
+    expect(Math.max(...anglesFor("写真"))).toBeGreaterThan(30);
+    expect(Math.min(...anglesFor("共有"))).toBeLessThan(-30);
+    const originFrame = openFrames.find((frame) =>
+      frame.petals.some((petal) => {
+        const { angle, tx, ty } = decomposeTransform(petal.transform);
+        return Math.abs(angle) > 30 && Math.hypot(tx, ty) > 20;
+      }),
+    );
+    expect(originFrame, "cubes start rotated and offset at the trigger origin").toBeDefined();
+
+    const closeRun = await page.evaluate(async (petalTitles) => {
+      const trigger = document.querySelector<HTMLButtonElement>(
+        'button[aria-label="アクションを展開"]',
+      );
+      if (!trigger) throw new Error("ThumbBloomAction trigger not found");
+      const read = () =>
+        petalTitles.flatMap((title) => {
+          const element = document.querySelector<HTMLElement>(`button[title="${title}"]`);
+          if (!element) return [];
+          const style = window.getComputedStyle(element);
+          return [{ opacity: Number(style.opacity), transform: style.transform }];
+        });
+      const frames: {
+        clicked: boolean;
+        petals: ReturnType<typeof read>;
+        t: number;
+      }[] = [];
+      const start = performance.now();
+      let clickedAt = -1;
+      while (performance.now() - start < 280) {
+        const t = performance.now() - start;
+        if (clickedAt < 0 && t > 30) {
+          trigger.click();
+          clickedAt = t;
+        }
+        frames.push({ clicked: clickedAt >= 0, petals: read(), t });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+      return frames;
+    }, titles);
+
+    const closeFrames = closeRun.filter((frame) => frame.clicked);
+    expect(
+      closeFrames.some((frame) => frame.petals.length === 4),
+      "petals stay mounted during the 110ms exit",
+    ).toBe(true);
+    expect(
+      closeFrames.some((frame) =>
+        frame.petals.some((petal) => {
+          const { angle, tx, ty } = decomposeTransform(petal.transform);
+          return (Math.abs(angle) > 1 || Math.hypot(tx, ty) > 1) && petal.opacity < 1;
+        }),
+      ),
+      "petals roll back toward the origin while fading",
+    ).toBe(true);
+    expect(closeFrames.at(-1)?.petals).toHaveLength(0);
+  });
+
+  test("ThumbBloomAction supports reduced motion and keyboard focus", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#/components/thumb-bloom-action", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("ThumbBloomAction");
+    const trigger = page.getByRole("button", { name: "アクションを展開" }).first();
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+
+    const first = page.getByRole("button", { name: "写真" });
+    await expect(first).toBeVisible();
+    const reducedState = await first.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { animationName: style.animationName, transform: style.transform };
+    });
+    expect(reducedState.animationName).toBe("none");
+    expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(reducedState.transform);
+
+    await page.keyboard.press("Tab");
+    await expect(first).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(page.getByRole("button", { name: "写真" })).toHaveCount(0);
   });
 });

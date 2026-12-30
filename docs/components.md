@@ -46,8 +46,8 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Button`                                     | Grain action button (5 visual variants)    | `variant: "primary" \| "secondary" \| "soft" \| "ghost" \| "danger"` (+ legacy `"ink-wipe"`), `size`                     |
 | `IconButton`                                 | Icon-only button (requires `aria-label`)   | `variant`, `size`                                                                                                        |
 | `StatusButton`                               | Width-locked idle/loading/done action      | `status`, `idleLabel`, `loadingLabel`, `doneLabel`, `onClick`; disables while loading                                    |
-| `KororoLoader`                               | 3-grain cascade loader (replaces spinners) | `size`, optional `label` (`<output>`)                                                                                    |
-| `CopyButton`                                 | Copy to clipboard with check feedback      | `value`, `label`, `copiedLabel`, `onCopied`, `size`                                                                      |
+| `KororoLoader`                               | 3-grain cascade loader (replaces spinners) | `size`, `state: "idle" \| "running" \| "done"`, optional `label` (`<output>`)                                            |
+| `CopyButton`                                 | Copy to clipboard with check feedback      | `value`, `label`, `copiedLabel`, `onCopied`, `size`, `className`; emits a 1px echo frame + grain on copy                 |
 | `Alert`                                      | Inline callout                             | `tone: "neutral" \| "accent" \| "success" \| "warning" \| "danger"`, `title`, `description`, `action`                    |
 | `ToastProvider` / `useToast` / `ToastBanner` | Stacked band notifications (live region)   | `toast(input)`, `dismiss(id)`, `dismissAll()`; `tone`, `duration`, `max`                                                 |
 | `Result`                                     | Status/result panel                        | `status: "success" \| "error" \| "warning" \| "info" \| "404" \| "403"`, `title`, `description`, `extra`, `icon`, `size` |
@@ -112,19 +112,19 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 
 ## 7. Navigation
 
-| Export           | Purpose                                                  | Key API                                                                                                                                      |
-| :--------------- | :------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tabs`           | Base UI tabs with sliding active indicator & auto height | `items`, `value`, `defaultValue`, `onValueChange`, `animateHeight`, `ariaLabel`                                                              |
-| `Accordion`      | Base UI accordion                                        | `items` (`value`, `title`, `content`, `code`, `disabled`), `value`/`defaultValue`/`onValueChange`, `multiple`, `className`                   |
-| `IndexRail`      | Horizontal/vertical index rail nav                       | `items`, `value`, `onChange`, `orientation`, `ariaLabel`                                                                                     |
-| `Breadcrumb`     | Breadcrumb nav                                           | `items: { label, href?, onClick? }[]`, `ariaLabel`, `className`                                                                              |
-| `Pagination`     | Page nav with sliding active cell                        | `page`, `totalPages`, `onPageChange`, `ariaLabel`                                                                                            |
-| `Steps`          | Step/stepper indicator                                   | `items` (`title`, `description`, `status`), `current`, `orientation`, `onStepClick`, `clickable`, `ariaLabel`                                |
-| `NavigationMenu` | Horizontal/vertical nav with active indicator            | `items`, `value`, `onValueChange`, `orientation`, `ariaLabel`                                                                                |
-| `Menubar`        | Accessible top-level menu bar                            | `menus: { id, label, items }[]`, `ariaLabel`; arrows/Enter/Escape/focus management                                                           |
-| `ContextMenu`    | Right-click / keyboard context menu                      | `items` (`label`, `onSelect`, `disabled`, `danger`, `shortcut`), `children`, `ariaLabel`; menu key / Shift+F10, arrows, Escape, focus return |
-| `CommandPalette` | ⌘K / Ctrl+K command palette                              | `open`, `onOpenChange`, `items`, `recentIds`, `showFooter`, `enableShortcut`, `placeholder`; combobox/listbox ARIA + arrow/Enter navigation  |
-| `Menu`           | Base UI dropdown with floating hover highlight           | `items`, `trigger`, `open`/`onOpenChange`, `align`, `side`, `className`                                                                      |
+| Export           | Purpose                                                  | Key API                                                                                                                                                            |
+| :--------------- | :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tabs`           | Base UI tabs with sliding active indicator & auto height | `items`, `value`, `defaultValue`, `onValueChange`, `animateHeight`, `ariaLabel`                                                                                    |
+| `Accordion`      | Base UI accordion                                        | `items` (`value`, `title`, `content`, `code`, `meta`, `disabled`), `value`/`defaultValue`/`onValueChange`, `multiple`, `variant: "default" \| "deck"`, `className` |
+| `IndexRail`      | Horizontal/vertical index rail nav                       | `items`, `value`, `onChange`, `orientation`, `ariaLabel`                                                                                                           |
+| `Breadcrumb`     | Breadcrumb nav                                           | `items: { label, href?, onClick? }[]`, `ariaLabel`, `className`                                                                                                    |
+| `Pagination`     | Page nav with sliding active cell                        | `page`, `totalPages`, `onPageChange`, `ariaLabel`                                                                                                                  |
+| `Steps`          | Step/stepper indicator                                   | `items` (`title`, `description`, `status`), `current`, `orientation`, `onStepClick`, `clickable`, `ariaLabel`                                                      |
+| `NavigationMenu` | Horizontal/vertical nav with active indicator            | `items`, `value`, `onValueChange`, `orientation`, `ariaLabel`                                                                                                      |
+| `Menubar`        | Accessible top-level menu bar                            | `menus: { id, label, items }[]`, `ariaLabel`; arrows/Enter/Escape/focus management                                                                                 |
+| `ContextMenu`    | Right-click / keyboard context menu                      | `items` (`label`, `onSelect`, `disabled`, `danger`, `shortcut`), `children`, `ariaLabel`; menu key / Shift+F10, arrows, Escape, focus return                       |
+| `CommandPalette` | ⌘K / Ctrl+K command palette                              | `open`, `onOpenChange`, `items`, `recentIds`, `showFooter`, `enableShortcut`, `placeholder`; combobox/listbox ARIA + arrow/Enter navigation                        |
+| `Menu`           | Base UI dropdown with floating hover highlight           | `items`, `trigger`, `open`/`onOpenChange`, `align`, `side`, `className`                                                                                            |
 
 ## 8. Overlays & dialogs
 
@@ -139,15 +139,24 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
 | `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
-## 9. Signature grains (カタログ分類 26)
+## 9. Signature grains (カタログ分類 51)
 
-`KororoLoader`, `HoldConfirmButton`, `ConfirmSwapButton`, `KachiReaction`, `ThumbBloomAction`,
-`SplitHero`, `GrainList`, `DetentSlider` (`role="slider"`, arrow keys), `ElasticOtpInput`
-(single input + visual slots, one-time-code), `CardDeck`, `ArtFrame`, `Stamp`, `FlipGrainCard`,
-`SwipeDismissCard` (pointer swipe + dismiss button), `PeelRevealCard`, `CompareCurtain`
+`KororoLoader` (`state: idle / running / done`), `HoldConfirmButton`, `ConfirmSwapButton`,
+`KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider` (`role="slider"`, arrow keys),
+`ElasticOtpInput` (single input + visual slots, one-time-code), `CardDeck`, `ArtFrame`, `Stamp`,
+`FlipGrainCard`, `SwipeDismissCard` (pointer swipe + dismiss button), `PeelRevealCard`, `CompareCurtain`
 (`role="slider"`, arrow/Home/End), `ScaleProgress`, `SpecGrid`, `KororoStack`, `KororoRating`,
 `KineticCounter`, `IndexRail`, `ThumbSnapSheet`, `BatchActionTray`, `PigmentPicker`, `CameraStage`.
-`UndoToastGrain`, `SwatchStrip`, `SpecList`, `I484Art` などは通常コンポーネントとして掲載しています。
+
+Lab プロトタイプから製品化した 25 種（シグネチャー）:
+`MechanicalStepper`, `TactileNumpad`, `SpecimenMeter`, `HairlineSparkline`, `HeatGrainStrip`,
+`TypographicStampClock`, `ShutterRevealCard`, `IndexPullCard`, `TileShuffleGrid`, `SpecimenFoldCard`,
+`SplitLensCard`, `RedactedBlockReveal`, `GrainDock`, `SpecimenStack`, `SnapPinRail`, `LayerTabStack`,
+`MiniMapViewport`, `DrawerTrayShelf`, `CornerCoordHud`, `StepLadderRail`, `MechanicalFlag`,
+`FocusBracketTracker`, `SlideUnlockBar`, `ComboClickCounter`, `CornerPulseFrame`.
+
+アップグレード: `KororoLoader`（`state`）, `CopyButton`（エコー枠＋粒・`className`）, `Accordion`
+（`variant="deck"` と `meta`）。`UndoToastGrain`, `SwatchStrip`, `SpecList`, `I484Art` などは通常コンポーネントとして掲載しています。
 
 All respect `prefers-reduced-motion`, touch hygiene (no accidental selection/callout/tap-flash)
 and expose keyboard/button alternatives for gesture-first behaviour.

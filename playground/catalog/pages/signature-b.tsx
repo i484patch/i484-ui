@@ -1140,7 +1140,7 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
     group: "actions",
     signature: true,
     description:
-      "＋ トリガーをタップすると、登録したアクション粒が扇状に硬質なころっで展開する親指向けのアクションボタンです。項目を選ぶと自動で閉じます。",
+      "＋ トリガーを押すと、登録したアクションの硬質な立方体がトリガー原点から 90° 転がり出て（ころっ・ころっ）、35ms ずらしで扇状の定位置に 0° でぴたっと着地する親指向けのアクションボタンです。項目を選ぶと 110ms のぱつっで転がり戻って閉じます。",
     components: ["ThumbBloomAction"],
     keywords: [
       "thumb",
@@ -1235,10 +1235,11 @@ const [lastDismissed, setLastDismissed] = useState<string | null>(null);
       "項目を選ぶとメニューが閉じて aria-expanded=false に戻り、フォーカスはトリガーへ返ります。Escape でも閉じてフォーカスをトリガーへ戻します。",
     ],
     notes: [
-      "粒ボタンの位置は CSS 変数 --bx / --by を計算してインライン指定し、--i484-i で展開のずらしを制御します。",
-      "粒の展開は scale(0.92) → 1 の硬質な 140ms、30ms ずらしのころっカスケードで、1% 未満のオーバーシュートに収まります。",
+      "粒ボタンの位置は CSS 変数 --bx / --by を論理方向に計算してインライン指定し、--i484-i で展開のずらしを制御します。",
+      "展開はトリガー原点から ±90° 回転した硬質立方体が 220ms（--i484-dur-settle / --i484-ease-settle、1% 未満のオーバーシュート）で 0° の定位置へ転がり込む ころっ・ころっ → ぴたっ の振り付けです。進行方向に合わせて回転方向を反転し、RTL にも追従します。",
+      "閉じるときは 110ms（--i484-dur-exit / --i484-ease-exit）で原点へ転がり戻りながら opacity: 0 になり、アニメーション完了後にアンマウントされます。",
       "項目数が 3 以下なら扇の角度は 110°、4 件以上は 136°。半径は 64px 固定です。",
-      "prefers-reduced-motion: reduce では粒の展開アニメーションが無効になり、最終位置に即時表示されます。",
+      "prefers-reduced-motion: reduce では回転・移動を伴うアニメーションを無効にし、0° の定位置で即時表示・即時非表示になります。",
     ],
     related: ["batch-action-tray", "flip-grain-card"],
   },

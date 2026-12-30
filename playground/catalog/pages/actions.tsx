@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { BackTop } from "../../../src/components/back-top.tsx";
 import { Button, IconButton, KororoLoader, StatusButton } from "../../../src/components/button.tsx";
-import type { StatusButtonState } from "../../../src/components/button.tsx";
+import type { KororoLoaderState, StatusButtonState } from "../../../src/components/button.tsx";
 import { CopyButton } from "../../../src/components/copy-button.tsx";
 import { Result } from "../../../src/components/result.tsx";
 import { SegmentedControl } from "../../../src/components/segmented-control.tsx";
@@ -54,6 +54,38 @@ function StatusButtonDemo() {
         状態: {status}（1.2 秒後に完了、1.8 秒後に idle へ戻ります）
       </span>
     </DemoRow>
+  );
+}
+
+const KORORO_STATES: readonly KororoLoaderState[] = ["idle", "running", "done"];
+
+function KororoLoaderStateDemo() {
+  const [state, setState] = useState<KororoLoaderState>("running");
+
+  return (
+    <DemoCol>
+      <DemoRow>
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <DemoCol key={size} style={{ width: "auto", alignItems: "center", gap: 6 }}>
+            <KororoLoader label={`${state} (${size})`} size={size} state={state} />
+            <span style={{ fontSize: "0.6875rem", color: "var(--i484-muted)" }}>{size}</span>
+          </DemoCol>
+        ))}
+      </DemoRow>
+      <DemoRow>
+        {KORORO_STATES.map((item) => (
+          <Button
+            key={item}
+            onClick={() => setState(item)}
+            size="sm"
+            variant={state === item ? "primary" : "secondary"}
+          >
+            {item}
+          </Button>
+        ))}
+        <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>state: {state}</span>
+      </DemoRow>
+    </DemoCol>
   );
 }
 
@@ -704,6 +736,11 @@ export const actionsPages: CatalogPage[] = [
         type: "(value: string) => void",
         description: "コピー処理後にコピーした値で呼ばれます。",
       },
+      {
+        name: "className",
+        type: "string",
+        description: "ルートボタンへ追加するクラス名。",
+      },
     ],
     a11y: [
       "ラベル文字列が「コピー」→「コピー済み」に切り替わるため、状態変化が視覚・読み上げの両方に伝わります。",
@@ -712,7 +749,8 @@ export const actionsPages: CatalogPage[] = [
     ],
     notes: [
       "navigator.clipboard が使えない環境ではエラーを握りつぶし、UI 上はコピー済み表示になります。",
-      "className は受け付けません。ボタンの外観は label / copiedLabel / size で調整します。",
+      "コピー時は 1px のエコー枠（+6px・140ms）と粒（+4px 上昇）がぱつっと離れ、ボタン本体はこりっ（120ms）で反転状態にロックします。",
+      "prefers-reduced-motion: reduce ではエコー枠と粒のアニメーションを描画しません。",
     ],
     related: ["button", "status-button"],
   },
@@ -764,6 +802,40 @@ export const actionsPages: CatalogPage[] = [
           </DemoRow>
         ),
       },
+      {
+        id: "state",
+        title: "state 切替（idle / running / done）",
+        description:
+          "idle は静止した 3 粒、running は既定の 30ms ころっステップ、done は 3 粒がアクセント色でこりっとロックします。",
+        code: `const STATES = ["idle", "running", "done"] as const;
+
+function KororoLoaderStateDemo() {
+  const [state, setState] = useState("running");
+
+  return (
+    <DemoCol>
+      <DemoRow>
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <KororoLoader key={size} size={size} state={state} label={state + " (" + size + ")"} />
+        ))}
+      </DemoRow>
+      <DemoRow>
+        {STATES.map((item) => (
+          <Button
+            key={item}
+            size="sm"
+            variant={state === item ? "primary" : "secondary"}
+            onClick={() => setState(item)}
+          >
+            {item}
+          </Button>
+        ))}
+      </DemoRow>
+    </DemoCol>
+  );
+}`,
+        render: () => <KororoLoaderStateDemo />,
+      },
     ],
     props: [
       {
@@ -779,6 +851,13 @@ export const actionsPages: CatalogPage[] = [
           "指定すると <output aria-label={label}> として描画されます。省略時は aria-hidden の装飾要素です。",
       },
       {
+        name: "state",
+        type: '"idle" | "running" | "done"',
+        defaultValue: '"running"',
+        description:
+          "idle は静止した 3 粒、running は 30ms 間隔のころっステップ、done はアクセント色で 3 粒がこりっとロックします。",
+      },
+      {
         name: "className",
         type: "string",
         description: "追加クラス。",
@@ -790,7 +869,8 @@ export const actionsPages: CatalogPage[] = [
       "prefers-reduced-motion: reduce では粒のアニメーションが停止します。",
     ],
     notes: [
-      "回転スピナーは使わず、3 粒が 0→1→2 の順に跳ねるころっ語彙で表現します。",
+      "回転スピナーは使わず、3 粒が 0→1→2 の順に跳ねるころっ語彙で表現します。state の既定は running で従来の挙動を保ちます。",
+      "done は 3 粒を --i484-accent で塗り、120ms のこりっ（detent）で固定します。idle は静的な 3 粒です。",
       "label は aria-label であり、可視テキストではありません。必要なら隣にテキストを置いてください。",
     ],
     related: ["status-button", "button"],

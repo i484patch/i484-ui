@@ -115,6 +115,8 @@ export function HoldConfirmButton({
   const resolvedHoldingLabel = holdingLabel ?? t("holdConfirmHolding", "そのまま長押し...");
   const resolvedConfirmedLabel = confirmedLabel ?? t("holdConfirmConfirmed", "確定しました");
   const [phase, setPhase] = useState<"idle" | "holding" | "confirmed">("idle");
+  const [echoPulse, setEchoPulse] = useState(0);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const holdTimer = useRef<number | null>(null);
   const resetTimer = useRef<number | null>(null);
 
@@ -138,6 +140,9 @@ export function HoldConfirmButton({
     clearTimers();
     setPhase("holding");
     holdTimer.current = window.setTimeout(() => {
+      if (!prefersReducedMotion(buttonRef.current)) {
+        setEchoPulse((current) => current + 1);
+      }
       setPhase("confirmed");
       onConfirm();
       resetTimer.current = window.setTimeout(() => {
@@ -212,10 +217,16 @@ export function HoldConfirmButton({
         startHold();
       }}
       onPointerUp={cancelHold}
+      ref={buttonRef}
       style={{ ["--hold-ms" as string]: `${holdMs}ms` }}
       type="button"
     >
-      <span aria-hidden="true" className={styles.holdGauge} />
+      <span aria-hidden="true" className={styles.holdGaugeClip}>
+        <span className={styles.holdGauge} />
+      </span>
+      {phase === "confirmed" && echoPulse > 0 ? (
+        <span aria-hidden="true" className={styles.holdEcho} key={`hold-echo-${echoPulse}`} />
+      ) : null}
       <span className={styles.holdContent}>
         <span className={styles.stableLabel}>
           <span aria-hidden="true" className={styles.stableSizer}>

@@ -442,6 +442,12 @@
     }
   }
 
+  /* Keep the viewport gutter reserved so page swaps and scroll locks never shift content. */
+  :root[data-i484-theme],
+  html:has(.i484-root) {
+    scrollbar-gutter: stable;
+  }
+
   .i484-root {
     font-family: var(--i484-font-sans);
     font-weight: var(--i484-weight-body);
@@ -575,6 +581,11 @@
       --i484-press-y: 0px;
       --i484-press-scale: 1;
       -webkit-print-color-adjust: exact;
+    }
+
+    :root[data-i484-theme],
+    html:has(.i484-root) {
+      scrollbar-gutter: auto;
     }
 
     @supports (print-color-adjust: exact) {
@@ -741,5 +752,22 @@
   }
   100% {
     transform: scale(1);
+  }
+}
+
+/* Unified 1px completion echo (ぱつっ): expands +6px and vanishes in 140ms */
+@keyframes i484-completion-echo {
+  0% {
+    inset: 0;
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    inset: -6px;
+    opacity: 0;
   }
 }

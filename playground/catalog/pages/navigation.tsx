@@ -153,6 +153,42 @@ function AccordionBasicDemo() {
               </p>
             ),
           },
+          {
+            value: "long",
+            title: "長文の本文（複数段落）",
+            content: (
+              <>
+                <p>
+                  アコーディオンの本文が見出しより大幅に長くなる場合、高さの計測と
+                  アニメーションの基準が同じ内側の箱に揃っていることが重要です。
+                </p>
+                <p>
+                  見出しに対して本文が長い項目では、開閉のたびに数百ピクセル分の高さが
+                  変化します。パネル自身に余白や罫線を持たせず、内側のラッパーへ集約すると、 Base UI
+                  が計測する scrollHeight と実際に補間される高さが一致します。
+                </p>
+                <p>
+                  段落の上下マージンが外へ抜けると、計測値が開始・中間・終了でずれて
+                  ガクツキの原因になります。内側ラッパーは flow-root でマージンを閉じ込め、
+                  開くときも閉じるときも 0 から計測済みの高さへ滑らかに補間します。
+                </p>
+                <ul style={{ margin: "0 0 1em", paddingInlineStart: "1.25em" }}>
+                  <li>開くときは すーっ（ゼロバウンスのグライド）</li>
+                  <li>閉じるときは ぱつっ（余韻を残さないクリスプな収束）</li>
+                  <li>reduced-motion では即座に切り替える</li>
+                </ul>
+                <p>
+                  リストや表、コードブロックなど高さの異なる要素が混在しても、
+                  アニメーション対象は高さだけに限定し、内容そのものは再レイアウトの
+                  負荷を抑えるためなるべく単純な構造に保ちます。
+                </p>
+                <p>
+                  この項目は見出しの数倍の高さを持つため、開閉時のフレームごとの高さを
+                  計測することで、跳ねや瞬時のスナップが起きていないことを確認できます。
+                </p>
+              </>
+            ),
+          },
         ]}
         multiple
       />
@@ -205,6 +241,92 @@ function AccordionControlledDemo() {
         </Button>
         <DemoOutput>開いている項目: {value.length > 0 ? value.join(", ") : "なし"}</DemoOutput>
       </DemoRow>
+    </DemoCol>
+  );
+}
+
+function AccordionDeckDemo() {
+  return (
+    <DemoCol style={{ maxWidth: 420 }}>
+      <Accordion
+        defaultValue={["crustacea"]}
+        items={[
+          {
+            value: "crustacea",
+            code: "01",
+            title: "甲殻標本 A",
+            meta: "CRUSTACEA",
+            content: (
+              <div>
+                <p style={{ ...mutedTextStyle, marginBottom: 8 }}>
+                  殻表は無光沢。乾燥状態で保管し、直射日光を避ける。
+                </p>
+                <dl style={{ display: "flex", gap: "4px 18px", margin: 0, fontSize: "0.75rem" }}>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <dt style={{ color: "var(--i484-muted)" }}>硬度</dt>
+                    <dd style={{ margin: 0 }}>4.2</dd>
+                  </div>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <dt style={{ color: "var(--i484-muted)" }}>収蔵</dt>
+                    <dd style={{ margin: 0 }}>第4棚 / B-04</dd>
+                  </div>
+                </dl>
+              </div>
+            ),
+          },
+          {
+            value: "mineral",
+            code: "02",
+            title: "鉱物標本 B",
+            meta: "MINERAL",
+            content: <p style={mutedTextStyle}>劈開面あり。遮光ケースに入れて収蔵する。</p>,
+          },
+          {
+            value: "resin",
+            code: "03",
+            title: "樹脂標本 C",
+            meta: "RESIN",
+            content: <p style={mutedTextStyle}>弾性あり。低温と乾燥を避けて収蔵する。</p>,
+          },
+          {
+            value: "long",
+            code: "04",
+            title: "長文標本 D",
+            meta: "LONG BODY",
+            content: (
+              <>
+                <p>
+                  甲殻標本の付帯記録は、見出しのストリップに対して本文が大幅に長くなる
+                  ことがあります。採集地、採集日、水深、底質、同定者、文献参照など、
+                  一枚の標本ラベルに記載する情報は多岐にわたります。
+                </p>
+                <p>
+                  たとえば深海性の甲殻類では、採集地点の緯度経度に加えて、水深帯と
+                  使用した採集具、固定・保存の履歴、組織サンプルの分取状況なども
+                  記録されます。これらは短い見出しの下に複数段落で並ぶため、
+                  展開時の高さは見出しの何倍にもなります。
+                </p>
+                <p>
+                  保管環境は温度 18〜22℃、相対湿度 45〜55% を目安とし、直射日光と
+                  急激な湿度変化を避けます。展示時はケース内の照度を抑え、
+                  退色しやすい色素を含む個体は原則として常時展示しません。
+                </p>
+                <p>
+                  貸出や撮影の際は、ラベルと個体の対応を保つため、移動のたびに
+                  チェックリストへ記録します。長い本文でも開閉のアニメーションが
+                  滑らかであれば、必要な情報を畳んだ状態で一覧性を保ちつつ、
+                  必要なときだけ詳細を読み出せます。
+                </p>
+              </>
+            ),
+          },
+        ]}
+        variant="deck"
+      />
+      <p style={{ ...mutedTextStyle, fontSize: "0.75rem", color: "var(--i484-muted)" }}>
+        非アクティブの項目は 32px のインデックス見出しに圧縮され、アクティブな項目だけが
+        すーっと展開します。
+      </p>
     </DemoCol>
   );
 }
@@ -839,7 +961,7 @@ export function Example() {
 export function Example() {
   return (
     <Accordion
-      defaultValue={["grain"]}
+        defaultValue={["grain"]}
       items={[
         {
           value: "grain",
@@ -911,6 +1033,46 @@ export function Example() {
 }`,
         render: () => <AccordionControlledDemo />,
       },
+      {
+        id: "deck",
+        title: 'デッキ表示（variant="deck"）',
+        description:
+          "32px のインデックス見出しが縦に詰まった標本ストリップ表示です。アクティブな項目だけがすーっと展開し、ほかの項目は 32px の見出しに圧縮されます。deck の既定は単一開閉です。",
+        code: `import { Accordion } from "@i484patch/i484-ui";
+
+export function Example() {
+  return (
+    <Accordion
+      variant="deck"
+      defaultValue={["crustacea"]}
+      items={[
+        {
+          value: "crustacea",
+          code: "01",
+          title: "甲殻標本 A",
+          meta: "CRUSTACEA",
+          content: <p>殻表は無光沢。乾燥状態で保管し、直射日光を避ける。</p>,
+        },
+        {
+          value: "mineral",
+          code: "02",
+          title: "鉱物標本 B",
+          meta: "MINERAL",
+          content: <p>劈開面あり。遮光ケースに入れて収蔵する。</p>,
+        },
+        {
+          value: "resin",
+          code: "03",
+          title: "樹脂標本 C",
+          meta: "RESIN",
+          content: <p>弾性あり。低温と乾燥を避けて収蔵する。</p>,
+        },
+      ]}
+    />
+  );
+}`,
+        render: () => <AccordionDeckDemo />,
+      },
     ],
     props: [
       {
@@ -937,8 +1099,15 @@ export function Example() {
       {
         name: "multiple",
         type: "boolean",
-        defaultValue: "true",
+        defaultValue: 'true（variant="deck" のときは false）',
         description: "複数項目を同時に開くことを許可します。false で単一開閉になります。",
+      },
+      {
+        name: "variant",
+        type: '"default" | "deck"',
+        defaultValue: '"default"',
+        description:
+          "deck は 32px のインデックス見出しが詰まった標本ストリップ表示です。アクティブな項目がすーっと展開し、非アクティブは 32px に圧縮されます。",
       },
       {
         name: "className",
@@ -972,6 +1141,11 @@ export function Example() {
         defaultValue: "false",
         description: "項目のトリガーを無効化し、開閉できないようにします。",
       },
+      {
+        name: "items[].meta",
+        type: "ReactNode",
+        description: "deck 表示のヘッダー右側に表示する補足ラベル（分類名など）。",
+      },
     ],
     a11y: [
       "各トリガーはネイティブの button として描画され、Enter / Space で開閉できます。",
@@ -981,7 +1155,8 @@ export function Example() {
     ],
     notes: [
       '開閉状態は string[] で扱います。初期値を開いておきたい場合は defaultValue={["value"]} を指定します（defaultOpen というプロップはありません）。',
-      "既定の multiple は true です。単一開閉にするには multiple={false} を明示してください。",
+      "既定の multiple は true です。deck 表示では単一開閉が既定になります。単一開閉にするには multiple={false} を明示してください。",
+      "deck 表示は lab の AccordionDeckBundle を元にした標本ストリップ表示で、既存の Accordion API と完全に互換です。",
       "項目の key には item.value が使われるため、value は一意にしてください。",
     ],
     related: ["tabs", "steps", "navigation-menu"],

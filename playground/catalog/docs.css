@@ -58,6 +58,7 @@ html[data-i484-theme="dark"] {
 
 html {
   scroll-padding-top: calc(var(--docs-header-h) + 20px);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -540,6 +541,7 @@ html[data-i484-theme="dark"] .docs-swatchMono {
   overflow-y: auto;
   background: var(--docs-bg);
   border-inline-end: 1px solid var(--docs-line);
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
 
@@ -1722,6 +1724,10 @@ body [role="dialog"][aria-label="コマンドパレット"] {
 /* ---------- Print ---------- */
 
 @media print {
+  html {
+    scrollbar-gutter: auto;
+  }
+
   .docs-skipLink,
   .docs-header,
   .docs-sidebar,

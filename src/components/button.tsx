@@ -2,6 +2,7 @@ import { Check } from "@phosphor-icons/react";
 import type { Transition } from "motion/react";
 import { AnimatePresence, m } from "motion/react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   I484_SPRING_DETENT,
@@ -10,6 +11,7 @@ import {
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./button.module.css";
@@ -65,16 +67,27 @@ export function IconButton({
   );
 }
 
+export type KororoLoaderState = "idle" | "running" | "done";
+
 export interface KororoLoaderProps {
   className?: string;
   label?: string;
   size?: "sm" | "md" | "lg";
+  state?: KororoLoaderState;
 }
 
 /**
  * 3 rounded-cube grains cascading in a crisp ころっ wave (replaces generic spinners).
+ * - idle: calm static 3 rigid cubes
+ * - running: 30ms ころっ 3-cube step-drop (default)
+ * - done: 3 cubes lock solid in accent (こりっ)
  */
-export function KororoLoader({ size = "md", label, className }: KororoLoaderProps) {
+export function KororoLoader({
+  size = "md",
+  label,
+  className,
+  state = "running",
+}: KororoLoaderProps) {
   const loaderClass = cn(
     styles.kororoLoader,
     size === "sm" && styles.kororoLoaderSm,
@@ -91,14 +104,14 @@ export function KororoLoader({ size = "md", label, className }: KororoLoaderProp
 
   if (label) {
     return (
-      <output aria-label={label} className={loaderClass}>
+      <output aria-label={label} className={loaderClass} data-state={state}>
         {grains}
       </output>
     );
   }
 
   return (
-    <span aria-hidden="true" className={loaderClass}>
+    <span aria-hidden="true" className={loaderClass} data-state={state}>
       {grains}
     </span>
   );
@@ -137,6 +150,22 @@ export function StatusButton({
   const t = useI484T();
   const resolvedLoadingLabel = loadingLabel ?? t("loading", "処理中...");
   const resolvedDoneLabel = doneLabel ?? t("done", "完了");
+  const [echoPulse, setEchoPulse] = useState(0);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const previousStatusRef = useRef(status);
+
+  useEffect(() => {
+    const previousStatus = previousStatusRef.current;
+    previousStatusRef.current = status;
+    if (status !== "done" || previousStatus === "done") {
+      return;
+    }
+    if (prefersReducedMotion(buttonRef.current)) {
+      return;
+    }
+    setEchoPulse((current) => current + 1);
+  }, [status]);
+
   let activeContent: ReactNode = idleLabel;
   if (status === "loading") {
     activeContent = (
@@ -181,10 +210,14 @@ export function StatusButton({
         className,
       )}
       disabled={disabled || status === "loading"}
+      ref={buttonRef}
       type={type}
       {...props}
       aria-busy={status === "loading" ? true : props["aria-busy"]}
     >
+      {status === "done" && echoPulse > 0 ? (
+        <span aria-hidden="true" className={styles.statusEcho} key={`status-echo-${echoPulse}`} />
+      ) : null}
       <span className={styles.statusSlot}>
         <span aria-hidden="true" className={styles.statusSizer}>
           {idleLabel}

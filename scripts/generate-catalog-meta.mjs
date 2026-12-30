@@ -31,6 +31,10 @@ const MODULE_ORDER = [
   "signature-gallery",
   "signature-a",
   "signature-b",
+  "specimen-inputs-data",
+  "specimen-cards-reveal",
+  "specimen-navigation-spatial",
+  "specimen-feedback",
 ];
 
 const STRING_PROPS = ["slug", "title", "subtitle", "description", "group"];

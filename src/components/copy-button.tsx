@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { I484_SPRING_DETENT, I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
 import { useI484T } from "./i18n.tsx";
@@ -12,6 +13,7 @@ import styles from "./copy-button.module.css";
 
 /* --- CopyButton (Rigid frame + One-Stroke Check feedback) --- */
 export interface CopyButtonProps {
+  className?: string;
   copiedLabel?: string;
   label?: string;
   onCopied?: (value: string) => void;
@@ -19,11 +21,20 @@ export interface CopyButtonProps {
   value: string;
 }
 
-export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }: CopyButtonProps) {
+export function CopyButton({
+  value,
+  label,
+  copiedLabel,
+  size = "sm",
+  onCopied,
+  className,
+}: CopyButtonProps) {
   const t = useI484T();
   const resolvedLabel = label ?? t("copy", "コピー");
   const resolvedCopiedLabel = copiedLabel ?? t("copied", "コピー済み");
   const [phase, setPhase] = useState<"idle" | "copied" | "returning">("idle");
+  const [pulseId, setPulseId] = useState(0);
+  const [echoVisible, setEchoVisible] = useState(false);
   const timerRef = useRef<number | null>(null);
   const returnTimerRef = useRef<number | null>(null);
   const copied = phase === "copied";
@@ -40,7 +51,7 @@ export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }:
     [],
   );
 
-  async function handleCopy() {
+  async function handleCopy(button: HTMLButtonElement | null) {
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -53,6 +64,11 @@ export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }:
       window.clearTimeout(returnTimerRef.current);
     }
     setPhase("copied");
+    const reduced = prefersReducedMotion(button);
+    setEchoVisible(!reduced);
+    if (!reduced) {
+      setPulseId((current) => current + 1);
+    }
     onCopied?.(value);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -72,11 +88,18 @@ export function CopyButton({ value, label, copiedLabel, size = "sm", onCopied }:
         styles.copyBtn,
         copied && styles.copyBtnDone,
         phase === "returning" && styles.copyBtnReturn,
+        className,
       )}
-      onClick={() => void handleCopy()}
+      onClick={(event) => void handleCopy(event.currentTarget)}
       size={size}
       variant="secondary"
     >
+      {copied && echoVisible ? (
+        <>
+          <span aria-hidden="true" className={styles.copyEcho} key={`echo-${pulseId}`} />
+          <span aria-hidden="true" className={styles.copyGrain} key={`grain-${pulseId}`} />
+        </>
+      ) : null}
       <span className={styles.copySlot}>
         <span aria-hidden="true" className={styles.copySizer}>
           <Copy size={14} weight="bold" />

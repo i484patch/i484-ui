@@ -209,7 +209,22 @@
 
 /* Fixed-width Status Button */
 .statusBtn {
-  overflow: hidden;
+  overflow: visible;
+}
+
+/* ぱつっ: 1px outer hairline echo frame on completion (status -> done) */
+.statusEcho {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--i484-accent-ui);
+  border-radius: var(--i484-radius-control);
+  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
+}
+
+.danger .statusEcho {
+  border-color: var(--i484-danger);
 }
 
 .statusBtnLoading:disabled {
@@ -219,6 +234,7 @@
 
 .statusSlot {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
 }
@@ -288,8 +304,21 @@
   height: 5.5px;
   background-color: currentColor;
   border-radius: 1.5px;
+}
+
+.kororoLoader[data-state="running"] .kororoGrain {
   animation: kororoGrainStep calc(420ms * var(--i484-dur-scale)) var(--i484-ease-glide) infinite;
   animation-delay: calc(var(--i484-i, 0) * var(--i484-cascade-step) * var(--i484-dur-scale));
+}
+
+.kororoLoader[data-state="idle"] .kororoGrain {
+  opacity: 0.38;
+}
+
+.kororoLoader[data-state="done"] .kororoGrain {
+  background-color: var(--i484-accent);
+  animation: kororoGrainLock calc(var(--i484-dur-detent) * var(--i484-dur-scale))
+    var(--i484-ease-detent) both;
 }
 
 .kororoLoaderSm .kororoGrain {
@@ -320,9 +349,35 @@
   }
 }
 
+@keyframes kororoGrainLock {
+  0% {
+    transform: scale(0.86);
+  }
+
+  60% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kororoGrain {
-    opacity: 0.75;
+  .statusEcho {
+    display: none;
     animation: none;
+  }
+
+  .kororoLoader .kororoGrain {
+    animation: none;
+  }
+
+  .kororoLoader[data-state="running"] .kororoGrain {
+    opacity: 0.75;
+  }
+
+  .kororoLoader[data-state="done"] .kororoGrain {
+    opacity: 1;
   }
 }
