@@ -329,7 +329,7 @@ test.describe("i484-ui catalog", () => {
     expect(preset.height).toBeGreaterThanOrEqual(44);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
     const holdCard = page
       .locator(".docs-galleryCard")
       .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
@@ -424,10 +424,11 @@ test.describe("i484-ui catalog", () => {
   }) => {
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
     await expect(page.locator(".docs-galleryGroupTitle")).toHaveText([
       "アクション・状態",
       "レイアウト",
+      "タイポグラフィ",
       "フォーム",
       "カード・メディア",
       "データ表示",
@@ -442,7 +443,7 @@ test.describe("i484-ui catalog", () => {
         .evaluateAll((groups) =>
           groups.map((group) => group.querySelectorAll(".docs-galleryCard").length),
         ),
-    ).toEqual([9, 11, 4, 16, 15, 9, 4, 1, 3]);
+    ).toEqual([10, 12, 3, 6, 21, 24, 9, 6, 2, 3]);
     const viewportWidth = page.viewportSize()?.width ?? 1440;
     const masonry = await page
       .locator(".docs-galleryMasonry")
@@ -471,7 +472,7 @@ test.describe("i484-ui catalog", () => {
       }
       return counts;
     });
-    expect(spanBreakdown).toEqual({ "1": 39, "2": 15, "3": 18 });
+    expect(spanBreakdown).toEqual({ "1": 39, "2": 28, "3": 29 });
     expect(
       await page
         .locator(".docs-galleryStage")
@@ -497,7 +498,7 @@ test.describe("i484-ui catalog", () => {
     await expect(page.locator(".docs-pageEyebrow")).toHaveText("アクション・状態");
     await expect(
       page.locator('.docs-sidebar .docs-navSignatureDot[title="Signature"]'),
-    ).toHaveCount(9);
+    ).toHaveCount(10);
     await expect(
       page.locator(".docs-sidebar .docs-navLink[aria-current='page'] .docs-navSignatureDot"),
     ).toHaveCount(1);
@@ -525,80 +526,101 @@ test.describe("i484-ui catalog", () => {
     await lastCard.locator(".docs-galleryName").click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("SpotlightCanvas");
     await page.goBack();
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
   });
 
-  test("signature gallery renders all 72 cards without clipping or horizontal overflow", async ({
+  test("signature gallery renders all 96 cards without clipping or horizontal overflow", async ({
     page,
   }) => {
-    await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
-    const cardCount = await page.locator(".docs-galleryCard").count();
-    for (let index = 0; index < cardCount; index += 1) {
-      await page.locator(".docs-galleryCard").nth(index).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(35);
-    }
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect(page.locator(".docs-galleryPlaceholder")).toHaveCount(0, { timeout: 15000 });
-    await page.waitForTimeout(300);
-    const report = await page.locator(".docs-galleryCard").evaluateAll((cards) => {
-      const clipped: string[] = [];
-      const childOverflow: string[] = [];
-      for (const card of cards) {
-        const name = card.querySelector(".docs-galleryName")?.getAttribute("href") ?? "";
-        const stage = card.querySelector(".docs-galleryStage");
-        if (!stage) {
-          clipped.push(name);
-          continue;
-        }
-        if (
-          stage.scrollHeight > stage.clientHeight + 2 ||
-          stage.scrollWidth > stage.clientWidth + 2
-        ) {
-          clipped.push(name);
-        }
-        const cardRect = card.getBoundingClientRect();
-        for (const element of stage.querySelectorAll("*")) {
-          const rect = element.getBoundingClientRect();
-          if (rect.width === 0 && rect.height === 0) {
-            continue;
-          }
-          let ancestor = element.parentElement;
-          let scrollContained = false;
-          while (ancestor && ancestor !== stage) {
-            const style = getComputedStyle(ancestor);
-            if (/(auto|scroll|hidden|clip)/.test(style.overflowX + style.overflowY)) {
-              scrollContained = true;
-              break;
-            }
-            ancestor = ancestor.parentElement;
-          }
-          if (scrollContained) {
+    for (const width of [1440, 900, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
+      await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+      const cardCount = await page.locator(".docs-galleryCard").count();
+      for (let index = 0; index < cardCount; index += 1) {
+        await page.locator(".docs-galleryCard").nth(index).scrollIntoViewIfNeeded();
+        await page.waitForTimeout(20);
+      }
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await expect(page.locator(".docs-galleryPlaceholder")).toHaveCount(0, { timeout: 15000 });
+      await page.waitForTimeout(300);
+      const masonryGap = await page
+        .locator(".docs-galleryMasonry")
+        .first()
+        .evaluate((element, viewportWidth) => {
+          const style = getComputedStyle(element);
+          const expectedColumns = viewportWidth > 1100 ? 3 : viewportWidth > 767 ? 2 : 1;
+          return {
+            columnGap: style.columnGap,
+            columnNodes: element.querySelectorAll(":scope > .docs-galleryColumn").length,
+            expectedColumns,
+            rowGap: style.rowGap,
+          };
+        }, width);
+      expect(masonryGap.rowGap, `masonry row gap at ${width}px`).toBe("16px");
+      expect(masonryGap.columnGap, `masonry column gap at ${width}px`).toBe("16px");
+      expect(masonryGap.columnNodes, `masonry column count at ${width}px`).toBe(
+        masonryGap.expectedColumns,
+      );
+      const report = await page.locator(".docs-galleryCard").evaluateAll((cards) => {
+        const clipped: string[] = [];
+        const childOverflow: string[] = [];
+        for (const card of cards) {
+          const name = card.querySelector(".docs-galleryName")?.getAttribute("href") ?? "";
+          const stage = card.querySelector(".docs-galleryStage");
+          if (!stage) {
+            clipped.push(name);
             continue;
           }
           if (
-            rect.right > cardRect.right + 1 ||
-            rect.left < cardRect.left - 1 ||
-            rect.bottom > cardRect.bottom + 1 ||
-            rect.top < cardRect.top - 1
+            stage.scrollHeight > stage.clientHeight + 2 ||
+            stage.scrollWidth > stage.clientWidth + 2
           ) {
-            childOverflow.push(`${name}:${element.tagName}`);
-            break;
+            clipped.push(name);
+          }
+          const cardRect = card.getBoundingClientRect();
+          for (const element of stage.querySelectorAll("*")) {
+            const rect = element.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) {
+              continue;
+            }
+            let ancestor = element.parentElement;
+            let scrollContained = false;
+            while (ancestor && ancestor !== stage) {
+              const style = getComputedStyle(ancestor);
+              if (/(auto|scroll|hidden|clip)/.test(style.overflowX + style.overflowY)) {
+                scrollContained = true;
+                break;
+              }
+              ancestor = ancestor.parentElement;
+            }
+            if (scrollContained) {
+              continue;
+            }
+            if (
+              rect.right > cardRect.right + 1 ||
+              rect.left < cardRect.left - 1 ||
+              rect.bottom > cardRect.bottom + 1 ||
+              rect.top < cardRect.top - 1
+            ) {
+              childOverflow.push(`${name}:${element.tagName}`);
+              break;
+            }
           }
         }
-      }
-      return {
-        count: cards.length,
-        clipped,
-        childOverflow,
-        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
-      };
-    });
-    expect(report.count).toBe(72);
-    expect(report.clipped).toEqual([]);
-    expect(report.childOverflow).toEqual([]);
-    expect(report.pageOverflow).toBeLessThanOrEqual(1);
+        return {
+          count: cards.length,
+          clipped,
+          childOverflow,
+          pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(report.count, `card count at ${width}px`).toBe(96);
+      expect(report.clipped, `clipped cards at ${width}px`).toEqual([]);
+      expect(report.childOverflow, `child overflow at ${width}px`).toEqual([]);
+      expect(report.pageOverflow, `page overflow at ${width}px`).toBeLessThanOrEqual(1);
+    }
   });
 
   test("copy failures surface an error state and status text", async ({ page }) => {
@@ -672,7 +694,7 @@ test.describe("i484-ui catalog", () => {
     expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
@@ -697,7 +719,7 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     expect(page.url()).toMatch(/#\/docs\/signature$/u);
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
   });
 
   test("PinnedSummaryHeader scrolls across thresholds without jitter and swaps the compact strip smoothly", async ({

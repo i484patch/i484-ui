@@ -2,7 +2,7 @@
 
 > **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは v2 時点の補助一覧です。
 
-`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 72 種）・フック・サブパスの一覧です。
+`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 96 種）・フック・サブパスの一覧です。
 
 ## レイアウト連続性（連動性の仕組み）
 
@@ -65,7 +65,7 @@
 
 ---
 
-## 5. シグネチャー粒（カタログ 72 コンポーネント）
+## 5. シグネチャー粒（カタログ 96 コンポーネント）
 
 6 語彙モーション（くっ / すーっ / ぴたっ / こりっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
 
@@ -152,6 +152,44 @@
 | S-64 | `SpecimenCatalogSheet` | cards        | 3 列×2 行グリッドの行間割り込み詳細バンド（0fr→1fr、モーダルなし）         |
 | S-65 | `StepFlowPipeline`     | navigation   | 01→02→03 の 1px ゲート＋上流 fail で下流連鎖ロック（ころっ）               |
 | S-66 | `PinnedSummaryHeader`  | layout       | 148px 固定スロット＋44px 固定ストリップ（96→32px ヒステリシス、zero-jank） |
+
+### ポートフォリオ・ショーケース 16 種（Portfolio & Showcase Lab から製品化 / Wave 1・Wave 2）
+
+`VideoFrame`, `BrowserFrame`, `DeviceFrame`, `TerminalFrame`, `LinkEmbedCard`, `AudioPlate`, `CodeDiffFrame`, `ProjectIndexTable`, `MarqueeRibbon`, `ChangelogEntry`, `PricingLedger`, `SurveyBarList`, `QuoteSpecimen`, `KpiStrip`, `PropertyInspector`, `LayerList`
+
+|  #   | コンポーネント      | 分類         | 用途・特徴                                                                                      |
+| :--: | :------------------ | :----------- | :---------------------------------------------------------------------------------------------- |
+| P-01 | `VideoFrame`        | cards        | 動画 1px 額装＋再生モーダル（src / youtubeId / オフラインデモ、速度・ミュート・全画面・シーク） |
+| P-02 | `BrowserFrame`      | cards        | 1px ブラウザクローム。URL バー・戻る/進む・Desktop / Mobile 幅切替・children                    |
+| P-03 | `DeviceFrame`       | cards        | Phone / Tablet 筐体＋縦横切替＋標本画面タブ（children 差替可）                                  |
+| P-04 | `TerminalFrame`     | cards        | ターミナル額装。コマンドタブ・実行・行ストリーム出力・exit 0 表示                               |
+| P-05 | `LinkEmbedCard`     | cards        | OGP リンクカード。Full / Compact 切替＋URL コピー                                               |
+| P-06 | `AudioPlate`        | cards        | 粒波形オーディオプレート。再生・シーク・速度切替（1.0×/1.5×/2.0×）                              |
+| P-07 | `CodeDiffFrame`     | cards        | コード差分額装。Unified / Split 切替・行番号・差分統計                                          |
+| P-08 | `ProjectIndexTable` | cards        | プロジェクト索引テーブル。カテゴリフィルター・並び替え・選択詳細                                |
+| P-09 | `MarqueeRibbon`     | layout       | 粒キューブ・ティッカー帯。方向・速度・再生停止・ホバー一時停止                                  |
+| P-10 | `ChangelogEntry`    | data-display | 活動履歴ログ。種別フィルター・行展開詳細                                                        |
+| P-11 | `PricingLedger`     | data-display | 1px 罫の料金比較台帳。月額 / 年額・差分ハイライト・プラン選択                                   |
+| P-12 | `SurveyBarList`     | data-display | 横棒アンケート集計。選択肢押下で属性内訳へ切替                                                  |
+| P-13 | `QuoteSpecimen`     | typography   | コーナー括弧の引用標本。番号・前後切替・出典メタ                                                |
+| P-14 | `KpiStrip`          | data-display | 5 枠 KPI 帯。期間切替・セル選択で定義と期間別値                                                 |
+| P-15 | `PropertyInspector` | forms        | 形状プロパティ欄。W/H/R スクラブ・数値入力・影 / アクセント切替                                 |
+| P-16 | `LayerList`         | tree         | レイヤー一覧。表示・ロック・上下移動・選択＋重ね合わせプレビュー                                |
+
+### AI & Flow 8 種（AI & Flow Lab から製品化 / Wave 2）
+
+`PromptBar`, `ThinkingTrace`, `StreamTextBlock`, `CitationChip`, `ApprovalGate`, `ShortcutSheet`, `OnboardingChecklist`, `SystemStatusStrip`
+
+|  #   | コンポーネント        | 分類         | 用途・特徴                                                                                    |
+| :--: | :-------------------- | :----------- | :-------------------------------------------------------------------------------------------- |
+| A-01 | `PromptBar`           | forms        | 1px 罫の AI 入力シャーシ。添付チップ・モード・文字数・⌘+Enter 送信（くっ → こりっ）・送信ログ |
+| A-02 | `ThinkingTrace`       | data-display | 折りたたみ実行トレース。ステップ行・ms バッジ・ころっ再生・完了スタンプ                       |
+| A-03 | `StreamTextBlock`     | typography   | トークンストリーミング。6×14px 直角カーソル・再生 / 停止・進捗罫・こりっ完了                  |
+| A-04 | `CitationChip`        | typography   | 本文中の [1][2][3] チップ。ホバー / フォーカス preview・クリック固定・Esc 解除                |
+| A-05 | `ApprovalGate`        | overlays     | 実行前承認カード。コマンド / 差分サマリ・承認（こりっ）/ 却下（ぱつっ）/ リセット             |
+| A-06 | `ShortcutSheet`       | overlays     | 分類付き 2 列ショートカット一覧。検索 / 絞り込み・実キー押下ハイライト                        |
+| A-07 | `OnboardingChecklist` | actions      | 進捗バー＋完了消去（GrainList / AutoHeightGrain）＋SETUP DONE パネル＋リセット                |
+| A-08 | `SystemStatusStrip`   | data-display | 3 粒キューブ状態帯。4 状態切替（ころっ）＋相談インラインリンク                                |
 
 ---
 

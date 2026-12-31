@@ -139,7 +139,7 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
 | `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
-## 9. Signature grains (カタログ分類 72)
+## 9. Signature grains (カタログ分類 96)
 
 `KororoLoader` (`state: idle / running / done`), `HoldConfirmButton`, `ConfirmSwapButton`,
 `KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider` (`role="slider"`, arrow keys),
@@ -165,6 +165,24 @@ Structure Lab から製品化した 21 種の構造シグネチャー（Wave 1 /
 | オーバーレイ     | `DrawerStackLayers`                                                                                                                          | 3 層引き出しスタック（背面 32px タブ→前面引き上げ）                                                                                                                                    |
 | データ表示       | `BranchTreeCanvas`, `TimelineLaneGrid`, `DiffMirrorPane`, `FilterPivotTable`, `KanbanSwimlane`, `ComparisonLedger`                           | 直角分岐ツリー／多段レーンタイムライン／左右ミラー差分／転置ピボット／2 軸カンバン／固定列比較台帳                                                                                     |
 | テーマ・演出     | `SpotlightCanvas`                                                                                                                            | 2×2 象限のパン＋ズームカメラ（俯瞰⇄詳細）                                                                                                                                              |
+
+Portfolio & Showcase Lab から製品化した 16 種のシグネチャー（Wave 1・Wave 2）:
+
+| 分類                 | コンポーネント                                                                                                                     | 用途・特徴                                                                                                                                                        | 主要 API                                                                                                                                                                            |
+| :------------------- | :--------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| メディア・埋め込み   | `VideoFrame`, `BrowserFrame`, `DeviceFrame`, `TerminalFrame`                                                                       | 動画額装＋再生モーダル／1px ブラウザクローム＋履歴・幅切替／Phone・Tablet 筐体＋画面タブ／ターミナル額装＋出力ストリーム                                          | `src`, `youtubeId`, `poster`, `title` / `url`, `children` / `defaultDevice`, `defaultOrientation` / `commands`                                                                      |
+| カード・メディア     | `LinkEmbedCard`, `AudioPlate`, `CodeDiffFrame`, `ProjectIndexTable`                                                                | OGP リンクカード（Full / Compact＋URL コピー）／粒波形オーディオプレート／コード差分額装（Unified / Split・ハンク）／プロジェクト索引テーブル＋カテゴリフィルター | `url`, `domain`, `title`, `tags`, `meta` / `title`, `durationSeconds` / `rows`, `patch`, `defaultView` / `projects`, `defaultCategory`                                              |
+| ナビゲーション・表示 | `MarqueeRibbon`, `ChangelogEntry`, `PricingLedger`, `SurveyBarList`, `QuoteSpecimen`, `KpiStrip`, `PropertyInspector`, `LayerList` | 粒キューブ・ティッカー／活動履歴ログ／料金比較台帳／横棒アンケート集計／コーナー括弧の引用標本／5 枠 KPI 帯／形状プロパティ欄／レイヤー一覧                       | `items` / `entries`, `defaultFilter` / `plans`, `features`, `defaultBilling` / `question`, `options`, `breakdown` / `quotes` / `items`, `defaultPeriod` / `defaultValue` / `layers` |
+
+AI & Flow から製品化した 8 種のシグネチャー（Wave 2）:
+
+| 分類             | コンポーネント                       | 用途・特徴                                                                                                                      | 主要 API                                                                                                    |
+| :--------------- | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------- |
+| フォーム         | `PromptBar`                          | 1px 罫の AI 入力シャーシ。添付チップ・モード切替・文字数カウンタ・⌘+Enter 送信（くっ → こりっ）・送信ログ                       | `defaultMode`, `defaultLog`, `maxLength`, `modes`, `placeholder`, `showLog`, `onSend`                       |
+| データ表示       | `ThinkingTrace`, `SystemStatusStrip` | 折りたたみ可能な実行トレース（ころっ再生・ms バッジ・完了スタンプ）／3 粒キューブの稼働ステータス帯＋4 状態切替＋相談リンク     | `steps`, `defaultOpen`, `replayIntervalMs` / `statuses`, `defaultStatusId`, `actionHref`, `onAction`        |
+| タイポグラフィ   | `StreamTextBlock`, `CitationChip`    | トークンストリーミング＋6×14px 直角カーソル＋進捗罫／本文中の [1][2][3] 出典チップ＋固定可能な出典標本カード（ぴたっ / ぱつっ） | `tokens`, `intervalMs`, `defaultStatus`, `model` / `sources`, `renderBody`, `defaultPinnedId`               |
+| オーバーレイ     | `ApprovalGate`, `ShortcutSheet`      | 実行コマンドと差分サマリの承認ゲート（承認 / 却下 / リセット）／分類付き 2 列ショートカット一覧＋検索＋キー連動ハイライト       | `command`, `files`, `requestId`, `defaultStatus` / `shortcuts`, `categories`, `defaultQuery`, `highlightMs` |
+| アクション・状態 | `OnboardingChecklist`                | 進捗バー＋タスク行の完了消去（GrainList / AutoHeightGrain）＋SETUP DONE 完了パネル＋リセット                                    | `tasks`, `defaultCompletedIds`, `progressLabel`, `resetLabel`, `onComplete`, `onReset`                      |
 
 アップグレード: `KororoLoader`（`state`）, `CopyButton`（エコー枠＋粒・`className`）, `Accordion`
 （`variant="deck"` と `meta`）。`UndoToastGrain`, `SwatchStrip`, `SpecList`, `I484Art` などは通常コンポーネントとして掲載しています。
