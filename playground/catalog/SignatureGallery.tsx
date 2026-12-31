@@ -1,6 +1,6 @@
 import { ArrowCounterClockwise } from "@phosphor-icons/react";
 import type { ComponentType, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { ArtFrame } from "../../src/components/art-frame.tsx";
 import { I484Art } from "../../src/components/art.tsx";
@@ -21,6 +21,7 @@ const SIGNATURE_GROUP_ORDER = [
   "data-display",
   "navigation",
   "overlays",
+  "tree",
   "theming",
 ] as const;
 
@@ -184,6 +185,48 @@ function I484ArtGalleryPreview() {
   );
 }
 
+// Inside the 3-column gallery grid: compact cards span 1 column, medium-wide
+// structures span 2, and multi-pane / table / editorial structures span all 3.
+const GALLERY_SPANS: Readonly<Record<string, 2 | 3>> = {
+  "split-hero": 2,
+  "card-deck": 2,
+  "camera-stage": 3,
+  "specimen-meter": 2,
+  "compare-curtain": 2,
+  "batch-action-tray": 2,
+  "grain-dock": 2,
+  "specimen-stack": 2,
+  "snap-pin-rail": 2,
+  "minimap-viewport": 3,
+  "step-ladder-rail": 3,
+  "split-lens-card": 2,
+  "pushing-bento": 2,
+  "masonry-snap-board": 2,
+  "ruler-split-workbench": 3,
+  "proportional-bar-grid": 3,
+  "accordion-columns": 3,
+  "branch-tree-canvas": 3,
+  "timeline-lane-grid": 3,
+  "diff-mirror-pane": 3,
+  "filter-pivot-table": 3,
+  "kanban-swimlane": 3,
+  "master-detail-rail": 3,
+  "comparison-ledger": 3,
+  "marginalia-doc": 3,
+  "multi-tier-index": 3,
+  "foldout-brochure": 2,
+  "drawer-stack-layers": 2,
+  "spotlight-canvas": 2,
+  "split-toc-reader": 3,
+  "specimen-catalog-sheet": 3,
+  "step-flow-pipeline": 3,
+  "pinned-summary-header": 2,
+};
+
+function gallerySpan(slug: string): 1 | 2 | 3 {
+  return GALLERY_SPANS[slug] ?? 1;
+}
+
 const GALLERY_OVERRIDES: Readonly<Record<string, ComponentType>> = {
   "art-frame": ArtFrameGalleryPreview,
   "card-deck": CardDeckGalleryPreview,
@@ -263,7 +306,7 @@ function GalleryCard({
   const Preview = (GALLERY_OVERRIDES[page.slug] ?? example?.render) as ComponentType | undefined;
 
   return (
-    <article className="docs-galleryCard">
+    <article className="docs-galleryCard" data-span={gallerySpan(page.slug)}>
       <header className="docs-galleryHead">
         <h2 className="docs-galleryHeadTitle">
           <a className="docs-galleryName" href={pagePath(page)}>
@@ -286,6 +329,60 @@ function GalleryCard({
   );
 }
 
+type GalleryColumnCount = 1 | 2 | 3;
+
+function getGalleryColumnCount(): GalleryColumnCount {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return 3;
+  }
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    return 1;
+  }
+  if (window.matchMedia("(max-width: 1100px)").matches) {
+    return 2;
+  }
+  return 3;
+}
+
+function subscribeGalleryColumns(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const queries = [
+    window.matchMedia("(max-width: 767px)"),
+    window.matchMedia("(max-width: 1100px)"),
+  ];
+  for (const query of queries) {
+    query.addEventListener("change", onStoreChange);
+  }
+  return () => {
+    for (const query of queries) {
+      query.removeEventListener("change", onStoreChange);
+    }
+  };
+}
+
+function useGalleryColumnCount(): GalleryColumnCount {
+  return useSyncExternalStore(subscribeGalleryColumns, getGalleryColumnCount, () => 3);
+}
+
+function splitGalleryPages(pages: readonly CatalogPageMeta[]) {
+  const compact: CatalogPageMeta[] = [];
+  const pair: CatalogPageMeta[] = [];
+  const full: CatalogPageMeta[] = [];
+  for (const page of pages) {
+    const span = gallerySpan(page.slug);
+    if (span === 3) {
+      full.push(page);
+    } else if (span === 2) {
+      pair.push(page);
+    } else {
+      compact.push(page);
+    }
+  }
+  return { compact, pair, full };
+}
+
 export function SignatureGallery({
   previewDir,
   wrapPreview,
@@ -294,6 +391,17 @@ export function SignatureGallery({
   wrapPreview: (content: ReactNode) => ReactNode;
 }) {
   const [epoch, setEpoch] = useState(0);
+  const columnCount = useGalleryColumnCount();
+
+  const renderCard = (page: CatalogPageMeta) => (
+    <GalleryCard
+      index={SIGNATURE_INDEX.get(page.slug) ?? 0}
+      key={page.slug}
+      page={page}
+      previewDir={previewDir}
+      wrapPreview={wrapPreview}
+    />
+  );
 
   return (
     <section aria-label="シグネチャーギャラリー" className="docs-gallery">
@@ -313,6 +421,11 @@ export function SignatureGallery({
       <div className="docs-galleryGroups" key={epoch}>
         {SIGNATURE_GROUPS.map(({ group, pages }) => {
           const headingId = `signature-group-${group.id}`;
+          const { compact, pair, full } = splitGalleryPages(pages);
+          const columns: CatalogPageMeta[][] = [];
+          for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
+            columns.push(compact.filter((_, index) => index % columnCount === columnIndex));
+          }
           return (
             <section aria-labelledby={headingId} className="docs-galleryGroup" key={group.id}>
               <header className="docs-galleryGroupHead">
@@ -323,16 +436,22 @@ export function SignatureGallery({
                   {pages.length}
                 </span>
               </header>
-              <div className="docs-galleryGrid">
-                {pages.map((page) => (
-                  <GalleryCard
-                    index={SIGNATURE_INDEX.get(page.slug) ?? 0}
-                    key={page.slug}
-                    page={page}
-                    previewDir={previewDir}
-                    wrapPreview={wrapPreview}
-                  />
-                ))}
+              <div className="docs-galleryBody">
+                {compact.length > 0 ? (
+                  <div className="docs-galleryMasonry" data-columns={columnCount}>
+                    {columns.map((column, columnIndex) => (
+                      <div className="docs-galleryColumn" key={`${group.id}-column-${columnIndex}`}>
+                        {column.map(renderCard)}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {full.length > 0 ? (
+                  <div className="docs-galleryFull">{full.map(renderCard)}</div>
+                ) : null}
+                {pair.length > 0 ? (
+                  <div className="docs-galleryPair">{pair.map(renderCard)}</div>
+                ) : null}
               </div>
             </section>
           );

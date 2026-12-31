@@ -2,7 +2,7 @@
 
 > **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは v2 時点の補助一覧です。
 
-`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 51 種）・フック・サブパスの一覧です。
+`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 72 種）・フック・サブパスの一覧です。
 
 ## レイアウト連続性（連動性の仕組み）
 
@@ -65,7 +65,7 @@
 
 ---
 
-## 5. シグネチャー粒（カタログ 51 コンポーネント）
+## 5. シグネチャー粒（カタログ 72 コンポーネント）
 
 6 語彙モーション（くっ / すーっ / ぴたっ / こりっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
 
@@ -124,6 +124,34 @@
 | `KororoLoader` | `state` プロップで `idle`（静止 3 粒）/ `running`（ころっ）/ `done`（アクセント固着）を切り替え |
 | `CopyButton`   | `className` 対応に加え、コピー確定時に 1px エコー枠と粒がぱつっと離脱                           |
 | `Accordion`    | `variant="deck"` で非アクティブ項目を 32px のインデックス見出しに圧縮し、`meta` スロットを追加  |
+
+### 構造シグネチャー 21 種（Structure Lab から製品化 / Wave 1・Wave 2）
+
+`PushingBento`, `RulerSplitWorkbench`, `ProportionalBarGrid`, `AccordionColumns`, `MasonrySnapBoard`, `BranchTreeCanvas`, `TimelineLaneGrid`, `DiffMirrorPane`, `FilterPivotTable`, `KanbanSwimlane`, `MasterDetailRail`, `ComparisonLedger`, `MarginaliaDoc`, `MultiTierIndex`, `FoldoutBrochure`, `DrawerStackLayers`, `SpotlightCanvas`, `SplitTocReader`, `SpecimenCatalogSheet`, `StepFlowPipeline`, `PinnedSummaryHeader`.
+
+|  #   | コンポーネント         | 分類         | 構造・モーション                                                           |
+| :--: | :--------------------- | :----------- | :------------------------------------------------------------------------- |
+| S-46 | `PushingBento`         | layout       | 2×2 押し合いベンツ盤（3.2fr ⇄ 1fr 1fr、すーっ）                            |
+| S-47 | `RulerSplitWorkbench`  | layout       | 1/2/3 列の定規ペイン再配分（すーっ）                                       |
+| S-48 | `ProportionalBarGrid`  | layout       | 1px 仕切りドラッグの比率連動バー区画（くっ → ぴたっ）                      |
+| S-49 | `AccordionColumns`     | navigation   | 横開きアコーディオン列（開閉列 + 40px 索引、すーっ）                       |
+| S-50 | `MasonrySnapBoard`     | layout       | 2 列高さ連動スナップ盤（すーっ → ぴたっ）                                  |
+| S-51 | `BranchTreeCanvas`     | tree         | 直角分岐ツリー＋現在経路パンくず（すーっ）                                 |
+| S-52 | `TimelineLaneGrid`     | data-display | 多段レーン・タイムライン（カーソル・ブロック選択連動）                     |
+| S-53 | `DiffMirrorPane`       | data-display | 左右ミラー差分ペイン（ADD / DEL / MOD、1px ガター）                        |
+| S-54 | `FilterPivotTable`     | data-display | フィルター・行↔列転置ピボット表（合計保持）                                |
+| S-55 | `KanbanSwimlane`       | data-display | 2 軸スイムレーン・カンバン（列×レーン、1px 共有罫）                        |
+| S-56 | `MasterDetailRail`     | layout       | マスター一覧→詳細シートの 1px ドッキング                                   |
+| S-57 | `ComparisonLedger`     | data-display | 固定列・比較台帳（フィルター・ピン・並べ替え・差分のみ）                   |
+| S-58 | `MarginaliaDoc`        | layout       | 本文×欄外注カードを 1px 水平リーダー罫で結ぶ同時強調                       |
+| S-59 | `MultiTierIndex`       | navigation   | 章→節→項目の 3 列連鎖＋横ハイライト罫滑走（すーっ → ぴたっ）               |
+| S-60 | `FoldoutBrochure`      | cards        | 1面→2面→3面の 3 つ折り共有罫ブローシュア（すーっ → ぴたっ）                |
+| S-61 | `DrawerStackLayers`    | overlays     | 3 層引き出しスタック（背面 32px タブ→前面引き上げ、すーっ → ぴたっ）       |
+| S-62 | `SpotlightCanvas`      | theming      | 2×2 俯瞰⇄詳細カメラ（パン＋ズーム 2.0×、すーっ → ぴたっ）                  |
+| S-63 | `SplitTocReader`       | navigation   | 左レール⇄上部バー目次切替＋1px 読了進捗罫                                  |
+| S-64 | `SpecimenCatalogSheet` | cards        | 3 列×2 行グリッドの行間割り込み詳細バンド（0fr→1fr、モーダルなし）         |
+| S-65 | `StepFlowPipeline`     | navigation   | 01→02→03 の 1px ゲート＋上流 fail で下流連鎖ロック（ころっ）               |
+| S-66 | `PinnedSummaryHeader`  | layout       | 148px 固定スロット＋44px 固定ストリップ（96→32px ヒステリシス、zero-jank） |
 
 ---
 

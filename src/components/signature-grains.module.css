@@ -361,6 +361,8 @@
   align-items: center;
   height: 44px;
   padding: 0 12px;
+  overflow-x: clip;
+  overflow-y: visible;
   touch-action: pan-y;
   cursor: pointer;
   background-color: var(--i484-well);

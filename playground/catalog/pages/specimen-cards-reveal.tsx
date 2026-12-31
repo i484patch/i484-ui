@@ -55,7 +55,7 @@ function ShutterRevealCardDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         open: {String(open)}（左右の扉がすーっと開閉します）
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         左右対称の硬質ドアが 260ms
         のすーっで開き、中央の内容がこりっと現れます。もう一度押すと閉じます。
       </p>
@@ -120,7 +120,7 @@ function IndexPullCardDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         open: {String(open)}（グリップをクリックまたは上へドラッグ）
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         スリーブからカードを引き抜くか、上へドラッグして開閉します。上下 4px
         以上の移動でドラッグとして扱い、36px（既定の半分）を超える引き抜きで開きます。
       </p>
@@ -167,7 +167,7 @@ function TileShuffleGridDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         order: {order.join(" · ")}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         タイルを押すと右隣（末端は先頭）と入れ替わり、並べ替えボタンで全体を反転します。移動は 260ms
         のすーっ、着地はぴたっと止まります。
       </p>
@@ -221,7 +221,7 @@ function SpecimenFoldCardDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         open: {String(open)}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         見出しバーを押すと、0fr → 1fr
         のグリッド遷移ですーっと仕様シートが展開し、右のキャレットが回転します。
       </p>
@@ -428,7 +428,7 @@ function SplitLensCardDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         active layer: {index + 1}（ArrowLeft / ArrowRight / Home / End でも切替）
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         切り替えると 1px の縦バーが右へ走り、レイヤーが clip-path
         ですーっとワイプ表示されます。タブは矢印キーで移動できます。
       </p>
@@ -499,7 +499,7 @@ function RedactedBlockRevealDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         revealed: {revealed.length > 0 ? revealed.join(", ") : "なし"}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         各バーは 140ms のぱつっで左へ縮んで解除され、一括解除時は 30ms
         のころっで順に外れます。もう一度押すとバーが戻ります。
       </p>
@@ -537,7 +537,7 @@ export const specimenCardsRevealPages: CatalogPage[] = [
     group: "cards",
     signature: true,
     description:
-      "Lab #31 の両開きシャッターカードを製品化したコンポーネントです。左右対称の硬質ドアがすーっと開いて中央の内容を現し、閉じるときは逆方向に戻ります。制御・未制御の open と中央内容の差し替えに対応します。",
+      "両開きシャッターカードです。左右対称の硬質ドアがすーっと開いて中央の内容を現し、閉じるときは逆方向に戻ります。制御・未制御の open と中央内容の差し替えに対応します。",
     components: ["ShutterRevealCard"],
     keywords: [
       "shutter",
@@ -678,7 +678,7 @@ export const specimenCardsRevealPages: CatalogPage[] = [
     group: "cards",
     signature: true,
     description:
-      "Lab #34 の索引カードを製品化したコンポーネントです。1px のスリーブに収まったカードを、グリップのクリックまたは上方向のドラッグで引き抜いて仕様を開きます。",
+      "索引カードです。1px のスリーブに収まったカードを、グリップのクリックまたは上方向のドラッグで引き抜いて仕様を開きます。",
     components: ["IndexPullCard"],
     keywords: [
       "index",
@@ -840,7 +840,7 @@ export const specimenCardsRevealPages: CatalogPage[] = [
     group: "cards",
     signature: true,
     description:
-      "Lab #35 の 2×2 タイルグリッドを製品化したコンポーネントです。4 枚のマットなタイルを隣同士で入れ替えたり、全体を反転して並べ替えたりできます。移動は 260ms のすーっ、着地はぴたっと止まります。",
+      "2×2 のタイルグリッドです。4 枚のマットなタイルを隣同士で入れ替えたり、全体を反転して並べ替えたりできます。移動は 260ms のすーっ、着地はぴたっと止まります。",
     components: ["TileShuffleGrid"],
     keywords: [
       "tile",
@@ -972,7 +972,7 @@ function TileShuffleGridDemo() {
     group: "cards",
     signature: true,
     description:
-      "Lab #36 の 2 つ折り標本カードを製品化したコンポーネントです。コンパクトなサマリーバーを押すと、0fr → 1fr のグリッド遷移ですーっと仕様シートが展開し、Phosphor のキャレットが回転します。",
+      "2 つ折り標本カードです。コンパクトなサマリーバーを押すと、0fr → 1fr のグリッド遷移ですーっと仕様シートが展開し、Phosphor のキャレットが回転します。",
     components: ["SpecimenFoldCard"],
     keywords: ["fold", "card", "collapse", "spec", "展開", "折りたたみ", "仕様", "カード", "caret"],
     examples: [
@@ -1120,7 +1120,7 @@ function TileShuffleGridDemo() {
     group: "cards",
     signature: true,
     description:
-      "Lab #38 の 2 層以上のレイヤー切替カードを製品化したコンポーネントです。タブでレイヤーを切り替えると、1px の縦バーがパネルを横切ってワイプし、レイヤーの中身がすーっと現れます。",
+      "2 層以上のレイヤー切替カードです。タブでレイヤーを切り替えると、1px の縦バーがパネルを横切ってワイプし、レイヤーの中身がすーっと現れます。",
     components: ["SplitLensCard"],
     keywords: ["lens", "layer", "tabs", "wipe", "レイヤー", "切替", "タブ", "ワイプ", "カード"],
     examples: [
@@ -1226,7 +1226,7 @@ function TileShuffleGridDemo() {
     group: "cards",
     signature: true,
     description:
-      "Lab #40 の黒塗り解除ブロックを製品化したコンポーネントです。テキスト中の任意の語を固いインクの黒塗りバーで隠し、クリックで 1 語ずつ、または一括でバーを左へ引いて解除できます。",
+      "黒塗り解除ブロックです。テキスト中の任意の語を固いインクの黒塗りバーで隠し、クリックで 1 語ずつ、または一括でバーを左へ引いて解除できます。",
     components: ["RedactedBlockReveal"],
     keywords: [
       "redacted",

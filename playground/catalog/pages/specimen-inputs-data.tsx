@@ -50,7 +50,7 @@ function MechanicalStepperDemo() {
           value: {value}
         </span>
       </DemoRow>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         クリック / 矢印キーで ±1。min / max の端では 120ms
         の硬いストッパー反動（リコイル）が返ります。
       </p>
@@ -100,7 +100,7 @@ function TactileNumpadDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         value: {entry || "（空）"} / 送信: {submitted ?? "未送信"}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         3×4 のメカニカルキー。数字キーと Backspace
         のキーボード入力にも対応し、桁が埋まると入力は止まります。
       </p>
@@ -122,7 +122,7 @@ function TactileNumpadUncontrolledDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         最後の送信: {submitted ?? "まだ送信していません"}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         未制御の例です。送信すると表示がクリアされ、送信値が onSubmit
         に渡されます。空のまま送信すると「未入力」状態になります。
       </p>
@@ -143,7 +143,7 @@ function SpecimenMeterDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         target value: {value} / 20 bars
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         20 本のマットなセグメントが値に追従し、ピークはピーク保持マーカーとして 1
         秒間残ってから静かに落ちます。
       </p>
@@ -211,7 +211,7 @@ function HairlineSparklineDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         pinned index: {activeIndex}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         列をホバーすると 1px の十字罫がぴたっと吸着し、クリックで表示を固定します。棒の間は 1px
         の階段罫でつながります。
       </p>
@@ -230,7 +230,7 @@ function HairlineSparklineCompactDemo() {
   return (
     <DemoCol style={{ maxWidth: 420 }}>
       <HairlineSparkline data={data} defaultActiveIndex={3} label="QUARTERLY" unit="件" />
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         4 点の少データ例。max を省略すると値の最大値から余白のある目盛りを自動計算します。
       </p>
     </DemoCol>
@@ -254,7 +254,7 @@ function HeatGrainStripDemo() {
   return (
     <DemoCol style={{ maxWidth: 520 }}>
       <HeatGrainStrip columns={HEAT_COLUMNS} onChange={setRows} rows={HEAT_ROWS} value={rows} />
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         各粒をクリックすると墨濃度が 0 → 4 で循環し、行合計と総計がリアルタイムに更新されます。
       </p>
     </DemoCol>
@@ -273,7 +273,7 @@ function HeatGrainStripReadOnlyDemo() {
           { id: "b", label: "下段", values: [2, 2, 1, 0, 1] },
         ]}
       />
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         読み取り専用・5 列・3 段階（maxLevel=2）の例です。interactive=false でセルを無効化します。
       </p>
     </DemoCol>
@@ -316,7 +316,7 @@ function TypographicStampClockFixedDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         刻印回数: {stamps}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         now と live=false で時刻を固定した例です。now
         を渡すとタイマーは動かず、ボタンの刻印もその時刻を保存します。
       </p>
@@ -332,7 +332,7 @@ export const specimenInputsDataPages: CatalogPage[] = [
     group: "forms",
     signature: true,
     description:
-      "Lab #06 のクリック式数値ステッパーを製品化したコンポーネントです。下まで沈む押し込みボタン（くっ）と、min / max の端で返る硬いストッパー反動（こりっ）を備え、制御・未制御の value / defaultValue / onChange に対応します。",
+      "クリック式の数値ステッパーです。下まで沈む押し込みボタン（くっ）と、min / max の端で返る硬いストッパー反動（こりっ）を備え、制御・未制御の value / defaultValue / onChange に対応します。",
     components: ["MechanicalStepper"],
     keywords: [
       "stepper",
@@ -490,7 +490,7 @@ export const specimenInputsDataPages: CatalogPage[] = [
     group: "forms",
     signature: true,
     description:
-      "Lab #10 の 3×4 メカニカルテンキーパッドを製品化したコンポーネントです。下まで沈む硬質キーとインク表示のリードアウトを持ち、物理キーボードの数字キー・Backspace 入力、制御 / 未制御の値、onSubmit / onChange に対応します。",
+      "3×4 のメカニカルテンキーパッドです。下まで沈む硬質キーとインク表示のリードアウトを持ち、物理キーボードの数字キー・Backspace 入力、制御 / 未制御の値、onSubmit / onChange に対応します。",
     components: ["TactileNumpad"],
     keywords: [
       "numpad",
@@ -641,7 +641,7 @@ export const specimenInputsDataPages: CatalogPage[] = [
     group: "data-display",
     signature: true,
     description:
-      "Lab #15 の 20 本セグメント・マットメータを製品化したコンポーネントです。値は 320ms ですーっと追従し、ピークはピーク保持マーカーとして一定時間残ってから静かに落ちます。プリセット、±10 ステップ、range スライダーを備えています。",
+      "20 本セグメントのマットメータです。値は 320ms ですーっと追従し、ピークはピーク保持マーカーとして一定時間残ってから静かに落ちます。プリセット、±10 ステップ、range スライダーを備えています。",
     components: ["SpecimenMeter"],
     keywords: [
       "meter",
@@ -788,7 +788,7 @@ export const specimenInputsDataPages: CatalogPage[] = [
     group: "data-display",
     signature: true,
     description:
-      "Lab #18 の 1px ヘアライン階段チャートを製品化したコンポーネントです。硬質な縦棒を 1px の階段罫でつなぎ、ホバー / フォーカス / クリックで 1px の十字罫と等幅数値リードアウトを吸着・固定します。",
+      "1px のヘアライン階段チャートです。硬質な縦棒を 1px の階段罫でつなぎ、ホバー / フォーカス / クリックで 1px の十字罫と等幅数値リードアウトを吸着・固定します。",
     components: ["HairlineSparkline"],
     keywords: [
       "sparkline",
@@ -925,7 +925,7 @@ function HairlineSparklineDemo() {
     group: "data-display",
     signature: true,
     description:
-      "Lab #19 の 5 段階墨濃淡ヒート帯を製品化したコンポーネントです。粒セルをクリックして墨濃度を 0 → maxLevel で循環させ、行合計と総計をリアルタイムに集計します。",
+      "5 段階の墨濃淡ヒート帯です。粒セルをクリックして墨濃度を 0 → maxLevel で循環させ、行合計と総計をリアルタイムに集計します。",
     components: ["HeatGrainStrip"],
     keywords: [
       "heatmap",
@@ -1079,7 +1079,7 @@ function HeatGrainStripDemo() {
     group: "data-display",
     signature: true,
     description:
-      "Lab #20 の標本時計を製品化したコンポーネントです。ローカル時刻を刻印し、秒セルは毎秒こりっと送り、ボタンを押すと現在時刻をスナップショットカードとして固定して onStamp に渡します。",
+      "標本時計です。ローカル時刻を刻印し、秒セルは毎秒こりっと送り、ボタンを押すと現在時刻をスナップショットカードとして固定して onStamp に渡します。",
     components: ["TypographicStampClock"],
     keywords: [
       "clock",

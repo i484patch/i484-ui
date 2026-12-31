@@ -35,6 +35,9 @@ const MODULE_ORDER = [
   "specimen-cards-reveal",
   "specimen-navigation-spatial",
   "specimen-feedback",
+  "structure-panes",
+  "structure-data",
+  "structure-editorial",
 ];
 
 const STRING_PROPS = ["slug", "title", "subtitle", "description", "group"];

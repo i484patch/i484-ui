@@ -139,7 +139,7 @@ for user-facing defaults (Japanese defaults, English dictionary). See
 | `Tooltip`         | Base UI tooltip                                     | `children`, `content`, `shortcut`, `delay`, `open`/`onOpenChange`, `side`, `className`                                                                                                                                  |
 | `Tour`            | Step-by-step guided overlay anchored to selectors   | `steps`, `open`, `current`/`defaultCurrent`/`onCurrentChange`, `onClose`, `onFinish`, `closeOnEscape`, `showSkip`, `ariaLabel` (else title via `aria-labelledby`); dialog focus, arrows/Escape, missing-target fallback |
 
-## 9. Signature grains (カタログ分類 51)
+## 9. Signature grains (カタログ分類 72)
 
 `KororoLoader` (`state: idle / running / done`), `HoldConfirmButton`, `ConfirmSwapButton`,
 `KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider` (`role="slider"`, arrow keys),
@@ -154,6 +154,17 @@ Lab プロトタイプから製品化した 25 種（シグネチャー）:
 `SplitLensCard`, `RedactedBlockReveal`, `GrainDock`, `SpecimenStack`, `SnapPinRail`, `LayerTabStack`,
 `MiniMapViewport`, `DrawerTrayShelf`, `CornerCoordHud`, `StepLadderRail`, `MechanicalFlag`,
 `FocusBracketTracker`, `SlideUnlockBar`, `ComboClickCounter`, `CornerPulseFrame`.
+
+Structure Lab から製品化した 21 種の構造シグネチャー（Wave 1 / Wave 2）:
+
+| 分類             | コンポーネント                                                                                                                               | 構造                                                                                                                                                                                   |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| レイアウト       | `PushingBento`, `RulerSplitWorkbench`, `ProportionalBarGrid`, `MasonrySnapBoard`, `MasterDetailRail`, `MarginaliaDoc`, `PinnedSummaryHeader` | 押し合いベンツ盤／3 ペイン定規／比率連動バー／高さ連動スナップ／マスター詳細ドッキング／欄外注釈 1px リーダー罫／固定 148px スロット＋44px 縮約ストリップ（閾値 96→32px ヒステリシス） |
+| ナビゲーション   | `AccordionColumns`, `MultiTierIndex`, `SplitTocReader`, `StepFlowPipeline`                                                                   | 横開きアコーディオン列／章→節→項目の 3 列連鎖インデックス／左レール⇄上部バー目次＋1px 進捗罫／01→02→03 段階ゲート連鎖ロック                                                            |
+| カード・メディア | `FoldoutBrochure`, `SpecimenCatalogSheet`                                                                                                    | 1面→2面→3面の 3 つ折り共有罫／3 列×2 行グリッドの行間割り込み詳細バンド                                                                                                                |
+| オーバーレイ     | `DrawerStackLayers`                                                                                                                          | 3 層引き出しスタック（背面 32px タブ→前面引き上げ）                                                                                                                                    |
+| データ表示       | `BranchTreeCanvas`, `TimelineLaneGrid`, `DiffMirrorPane`, `FilterPivotTable`, `KanbanSwimlane`, `ComparisonLedger`                           | 直角分岐ツリー／多段レーンタイムライン／左右ミラー差分／転置ピボット／2 軸カンバン／固定列比較台帳                                                                                     |
+| テーマ・演出     | `SpotlightCanvas`                                                                                                                            | 2×2 象限のパン＋ズームカメラ（俯瞰⇄詳細）                                                                                                                                              |
 
 アップグレード: `KororoLoader`（`state`）, `CopyButton`（エコー枠＋粒・`className`）, `Accordion`
 （`variant="deck"` と `meta`）。`UndoToastGrain`, `SwatchStrip`, `SpecList`, `I484Art` などは通常コンポーネントとして掲載しています。

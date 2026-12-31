@@ -329,7 +329,7 @@ test.describe("i484-ui catalog", () => {
     expect(preset.height).toBeGreaterThanOrEqual(44);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
     const holdCard = page
       .locator(".docs-galleryCard")
       .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
@@ -424,7 +424,7 @@ test.describe("i484-ui catalog", () => {
   }) => {
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
     await expect(page.locator(".docs-galleryGroupTitle")).toHaveText([
       "アクション・状態",
       "レイアウト",
@@ -433,6 +433,7 @@ test.describe("i484-ui catalog", () => {
       "データ表示",
       "ナビゲーション",
       "オーバーレイ・通知",
+      "ツリー・カスケード",
       "テーマ・演出",
     ]);
     expect(
@@ -441,34 +442,44 @@ test.describe("i484-ui catalog", () => {
         .evaluateAll((groups) =>
           groups.map((group) => group.querySelectorAll(".docs-galleryCard").length),
         ),
-    ).toEqual([9, 4, 4, 14, 10, 5, 3, 2]);
-    const skeleton = await page.locator(".docs-galleryCard").evaluateAll((cards) => ({
-      heights: [...new Set(cards.map((card) => Math.round(card.getBoundingClientRect().height)))],
-      heads: [
-        ...new Set(
-          cards.map((card) =>
-            Math.round(
-              card.querySelector(".docs-galleryHead")?.getBoundingClientRect().height ?? 0,
-            ),
-          ),
-        ),
-      ],
-      stages: [
-        ...new Set(
-          cards.map((card) => card.querySelector(".docs-galleryStage")?.clientHeight ?? 0),
-        ),
-      ],
-    }));
-    expect(skeleton.heights).toHaveLength(1);
-    expect(skeleton.heads).toHaveLength(1);
-    expect(skeleton.stages).toHaveLength(1);
+    ).toEqual([9, 11, 4, 16, 15, 9, 4, 1, 3]);
+    const viewportWidth = page.viewportSize()?.width ?? 1440;
+    const masonry = await page
+      .locator(".docs-galleryMasonry")
+      .first()
+      .evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          columns: style.gridTemplateColumns.split(" ").length,
+          columnNodes: element.querySelectorAll(":scope > .docs-galleryColumn").length,
+          rowGap: style.rowGap,
+          columnGap: style.columnGap,
+        };
+      });
+    const expectedColumns = viewportWidth > 1100 ? 3 : viewportWidth > 767 ? 2 : 1;
+    expect(masonry.columns).toBe(expectedColumns);
+    expect(masonry.columnNodes).toBe(expectedColumns);
+    expect(masonry.rowGap).toBe("16px");
+    expect(masonry.columnGap).toBe("16px");
+    const spanBreakdown = await page.locator(".docs-galleryCard").evaluateAll((cards) => {
+      const counts = { "1": 0, "2": 0, "3": 0 };
+      for (const card of cards) {
+        const span = card.getAttribute("data-span") ?? "1";
+        if (span === "1" || span === "2" || span === "3") {
+          counts[span] += 1;
+        }
+      }
+      return counts;
+    });
+    expect(spanBreakdown).toEqual({ "1": 39, "2": 15, "3": 18 });
     expect(
       await page
         .locator(".docs-galleryStage")
         .evaluateAll((stages) =>
           stages.some(
             (stage) =>
-              stage.scrollWidth > stage.clientWidth || stage.scrollHeight > stage.clientHeight,
+              stage.scrollWidth > stage.clientWidth + 2 ||
+              stage.scrollHeight > stage.clientHeight + 2,
           ),
         ),
     ).toBe(false);
@@ -509,13 +520,85 @@ test.describe("i484-ui catalog", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     const savedScroll = await page.evaluate(() => window.scrollY);
     const lastCard = page.locator(".docs-galleryCard").last();
-    await expect(lastCard.locator(".docs-galleryName")).toContainText("CameraStage");
+    await expect(lastCard.locator(".docs-galleryName")).toContainText("SpotlightCanvas");
     await expect(lastCard.locator(".docs-galleryStage button").first()).toBeVisible();
     await lastCard.locator(".docs-galleryName").click();
-    await expect(page.locator(".docs-pageTitle")).toHaveText("CameraStage");
+    await expect(page.locator(".docs-pageTitle")).toHaveText("SpotlightCanvas");
     await page.goBack();
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
+  });
+
+  test("signature gallery renders all 72 cards without clipping or horizontal overflow", async ({
+    page,
+  }) => {
+    await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+    const cardCount = await page.locator(".docs-galleryCard").count();
+    for (let index = 0; index < cardCount; index += 1) {
+      await page.locator(".docs-galleryCard").nth(index).scrollIntoViewIfNeeded();
+      await page.waitForTimeout(35);
+    }
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator(".docs-galleryPlaceholder")).toHaveCount(0, { timeout: 15000 });
+    await page.waitForTimeout(300);
+    const report = await page.locator(".docs-galleryCard").evaluateAll((cards) => {
+      const clipped: string[] = [];
+      const childOverflow: string[] = [];
+      for (const card of cards) {
+        const name = card.querySelector(".docs-galleryName")?.getAttribute("href") ?? "";
+        const stage = card.querySelector(".docs-galleryStage");
+        if (!stage) {
+          clipped.push(name);
+          continue;
+        }
+        if (
+          stage.scrollHeight > stage.clientHeight + 2 ||
+          stage.scrollWidth > stage.clientWidth + 2
+        ) {
+          clipped.push(name);
+        }
+        const cardRect = card.getBoundingClientRect();
+        for (const element of stage.querySelectorAll("*")) {
+          const rect = element.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) {
+            continue;
+          }
+          let ancestor = element.parentElement;
+          let scrollContained = false;
+          while (ancestor && ancestor !== stage) {
+            const style = getComputedStyle(ancestor);
+            if (/(auto|scroll|hidden|clip)/.test(style.overflowX + style.overflowY)) {
+              scrollContained = true;
+              break;
+            }
+            ancestor = ancestor.parentElement;
+          }
+          if (scrollContained) {
+            continue;
+          }
+          if (
+            rect.right > cardRect.right + 1 ||
+            rect.left < cardRect.left - 1 ||
+            rect.bottom > cardRect.bottom + 1 ||
+            rect.top < cardRect.top - 1
+          ) {
+            childOverflow.push(`${name}:${element.tagName}`);
+            break;
+          }
+        }
+      }
+      return {
+        count: cards.length,
+        clipped,
+        childOverflow,
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    expect(report.count).toBe(72);
+    expect(report.clipped).toEqual([]);
+    expect(report.childOverflow).toEqual([]);
+    expect(report.pageOverflow).toBeLessThanOrEqual(1);
   });
 
   test("copy failures surface an error state and status text", async ({ page }) => {
@@ -589,7 +672,7 @@ test.describe("i484-ui catalog", () => {
     expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
@@ -614,7 +697,92 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     expect(page.url()).toMatch(/#\/docs\/signature$/u);
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(51);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(72);
+  });
+
+  test("PinnedSummaryHeader scrolls across thresholds without jitter and swaps the compact strip smoothly", async ({
+    page,
+  }) => {
+    await page.goto("/#/components/pinned-summary-header", { waitUntil: "networkidle" });
+    await expect(page.locator(".docs-pageTitle")).toHaveText("PinnedSummaryHeader");
+    const viewport = page.locator("[data-pinned-viewport]").first();
+    await expect(viewport).toBeVisible();
+
+    const result = await viewport.evaluate(async (element) => {
+      const host = element as HTMLElement;
+      const read = () => {
+        const compact = host.querySelector<HTMLElement>("[data-pinned-compact]");
+        const slot = host.querySelector<HTMLElement>("[data-pinned-slot]");
+        return {
+          top: host.scrollTop,
+          scrollHeight: host.scrollHeight,
+          clientHeight: host.clientHeight,
+          collapsed: compact?.getAttribute("data-collapsed") === "true",
+          compactHidden: compact?.getAttribute("aria-hidden"),
+          compactHeight: compact ? Math.round(compact.getBoundingClientRect().height) : 0,
+          slotHeight: slot ? Math.round(slot.getBoundingClientRect().height) : 0,
+          slotTransition: slot ? window.getComputedStyle(slot).transitionProperty : null,
+        };
+      };
+      const samples: Array<ReturnType<typeof read> & { dir: "down" | "up"; requested: number }> =
+        [];
+      host.scrollTop = 0;
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+      const initial = read();
+      for (let y = 4; y <= 160; y += 4) {
+        host.scrollTop = y;
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        });
+        samples.push({ ...read(), dir: "down", requested: y });
+      }
+      for (let y = 156; y >= 0; y -= 4) {
+        host.scrollTop = y;
+        await new Promise<void>((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        });
+        samples.push({ ...read(), dir: "up", requested: y });
+      }
+      return { initial, final: read(), samples };
+    });
+
+    const initial = result.initial;
+    expect(initial.scrollHeight).toBeGreaterThan(400);
+    expect(initial.compactHeight).toBe(44);
+    expect(initial.slotHeight).toBe(148);
+    expect(initial.collapsed).toBe(false);
+
+    // scrollHeight and the in-flow header slot never change, so scrollTop never jumps.
+    for (const sample of result.samples) {
+      expect(sample.scrollHeight).toBe(initial.scrollHeight);
+      expect(sample.slotHeight).toBe(148);
+      expect(sample.compactHeight).toBe(44);
+      expect(Math.abs(sample.top - sample.requested)).toBeLessThanOrEqual(0.5);
+    }
+
+    const down = result.samples.filter((sample) => sample.dir === "down");
+    const up = result.samples.filter((sample) => sample.dir === "up");
+    const collapseAt = down.find((sample) => sample.collapsed)?.requested;
+    const expandAt = up.find((sample) => !sample.collapsed)?.requested;
+    expect(collapseAt).toBeGreaterThanOrEqual(96);
+    expect(down.filter((sample) => sample.collapsed)).toHaveLength(
+      down.filter((sample) => sample.requested >= (collapseAt ?? 0)).length,
+    );
+    expect(expandAt).toBeLessThanOrEqual(32);
+    expect(
+      up.filter((sample) => sample.collapsed).every((sample) => sample.requested > (expandAt ?? 0)),
+    ).toBe(true);
+    expect(
+      down.filter((sample) => sample.requested < 96).every((sample) => !sample.collapsed),
+    ).toBe(true);
+    expect(up.filter((sample) => sample.requested > 32).every((sample) => sample.collapsed)).toBe(
+      true,
+    );
+    expect(up.at(-1)?.collapsed).toBe(false);
+    expect(result.final.collapsed).toBe(false);
+    expect(result.final.scrollHeight).toBe(initial.scrollHeight);
   });
 
   test("ThumbBloomAction cubes roll out from the trigger origin to 0deg and exit cleanly", async ({

@@ -71,7 +71,7 @@ function HoldConfirmDemo() {
           確定回数: {confirmed}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         ボタンを押したまま 800ms 保持すると確定します。指を離すとキャンセルされ、確定後は約 1.3
         秒で待機状態へ戻ります。
       </span>
@@ -100,7 +100,7 @@ function HoldConfirmShortDemo() {
           {log}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         holdMs を短くすると保持時間を調整できます。disabled
         の間はポインター・キーボードのどちらからも 確定できません。
       </span>
@@ -129,7 +129,7 @@ function ConfirmSwapDemo() {
           {log}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         1 回目のクリックで確認状態になり、4 秒以内に 2 回目を押すと確定します。×
         ボタンを押すと待機状態へ戻ります。
       </span>
@@ -153,7 +153,7 @@ function ConfirmSwapAutoResetDemo() {
           {log}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         autoResetMs=1800 の例です。1 回目から 1.8 秒経つと自動的に待機状態へ戻り、onConfirm
         は呼ばれません。
       </span>
@@ -196,7 +196,7 @@ function StatusPillToneDemo() {
           {detail ? "詳細を隠す" : "詳細を表示"}
         </Button>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         tone を切り替えると dot の色と完了時のアニメーションが変わります。idle では detail
         を渡しても展開されません。
       </span>
@@ -253,7 +253,7 @@ function KororoStackItemsDemo() {
           {items.length} 件 / triggerKey: {triggerKey}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         要素を追加すると新しい粒が時間差で入り、triggerKey
         を変えると全体がもう一度「ころっ」と並びます。方向は row / column を切り替えられます。
       </span>
@@ -325,7 +325,7 @@ function KororoStackDroppingDemo() {
           dropping: {String(dropping)} / triggerKey: {triggerKey}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         dropping=true
         では逆順（添字の大きい粒から）に下へ抜ける退場アニメーションになります。要素自体は
         削除されず、透過したまま残ります。
@@ -358,7 +358,7 @@ function KachiReactionDemo() {
           {active ? "アクティブ" : "未選択"} / カウント {count}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         押すと「こりっ」と弾み、4 粒のスパークが硬質に弾けます。選択を解除するとカウントが 1
         減ります。
       </span>
@@ -392,7 +392,7 @@ function KachiReactionCustomDemo() {
           {log}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         icon を差し替えると絵柄を変更できます。active を渡さない場合は defaultActive
         を初期値として内部で状態を切り替えます。
       </span>
@@ -418,7 +418,7 @@ function KororoRatingDemo() {
           0 にリセット
         </Button>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         星を押すと選んだ星まで「ころっ」と点灯します。点灯済みの同じ星をもう一度押すと 0
         に戻ります。
       </span>
@@ -437,7 +437,7 @@ function KororoRatingMaxDemo() {
           value: {value} / 7
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         max を 7 にすると星が 7 個並び、各ボタンの aria-label も「1 / 7」〜「7 / 7」になります。
       </span>
     </DemoCol>
@@ -465,7 +465,7 @@ function DetentSliderDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         value: {value}% / step: 25
       </span>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         矢印キーで ±25 ずつ移動（RTL では増減方向が反転）、上下キーでも調整できます。 ドラッグ中は
         1:1 で追従し、離すと最寄りの刻みへ硬質にスナップします。
       </span>
@@ -490,7 +490,7 @@ function DetentSliderTemperatureDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         value: {value}°C / range: -20〜20 / step: 10
       </span>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         負の値を含む範囲でも min を基準に step へ丸め込みます。unit
         はヘッダーと値バッジに表示されます。
       </span>
@@ -524,7 +524,7 @@ function KineticCounterDemo() {
           value: {value}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         value を親の state で制御しています。桁数が同じ間は横幅がほぼ揺れず、変わった桁だけが最短 1
         ステップで硬質に転がります。
       </span>
@@ -551,7 +551,7 @@ function KineticCounterSignedDemo() {
           temperature: {temperature}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         "-" や "."
         など数字以外の文字は静的な文字として前後に表示され、数字部分だけが切り替わります。
       </span>
@@ -598,7 +598,7 @@ function UndoToastGrainDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         {log}
       </span>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         inline でプレビュー内に表示しています。元に戻すを押すと onUndo、時間切れで onDismiss が
         呼ばれます。どちらも親で open を false にしています。
       </span>
@@ -635,7 +635,7 @@ function UndoToastGrainCustomDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         {log}
       </span>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         undoLabel と durationMs をカスタマイズした例です。ゲージが 3
         秒かけて減り、途中で「取り消す」を押すと onUndo だけが呼ばれます。
       </span>
@@ -693,7 +693,7 @@ function ElasticOtpInputDemo() {
           value: {code || "（空）"} / 完了コールバック: {completed ?? "未完了"}
         </span>
       </DemoRow>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         全角数字は半角へ正規化され、数字以外は無視されます。error
         を付けると完了スタイルは止まりますが、 桁がそろうと onComplete は呼ばれます。
       </span>
@@ -722,7 +722,7 @@ function ElasticOtpInputFourDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         value: {code || "（空）"} / 完了コールバック: {completed ?? "未完了"}
       </span>
-      <span style={HINT_STYLE}>
+      <span className="docs-demoNote" style={HINT_STYLE}>
         length=4 の例です。length は 4〜6 にクランプされ、4 桁そろうと完了表示になります。
       </span>
     </DemoCol>

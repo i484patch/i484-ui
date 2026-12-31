@@ -1306,7 +1306,11 @@ export function TypographicStampClock({
           <Stamp aria-hidden="true" size={15} weight="bold" />
           {resolvedStampLabel}
         </button>
-        {hint ? <p className={styles.hint}>{hint}</p> : null}
+        {hint ? (
+          <p className={styles.hint} data-i484-hint="">
+            {hint}
+          </p>
+        ) : null}
       </div>
 
       {showSnapshot ? (

@@ -403,7 +403,9 @@ export function FocusBracketTracker({
         ) : null}
       </div>
 
-      <p className={styles.fbHint}>{hintText}</p>
+      <p className={styles.fbHint} data-i484-hint="">
+        {hintText}
+      </p>
     </div>
   );
 }
@@ -916,7 +918,7 @@ export function CornerPulseFrame({
         </div>
       </div>
 
-      <p className={styles.fbHint}>
+      <p className={styles.fbHint} data-i484-hint="">
         {hint ?? t("pulseHint", "クリックで 1px エコー枠が +6px 拡張 — 140ms で消滅")}
       </p>
     </div>

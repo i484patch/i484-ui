@@ -79,7 +79,7 @@ function PigmentPickerAutoDemo() {
   return (
     <DemoCol>
       <PigmentPicker />
-      <span style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
+      <span className="docs-demoNote" style={{ fontSize: "0.75rem", color: "var(--i484-muted)" }}>
         value / onChange を省略すると I484Provider のアクセントを直接更新します。
       </span>
     </DemoCol>

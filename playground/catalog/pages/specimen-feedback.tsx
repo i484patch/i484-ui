@@ -64,7 +64,7 @@ function MechanicalFlagDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         state: {state}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         フラグ板を押すか下のボタンで状態を切り替えます。プレートは 140ms の こりっ
         で軸を中心に倒れ込むように入れ替わります。
       </p>
@@ -110,7 +110,7 @@ function FocusBracketTrackerDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         selected: {selected}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         1px の 4 コーナー枠がホバー / フォーカス中のタイルに追従し、220ms の すーっ と ぴたっ
         で収まります。クリックで選択を固定します。
       </p>
@@ -156,7 +156,7 @@ function SlideUnlockBarDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         locked: {String(locked)} / events: {events}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         ハンドルを 86% の目盛りまで引く、または End キーで確定します。確定後はトラックが成功色に
         こりっと反転し、リセットで 0% へ戻ります。
       </p>
@@ -201,7 +201,7 @@ function ComboClickCounterDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         streak {state.streak} / total {state.total} / locked {String(state.locked)}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         1.6 秒以内に連続タップすると 5 粒のストリークメーターが ころっと 点灯し、 5
         回でアクセントのバッジにロックされます。
       </p>
@@ -240,7 +240,7 @@ function CornerPulseFrameDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         pulses: {count}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         押すたびに 1px のエコー枠が外側へ +6px 広がり、140ms の ぱつっ で消えます。連打しても 最大 3
         枚まで同時に走ります。
       </p>
@@ -287,7 +287,7 @@ export const specimenFeedbackPages: CatalogPage[] = [
     group: "data-display",
     signature: true,
     description:
-      "Lab #41 の状態フリップフラッグを製品化したコンポーネントです。IDLE / SYNC / OK / ERR などをプレートを押して順送りし、状態ごとに硬い色面とアイコンで示します。",
+      "状態フリップフラッグです。IDLE / SYNC / OK / ERR などをプレートを押して順送りし、状態ごとに硬い色面とアイコンで示します。",
     components: ["MechanicalFlag"],
     keywords: ["flag", "status", "state", "flip", "フラグ", "状態", "切替", "ステータス"],
     examples: [
@@ -389,7 +389,7 @@ function MechanicalFlagCustomDemo() {
     group: "actions",
     signature: true,
     description:
-      "Lab #42 のフォーカス追跡レチールを製品化したコンポーネントです。タイル上をホバー / フォーカスすると、実測した 4 コーナーの 1px アクセント枠が滑って追従します。",
+      "フォーカス追跡レチールです。タイル上をホバー / フォーカスすると、実測した 4 コーナーの 1px アクセント枠が滑って追従します。",
     components: ["FocusBracketTracker"],
     keywords: ["focus", "reticle", "bracket", "tile", "tool", "フォーカス", "枠", "追従", "タイル"],
     examples: [
@@ -503,7 +503,7 @@ function FocusBracketTrackerControlledDemo() {
     group: "actions",
     signature: true,
     description:
-      "Lab #44 のスライド確定バーを製品化したコンポーネントです。レンジ入力を 86% のデテントまで滑らせると確定状態にロックし、成功色のキューブとチェックに切り替わります。",
+      "スライド確定バーです。レンジ入力を 86% のデテントまで滑らせると確定状態にロックし、成功色のキューブとチェックに切り替わります。",
     components: ["SlideUnlockBar"],
     keywords: ["unlock", "slide", "confirm", "slider", "スライド", "確定", "ロック", "解除"],
     examples: [
@@ -646,7 +646,7 @@ function FocusBracketTrackerControlledDemo() {
     group: "actions",
     signature: true,
     description:
-      "Lab #45 の連続タップカウンターを製品化したコンポーネントです。素早いタップを数えて角張った 5 粒のストリークメーターを埋め、閾値でアクセントバッジにロックします。",
+      "連続タップカウンターです。素早いタップを数えて角張った 5 粒のストリークメーターを埋め、閾値でアクセントバッジにロックします。",
     components: ["ComboClickCounter"],
     keywords: [
       "combo",
@@ -742,7 +742,7 @@ function FocusBracketTrackerControlledDemo() {
     group: "actions",
     signature: true,
     description:
-      "Lab #47 の 1px 枠エコーアクションを製品化したコンポーネントです。アクション立方体を押すと、外側へ +6px 広がる 1px のヘアライン枠が 140ms のぱつっで消えます。",
+      "1px 枠エコーアクションです。アクション立方体を押すと、外側へ +6px 広がる 1px のヘアライン枠が 140ms のぱつっで消えます。",
     components: ["CornerPulseFrame"],
     keywords: ["pulse", "echo", "frame", "action", "click", "パルス", "エコー", "枠", "アクション"],
     examples: [

@@ -54,7 +54,7 @@ function GrainDockDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         selected: {selected}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         ホバーで立方体が 2px だけ持ち上がり、硬い影が伸びます。クリックで
         <code> translateY </code> が沈み（くっ）、アクセントの下線バーが選択を示します。
       </p>
@@ -128,7 +128,7 @@ function SpecimenStackDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         送った標本: {last ?? "なし"}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         一番上のカードをクリック / 左右へ 56px 以上ドラッグすると、4px ずつ重なった束の先頭が
         すーっと外れて背面へ回り、残りのカードが ころっと 1 段繰り上がります。
       </p>
@@ -174,7 +174,7 @@ function SnapPinRailDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         order: {order}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         ピン留めした粒は左側にまとまり、1px の仕切りで未ピン留めと区切られます。ピンを切り替えると
         粒と仕切りが 220ms の すーっ で移動し、220ms の ぴたっ で着地します。
       </p>
@@ -235,7 +235,7 @@ function LayerTabStackDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         active: {active}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         クリックした背後のシートが 220ms の ぴたっ で最前面へ戻り、残りのシートは 6px ずつ奥へ
         ずれて束になります。
       </p>
@@ -274,7 +274,7 @@ function MiniMapViewportDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         position: X {pos.x.toFixed(2)} / Y {pos.y.toFixed(2)}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         青写真をドラッグして移動し、右下のミニマップからも任意位置へ飛べます。矢印キーは 1 回で 0.06
         進み、1px のアクセント枠とモノスペースの X / Y がリアルタイムに更新されます。
       </p>
@@ -320,7 +320,7 @@ function DrawerTrayShelfDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         open: {String(open)} / tool: {tool}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         閉じた状態は 42px のヘアライン・バーだけです。グリップを押すと仕切り付きの工具棚が すーっ
         と降りて ぴたっ と収まり、Escape または再押下で ぱつっ と閉じます。
       </p>
@@ -376,7 +376,7 @@ function CornerCoordHudDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         snap: {position.snap ?? "none"} / x {position.x.toFixed(2)} / y {position.y.toFixed(2)}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         ポインタを動かすと 4 本の硬いコーナーブラケットが追従し、アンカー近くで吸着します。
         矢印キーでも 0.08 ずつ移動でき、モノスペースの X, Y が更新されます。
       </p>
@@ -432,7 +432,7 @@ function StepLadderRailDemo() {
       <span aria-live="polite" style={READOUT_STYLE}>
         active: {active}
       </span>
-      <p style={HINT_STYLE}>
+      <p className="docs-demoNote" style={HINT_STYLE}>
         1px の背骨に沿って、実寸のアクセント角が 220ms の すーっ で滑り下りて こりっ
         と次の段へ止まります。右の詳細パネルは選択に合わせて更新されます。
       </p>
@@ -466,7 +466,7 @@ export const specimenNavigationSpatialPages: CatalogPage[] = [
     group: "navigation",
     signature: true,
     description:
-      "Lab #21 の水平アイコン立方体ドックを製品化したコンポーネントです。ホバーした立方体だけが 2px 持ち上がって硬い影が伸び、クリックで沈んで選択されます。",
+      "水平アイコン立方体ドックです。ホバーした立方体だけが 2px 持ち上がって硬い影が伸び、クリックで沈んで選択されます。",
     components: ["GrainDock"],
     keywords: ["dock", "toolbar", "navigation", "ドック", "ドックバー", "アイコン", "ナビ"],
     examples: [
@@ -565,7 +565,7 @@ function GrainDockControlledDemo() {
     group: "cards",
     signature: true,
     description:
-      "Lab #22 の標本カード束を製品化したコンポーネントです。4px ずつ重なったカードの先頭を、クリックまたは左右ドラッグで外して背面へ回し、残りの束が 1 段繰り上がります。",
+      "標本カード束です。4px ずつ重なったカードの先頭を、クリックまたは左右ドラッグで外して背面へ回し、残りの束が 1 段繰り上がります。",
     components: ["SpecimenStack"],
     keywords: ["stack", "cards", "swipe", "drag", "card", "束", "カード", "標本", "ドラッグ"],
     examples: [
@@ -667,7 +667,7 @@ function SpecimenStackCustomDemo() {
     group: "navigation",
     signature: true,
     description:
-      "Lab #24 のピン留めツールレールを製品化したコンポーネントです。粒をピン留めすると 1px の仕切りを越えてピン群へ滑り込み、隣同士の並べ替えもできます。",
+      "ピン留めツールレールです。粒をピン留めすると 1px の仕切りを越えてピン群へ滑り込み、隣同士の並べ替えもできます。",
     components: ["SnapPinRail"],
     keywords: ["pin", "rail", "toolbar", "reorder", "ピン", "留め", "並べ替え", "ツールバー"],
     examples: [
@@ -797,7 +797,7 @@ function SnapPinRailCustomDemo() {
     group: "navigation",
     signature: true,
     description:
-      "Lab #25 のバインダータブ付きシート束を製品化したコンポーネントです。タブを押すと背面のシートが最前面へ戻り、残りが 6px ずつ奥へずれて積み重なります。",
+      "バインダータブ付きシート束です。タブを押すと背面のシートが最前面へ戻り、残りが 6px ずつ奥へずれて積み重なります。",
     components: ["LayerTabStack"],
     keywords: ["tabs", "stack", "folder", "binder", "タブ", "束", "フォルダ", "切替", "シート"],
     examples: [
@@ -902,7 +902,7 @@ function LayerTabStackControlledDemo() {
     group: "layout",
     signature: true,
     description:
-      "Lab #26 の 2 軸ミニマップを製品化したコンポーネントです。青写真マップをドラッグしてビューポートを動かし、右下のミニマップからも位置を操作できます。",
+      "2 軸ミニマップです。青写真マップをドラッグしてビューポートを動かし、右下のミニマップからも位置を操作できます。",
     components: ["MiniMapViewport"],
     keywords: ["minimap", "map", "viewport", "pan", "drag", "ミニマップ", "座標", "ビューポート"],
     examples: [
@@ -1011,7 +1011,7 @@ function LayerTabStackControlledDemo() {
     group: "overlays",
     signature: true,
     description:
-      "Lab #27 の引き出しツール棚を製品化したコンポーネントです。閉時は 42px のヘアライン・バーで、押すと仕切り付きの工具棚がすーっと降りてぴたっと収まります。",
+      "引き出しツール棚です。閉時は 42px のヘアライン・バーで、押すと仕切り付きの工具棚がすーっと降りてぴたっと収まります。",
     components: ["DrawerTrayShelf"],
     keywords: ["drawer", "tray", "shelf", "tools", "引き出し", "棚", "工具", "格納", "開閉"],
     examples: [
@@ -1131,7 +1131,7 @@ function DrawerTrayShelfControlledDemo() {
     group: "layout",
     signature: true,
     description:
-      "Lab #29 のコーナー座標パッドを製品化したコンポーネントです。4 本の硬いコーナーブラケットがポインタを追い、近くのアンカーへ吸着します。",
+      "コーナー座標パッドです。4 本の硬いコーナーブラケットがポインタを追い、近くのアンカーへ吸着します。",
     components: ["CornerCoordHud"],
     keywords: ["coordinate", "hud", "pad", "snap", "座標", "コーナー", "吸着", "インジケータ"],
     examples: [
@@ -1257,7 +1257,7 @@ function CornerCoordHudControlledDemo() {
     group: "navigation",
     signature: true,
     description:
-      "Lab #30 の縦型工程レールを製品化したコンポーネントです。1px の背骨に沿って実寸のアクセント角が滑り、右側の詳細パネルが選択中の工程を表示します。",
+      "縦型工程レールです。1px の背骨に沿って実寸のアクセント角が滑り、右側の詳細パネルが選択中の工程を表示します。",
     components: ["StepLadderRail"],
     keywords: ["steps", "stepper", "rail", "process", "工程", "ステップ", "階段", "ナビ"],
     examples: [
