@@ -363,6 +363,7 @@ export function DataGrid<T>({
                     {column.sortable ? (
                       <button
                         className={styles.sortButton}
+                        data-i484-focus="inset"
                         onClick={() => handleSortClick(column)}
                         type="button"
                       >

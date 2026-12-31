@@ -226,6 +226,7 @@ export function PromptBar({
           aria-keyshortcuts="Meta+Enter Control+Enter"
           aria-label={t("pbInputAria", "プロンプト")}
           className={styles.promptInput}
+          data-i484-focus="inset"
           id={inputId}
           maxLength={safeMax}
           onChange={(event) => {
@@ -242,6 +243,8 @@ export function PromptBar({
         <div className={styles.promptToolbar}>
           <div className={styles.promptTools}>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-pressed={attached}
               className={styles.attachChip}
               data-active={attached ? "true" : "false"}
@@ -256,6 +259,8 @@ export function PromptBar({
               <legend className={styles.srOnly}>{t("pbModeLegend", "モード")}</legend>
               {resolvedModes.map((item) => (
                 <button
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-pressed={mode === item.id}
                   className={styles.modeBtn}
                   key={item.id}
@@ -279,6 +284,9 @@ export function PromptBar({
               {text.length} / {safeMax}
             </span>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               className={cn(styles.btn, styles.btnPrimary, styles.sendBtn)}
               data-sent={justSent ? "true" : "false"}
               disabled={trimmed === "" || justSent}
@@ -496,6 +504,9 @@ export function ThinkingTrace({
         <div className={styles.traceHeadRight}>
           <span className={styles.monoBadge}>{formatNumber(elapsed)} ms</span>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             aria-controls={listId}
             aria-expanded={open}
             className={cn(styles.btn, styles.btnGhost)}
@@ -510,6 +521,9 @@ export function ThinkingTrace({
             {open ? t("ttCollapse", "折りたたむ") : t("ttExpand", "展開")}
           </button>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={cn(styles.btn, styles.btnPrimary)}
             onClick={handleReplay}
             type="button"
@@ -743,6 +757,9 @@ export function StreamTextBlock({
           </div>
           <div className={styles.streamControls}>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               className={cn(styles.btn, styles.btnGhost)}
               disabled={effectiveStatus === "streaming"}
               onClick={handlePlay}
@@ -752,6 +769,9 @@ export function StreamTextBlock({
               {t("stPlay", "再生")}
             </button>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               className={styles.btn}
               disabled={effectiveStatus !== "streaming"}
               onClick={handleStop}
@@ -971,6 +991,8 @@ export function CitationChip({
     const active = shownId === source.id;
     return (
       <button
+        data-i484-press="grain"
+        data-i484-focus="ring"
         aria-controls={popoverId}
         aria-expanded={active}
         aria-label={t("ccSourceAria", "出典 {number}: {title}", {
@@ -1055,6 +1077,8 @@ export function CitationChip({
                 <p className={styles.citeCardExcerpt}>{shownSource.excerpt}</p>
                 <a
                   className={styles.citeCardLink}
+                  data-i484-focus="ring"
+                  data-i484-press="grain"
                   href={shownSource.href}
                   rel="noreferrer"
                   target="_blank"
@@ -1270,6 +1294,9 @@ export function ApprovalGate({
         </div>
         <footer className={styles.gateActions}>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={cn(styles.btn, styles.btnPrimary)}
             disabled={status !== "pending"}
             onClick={approve}
@@ -1279,6 +1306,9 @@ export function ApprovalGate({
             {approveLabel ?? t("agApprove", "承認して実行")}
           </button>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={cn(styles.btn, styles.btnDanger)}
             disabled={status !== "pending"}
             onClick={reject}
@@ -1288,6 +1318,9 @@ export function ApprovalGate({
             {rejectLabel ?? t("agReject", "却下")}
           </button>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={cn(styles.btn, styles.btnGhost, styles.gateReset)}
             disabled={status === "pending"}
             onClick={reset}
@@ -1592,6 +1625,8 @@ export function ShortcutSheet({
           />
           {query !== "" ? (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("ssClearAria", "検索をクリア")}
               className={styles.searchClear}
               onClick={() => setQuery("")}
@@ -1752,7 +1787,12 @@ export function OnboardingChecklist({
                 {remaining.map((task) => (
                   <GrainListItem as="li" key={task.id}>
                     <button
-                      aria-label={t("ocCompleteAria", "{title} を完了にする", {
+                      data-i484-surface="grain"
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
+                      aria-label={t("ocCompleteAriaFull", "{title} {detail} {code} を完了にする", {
+                        code: task.code,
+                        detail: task.detail,
                         title: task.title,
                       })}
                       className={styles.taskRow}
@@ -1770,9 +1810,9 @@ export function OnboardingChecklist({
                         )}
                       </span>
                       <span className={styles.taskText}>
-                        <span className={styles.taskTitle}>{task.title}</span>
+                        <span className={styles.taskTitle}>{task.title}</span>{" "}
                         <span className={styles.taskDetail}>{task.detail}</span>
-                      </span>
+                      </span>{" "}
                       <span className={styles.taskCode}>{task.code}</span>
                     </button>
                   </GrainListItem>
@@ -1797,7 +1837,14 @@ export function OnboardingChecklist({
                       })}
                     </p>
                   </div>
-                  <button className={cn(styles.btn, styles.btnGhost)} onClick={reset} type="button">
+                  <button
+                    data-i484-surface="grain"
+                    data-i484-press="grain"
+                    data-i484-focus="ring"
+                    className={cn(styles.btn, styles.btnGhost)}
+                    onClick={reset}
+                    type="button"
+                  >
                     <ArrowCounterClockwise aria-hidden="true" size={13} weight="bold" />
                     {resetLabel ?? t("ocReset", "リセット")}
                   </button>
@@ -1941,7 +1988,13 @@ export function SystemStatusStrip({
             {current.note}
           </span>
         </output>
-        <a className={styles.statusLink} href={actionHref} onClick={handleAction}>
+        <a
+          className={styles.statusLink}
+          data-i484-focus="ring"
+          data-i484-press="grain"
+          href={actionHref}
+          onClick={handleAction}
+        >
           {actionLabel ?? t("sysAction", "制作を相談する")}
           <ArrowRight aria-hidden="true" size={13} weight="bold" />
         </a>
@@ -1950,6 +2003,8 @@ export function SystemStatusStrip({
         <legend className={styles.srOnly}>{t("sysSwitcherLegend", "ステータスを切り替え")}</legend>
         {resolvedStatuses.map((def) => (
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             aria-pressed={def.id === statusId}
             className={styles.statusSwitchBtn}
             key={def.id}

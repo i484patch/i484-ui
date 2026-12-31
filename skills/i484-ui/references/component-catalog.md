@@ -2,7 +2,7 @@
 
 > **最新の正典**: 全コンポーネントの API とキーボード仕様は [`docs/components.md`](../../../docs/components.md) を参照してください。本ファイルは v2 時点の補助一覧です。
 
-`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 96 種）・フック・サブパスの一覧です。
+`src/index.ts` からエクスポートされる全コンポーネント・シグネチャー粒（カタログ分類 98 種）・フック・サブパスの一覧です。
 
 ## レイアウト連続性（連動性の仕組み）
 
@@ -28,14 +28,15 @@
 
 ## 2. 空間レイアウト・カード・アート・スライド
 
-| エクスポート                                                                                                               | 用途                                                                                                                                                           | 主要 Props / API                                                                                                                                                             |
-| :------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Card` / `CardBand` / `CardHeader` / `CardBody` / `CardWell` / `CardFooter` / `CardSpecFooter` / `CardSplit` / `CardMedia` | 粒立ちカード一式。`CardWell` は内側の枠なしウェル、`CardMedia` はホバーズーム禁止                                                                              | `Card`: `variant`, `surface`, `surfaceFill ("solid"\|"subtle")`, `accent`, `elevated`, `span`, `transitionId`, `interactive`, `selected`, `tone ("surface"\|"bg"\|"subtle")` |
-| `CardDeck` / `useDeckNavigation`                                                                                           | レスポンシブ並列格子（`@container i484-deck`・CSS subgrid 行整列・2D キーボードナビ）                                                                          | `minCardWidth`, `maxColumns`, `density`, `packing`, `rhythm`, `alignRows`, `keyboardNavigation`                                                                              |
-| `CardDetailSheet`                                                                                                          | カードから引き抜く詳細シート（View Transitions / `I484_SPRING_GLIDE` 対応）                                                                                    | `open`, `onOpenChange`, `transitionId`, `accent`, `onPrev`, `onNext`                                                                                                         |
-| `GrainList` / `GrainListItem`                                                                                              | 動的リストのレイアウト連続性コンテナ（`LayoutGroup` + `AnimatePresence` `popLayout` + `layout="position"` + `I484_SPRING_GLIDE`、`will-change` なし）          | `GrainList`: `gap ("sm"\|"md"\|"lg")`, `as ("div"\|"ul"\|"ol")`, `ariaLabel` / `GrainListItem`: `as ("div"\|"li")`                                                           |
-| `ArtFrame` / `I484Art` / `prepareI484ArtSvg`                                                                               | 静止額装フレーム＆外部 SVG（`i484-svg-art` 等）の Light DOM 展開（自動サニタイズ＋`useId()` 名前空間化）。空状態アイコンは Phosphor `weight="bold"` を直接使用 | `I484Art`: `svg`, `fit`, `aspectRatio`, `reveal`, `label`                                                                                                                    |
-| `SplitHero` / `SlideEmbed` / `CameraStage`                                                                                 | `i484-slides` 比率一致 2 分割ヒーロー、スライド埋め込み、空間カメラ解説ステージ                                                                                | `SplitHero`: `ratio`, `bleedSide`, `bleedTone`, `lead`, `media` / `CameraStage`: `stops`, `activeIndex`                                                                      |
+| エクスポート                                                                                                               | 用途                                                                                                                                                                                       | 主要 Props / API                                                                                                                                                             |
+| :------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card` / `CardBand` / `CardHeader` / `CardBody` / `CardWell` / `CardFooter` / `CardSpecFooter` / `CardSplit` / `CardMedia` | 粒立ちカード一式。`CardWell` は内側の枠なしウェル、`CardMedia` はホバーズーム禁止                                                                                                          | `Card`: `variant`, `surface`, `surfaceFill ("solid"\|"subtle")`, `accent`, `elevated`, `span`, `transitionId`, `interactive`, `selected`, `tone ("surface"\|"bg"\|"subtle")` |
+| `CardDeck` / `useDeckNavigation`                                                                                           | レスポンシブ並列格子（`@container i484-deck`・CSS subgrid 行整列・2D キーボードナビ）                                                                                                      | `minCardWidth`, `maxColumns`, `density`, `packing`, `rhythm`, `alignRows`, `keyboardNavigation`                                                                              |
+| `CardDetailSheet`                                                                                                          | カードから引き抜く詳細シート（View Transitions / `I484_SPRING_GLIDE` 対応）                                                                                                                | `open`, `onOpenChange`, `transitionId`, `accent`, `onPrev`, `onNext`                                                                                                         |
+| `GrainList` / `GrainListItem`                                                                                              | 動的リストのレイアウト連続性コンテナ（`LayoutGroup` + `AnimatePresence` `popLayout` + `layout="position"` + `I484_SPRING_GLIDE`、`will-change` なし）                                      | `GrainList`: `gap ("sm"\|"md"\|"lg")`, `as ("div"\|"ul"\|"ol")`, `ariaLabel` / `GrainListItem`: `as ("div"\|"li")`                                                           |
+| `ArtFrame` / `I484Art` / `prepareI484ArtSvg`                                                                               | 静止額装フレーム＆外部 SVG（`i484-svg-art` 等）の Light DOM 展開（自動サニタイズ＋`useId()` 名前空間化）。空状態アイコンは Phosphor `weight="bold"` を直接使用                             | `ArtFrame`: `plateCode`, `caption`, `detail`, `meta`（2 段キャプション） / `I484Art`: `svg`, `fit`, `aspectRatio`, `reveal`, `label`                                         |
+| `SplitHero` / `SlideEmbed` / `CameraStage`                                                                                 | `i484-slides` 比率一致 2 分割ヒーロー、スライド埋め込み、空間カメラ解説ステージ                                                                                                            | `SplitHero`: `ratio`, `bleedSide`, `bleedTone`, `lead`, `media` / `CameraStage`: `stops`, `activeIndex`                                                                      |
+| `ChapterOpener` / `Colophon`                                                                                               | Monograph 3-Piece Signature Kit の章扉（12 列 7:5、`--i484-display-xl`、30em リード、≤900px で 1 カラム）と奥付帯（4 列→モバイル 2 列、1px 上罫、10px モノラベル、任意の `edition` Stamp） | `ChapterOpener`: `chapter`, `title`, `lead`, `actions`, `visual`, `label`, `headingLevel`, `as` / `Colophon`: `project`, `role`, `year`, `medium`, `edition`, `labels`, `as` |
 
 ---
 
@@ -65,7 +66,7 @@
 
 ---
 
-## 5. シグネチャー粒（カタログ 96 コンポーネント）
+## 5. シグネチャー粒（カタログ 98 コンポーネント）
 
 6 語彙モーション（くっ / すーっ / ぴたっ / こりっ / ころっ）とモバイル優先の「ちょいむず」インタラクションを標準装備した粒コンポーネント群です。
 
@@ -124,6 +125,12 @@
 | `KororoLoader` | `state` プロップで `idle`（静止 3 粒）/ `running`（ころっ）/ `done`（アクセント固着）を切り替え |
 | `CopyButton`   | `className` 対応に加え、コピー確定時に 1px エコー枠と粒がぱつっと離脱                           |
 | `Accordion`    | `variant="deck"` で非アクティブ項目を 32px のインデックス見出しに圧縮し、`meta` スロットを追加  |
+
+### Monograph 3-Piece Signature Kit
+
+- `ChapterOpener` — 12 列 7:5 の建築的な章扉。`01 / CHAPTER` のモノ eyebrow、`--i484-display-xl` の Source Han Heavy 見出し、`16px / 1.9` で 30em に制限したリード、`actions` と右ビジュアルプレート、900px 以下で 1 カラム折り返し。
+- `Colophon` — 1px の `--i484-hairline-strong` 上罫に載る 4 列（モバイル 2 列）の奥付帯。Project / Role / Year / Medium の 10px モノラベルと crisp な値、任意の `edition` Stamp スロット。
+- `ArtFrame` — 既存の `caption` / `plateCode` に加え、`detail` / `meta` で 10px モノのミュージアム 2 段キャプションに対応（後方互換）。
 
 ### 構造シグネチャー 21 種（Structure Lab から製品化 / Wave 1・Wave 2）
 

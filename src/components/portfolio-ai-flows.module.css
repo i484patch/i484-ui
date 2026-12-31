@@ -130,10 +130,9 @@
   color: var(--i484-ink);
   white-space: nowrap;
   cursor: pointer;
-  background-color: var(--i484-surface);
   border: 1px solid var(--i484-hairline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -148,17 +147,6 @@
     background-color: var(--i484-grain-hover);
     border-color: var(--i484-grain-outline);
   }
-}
-
-.btn:active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .btn:disabled {
@@ -248,11 +236,6 @@
   opacity: 1;
 }
 
-.promptInput:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 .promptToolbar {
   display: flex;
   flex-wrap: wrap;
@@ -311,16 +294,6 @@
   }
 }
 
-.attachChip:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.attachChip:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .attachChip[data-active="true"] {
   color: var(--i484-ink);
   background-color: var(--i484-well);
@@ -368,16 +341,6 @@
     color: var(--i484-ink);
     background-color: var(--i484-surface);
   }
-}
-
-.modeBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.modeBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .modeBtn[aria-pressed="true"] {
@@ -900,16 +863,6 @@
   }
 }
 
-.citeChip:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.citeChip:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .citeChip[data-active="true"] {
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
@@ -1008,15 +961,6 @@
   .citeCardLink:hover {
     color: var(--i484-accent-ui);
   }
-}
-
-.citeCardLink:active {
-  transform: translateY(var(--i484-press-y));
-}
-
-.citeCardLink:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 /* ----------------------------------------------------------------------------
@@ -1320,15 +1264,6 @@
   }
 }
 
-.searchClear:active {
-  transform: translateY(var(--i484-press-y));
-}
-
-.searchClear:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .shortcutHint {
   margin-inline-start: auto;
   font-family: var(--i484-font-mono);
@@ -1474,10 +1409,9 @@
   font-family: var(--i484-font-sans);
   text-align: left;
   cursor: pointer;
-  background-color: var(--i484-surface);
   border: 1px solid var(--i484-hairline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -1490,17 +1424,6 @@
     background-color: var(--i484-grain-hover);
     border-color: var(--i484-grain-outline);
   }
-}
-
-.taskRow:active {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.taskRow:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .taskCheck {
@@ -1524,13 +1447,22 @@
   transition: opacity var(--i484-dur-fast) var(--i484-ease-detent);
 }
 
-.taskRow:hover .taskCheck,
+@media (hover: hover) and (pointer: fine) {
+  .taskRow:hover .taskCheck {
+    background-color: var(--i484-accent);
+    border-color: var(--i484-accent);
+  }
+
+  .taskRow:hover .taskCheckMark {
+    opacity: 1;
+  }
+}
+
 .taskRow:focus-visible .taskCheck {
   background-color: var(--i484-accent);
   border-color: var(--i484-accent);
 }
 
-.taskRow:hover .taskCheckMark,
 .taskRow:focus-visible .taskCheckMark {
   opacity: 1;
 }
@@ -1735,15 +1667,6 @@
   }
 }
 
-.statusLink:active {
-  transform: translateY(var(--i484-press-y));
-}
-
-.statusLink:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .statusSwitcher {
   display: flex;
   flex-wrap: wrap;
@@ -1786,17 +1709,6 @@
     background-color: var(--i484-grain-hover);
     border-color: var(--i484-grain-outline);
   }
-}
-
-.statusSwitchBtn:active {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.statusSwitchBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .statusSwitchBtn[aria-pressed="true"] {

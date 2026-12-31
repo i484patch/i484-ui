@@ -130,6 +130,8 @@ export function UndoToastGrain({
       <span className={styles.undoToastMsg}>{message}</span>
       <button
         className={styles.undoToastBtn}
+        data-i484-focus="ring"
+        data-i484-press="grain"
         onClick={() => {
           animRef.current?.cancel();
           onUndo();
@@ -288,6 +290,7 @@ export function CompareCurtain({
           dragRectRef.current = null;
           setDragging(false);
         }}
+        data-i484-focus="ring"
         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- custom pointer-capture compare curtain handle requires ARIA slider semantics
         role="slider"
         tabIndex={0}
@@ -449,6 +452,7 @@ export function BatchActionTray({
         <div
           aria-label={t("batchTrayAria", "一括操作")}
           className={styles.batchTrayBar}
+          data-i484-surface="float"
           role="toolbar"
         >
           <span className={styles.batchTrayCount}>
@@ -461,6 +465,8 @@ export function BatchActionTray({
                   styles.batchTrayActionBtn,
                   action.danger && styles.batchTrayActionDanger,
                 )}
+                data-i484-focus="ring"
+                data-i484-press="grain"
                 key={action.id}
                 onClick={action.onSelect}
                 style={{ ["--i484-i" as string]: Math.min(idx, 5) }}
@@ -475,6 +481,8 @@ export function BatchActionTray({
               <button
                 aria-label={t("clearSelection", "選択を解除")}
                 className={styles.batchTrayActionBtn}
+                data-i484-focus="ring"
+                data-i484-press="grain"
                 onClick={onClear}
                 style={{ ["--i484-i" as string]: Math.min(actions.length, 5) }}
                 tabIndex={open ? 0 : -1}
@@ -752,6 +760,7 @@ export function ThumbSnapSheet({
         <BaseDialog.Backdrop className={styles.snapBackdrop} dir={dir} />
         <BaseDialog.Popup
           className={cn(styles.snapPopup, detent === "full" && styles.snapPopupFull)}
+          data-i484-surface="float"
           dir={dir}
           ref={popupRef}
         >
@@ -817,6 +826,8 @@ export function ThumbSnapSheet({
               <button
                 aria-label={snapToggleLabel}
                 className={styles.snapBtn}
+                data-i484-focus="ring"
+                data-i484-press="grain"
                 onClick={() => setDetent((prev) => (prev === "half" ? "full" : "half"))}
                 title={snapToggleLabel}
                 type="button"
@@ -832,6 +843,8 @@ export function ThumbSnapSheet({
                   <button
                     aria-label={t("close", "閉じる")}
                     className={styles.snapBtn}
+                    data-i484-focus="ring"
+                    data-i484-press="grain"
                     type="button"
                   >
                     <X aria-hidden="true" size={16} weight="bold" />

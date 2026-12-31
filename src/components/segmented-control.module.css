@@ -26,6 +26,7 @@
 }
 
 .option {
+  --i484-press-row-bg: var(--i484-ghost-active-bg);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -40,10 +41,6 @@
   background: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  transition:
-    color var(--i484-dur-fast) var(--i484-ease-glide),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide),
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @supports (corner-shape: squircle) {
@@ -73,18 +70,6 @@
 
 .option:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
-.option:active:not(:disabled) {
-  background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
-.option:active:not(:disabled) .activeGrain {
-  background-color: var(--i484-grain-hover);
-  box-shadow: var(--i484-press-recess-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -99,16 +84,11 @@
 }
 
 .activeGrain {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-control-shadow);
-  transition:
-    background-color calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @supports (corner-shape: squircle) {

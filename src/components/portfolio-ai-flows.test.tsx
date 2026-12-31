@@ -406,16 +406,18 @@ describe("OnboardingChecklist", () => {
 
     expect(screen.getByText("0 / 4 完了")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "プロフィールを設定 を完了にする" }),
+      screen.getByRole("button", {
+        name: "プロフィールを設定 表示名とアバターを登録 01 を完了にする",
+      }),
     ).toBeInTheDocument();
 
-    for (const title of [
-      "プロフィールを設定",
-      "配色トークンを選ぶ",
-      "最初の作品を登録",
-      "公開設定を確認",
+    for (const name of [
+      "プロフィールを設定 表示名とアバターを登録 01 を完了にする",
+      "配色トークンを選ぶ アクセントとテーマを決定 02 を完了にする",
+      "最初の作品を登録 画像とキャプションを追加 03 を完了にする",
+      "公開設定を確認 URL と公開範囲を確認 04 を完了にする",
     ]) {
-      await user.click(screen.getByRole("button", { name: `${title} を完了にする` }));
+      await user.click(screen.getByRole("button", { name }));
     }
     expect(onComplete).toHaveBeenCalledTimes(4);
     expect(await screen.findByText("4 / 4 完了")).toBeInTheDocument();
@@ -445,7 +447,9 @@ describe("OnboardingChecklist", () => {
     );
 
     expect(screen.getByText("1 / 2 complete")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Mark Theme as complete" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Mark Theme Pick theme 02 as complete" }),
+    ).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });
 });

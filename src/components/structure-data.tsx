@@ -203,6 +203,8 @@ export function BranchTreeCanvas({
     return (
       <li className={styles.treeItem} key={node.id}>
         <button
+          data-i484-press="row"
+          data-i484-focus="inset"
           aria-current={isActive ? "true" : undefined}
           aria-expanded={hasChildren ? !isCollapsed : undefined}
           className={cn(
@@ -261,6 +263,8 @@ export function BranchTreeCanvas({
               <CaretRight aria-hidden="true" className={styles.crumbSep} size={10} weight="bold" />
             ) : null}
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               className={cn(styles.crumb, node.id === resolvedActiveId && styles.crumbActive)}
               onClick={() => selectActive(node.id)}
               type="button"
@@ -460,6 +464,8 @@ export function TimelineLaneGrid({
           const tickNumber = index + 1;
           return (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-label={t("timelineTickAria", "{tick} にカーソルを合わせる", { tick })}
               aria-pressed={cursor === tickNumber}
               className={cn(styles.tlTick, cursor === tickNumber && styles.tlTickActive)}
@@ -505,6 +511,8 @@ export function TimelineLaneGrid({
           const isSelected = resolvedSelectedId === block.id;
           return (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-label={t("timelineBlockAria", "{lane} {label}（T{start} から {span} 区間）", {
                 lane: lane?.label ?? "",
                 label: block.label,
@@ -717,6 +725,8 @@ export function DiffMirrorPane({
           return (
             <Fragment key={entry.id}>
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-label={t("diffRowBeforeAria", "行 {code} の改修前を選択", {
                   code: entry.code,
                 })}
@@ -734,6 +744,8 @@ export function DiffMirrorPane({
                 <span className={styles.diffText}>{entry.before ?? "—"}</span>
               </button>
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-label={t("diffRowGutterAria", "行 {code} {status} を選択", {
                   code: entry.code,
                   status: DIFF_LABELS[entry.status],
@@ -748,6 +760,8 @@ export function DiffMirrorPane({
                 </span>
               </button>
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-label={t("diffRowAfterAria", "行 {code} の改修後を選択", {
                   code: entry.code,
                 })}
@@ -1015,6 +1029,9 @@ export function FilterPivotTable({
               : t("pivotAxisRowsSpecimens", "行: 素材 / 列: 評価軸")}
           </span>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="inset"
             aria-pressed={resolvedTransposed}
             className={cn(styles.toolBtn, resolvedTransposed && styles.toolBtnOn)}
             onClick={changeTransposed}
@@ -1035,6 +1052,8 @@ export function FilterPivotTable({
           <span className={cn(styles.pvCell, styles.pvCorner)}>{t("pivotCorner", "行 / 列")}</span>
           {colHeaders.map((header) => (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-label={t("pivotColSelectAria", "列 {label} の先頭セルを選択", {
                 label: header.label,
               })}
@@ -1062,6 +1081,8 @@ export function FilterPivotTable({
           {rowHeaders.map((rowHeader) => (
             <Fragment key={rowHeader.id}>
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-label={t("pivotRowSelectAria", "行 {label} の先頭セルを選択", {
                   label: rowHeader.label,
                 })}
@@ -1092,6 +1113,8 @@ export function FilterPivotTable({
                 const metricLabel = resolvedColumns[metricIndex] ?? "";
                 return (
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="inset"
                     aria-label={t("pivotScoreAria", "{specimen} {metric}: {score}", {
                       specimen: specimen?.name ?? "",
                       metric: metricLabel,
@@ -1356,6 +1379,8 @@ export function KanbanSwimlane({
         <div className={styles.kbCardTop}>
           <span className={styles.kbCardCode}>{card.code}</span>
           <button
+            data-i484-press="grain"
+            data-i484-focus="inset"
             aria-label={advanceLabel}
             className={styles.kbAdvance}
             onClick={() => advanceCard(card.id)}
@@ -1617,6 +1642,8 @@ export function MasterDetailRail({
             const active = item.id === resolvedSelectedId;
             return (
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-pressed={active}
                 className={cn(styles.mdRow, active && styles.mdRowSelected)}
                 key={item.id}
@@ -1649,6 +1676,8 @@ export function MasterDetailRail({
                   <span className={styles.mdRailName}>{selected.name}</span>
                 </div>
                 <button
+                  data-i484-press="row"
+                  data-i484-focus="inset"
                   aria-label={t("masterCloseAria", "詳細を閉じる")}
                   className={styles.mdClose}
                   onClick={() => selectItem(null)}
@@ -1945,6 +1974,8 @@ export function ComparisonLedger({
             const isPinned = pinnedSet.has(specimen.id);
             return (
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-label={t("ledgerFilterChipAria", "{name} をフィルター表示", {
                   name: specimen.name,
                 })}
@@ -1973,6 +2004,9 @@ export function ComparisonLedger({
           })}
         </fieldset>
         <button
+          data-i484-surface="grain"
+          data-i484-press="grain"
+          data-i484-focus="inset"
           aria-pressed={diffOnly}
           className={cn(styles.toolBtn, diffOnly && styles.toolBtnOn)}
           onClick={toggleDiffOnly}
@@ -2012,6 +2046,8 @@ export function ComparisonLedger({
                   </div>
                   <div className={styles.ledSpecTools}>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="inset"
                       aria-label={t("ledgerPinnedAria", "{name} の列を固定", {
                         name: specimen.name,
                       })}
@@ -2023,6 +2059,8 @@ export function ComparisonLedger({
                       <PushPin aria-hidden="true" size={12} weight="bold" />
                     </button>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="inset"
                       aria-label={t("ledgerSwapAria", "{name} の列を次の列と入れ替え", {
                         name: specimen.name,
                       })}

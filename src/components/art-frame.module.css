@@ -134,3 +134,38 @@
   line-height: 1.45;
   white-space: nowrap;
 }
+
+.captionStack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.captionMetaRow {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 5px 12px;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-2xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  color: var(--i484-stock-muted);
+  letter-spacing: var(--i484-tracking-label);
+  background-color: var(--i484-foot-bg);
+  border-top: 1px solid var(--i484-stock-line-sub);
+}
+
+.captionDetail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.captionMeta {
+  flex: 0 0 auto;
+  max-width: 55%;
+  overflow-wrap: anywhere;
+  text-align: end;
+}

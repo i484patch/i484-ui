@@ -1,8 +1,8 @@
 import { Check } from "@phosphor-icons/react";
 import type { Transition } from "motion/react";
 import { AnimatePresence, m } from "motion/react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
+import { useEffect, useRef } from "react";
 
 import {
   I484_SPRING_DETENT,
@@ -11,7 +11,7 @@ import {
   I484_TRANSITION_FAST,
 } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
-import { prefersReducedMotion } from "../utils/reduced-motion.ts";
+import { useCompletionEcho } from "../utils/completion-echo.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./button.module.css";
@@ -20,6 +20,7 @@ export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  ref?: Ref<HTMLButtonElement>;
   size?: ButtonSize;
   variant?: ButtonVariant;
 }
@@ -37,6 +38,9 @@ export function Button({
   return (
     <button
       className={cn(styles.btn, styles[resolvedVariant], styles[size], className)}
+      data-i484-focus="ring"
+      data-i484-press="grain"
+      data-i484-surface="grain"
       type={type}
       {...props}
     >
@@ -47,6 +51,7 @@ export function Button({
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   "aria-label": string;
+  ref?: Ref<HTMLButtonElement>;
   size?: ButtonSize;
   variant?: Exclude<ButtonVariant, "ink-wipe">;
 }
@@ -61,6 +66,9 @@ export function IconButton({
   return (
     <button
       className={cn(styles.btn, styles.iconOnly, styles[variant], styles[size], className)}
+      data-i484-focus="ring"
+      data-i484-press="grain"
+      data-i484-surface="grain"
       type={type}
       {...props}
     />
@@ -150,8 +158,12 @@ export function StatusButton({
   const t = useI484T();
   const resolvedLoadingLabel = loadingLabel ?? t("loading", "処理中...");
   const resolvedDoneLabel = doneLabel ?? t("done", "完了");
-  const [echoPulse, setEchoPulse] = useState(0);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const {
+    active: echoActive,
+    pulse: echoPulse,
+    trigger: triggerEcho,
+  } = useCompletionEcho(buttonRef);
   const previousStatusRef = useRef(status);
 
   useEffect(() => {
@@ -160,11 +172,8 @@ export function StatusButton({
     if (status !== "done" || previousStatus === "done") {
       return;
     }
-    if (prefersReducedMotion(buttonRef.current)) {
-      return;
-    }
-    setEchoPulse((current) => current + 1);
-  }, [status]);
+    triggerEcho();
+  }, [status, triggerEcho]);
 
   let activeContent: ReactNode = idleLabel;
   if (status === "loading") {
@@ -209,14 +218,23 @@ export function StatusButton({
         status === "loading" && styles.statusBtnLoading,
         className,
       )}
+      data-i484-focus="ring"
+      data-i484-press="grain"
+      data-i484-surface="grain"
       disabled={disabled || status === "loading"}
       ref={buttonRef}
       type={type}
       {...props}
       aria-busy={status === "loading" ? true : props["aria-busy"]}
     >
-      {status === "done" && echoPulse > 0 ? (
-        <span aria-hidden="true" className={styles.statusEcho} key={`status-echo-${echoPulse}`} />
+      {status === "done" && echoActive ? (
+        <span
+          aria-hidden="true"
+          className={styles.statusEcho}
+          data-i484-echo=""
+          data-i484-echo-tone={variant === "danger" ? "danger" : "accent"}
+          key={`status-echo-${echoPulse}`}
+        />
       ) : null}
       <span className={styles.statusSlot}>
         <span aria-hidden="true" className={styles.statusSizer}>

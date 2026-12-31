@@ -241,6 +241,8 @@ export function MarqueeRibbon({
             <fieldset aria-label={t("mrDirectionAria", "流れる方向")} className={styles.segGroup}>
               {(["left", "right"] as const).map((id) => (
                 <button
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-pressed={direction === id}
                   className={styles.segBtn}
                   disabled={reducedMotion}
@@ -260,6 +262,8 @@ export function MarqueeRibbon({
             <fieldset aria-label={t("mrSpeedAria", "流れる速度")} className={styles.segGroup}>
               {MARQUEE_SPEEDS.map((item) => (
                 <button
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-pressed={speed === item.id}
                   className={styles.segBtn}
                   disabled={reducedMotion}
@@ -281,6 +285,8 @@ export function MarqueeRibbon({
         ) : (
           <div className={styles.marqueeViewport} ref={viewportRef}>
             <button
+              data-i484-press="grain"
+              data-i484-focus="inset"
               aria-label={
                 playing
                   ? t("mrPauseToggle", "ティッカーを一時停止")
@@ -535,6 +541,8 @@ export function ChangelogEntry({
         <fieldset aria-label={t("clFilterAria", "種別で絞り込む")} className={styles.filterRow}>
           {filterDefs.map((item) => (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-pressed={filter === item.id}
               className={styles.chipBtn}
               key={item.id}
@@ -562,6 +570,8 @@ export function ChangelogEntry({
                   key={entry.id}
                 >
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="ring"
                     aria-controls={detailId}
                     aria-expanded={open}
                     className={styles.logHead}
@@ -778,6 +788,8 @@ export function PricingLedger({
           <div className={styles.controlRow}>
             <fieldset aria-label={t("plBillingAria", "請求期間")} className={styles.segGroup}>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-pressed={billing === "monthly"}
                 className={styles.segBtn}
                 onClick={() => setBilling("monthly")}
@@ -786,6 +798,8 @@ export function PricingLedger({
                 {t("plMonthly", "月額")}
               </button>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-pressed={billing === "yearly"}
                 className={styles.segBtn}
                 onClick={() => setBilling("yearly")}
@@ -796,6 +810,9 @@ export function PricingLedger({
               </button>
             </fieldset>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-pressed={highlightDiff}
               className={styles.ctl}
               onClick={() => setHighlightDiff((previous) => !previous)}
@@ -900,6 +917,8 @@ export function PricingLedger({
                       key={plan.id}
                     >
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         aria-pressed={selected}
                         className={cx(styles.pricingCta, plan.featured && styles.pricingCtaPrimary)}
                         onClick={() => setSelectedPlan(selected ? null : plan.id)}
@@ -1086,6 +1105,8 @@ export function SurveyBarList({
                 const share = maxCount > 0 ? (option.count / maxCount) * 100 : 0;
                 return (
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="ring"
                     aria-pressed={selected}
                     className={styles.surveyOption}
                     data-rank={rank}
@@ -1176,6 +1197,9 @@ export function SurveyBarList({
             </ul>
             {selectedOption ? (
               <button
+                data-i484-surface="grain"
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 className={cx(styles.ctl, styles.surveyReset)}
                 onClick={() => setSelectedId(null)}
                 type="button"
@@ -1320,6 +1344,8 @@ export function QuoteSpecimen({
           >
             {quotes.map((quote, quoteIndex) => (
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-label={t("qsIndexAria", "{index} 件目: {name} の引用を表示", {
                   index: quoteIndex + 1,
                   name: quote.name,
@@ -1336,6 +1362,9 @@ export function QuoteSpecimen({
           </fieldset>
           <div className={styles.quoteArrows}>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("qsPrev", "前の引用を表示")}
               className={styles.iconBtn}
               onClick={showPrevious}
@@ -1344,6 +1373,9 @@ export function QuoteSpecimen({
               <ArrowLeft aria-hidden="true" size={14} weight="bold" />
             </button>
             <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("qsNext", "次の引用を表示")}
               className={styles.iconBtn}
               onClick={showNext}
@@ -1481,6 +1513,8 @@ export function KpiStrip({
           <fieldset aria-label={t("kpPeriodAria", "集計期間")} className={styles.segGroup}>
             {KPI_PERIOD_IDS.map((id) => (
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-pressed={period === id}
                 className={styles.segBtn}
                 key={id}
@@ -1501,6 +1535,8 @@ export function KpiStrip({
             const tone = periodValue.good ? "good" : "bad";
             return (
               <button
+                data-i484-press="row"
+                data-i484-focus="ring"
                 aria-label={t(
                   "kpCellAria",
                   "{label} {value}{unit}。{compare} {delta}。押して詳細を表示",
@@ -1548,6 +1584,9 @@ export function KpiStrip({
                   <strong className={styles.kpiInspectTitle}>{selected.label}</strong>
                 </span>
                 <button
+                  data-i484-surface="grain"
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-label={t("kpClearSelection", "選択を解除")}
                   className={cx(styles.iconBtn, styles.kpiInspectClose)}
                   onClick={() => setSelectedId(null)}
@@ -1736,6 +1775,7 @@ function ScrubField({ label, name, value, min, max, step, onChange }: ScrubField
   return (
     <div className={styles.scrubField}>
       <button
+        data-i484-focus="ring"
         aria-label={t("piScrubAria", "{name}（{label}）をドラッグまたは矢印キーで調整", {
           label,
           name,
@@ -1758,6 +1798,7 @@ function ScrubField({ label, name, value, min, max, step, onChange }: ScrubField
         <input
           aria-label={t("piInputAria", "{name}の数値", { name })}
           className={styles.scrubInput}
+          data-i484-focus="ring"
           max={max}
           min={min}
           onChange={(event) => {
@@ -1848,7 +1889,14 @@ export function PropertyInspector({ className, defaultValue }: PropertyInspector
             </span>
             <h3 className={styles.panelTitle}>{t("piTitle", "形状プロパティ")}</h3>
           </div>
-          <button className={styles.ctl} onClick={resetShape} type="button">
+          <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
+            className={styles.ctl}
+            onClick={resetShape}
+            type="button"
+          >
             <ArrowCounterClockwise aria-hidden="true" size={13} weight="bold" />
             {t("piReset", "初期値に戻す")}
           </button>
@@ -1894,6 +1942,9 @@ export function PropertyInspector({ className, defaultValue }: PropertyInspector
               <div className={styles.inspectorRow}>
                 <span className={styles.inspectorRowLabel}>Shadow</span>
                 <button
+                  data-i484-surface="grain"
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-pressed={shape.shadow}
                   className={cx(styles.ctl, styles.toggleBtn)}
                   onClick={() => updateShape({ shadow: !shape.shadow })}
@@ -1914,6 +1965,8 @@ export function PropertyInspector({ className, defaultValue }: PropertyInspector
                   {ACCENT_ORDER.map((id) => {
                     return (
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         aria-pressed={shape.accent === id}
                         className={styles.swatchBtn}
                         key={id}
@@ -2109,6 +2162,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                   key={layer.id}
                 >
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="ring"
                     aria-pressed={selected}
                     className={styles.layerSelect}
                     onClick={() => setSelectedId(layer.id)}
@@ -2122,6 +2177,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                   </button>
                   <div className={styles.layerActions}>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-label={
                         hidden
                           ? t("llShow", "{name} を表示する", { name: layer.name })
@@ -2139,6 +2196,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                       )}
                     </button>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-label={
                         locked
                           ? t("llUnlock", "{name} のロックを解除する", { name: layer.name })
@@ -2156,6 +2215,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                       )}
                     </button>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-label={t("llMoveUp", "{name} を上へ移動", { name: layer.name })}
                       className={styles.layerIconBtn}
                       disabled={index === 0}
@@ -2165,6 +2226,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                       <ArrowUp aria-hidden="true" size={14} weight="bold" />
                     </button>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-label={t("llMoveDown", "{name} を下へ移動", { name: layer.name })}
                       className={styles.layerIconBtn}
                       disabled={index === layers.length - 1}
@@ -2197,6 +2260,8 @@ export function LayerList({ className, layers: customLayers }: LayerListProps): 
                   const selected = selectedId === layer.id;
                   return (
                     <button
+                      data-i484-press="row"
+                      data-i484-focus="ring"
                       aria-label={t("llSelect", "{name} を選択", { name: layer.name })}
                       aria-pressed={selected}
                       className={styles.layerSheet}

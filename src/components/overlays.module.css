@@ -87,10 +87,7 @@
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-float-shadow);
   transform: translateX(0);
   transition:
     transform var(--i484-dur-panel) var(--i484-ease-glide),
@@ -207,23 +204,10 @@
   background-color: color-mix(in srgb, var(--i484-well) 65%, transparent);
   border: 0;
   border-radius: var(--i484-radius-sm);
-  transition:
-    transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide),
-    box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
-    color var(--i484-dur-fast) var(--i484-ease-glide);
 }
 
-.dialogCloseBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
-.dialogCloseBtn:active {
+.dialogCloseBtn:active:not(:disabled) {
   background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -397,10 +381,7 @@
   font-weight: var(--i484-weight-body);
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-float-shadow);
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
@@ -521,10 +502,7 @@
   font-weight: var(--i484-weight-medium);
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-float-shadow);
   transform: translateY(0) scale(1);
   transform-origin: var(--transform-origin);
   transition:
@@ -616,10 +594,7 @@
   -webkit-font-smoothing: antialiased;
   color: var(--i484-ink);
   pointer-events: auto;
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-float-shadow);
 }
 
 @supports (corner-shape: squircle) {

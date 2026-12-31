@@ -14,7 +14,8 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 ```text
 対象プロジェクトは React 19+ を使っているか？
 ├─ YES → 【React Mode】
-│        - `@i484patch/i484-ui` + `@i484patch/i484-ui/styles.css`
+│        - フル: `@i484patch/i484-ui` + `@i484patch/i484-ui/styles.css`
+│        - 分割: `core` + `core.css` を土台に、必要な `specimen` / `structure` / `portfolio` と各 CSS を追加
 │        - ルートを `<I484Provider>` でラップ（`useI484Theme()`・`<MotionConfig reducedMotion="user">`・View Transitions 自動有効）
 │        - 必要に応じて `@i484patch/i484-ui/bridges/svg-art.css` / `bridges/slides.css` を追加
 │
@@ -31,6 +32,24 @@ description: Build clean, modular React or framework-agnostic UIs using @i484pat
 - **ローカル参照（開発端末内）**：`pnpm add file:/Users/koudai/Workspace/Projects/i484-ui`（または相対パス）
 - **React Mode 必須 peer 依存**：`react` / `react-dom` / `@base-ui/react` / `motion` / `@phosphor-icons/react`
 - React プロジェクトでは自前で似た UI を書き直さず、必ずパッケージのコンポーネントと `@i484patch/i484-ui/styles.css` をそのままインポートして使う。
+
+### モジュール別インポート（サブパス分割）
+
+フル構成は従来どおり `@i484patch/i484-ui` + `styles.css` です。必要なモジュールだけを使う場合は、`core` + `core.css` を土台に、`specimen` / `structure` / `portfolio` と対応する CSS を追加します（各モジュール CSS は自身のルールのみ、`core.css` がトークンを 1 回だけ所有）。
+
+```tsx
+// フル構成
+import "@i484patch/i484-ui/styles.css";
+import { Button, PromptBar } from "@i484patch/i484-ui";
+
+// モジュール構成（core + portfolio の例）
+import "@i484patch/i484-ui/core.css";
+import "@i484patch/i484-ui/portfolio.css";
+import { Button, I484Provider } from "@i484patch/i484-ui/core";
+import { PromptBar } from "@i484patch/i484-ui/portfolio";
+```
+
+実測 CSS サイズ（minify 済み、`gzip -c`）: `i484-ui.css` 670,766 B / 86,974 B gzip、`core.css` 281,709 B / 39,835 B gzip、`specimen.css` 104,396 B / 13,322 B gzip、`structure.css` 116,997 B / 14,596 B gzip、`portfolio.css` 167,664 B / 21,883 B gzip。
 
 ## 2. Hard Bans（禁止リスト）
 

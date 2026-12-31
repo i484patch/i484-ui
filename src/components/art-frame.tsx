@@ -29,6 +29,8 @@ export interface ArtFrameProps extends HTMLAttributes<HTMLDivElement> {
   bleed?: boolean;
   /** Optional caption shown below the plate */
   caption?: ReactNode;
+  /** Optional medium / year line for the museum two-tier caption */
+  detail?: ReactNode;
   /** Media fit behavior (default: "cover"; strictly zero hover zoom) */
   fit?: "cover" | "contain";
   /** Focal point for object-position and responsive inline SVG viewBox cropping */
@@ -37,6 +39,8 @@ export interface ArtFrameProps extends HTMLAttributes<HTMLDivElement> {
   mat?: ArtFrameMat;
   /** Monospace plate code displayed beside caption (e.g. "FIG.01") */
   plateCode?: string;
+  /** Optional credit / edition line for the museum two-tier caption */
+  meta?: ReactNode;
   /** Frame aspect ratio (default: "auto") */
   ratio?: ArtFrameRatio;
 }
@@ -161,6 +165,8 @@ export function ArtFrame({
   mat = "none",
   plateCode,
   caption,
+  detail,
+  meta,
   bleed = false,
   accent,
   className,
@@ -189,7 +195,9 @@ export function ArtFrame({
     ["--i484-art-ratio" as string]: ratio === "auto" ? "auto" : ratio,
   };
 
-  const hasCaption = plateCode !== undefined || caption !== undefined;
+  const hasTopCaption = plateCode !== undefined || caption !== undefined;
+  const hasDetailCaption = detail !== undefined || meta !== undefined;
+  const hasCaption = hasTopCaption || hasDetailCaption;
 
   return (
     <div
@@ -218,10 +226,29 @@ export function ArtFrame({
         </div>
       </div>
       {hasCaption ? (
-        <div className={styles.captionBar}>
-          {plateCode === undefined ? null : <span className={styles.plateCode}>{plateCode}</span>}
-          {caption === undefined ? null : <span className={styles.captionText}>{caption}</span>}
-        </div>
+        hasDetailCaption ? (
+          <div className={styles.captionStack}>
+            {hasTopCaption ? (
+              <div className={styles.captionBar}>
+                {plateCode === undefined ? null : (
+                  <span className={styles.plateCode}>{plateCode}</span>
+                )}
+                {caption === undefined ? null : (
+                  <span className={styles.captionText}>{caption}</span>
+                )}
+              </div>
+            ) : null}
+            <div className={styles.captionMetaRow}>
+              {detail === undefined ? null : <span className={styles.captionDetail}>{detail}</span>}
+              {meta === undefined ? null : <span className={styles.captionMeta}>{meta}</span>}
+            </div>
+          </div>
+        ) : (
+          <div className={styles.captionBar}>
+            {plateCode === undefined ? null : <span className={styles.plateCode}>{plateCode}</span>}
+            {caption === undefined ? null : <span className={styles.captionText}>{caption}</span>}
+          </div>
+        )
       ) : null}
     </div>
   );

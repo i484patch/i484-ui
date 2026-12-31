@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { I484_SPRING_DETENT, I484_SPRING_SETTLE, I484_TRANSITION_EXIT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
-import { prefersReducedMotion } from "../utils/reduced-motion.ts";
+import { useCompletionEcho } from "../utils/completion-echo.ts";
 import type { ButtonSize } from "./button.tsx";
 import { Button } from "./button.tsx";
 import { useI484T } from "./i18n.tsx";
@@ -33,8 +33,8 @@ export function CopyButton({
   const resolvedLabel = label ?? t("copy", "コピー");
   const resolvedCopiedLabel = copiedLabel ?? t("copied", "コピー済み");
   const [phase, setPhase] = useState<"idle" | "copied" | "returning">("idle");
-  const [pulseId, setPulseId] = useState(0);
-  const [echoVisible, setEchoVisible] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const echo = useCompletionEcho(buttonRef);
   const timerRef = useRef<number | null>(null);
   const returnTimerRef = useRef<number | null>(null);
   const copied = phase === "copied";
@@ -51,7 +51,7 @@ export function CopyButton({
     [],
   );
 
-  async function handleCopy(button: HTMLButtonElement | null) {
+  async function handleCopy() {
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -64,11 +64,7 @@ export function CopyButton({
       window.clearTimeout(returnTimerRef.current);
     }
     setPhase("copied");
-    const reduced = prefersReducedMotion(button);
-    setEchoVisible(!reduced);
-    if (!reduced) {
-      setPulseId((current) => current + 1);
-    }
+    echo.trigger();
     onCopied?.(value);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -90,14 +86,21 @@ export function CopyButton({
         phase === "returning" && styles.copyBtnReturn,
         className,
       )}
-      onClick={(event) => void handleCopy(event.currentTarget)}
+      onClick={() => void handleCopy()}
+      ref={buttonRef}
       size={size}
       variant="secondary"
     >
-      {copied && echoVisible ? (
+      {copied && echo.active ? (
         <>
-          <span aria-hidden="true" className={styles.copyEcho} key={`echo-${pulseId}`} />
-          <span aria-hidden="true" className={styles.copyGrain} key={`grain-${pulseId}`} />
+          <span
+            aria-hidden="true"
+            className={styles.copyEcho}
+            data-i484-echo=""
+            data-i484-echo-tone="accent"
+            key={`echo-${echo.pulse}`}
+          />
+          <span aria-hidden="true" className={styles.copyGrain} key={`grain-${echo.pulse}`} />
         </>
       ) : null}
       <span className={styles.copySlot}>

@@ -25,11 +25,6 @@
   box-sizing: border-box;
 }
 
-.root :focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .fbTag {
   display: inline-flex;
   gap: 5px;
@@ -83,10 +78,9 @@
   line-height: 1;
   color: var(--i484-ink);
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-hairline-strong);
+  --i484-primitive-surface-shadow: 0 1px 0 var(--i484-hairline-strong);
   border-radius: var(--i484-radius-sm);
-  box-shadow: 0 1px 0 var(--i484-hairline-strong);
+  --i484-primitive-surface-shadow: 0 1px 0 var(--i484-hairline-strong);
   transition:
     transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-detent),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-detent),
@@ -95,14 +89,11 @@
     border-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
-.fbReset:hover:not(:disabled) {
-  background-color: var(--i484-grain-hover);
-  border-color: var(--i484-ink);
-}
-
-.fbReset:active:not(:disabled) {
-  box-shadow: 0 0 0 var(--i484-hairline-strong);
-  transform: translateY(1px);
+@media (hover: hover) and (pointer: fine) {
+  .fbReset:hover:not(:disabled) {
+    background-color: var(--i484-grain-hover);
+    border-color: var(--i484-ink);
+  }
 }
 
 .fbReset:disabled {
@@ -138,12 +129,10 @@
     box-shadow calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
-.flagViewport:hover {
-  background-color: var(--i484-grain-hover);
-}
-
-.flagViewport:active {
-  box-shadow: var(--i484-press-recess-shadow);
+@media (hover: hover) and (pointer: fine) {
+  .flagViewport:hover {
+    background-color: var(--i484-grain-hover);
+  }
 }
 
 .flagRivetLeft,
@@ -279,14 +268,11 @@
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-detent);
 }
 
-.flagBtn:hover {
-  color: var(--i484-ink);
-  background-color: var(--i484-grain-hover);
-}
-
-.flagBtn:active {
-  box-shadow: 0 0 0 var(--i484-hairline-strong);
-  transform: translateY(1px);
+@media (hover: hover) and (pointer: fine) {
+  .flagBtn:hover {
+    color: var(--i484-ink);
+    background-color: var(--i484-grain-hover);
+  }
 }
 
 .flagBtn[data-active="true"] {
@@ -296,9 +282,11 @@
   box-shadow: 0 1px 0 var(--i484-hairline-strong);
 }
 
-.flagBtn[data-active="true"]:hover {
-  color: var(--i484-bg);
-  background-color: var(--i484-ink);
+@media (hover: hover) and (pointer: fine) {
+  .flagBtn[data-active="true"]:hover {
+    color: var(--i484-bg);
+    background-color: var(--i484-ink);
+  }
 }
 
 .flagLed {
@@ -370,9 +358,11 @@
     box-shadow calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
-.focusTile:hover {
-  background-color: var(--i484-well-hover);
-  border-color: var(--i484-hairline-strong);
+@media (hover: hover) and (pointer: fine) {
+  .focusTile:hover {
+    background-color: var(--i484-well-hover);
+    border-color: var(--i484-hairline-strong);
+  }
 }
 
 .focusTile[aria-pressed="true"] {
@@ -466,13 +456,8 @@
 }
 
 .slideEcho {
-  position: absolute;
-  inset: 0;
   z-index: 1;
-  pointer-events: none;
-  border: 1px solid var(--i484-accent-ui);
   border-radius: var(--i484-radius-control);
-  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
 }
 
 .slideInput {
@@ -701,15 +686,15 @@
     border-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
-.comboTarget:hover {
-  background-color: var(--i484-well-hover);
+@media (hover: hover) and (pointer: fine) {
+  .comboTarget:hover {
+    background-color: var(--i484-well-hover);
+  }
 }
 
-.comboTarget:active {
+.comboTarget:active:not(:disabled) {
   background-color: var(--i484-well);
   border-color: var(--i484-ink);
-  box-shadow: 0 0 0 var(--i484-hairline-strong);
-  transform: translateY(2px);
 }
 
 .comboRoot[data-locked="true"] .comboTarget {
@@ -902,13 +887,7 @@
 }
 
 .echoFrame {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px solid var(--i484-accent-ui);
   border-radius: var(--i484-radius-control);
-  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
 }
 
 .actionCube {
@@ -939,14 +918,14 @@
     background-color calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
-.actionCube:hover {
-  background-color: var(--i484-well-hover);
+@media (hover: hover) and (pointer: fine) {
+  .actionCube:hover {
+    background-color: var(--i484-well-hover);
+  }
 }
 
-.actionCube:active {
+.actionCube:active:not(:disabled) {
   background-color: var(--i484-well);
-  box-shadow: 0 0 0 var(--i484-hairline-strong);
-  transform: translateY(3px);
 }
 
 .actionCubeLabel {
@@ -962,12 +941,6 @@
  * -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .slideEcho,
-  .echoFrame {
-    display: none;
-    animation: none;
-  }
-
   .root *,
   .root *::before,
   .root *::after {

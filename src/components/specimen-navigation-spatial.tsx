@@ -131,6 +131,9 @@ export function GrainDock({
       >
         {resolvedItems.map((item) => (
           <button
+            data-i484-surface="grain"
+            data-i484-press="row"
+            data-i484-focus="ring"
             aria-label={item.label}
             aria-pressed={item.id === activeId}
             className={styles.gdTile}
@@ -393,6 +396,7 @@ export function SpecimenStack({
           const draggingTop = isTop && dragging;
           return (
             <button
+              data-i484-focus="ring"
               aria-hidden={!isTop ? "true" : undefined}
               className={cn(styles.ssCard, draggingTop && styles.ssDragging)}
               data-top={isTop ? "true" : "false"}
@@ -454,6 +458,8 @@ export function SpecimenStack({
         </span>
         <span className={styles.ssHint}>{hint ?? t("stackHint", "ドラッグで送る")}</span>
         <button
+          data-i484-press="grain"
+          data-i484-focus="ring"
           className={styles.ssNext}
           disabled={exiting !== null || !topCard}
           onClick={() => advance("right", 0)}
@@ -672,6 +678,9 @@ export function SnapPinRail({
           ) : null}
         </span>
         <button
+          data-i484-surface="grain"
+          data-i484-press="grain"
+          data-i484-focus="ring"
           aria-label={moveLeftLabel ?? t("pinMoveLeft", "左へ移動")}
           className={styles.iconBtn}
           disabled={!canLeft}
@@ -682,6 +691,9 @@ export function SnapPinRail({
           <ArrowLeft aria-hidden="true" size={14} weight="bold" />
         </button>
         <button
+          data-i484-surface="grain"
+          data-i484-press="grain"
+          data-i484-focus="ring"
           aria-label={moveRightLabel ?? t("pinMoveRight", "右へ移動")}
           className={styles.iconBtn}
           disabled={!canRight}
@@ -692,6 +704,9 @@ export function SnapPinRail({
           <ArrowRight aria-hidden="true" size={14} weight="bold" />
         </button>
         <button
+          data-i484-surface="grain"
+          data-i484-press="grain"
+          data-i484-focus="ring"
           aria-label={
             selected?.pinned
               ? (unpinAriaLabel ?? t("pinUnpinAria", "ピンを外す"))
@@ -843,6 +858,8 @@ export function LayerTabStack({
       >
         {resolvedFolders.map((folder) => (
           <button
+            data-i484-press="row"
+            data-i484-focus="ring"
             aria-pressed={folder.id === effectiveActive}
             className={styles.ltTab}
             key={folder.id}
@@ -1106,6 +1123,7 @@ export function MiniMapViewport({
 
   return (
     <button
+      data-i484-focus="ring"
       aria-label={ariaLabel ?? t("miniMapAria", "ミニマップ。ドラッグまたは矢印キーで移動")}
       className={cn(styles.root, styles.mmMap, className)}
       data-panning={panning ? "true" : "false"}
@@ -1285,6 +1303,8 @@ export function DrawerTrayShelf({
   return (
     <div className={cn(styles.root, styles.dtRoot, className)}>
       <button
+        data-i484-press="row"
+        data-i484-focus="ring"
         aria-controls={shelfId}
         aria-expanded={isOpen}
         className={styles.dtBar}
@@ -1324,6 +1344,8 @@ export function DrawerTrayShelf({
           <div className={styles.dtShelf}>
             {resolvedTools.map((tool) => (
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-pressed={tool.id === activeToolId}
                 className={styles.dtSlot}
                 key={tool.id}
@@ -1526,6 +1548,7 @@ export function CornerCoordHud({
         </output>
       </div>
       <button
+        data-i484-focus="ring"
         aria-label={ariaLabel ?? t("coordPadAria", "座標パッド。ドラッグまたは矢印キーで移動")}
         className={styles.ccPad}
         onKeyDown={handleKeyDown}
@@ -1673,6 +1696,8 @@ export function StepLadderRail({
         <span aria-hidden="true" className={styles.slMarker} />
         {resolvedSteps.map((step, index) => (
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             aria-current={index === activeIndex ? "step" : undefined}
             className={styles.slStep}
             key={step.id}

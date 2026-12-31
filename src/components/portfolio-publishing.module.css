@@ -26,12 +26,6 @@
   box-sizing: border-box;
 }
 
-.proto button:focus-visible,
-.proto input:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .panel {
   display: flex;
   flex-direction: column;
@@ -153,11 +147,6 @@
   cursor: not-allowed;
 }
 
-.segBtn:active:not(:disabled) {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
 .ctl {
   display: inline-flex;
   align-items: center;
@@ -173,10 +162,8 @@
   color: var(--i484-ink);
   white-space: nowrap;
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-hairline-strong);
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -199,12 +186,6 @@
   box-shadow: none;
 }
 
-.ctl:active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
 .iconBtn {
   display: inline-flex;
   align-items: center;
@@ -215,10 +196,8 @@
   margin: 0;
   color: var(--i484-ink);
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-hairline-strong);
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -233,12 +212,6 @@
   background-color: var(--i484-well);
   border-color: var(--i484-hairline);
   box-shadow: none;
-}
-
-.iconBtn:active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .chipBtn {
@@ -294,11 +267,6 @@
   color: var(--i484-accent-ink);
   background-color: color-mix(in srgb, var(--i484-accent-ink) 16%, transparent);
   border-color: color-mix(in srgb, var(--i484-accent-ink) 30%, transparent);
-}
-
-.chipBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -436,11 +404,6 @@
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
-}
-
-.proto .marqueeToggle:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -3px;
 }
 
 .marqueeToggleLabel {
@@ -1091,7 +1054,7 @@
   padding: 0 4px;
   margin-inline-start: 6px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1;
   letter-spacing: var(--i484-tracking-wide);
@@ -1121,8 +1084,8 @@
 
 .pricingTable[data-highlight="true"] .pricingRow[data-different="true"] .featureCell {
   color: var(--i484-ink);
-  background-color: var(--i484-well);
-  box-shadow: inset 3px 0 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .pricingTable[data-highlight="true"] .pricingRow[data-different="true"] .diffTag {
@@ -1191,12 +1154,6 @@
   color: var(--i484-accent-ink);
   background-color: var(--i484-accent);
   border-color: var(--i484-accent);
-}
-
-.pricingCta:active {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1372,7 +1329,7 @@
   height: 16px;
   padding: 0 4px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1;
   color: var(--i484-accent-ink);
@@ -1814,7 +1771,7 @@
   max-width: 100%;
   overflow: hidden;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1.4;
   letter-spacing: var(--i484-tracking-wide);
@@ -2248,11 +2205,6 @@
   box-shadow: inset 0 0 0 1px var(--i484-ink);
 }
 
-.swatchBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
 .swatchChip {
   flex: 0 0 auto;
   width: 12px;
@@ -2464,8 +2416,8 @@
 }
 
 .layerRow[data-selected="true"] {
-  background-color: var(--i484-well);
-  box-shadow: inset 3px 0 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .layerSelect {
@@ -2505,7 +2457,7 @@
   height: 18px;
   padding: 0 4px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1;
   letter-spacing: var(--i484-tracking-wide);
@@ -2517,13 +2469,13 @@
 
 .layerKind[data-kind="text"] {
   color: var(--i484-accent-ui);
-  border-color: color-mix(in srgb, var(--i484-accent-ui) 45%, transparent);
+  border-color: var(--i484-accent-ui);
 }
 
 .layerKind[data-kind="accent"] {
-  color: var(--i484-ink);
-  background-color: color-mix(in srgb, var(--i484-pigment-shu) 14%, var(--i484-surface));
-  border-color: color-mix(in srgb, var(--i484-pigment-shu) 45%, var(--i484-hairline));
+  color: var(--i484-pigment-shu-ink);
+  background-color: var(--i484-pigment-shu);
+  border-color: var(--i484-pigment-shu);
 }
 
 .layerName {
@@ -2588,12 +2540,6 @@
   cursor: not-allowed;
   background-color: var(--i484-well);
   border-color: var(--i484-hairline);
-}
-
-.layerIconBtn:active:not(:disabled) {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .layerPreviewPanel {

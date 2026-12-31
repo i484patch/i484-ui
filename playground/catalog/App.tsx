@@ -546,9 +546,8 @@ export function CatalogApp() {
             stop();
             return;
           }
-          if (document.documentElement.scrollHeight >= top + window.innerHeight || timer === 0) {
-            window.scrollTo(0, top);
-          }
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo(0, Math.min(top, maxScroll));
           if (document.documentElement.scrollHeight >= top + window.innerHeight) {
             cleanup();
           }

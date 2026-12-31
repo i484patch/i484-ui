@@ -171,6 +171,9 @@ export function PushingBento({
             {readout}
           </output>
           <button
+            data-i484-surface="grain"
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={styles.actionBtn}
             disabled={activePane === undefined}
             onClick={() => select(null)}
@@ -187,6 +190,8 @@ export function PushingBento({
           const isActive = activeIndex === index;
           return (
             <button
+              data-i484-press="grain"
+              data-i484-focus="inset"
               aria-pressed={isActive}
               className={styles.bentoPane}
               data-active={isActive}
@@ -504,6 +509,8 @@ export function RulerSplitWorkbench({
         <fieldset aria-label={t("rulerModeAria", "列数モード")} className={styles.seg}>
           {WORK_MODES.map((value) => (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-pressed={resolvedMode === value}
               className={styles.segBtn}
               key={value}
@@ -532,6 +539,8 @@ export function RulerSplitWorkbench({
               >
                 {collapsed ? (
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="inset"
                     aria-label={t("rulerOpenAria", "{name}列を開く", { name: info.jp })}
                     className={styles.workRail}
                     onClick={() => focusPane(pane)}
@@ -545,6 +554,8 @@ export function RulerSplitWorkbench({
                   <>
                     <header className={styles.workHead}>
                       <button
+                        data-i484-press="row"
+                        data-i484-focus="inset"
                         aria-label={t("rulerFocusAria", "{name}を選択", { name: info.jp })}
                         aria-pressed={resolvedFocused === pane}
                         className={styles.workHeadBtn}
@@ -572,6 +583,8 @@ export function RulerSplitWorkbench({
                         <div className={styles.workList}>
                           {resolvedSpecimens.map((item) => (
                             <button
+                              data-i484-press="row"
+                              data-i484-focus="inset"
                               aria-pressed={specimen.id === item.id}
                               className={styles.workListItem}
                               key={item.id}
@@ -912,6 +925,8 @@ export function ProportionalBarGrid({
           </output>
           <fieldset aria-label={t("ratioPresetAria", "比率プリセット")} className={styles.seg}>
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-pressed={matchesRatio(ratios, RATIO_INITIAL)}
               className={styles.segBtn}
               onClick={() => commitRatios([...RATIO_INITIAL])}
@@ -920,6 +935,8 @@ export function ProportionalBarGrid({
               {initialLabel ?? t("ratioPresetInitial", "初期比率")}
             </button>
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-pressed={matchesRatio(ratios, RATIO_EVEN)}
               className={styles.segBtn}
               onClick={() => commitRatios([...RATIO_EVEN])}
@@ -1213,6 +1230,8 @@ export function AccordionColumns({
                   </div>
                 ) : (
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="inset"
                     aria-label={t("accOpenAria", "{title} を開く", { title: column.title })}
                     className={styles.accordionRail}
                     onClick={() => selectColumn(index)}
@@ -1423,6 +1442,8 @@ export function MasonrySnapBoard({
     return (
       <article className={styles.masonryCard} data-expanded={isExpanded} key={card.id}>
         <button
+          data-i484-press="row"
+          data-i484-focus="inset"
           aria-controls={bodyId}
           aria-expanded={isExpanded}
           className={styles.masonryCardHead}
@@ -1482,7 +1503,14 @@ export function MasonrySnapBoard({
             })}
           </output>
           {resolvedCards.length > 0 ? (
-            <button className={styles.actionBtn} onClick={toggleAll} type="button">
+            <button
+              data-i484-surface="grain"
+              data-i484-press="grain"
+              data-i484-focus="ring"
+              className={styles.actionBtn}
+              onClick={toggleAll}
+              type="button"
+            >
               {allExpanded ? (
                 <Minus aria-hidden="true" size={12} weight="bold" />
               ) : (

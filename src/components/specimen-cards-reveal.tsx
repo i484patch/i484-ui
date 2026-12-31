@@ -81,6 +81,8 @@ export function ShutterRevealCard({
         aria-expanded={isOpen ? "true" : "false"}
         aria-label={resolvedAriaLabel}
         className={styles.shutter}
+        data-i484-focus="ring"
+        data-i484-press="grain"
         data-open={isOpen ? "true" : "false"}
         onClick={toggle}
         type="button"
@@ -290,6 +292,7 @@ export function IndexPullCard({
             aria-expanded={isOpen ? "true" : "false"}
             aria-label={resolvedAriaLabel}
             className={styles.indexGrip}
+            data-i484-focus="inset"
             onClick={handleClick}
             onPointerCancel={handlePointerCancel}
             onPointerDown={handlePointerDown}
@@ -480,6 +483,8 @@ export function TileShuffleGrid({
                 label: display,
               })}
               className={cn(styles.tile, slotClass, tileToneClass(tile.tone))}
+              data-i484-focus="ring"
+              data-i484-press="grain"
               key={tile.id}
               onClick={() => swapWithNext(tile.id)}
               type="button"
@@ -496,7 +501,14 @@ export function TileShuffleGrid({
       </div>
 
       <div className={styles.tileControls}>
-        <button className={styles.actionBtn} onClick={shuffleAll} type="button">
+        <button
+          data-i484-surface="grain"
+          className={styles.actionBtn}
+          data-i484-focus="ring"
+          data-i484-press="grain"
+          onClick={shuffleAll}
+          type="button"
+        >
           <ArrowsDownUp aria-hidden="true" size={14} weight="bold" />
           {resolvedShuffleLabel}
         </button>
@@ -575,6 +587,8 @@ export function SpecimenFoldCard({
         aria-expanded={isOpen ? "true" : "false"}
         aria-label={ariaLabel}
         className={styles.foldSummary}
+        data-i484-focus="inset"
+        data-i484-press="row"
         onClick={toggle}
         type="button"
       >
@@ -706,6 +720,8 @@ export function SplitLensCard({
               aria-controls={panelId}
               aria-selected={selected ? "true" : "false"}
               className={styles.lensTab}
+              data-i484-focus="inset"
+              data-i484-press="row"
               data-selected={selected ? "true" : "false"}
               id={`${baseId}-tab-${String(index)}`}
               key={layer.id}
@@ -869,6 +885,8 @@ export function RedactedBlockReveal({
                   : t("redactRevealOne", "黒塗りを解除して {text} を表示", { text: part.text })
               }
               className={styles.redactWord}
+              data-i484-focus="ring"
+              data-i484-press="row"
               data-revealed={isRevealed ? "true" : "false"}
               key={`redact-${part.id}`}
               onClick={() => toggleOne(part.id)}
@@ -882,7 +900,14 @@ export function RedactedBlockReveal({
       </p>
 
       <div className={styles.redactFoot}>
-        <button className={styles.actionBtn} onClick={toggleAll} type="button">
+        <button
+          data-i484-surface="grain"
+          className={styles.actionBtn}
+          data-i484-focus="ring"
+          data-i484-press="grain"
+          onClick={toggleAll}
+          type="button"
+        >
           {allRevealed ? (
             <EyeSlash aria-hidden="true" size={14} weight="bold" />
           ) : (

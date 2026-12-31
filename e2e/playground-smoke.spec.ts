@@ -51,6 +51,7 @@ async function runAxe(page: Page): Promise<AxeViolation[]> {
 const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "docs/introduction", title: "はじめに" },
   { path: "foundations/colors", title: "テーマと色" },
+  { path: "foundations/primitives", title: "プリミティブ" },
   { path: "components/button", title: "Button" },
   { path: "components/card", title: "Card" },
   { path: "components/data-grid", title: "DataGrid" },
@@ -63,6 +64,8 @@ const REPRESENTATIVE_ROUTES: ReadonlyArray<{ path: string; title: string }> = [
   { path: "components/tree-view", title: "TreeView" },
   { path: "components/theme-bar", title: "ThemeBar" },
   { path: "components/hold-confirm-button", title: "HoldConfirmButton" },
+  { path: "components/chapter-opener", title: "ChapterOpener" },
+  { path: "components/colophon", title: "Colophon" },
   { path: "docs/signature", title: "シグネチャー" },
 ];
 
@@ -329,7 +332,7 @@ test.describe("i484-ui catalog", () => {
     expect(preset.height).toBeGreaterThanOrEqual(44);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
     const holdCard = page
       .locator(".docs-galleryCard")
       .filter({ has: page.locator('.docs-galleryName[href="#/components/hold-confirm-button"]') });
@@ -424,7 +427,7 @@ test.describe("i484-ui catalog", () => {
   }) => {
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
     await expect(page.locator(".docs-galleryGroupTitle")).toHaveText([
       "アクション・状態",
       "レイアウト",
@@ -443,7 +446,7 @@ test.describe("i484-ui catalog", () => {
         .evaluateAll((groups) =>
           groups.map((group) => group.querySelectorAll(".docs-galleryCard").length),
         ),
-    ).toEqual([10, 12, 3, 6, 21, 24, 9, 6, 2, 3]);
+    ).toEqual([10, 14, 3, 6, 21, 24, 9, 6, 2, 3]);
     const viewportWidth = page.viewportSize()?.width ?? 1440;
     const masonry = await page
       .locator(".docs-galleryMasonry")
@@ -472,7 +475,7 @@ test.describe("i484-ui catalog", () => {
       }
       return counts;
     });
-    expect(spanBreakdown).toEqual({ "1": 39, "2": 28, "3": 29 });
+    expect(spanBreakdown).toEqual({ "1": 39, "2": 28, "3": 31 });
     expect(
       await page
         .locator(".docs-galleryStage")
@@ -488,7 +491,7 @@ test.describe("i484-ui catalog", () => {
       await page
         .locator(".docs-sidebar .docs-navUtility .docs-navLink")
         .evaluateAll((links) => links.map((link) => link.textContent?.trim())),
-    ).toEqual(["はじめに", "シグネチャー", "テーマと色"]);
+    ).toEqual(["はじめに", "シグネチャー", "テーマと色", "プリミティブ"]);
     await expect(
       page.locator('.docs-sidebar .docs-navUtility .docs-navLink[href="#/docs/signature"]'),
     ).toHaveAttribute("href", "#/docs/signature");
@@ -526,17 +529,17 @@ test.describe("i484-ui catalog", () => {
     await lastCard.locator(".docs-galleryName").click();
     await expect(page.locator(".docs-pageTitle")).toHaveText("SpotlightCanvas");
     await page.goBack();
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(savedScroll - 80);
   });
 
-  test("signature gallery renders all 96 cards without clipping or horizontal overflow", async ({
+  test("signature gallery renders all 98 cards without clipping or horizontal overflow", async ({
     page,
   }) => {
     for (const width of [1440, 900, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-      await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+      await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
       const cardCount = await page.locator(".docs-galleryCard").count();
       for (let index = 0; index < cardCount; index += 1) {
         await page.locator(".docs-galleryCard").nth(index).scrollIntoViewIfNeeded();
@@ -616,7 +619,7 @@ test.describe("i484-ui catalog", () => {
           pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
         };
       });
-      expect(report.count, `card count at ${width}px`).toBe(96);
+      expect(report.count, `card count at ${width}px`).toBe(98);
       expect(report.clipped, `clipped cards at ${width}px`).toEqual([]);
       expect(report.childOverflow, `child overflow at ${width}px`).toEqual([]);
       expect(report.pageOverflow, `page overflow at ${width}px`).toBeLessThanOrEqual(1);
@@ -694,7 +697,7 @@ test.describe("i484-ui catalog", () => {
     expect(await runAxe(page), "theme page dark kihada rtl axe").toEqual([]);
 
     await page.goto("/#/docs/signature", { waitUntil: "networkidle" });
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
     await page.waitForTimeout(500);
     expect(await runAxe(page), "signature gallery dark kihada rtl axe").toEqual([]);
 
@@ -719,7 +722,7 @@ test.describe("i484-ui catalog", () => {
     await page.goto("/#/components/signature", { waitUntil: "networkidle" });
     await expect(page.locator(".docs-pageTitle")).toHaveText("シグネチャー");
     expect(page.url()).toMatch(/#\/docs\/signature$/u);
-    await expect(page.locator(".docs-galleryCard")).toHaveCount(96);
+    await expect(page.locator(".docs-galleryCard")).toHaveCount(98);
   });
 
   test("PinnedSummaryHeader scrolls across thresholds without jitter and swaps the compact strip smoothly", async ({

@@ -16,6 +16,7 @@ import {
 } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useInputModality } from "../utils/input-modality.ts";
 import { Button } from "./button.tsx";
 import { useI484Direction, useI484T } from "./i18n.tsx";
 import { I484_TOOLTIP_WARM_DELAY, useI484TooltipWarmGroup } from "./provider.tsx";
@@ -71,6 +72,8 @@ export function Dialog({
                   <button
                     aria-label={t("close", "閉じる")}
                     className={styles.dialogCloseBtn}
+                    data-i484-focus="ring"
+                    data-i484-press="grain"
                     type="button"
                   >
                     <X aria-hidden="true" size={16} weight="bold" />
@@ -207,7 +210,7 @@ export function Drawer({
   const t = useI484T();
   const dir = useI484Direction();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
-  const [keyboardDeck, setKeyboardDeck] = useState(false);
+  const { instant, containerProps, markKeyboard } = useInputModality();
   const isOpen = open ?? uncontrolledOpen;
 
   function handleOpenChange(next: boolean) {
@@ -226,17 +229,17 @@ export function Drawer({
       }
       if (e.key === "ArrowLeft" && onPrev) {
         e.preventDefault();
-        setKeyboardDeck(true);
+        markKeyboard();
         onPrev();
       } else if (e.key === "ArrowRight" && onNext) {
         e.preventDefault();
-        setKeyboardDeck(true);
+        markKeyboard();
         onNext();
       }
     }
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [isOpen, onPrev, onNext]);
+  }, [isOpen, markKeyboard, onPrev, onNext]);
 
   return (
     <BaseDialog.Root onOpenChange={handleOpenChange} open={open}>
@@ -250,8 +253,9 @@ export function Drawer({
         <BaseDialog.Popup
           className={cn(styles.drawerPopup, className)}
           data-i484-accent={accent}
+          data-i484-surface="float"
           dir={dir}
-          onPointerDownCapture={() => setKeyboardDeck(false)}
+          {...containerProps}
         >
           <div className={styles.dialogBand}>
             <span aria-hidden="true" className={styles.dialogBandCell}>
@@ -270,6 +274,8 @@ export function Drawer({
                     <button
                       aria-label={`${t("previousCard", "前のカード")} (←)`}
                       className={styles.dialogCloseBtn}
+                      data-i484-focus="ring"
+                      data-i484-press="grain"
                       disabled={!onPrev}
                       onClick={onPrev}
                       type="button"
@@ -279,6 +285,8 @@ export function Drawer({
                     <button
                       aria-label={`${t("nextCard", "次のカード")} (→)`}
                       className={styles.dialogCloseBtn}
+                      data-i484-focus="ring"
+                      data-i484-press="grain"
                       disabled={!onNext}
                       onClick={onNext}
                       type="button"
@@ -292,6 +300,8 @@ export function Drawer({
                     <button
                       aria-label={t("close", "閉じる")}
                       className={styles.dialogCloseBtn}
+                      data-i484-focus="ring"
+                      data-i484-press="grain"
                       type="button"
                     >
                       <X aria-hidden="true" size={16} weight="bold" />
@@ -307,9 +317,9 @@ export function Drawer({
             ) : (
               <m.div
                 animate={{ opacity: 1, x: 0 }}
-                initial={keyboardDeck ? false : { opacity: 0, x: deckDirection * 16 }}
+                initial={instant ? false : { opacity: 0, x: deckDirection * 16 }}
                 key={deckKey}
-                transition={keyboardDeck ? { duration: 0 } : I484_SPRING_GLIDE}
+                transition={instant ? { duration: 0 } : I484_SPRING_GLIDE}
               >
                 {children}
               </m.div>
@@ -425,12 +435,15 @@ export function Menu({
         >
           <BaseMenu.Popup
             className={cn(styles.menuPopup, className)}
+            data-i484-surface="float"
             dir={dir}
             onMouseLeave={() => setHoveredIdx(null)}
           >
             {items.map((item, idx) => (
               <BaseMenu.Item
                 className={cn(styles.menuItem, item.danger && styles.menuDanger)}
+                data-i484-focus="inset"
+                data-i484-press="row"
                 disabled={item.disabled}
                 key={item.label}
                 onClick={item.onSelect}
@@ -507,6 +520,7 @@ export function Tooltip({
         >
           <BaseTooltip.Popup
             className={cn(styles.tooltipPopup, className)}
+            data-i484-surface="float"
             dir={dir}
             id={tooltipId}
             role="tooltip"
@@ -550,6 +564,7 @@ export function ToastBanner({
             aria-live="polite"
             className={styles.toast}
             data-i484-accent={accent}
+            data-i484-surface="float"
             exit={{
               opacity: 0,
               y: 8,

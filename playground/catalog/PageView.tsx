@@ -2,10 +2,10 @@ import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { lazy, Suspense } from "react";
 
+import { ExampleBlock } from "./Example.tsx";
 import { GROUP_MAP } from "./groups.ts";
 import { pagePath } from "./registry.ts";
-import type { CatalogPage, ExampleDef } from "./types.ts";
-import { CodeBlock } from "./ui.tsx";
+import type { CatalogPage } from "./types.ts";
 
 const SignatureGallery = lazy(() =>
   import("./SignatureGallery.tsx").then((module) => ({ default: module.SignatureGallery })),
@@ -19,35 +19,6 @@ function shortDescription(text: string): string {
   const first = trimmed.split("。")[0]?.trim() ?? trimmed;
   const sentence = trimmed.includes("。") ? `${first}。` : first;
   return sentence.length > 72 ? `${sentence.slice(0, 71)}…` : sentence;
-}
-
-function ExampleBlock({
-  pageSlug,
-  example,
-  index,
-  previewDir,
-  wrapPreview,
-}: {
-  pageSlug: string;
-  example: ExampleDef;
-  index: number;
-  previewDir: "ltr" | "rtl";
-  wrapPreview: (content: ReactNode) => ReactNode;
-}) {
-  const titleId = `${pageSlug}-example-${index + 1}-title`;
-  return (
-    <section aria-labelledby={titleId} className="docs-example" id={`example-${index + 1}`}>
-      <div className="docs-exampleHead">
-        <h2 className="docs-exampleTitle" id={titleId}>
-          {example.title}
-        </h2>
-      </div>
-      <div className="docs-preview" dir={previewDir}>
-        {wrapPreview(example.render())}
-      </div>
-      <CodeBlock code={example.code} filename="example.tsx" />
-    </section>
-  );
 }
 
 function PropsTable({ page }: { page: CatalogPage }) {

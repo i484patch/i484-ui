@@ -215,7 +215,9 @@ describe("ComboClickCounter", () => {
     const onStateChange = vi.fn();
     render(<ComboClickCounter onStateChange={onStateChange} />);
 
-    const target = screen.getByRole("button", { name: "タップしてコンボを数える" });
+    const target = screen.getByRole("button", {
+      name: "0 TAP COMBO — タップしてコンボを数える",
+    });
     expect(screen.getByText("STREAK 0/5")).toBeInTheDocument();
     expect(screen.getByText("累計 0 回 / 1.6 秒でリセット")).toBeInTheDocument();
 
@@ -267,7 +269,9 @@ describe("ComboClickCounter", () => {
     const { container } = render(
       <ComboClickCounter onStateChange={onStateChange} resetMs={800} target={3} />,
     );
-    const target = screen.getByRole("button", { name: "タップしてコンボを数える" });
+    const target = screen.getByRole("button", {
+      name: "0 TAP COMBO — タップしてコンボを数える",
+    });
     fireEvent.click(target);
     fireEvent.click(target);
     fireEvent.click(target);
@@ -284,7 +288,7 @@ describe("CornerPulseFrame", () => {
     const onPulse = vi.fn();
     const { container } = render(<CornerPulseFrame onPulse={onPulse} />);
 
-    const button = screen.getByRole("button", { name: "アクションを実行" });
+    const button = screen.getByRole("button", { name: "PING — アクションを実行" });
     expect(screen.getByText("PING 00")).toBeInTheDocument();
 
     await user.click(button);
@@ -346,8 +350,10 @@ describe("specimen feedback English defaults", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Tools" })).toBeInTheDocument();
     expect(screen.getByRole("slider", { name: "Slide right to confirm" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Tap to build combo" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Run action" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "0 TAP COMBO — Tap to build combo" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "PING — Run action" })).toBeInTheDocument();
     expect(screen.getByText("Total 0 taps / resets after 1.6s")).toBeInTheDocument();
     await expectNoAxeViolations(container);
   });

@@ -1664,6 +1664,23 @@ function ArtFrameWellDemo() {
   );
 }
 
+function ArtFrameMuseumCaptionDemo() {
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <ArtFrame
+        caption="紙面の標本"
+        detail="Offset ink on paper, 2026"
+        mat="gallery"
+        meta="Edition 01 / 50"
+        plateCode="FIG. 01"
+        ratio="16/10"
+      >
+        <DemoMediaBlock />
+      </ArtFrame>
+    </div>
+  );
+}
+
 const artFramePage: CatalogPage = {
   slug: "art-frame",
   title: "ArtFrame",
@@ -1753,6 +1770,23 @@ const artFramePage: CatalogPage = {
 </ArtFrame>`,
       render: () => <ArtFrameWellDemo />,
     },
+    {
+      id: "museum-caption",
+      title: "ミュージアム 2 段キャプション",
+      description:
+        "plateCode と caption の上段に加え、detail（素材・年）と meta（クレジット・版）を 10px モノの下段に表示します。既存の caption だけの指定もそのまま動きます。",
+      code: `<ArtFrame
+  caption="紙面の標本"
+  detail="Offset ink on paper, 2026"
+  meta="Edition 01 / 50"
+  mat="gallery"
+  plateCode="FIG. 01"
+  ratio="16/10"
+>
+  <div aria-hidden="true" style={{ width: "100%", height: "100%" }} />
+</ArtFrame>`,
+      render: () => <ArtFrameMuseumCaptionDemo />,
+    },
   ],
   props: [
     {
@@ -1801,6 +1835,16 @@ const artFramePage: CatalogPage = {
       name: "caption",
       type: "ReactNode",
       description: "プレート下に表示するキャプション",
+    },
+    {
+      name: "detail",
+      type: "ReactNode",
+      description: "2 段キャプションの下段左に表示する素材・年などの詳細（10px モノ）",
+    },
+    {
+      name: "meta",
+      type: "ReactNode",
+      description: "2 段キャプションの下段右に表示するクレジット・版などのメタ情報（10px モノ）",
     },
     {
       name: "（ネイティブ属性）",

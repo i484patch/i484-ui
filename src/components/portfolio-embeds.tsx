@@ -65,6 +65,8 @@ function SegmentedSwitch<T extends string>({
     <fieldset aria-label={ariaLabel} className={styles.segGroup} data-size={size}>
       {options.map((option) => (
         <button
+          data-i484-press="grain"
+          data-i484-focus="ring"
           aria-pressed={value === option.value}
           className={styles.segBtn}
           key={option.value}
@@ -447,6 +449,7 @@ export function VideoFrame({
         <div className={styles.vPlate}>
           <SpecimenPoster />
           <button
+            data-i484-focus="ring"
             aria-haspopup="dialog"
             aria-label={t("vfPlayAria", "街の輪郭を再生する")}
             className={styles.vPlayCube}
@@ -484,6 +487,8 @@ export function VideoFrame({
                 </h3>
               </div>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-label={t("vfClose", "再生モーダルを閉じる")}
                 className={styles.vCloseBtn}
                 onClick={closeModal}
@@ -546,6 +551,8 @@ export function VideoFrame({
 
             <div className={styles.vControlBar}>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-label={isPlaying ? t("vfPause", "一時停止") : t("vfPlay", "再生")}
                 className={styles.vTransportPlay}
                 onClick={togglePlayback}
@@ -590,6 +597,9 @@ export function VideoFrame({
                 />
               </div>
               <button
+                data-i484-surface="grain"
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-label={muted ? t("vfUnmute", "ミュート解除") : t("vfMute", "ミュート")}
                 aria-pressed={muted}
                 className={styles.vIconBtn}
@@ -603,6 +613,9 @@ export function VideoFrame({
                 )}
               </button>
               <button
+                data-i484-surface="grain"
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-label={
                   fullscreen
                     ? t("vfExitFullscreen", "全画面を終了")
@@ -777,6 +790,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
         <div className={styles.bChrome}>
           <div className={styles.bNavCluster}>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("bfBack", "前のページへ戻る")}
               className={styles.bIconBtn}
               disabled={nav.cursor === 0}
@@ -786,6 +801,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
               <ArrowLeft aria-hidden="true" size={15} weight="bold" />
             </button>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("bfForward", "次のページへ進む")}
               className={styles.bIconBtn}
               disabled={nav.cursor >= nav.entries.length - 1}
@@ -795,6 +812,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
               <ArrowRight aria-hidden="true" size={15} weight="bold" />
             </button>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("bfReload", "再読み込み")}
               className={styles.bIconBtn}
               onClick={() => setReloadKey((value) => value + 1)}
@@ -834,6 +853,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
           >
             <div className={styles.bSiteHead}>
               <button
+                data-i484-press="row"
+                data-i484-focus="ring"
                 className={styles.bBrand}
                 onClick={() => navigate({ view: "index", workId: entry.workId })}
                 type="button"
@@ -851,6 +872,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
               >
                 {KUMO_VIEWS.map((view) => (
                   <button
+                    data-i484-press="grain"
+                    data-i484-focus="ring"
                     aria-current={entry.view === view.id ? "page" : undefined}
                     className={styles.bSiteNavBtn}
                     key={view.id}
@@ -879,6 +902,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
                     </p>
                     <div className={styles.bHeroActions}>
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         className={styles.bPrimaryBtn}
                         onClick={() => navigate({ view: "works", workId: KUMO_DEFAULT_ID })}
                         type="button"
@@ -887,6 +912,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
                         <ArrowUpRight aria-hidden="true" size={14} weight="bold" />
                       </button>
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         className={styles.bTextBtn}
                         onClick={() => navigate({ view: "profile", workId: entry.workId })}
                         type="button"
@@ -911,6 +938,8 @@ export function BrowserFrame({ className, url, title, children }: BrowserFramePr
                     <p className={styles.bSectionLabel}>SELECTED WORKS — 03</p>
                     {KUMO_WORKS.map((work) => (
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         aria-pressed={selectedWork.id === work.id}
                         className={styles.bWorkItem}
                         key={work.id}
@@ -1180,6 +1209,7 @@ export function DeviceFrame({
           <section
             aria-label={t("dfScreenAria", "モバイル画面のプレビュー（スクロールできます）")}
             className={styles.dScreen}
+            data-i484-focus="ring"
           >
             <div aria-hidden="true" className={styles.dStatusBar}>
               <span>9:41</span>
@@ -1230,6 +1260,8 @@ export function DeviceFrame({
                         </div>
                       </dl>
                       <button
+                        data-i484-press="grain"
+                        data-i484-focus="ring"
                         className={styles.dCta}
                         onClick={() => setTab("catalog")}
                         type="button"
@@ -1248,6 +1280,8 @@ export function DeviceFrame({
                         {TSUKIMEN_CATALOG.map((item) => (
                           <li key={item.id}>
                             <button
+                              data-i484-press="grain"
+                              data-i484-focus="ring"
                               aria-pressed={selectedItem.id === item.id}
                               className={styles.dCatalogItem}
                               onClick={() => setSelectedItemId(item.id)}
@@ -1284,6 +1318,8 @@ export function DeviceFrame({
                       <fieldset aria-label={t("dfMapAria", "会場マップ")} className={styles.dMap}>
                         {MAP_ZONE_ORDER.map((zoneId) => (
                           <button
+                            data-i484-press="grain"
+                            data-i484-focus="inset"
                             aria-pressed={zone === zoneId}
                             className={styles.dMapZone}
                             data-active={zone === zoneId ? "true" : "false"}
@@ -1318,6 +1354,8 @@ export function DeviceFrame({
                 <nav aria-label={t("dfTabBarAria", "月面図録の画面")} className={styles.dTabBar}>
                   {DEVICE_TABS.map((item) => (
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-current={tab === item.id ? "page" : undefined}
                       className={styles.dTabBtn}
                       key={item.id}
@@ -1489,6 +1527,8 @@ export function TerminalFrame({ className, commands = TERMINAL_COMMANDS }: Termi
         >
           {commands.map((command) => (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-controls={`${idPrefix}-terminal-panel`}
               aria-selected={command.id === activeCommand.id}
               className={styles.tTab}
@@ -1556,6 +1596,8 @@ export function TerminalFrame({ className, commands = TERMINAL_COMMANDS }: Termi
                 : t("tfLines", "{count} 行", { count: activeLines.length })}
             </span>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               className={styles.tRun}
               disabled={effectiveStatus === "running"}
               onClick={runCommand}
@@ -1795,6 +1837,8 @@ export function AudioPlate({
         <div className={styles.aMain}>
           <div className={styles.aTop}>
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={isPlaying ? t("apPauseAria", "一時停止") : t("apPlayAria", "再生")}
               className={styles.aPlayCube}
               onClick={togglePlayback}
@@ -2319,6 +2363,8 @@ export function ProjectIndexTable({
                 : projects.filter((project) => project.category === filter).length;
             return (
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
                 aria-pressed={category === filter}
                 className={styles.pChip}
                 key={filter}
@@ -2363,6 +2409,8 @@ export function ProjectIndexTable({
                     </td>
                     <td className={styles.pProjectCell}>
                       <button
+                        data-i484-press="row"
+                        data-i484-focus="ring"
                         className={styles.pRowBtn}
                         onClick={() => setActiveId(project.id)}
                         onFocus={() => setActiveId(project.id)}

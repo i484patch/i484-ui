@@ -27,11 +27,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.root button:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 .mono {
   font-family: var(--i484-font-mono);
   font-variant-numeric: tabular-nums;
@@ -173,11 +168,6 @@
   background-color: var(--i484-accent);
 }
 
-.segBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .segBtn:hover:not([aria-pressed="true"]) {
     color: var(--i484-ink);
@@ -186,6 +176,7 @@
 }
 
 .actionBtn {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   flex: 0 0 auto;
   gap: 4px;
@@ -199,31 +190,18 @@
   color: var(--i484-ink);
   white-space: nowrap;
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-hairline-strong);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide),
     transform calc(var(--i484-dur-settle) * var(--i484-dur-scale)) var(--i484-ease-settle);
 }
 
-.actionBtn:active:not(:disabled) {
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
 .actionBtn:disabled {
   cursor: default;
   box-shadow: none;
   opacity: 0.45;
-}
-
-.actionBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -268,8 +246,8 @@
   border-radius: var(--i484-radius-card);
   box-shadow: var(--i484-grain-shadow);
   transition:
-    grid-template-columns 300ms var(--i484-ease-glide),
-    grid-template-rows 300ms var(--i484-ease-glide);
+    grid-template-columns calc(var(--i484-dur-panel) * var(--i484-dur-scale)) var(--i484-ease-glide),
+    grid-template-rows calc(var(--i484-dur-panel) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 .bento[data-active="0"] {
@@ -336,16 +314,6 @@
   100% {
     transform: scale(1);
   }
-}
-
-.bentoPane:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.bentoPane:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -683,7 +651,7 @@
 
 .workListItem[aria-pressed="true"] {
   background-color: var(--i484-grain-selected);
-  box-shadow: inset 3px 0 0 var(--i484-accent);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -711,7 +679,7 @@
 .workListCat {
   flex: 0 0 auto;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   color: var(--i484-muted);
   white-space: nowrap;
 }
@@ -1004,7 +972,7 @@
 
 .ratioSub {
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1.4;
   color: var(--i484-muted);
@@ -1015,7 +983,7 @@
   padding: 1px 5px;
   margin-inline-start: auto;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1.5;
   color: var(--i484-muted);
@@ -1282,7 +1250,7 @@
 }
 
 .accordionRailKana {
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   line-height: 1.2;
   color: var(--i484-muted);
   letter-spacing: 0.08em;

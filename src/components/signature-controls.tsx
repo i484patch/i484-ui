@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { I484_DURATION, I484_EASE_DETENT } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { useCompletionEcho } from "../utils/completion-echo.ts";
+import { useInputModality } from "../utils/input-modality.ts";
 import { prefersReducedMotion } from "../utils/reduced-motion.ts";
 import { useI484Direction, useI484T } from "./i18n.tsx";
 
@@ -115,8 +117,12 @@ export function HoldConfirmButton({
   const resolvedHoldingLabel = holdingLabel ?? t("holdConfirmHolding", "そのまま長押し...");
   const resolvedConfirmedLabel = confirmedLabel ?? t("holdConfirmConfirmed", "確定しました");
   const [phase, setPhase] = useState<"idle" | "holding" | "confirmed">("idle");
-  const [echoPulse, setEchoPulse] = useState(0);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const {
+    active: echoActive,
+    pulse: echoPulse,
+    trigger: triggerEcho,
+  } = useCompletionEcho(buttonRef);
   const holdTimer = useRef<number | null>(null);
   const resetTimer = useRef<number | null>(null);
 
@@ -140,16 +146,14 @@ export function HoldConfirmButton({
     clearTimers();
     setPhase("holding");
     holdTimer.current = window.setTimeout(() => {
-      if (!prefersReducedMotion(buttonRef.current)) {
-        setEchoPulse((current) => current + 1);
-      }
+      triggerEcho();
       setPhase("confirmed");
       onConfirm();
       resetTimer.current = window.setTimeout(() => {
         setPhase("idle");
       }, 1300);
     }, holdMs);
-  }, [clearTimers, disabled, holdMs, onConfirm, phase]);
+  }, [clearTimers, disabled, holdMs, onConfirm, phase, triggerEcho]);
 
   const cancelHold = useCallback(() => {
     if (phase === "holding") {
@@ -180,6 +184,7 @@ export function HoldConfirmButton({
 
   return (
     <button
+      data-i484-surface="grain"
       aria-busy={phase === "holding"}
       aria-label={activeLabel}
       aria-live="polite"
@@ -190,6 +195,8 @@ export function HoldConfirmButton({
         phase === "confirmed" && styles.holdBtnConfirmed,
         className,
       )}
+      data-i484-focus="ring"
+      data-i484-press="grain"
       disabled={disabled}
       onBlur={cancelHold}
       onContextMenu={(e) => e.preventDefault()}
@@ -224,8 +231,14 @@ export function HoldConfirmButton({
       <span aria-hidden="true" className={styles.holdGaugeClip}>
         <span className={styles.holdGauge} />
       </span>
-      {phase === "confirmed" && echoPulse > 0 ? (
-        <span aria-hidden="true" className={styles.holdEcho} key={`hold-echo-${echoPulse}`} />
+      {phase === "confirmed" && echoActive ? (
+        <span
+          aria-hidden="true"
+          className={styles.holdEcho}
+          data-i484-echo=""
+          data-i484-echo-tone={tone === "danger" ? "danger" : "accent"}
+          key={`hold-echo-${echoPulse}`}
+        />
       ) : null}
       <span className={styles.holdContent}>
         <span className={styles.stableLabel}>
@@ -335,9 +348,12 @@ export function KachiReaction({
 
   return (
     <button
+      data-i484-surface="grain"
       aria-label={resolvedAriaLabel}
       aria-pressed={isActive}
       className={cn(styles.reactionBtn, isActive && styles.reactionBtnActive, className)}
+      data-i484-focus="ring"
+      data-i484-press="grain"
       onClick={toggle}
       ref={buttonRef}
       type="button"
@@ -412,9 +428,12 @@ export function KororoRating({
         const lit = n <= current;
         return (
           <button
+            data-i484-surface="grain"
             aria-label={`${n} / ${max}`}
             aria-pressed={lit}
             className={cn(styles.ratingBtn, lit && styles.ratingBtnLit)}
+            data-i484-focus="ring"
+            data-i484-press="grain"
             key={n}
             onClick={() => select(n)}
             style={{ ["--i484-i" as string]: idx }}
@@ -466,7 +485,7 @@ export function DetentSlider({
   const fillRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<boolean>(false);
   const dragRectRef = useRef<DOMRect | null>(null);
-  const [keyboardMode, setKeyboardMode] = useState(false);
+  const { instant: keyboardMode, markKeyboard, markPointer } = useInputModality();
   const [dragPct, setDragPct] = useState<number>(0);
   const current = controlledValue ?? uncontrolled;
 
@@ -551,8 +570,9 @@ export function DetentSlider({
           dragging && styles.detentTrackActive,
           dragging && styles.detentTrackDragging,
         )}
+        data-i484-focus="inset"
         onKeyDown={(e) => {
-          setKeyboardMode(true);
+          markKeyboard();
           let delta = 0;
           const horizontalSign = isRtl ? -1 : 1;
           if (e.key === "ArrowRight") {
@@ -571,7 +591,7 @@ export function DetentSlider({
         }}
         onPointerCancel={endDrag}
         onPointerDown={(e) => {
-          setKeyboardMode(false);
+          markPointer();
           e.currentTarget.setPointerCapture(e.pointerId);
           draggingRef.current = true;
           setDragging(true);
@@ -685,7 +705,10 @@ export function ConfirmSwapButton({
   return (
     <div className={cn(styles.confirmSwapWrap, className)}>
       <button
+        data-i484-surface="grain"
         className={cn(styles.confirmSwapBtn, armed && styles.confirmSwapArmed)}
+        data-i484-focus="ring"
+        data-i484-press="grain"
         onClick={handlePrimary}
         type="button"
       >
@@ -703,6 +726,8 @@ export function ConfirmSwapButton({
           <button
             aria-label={resolvedCancelAriaLabel}
             className={styles.confirmCancelBtn}
+            data-i484-focus="ring"
+            data-i484-press="row"
             onClick={disarm}
             tabIndex={armed ? 0 : -1}
             type="button"

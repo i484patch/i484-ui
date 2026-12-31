@@ -141,11 +141,6 @@
     color var(--i484-dur-fast) var(--i484-ease);
 }
 
-.fullscreenBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .fullscreenBtn:hover {
     color: var(--i484-bg);
@@ -170,11 +165,6 @@
   border-style: solid;
   border-width: var(--i484-border-width);
   border-radius: var(--i484-radius-outer);
-}
-
-.cameraStage:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .dotGrid {
@@ -298,11 +288,6 @@
   transform: scale(1.08);
 }
 
-.hudDot:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 .hudArrows {
   display: inline-flex;
   flex-shrink: 0;
@@ -325,11 +310,6 @@
   border: 0;
   border-radius: var(--i484-radius-inner);
   transition: background-color var(--i484-dur-fast) var(--i484-ease);
-}
-
-.hudBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
 }
 
 .hudBtn:disabled {
@@ -386,15 +366,6 @@
     box-shadow var(--i484-dur-fast) var(--i484-ease-glide);
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
-}
-
-.embedRetryBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
-.embedRetryBtn:active {
-  box-shadow: var(--i484-press-recess-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {

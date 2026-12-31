@@ -88,6 +88,7 @@
  * 1. HoldConfirmButton (くっ -> こりっ)
  * ============================================================================ */
 .holdBtn {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   position: relative;
   display: inline-flex;
   gap: 8px;
@@ -104,10 +105,7 @@
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   touch-action: none;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
   transition:
     transform var(--i484-dur-settle) var(--i484-ease-settle),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
@@ -119,11 +117,6 @@
   .holdBtn {
     corner-shape: squircle;
   }
-}
-
-.holdBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .holdBtn:disabled {
@@ -170,7 +163,7 @@
   opacity: 1;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 140ms var(--i484-ease-glide);
+  transition: transform calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-glide);
 }
 
 :global([dir="rtl"]) .holdGauge {
@@ -193,17 +186,7 @@
 
 /* ぱつっ: 1px outer hairline echo frame on completion (accent / danger tone) */
 .holdEcho {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px solid var(--i484-accent-ui);
   border-radius: var(--i484-radius-control);
-  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
-}
-
-.holdBtnDanger .holdEcho {
-  border-color: var(--i484-danger);
 }
 
 .holdContent {
@@ -226,6 +209,7 @@
  * 2. KachiReaction (くっ -> こりっ + 4 sparks + rolling count)
  * ============================================================================ */
 .reactionBtn {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   position: relative;
   display: inline-flex;
   gap: 8px;
@@ -240,26 +224,12 @@
   color: var(--i484-ink);
   touch-action: manipulation;
   cursor: pointer;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
   transition:
     transform var(--i484-dur-settle) var(--i484-ease-settle),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
-}
-
-.reactionBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
-.reactionBtn:active {
-  box-shadow: 0 0 0 transparent;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .reactionBtnActive {
@@ -288,7 +258,8 @@
   border: 1px solid var(--i484-grain-outline);
   border-radius: 2px;
   opacity: 0;
-  animation: sigSparkFly 140ms var(--i484-ease-detent) forwards;
+  animation: sigSparkFly calc(var(--i484-dur-fast) * var(--i484-dur-scale)) var(--i484-ease-detent)
+    forwards;
 }
 
 /* ============================================================================
@@ -301,6 +272,7 @@
 }
 
 .ratingBtn {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -310,18 +282,10 @@
   color: var(--i484-muted);
   touch-action: manipulation;
   cursor: pointer;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
   transition:
     color var(--i484-dur-fast) var(--i484-ease-glide),
     background-color var(--i484-dur-fast) var(--i484-ease-glide);
-}
-
-.ratingBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .ratingBtnLit {
@@ -565,7 +529,8 @@
 
 .kororoStackDropping {
   pointer-events: none;
-  animation: global(i484-cascade-drop) 160ms var(--i484-ease-glide) both;
+  animation: global(i484-cascade-drop) calc(var(--i484-dur-fast) * var(--i484-dur-scale))
+    var(--i484-ease-glide) both;
   animation-delay: calc(
     min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-drop-step)
   );
@@ -599,14 +564,7 @@
 }
 
 .flipCardBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 4px;
   border-radius: var(--i484-radius-card);
-}
-
-.flipCardBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .flipCardBtn:active .flipFace {
@@ -719,6 +677,7 @@
 }
 
 .swipeCard {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   position: relative;
   z-index: 1;
   display: flex;
@@ -730,10 +689,7 @@
   padding-inline: 14px 12px;
   touch-action: pan-y;
   cursor: grab;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: inherit;
-  box-shadow: var(--i484-control-shadow);
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -748,6 +704,7 @@
 }
 
 .swipeDismissBtn {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -774,18 +731,6 @@
     background-color: var(--i484-ghost-hover-bg);
     box-shadow: var(--i484-ghost-hover-ring);
   }
-}
-
-.swipeDismissBtn:active {
-  background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.swipeDismissBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -821,19 +766,6 @@
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
-.bloomTrigger:active {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition:
-    transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide),
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
-}
-
-.bloomTrigger:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .bloomTriggerIcon {
   display: inline-flex;
   transition: transform var(--i484-dur-base) var(--i484-ease-settle);
@@ -844,6 +776,7 @@
 }
 
 .bloomPetal {
+  --i484-press-row-bg: var(--i484-accent);
   position: absolute;
   bottom: calc(18px + var(--bloom-lift, 0px));
   inset-inline-start: calc(50% + var(--bx, 0px));
@@ -884,15 +817,8 @@
   transform: none;
 }
 
-.bloomPetal:active {
+.bloomPetal:active:not(:disabled) {
   color: var(--i484-accent-ink);
-  background-color: var(--i484-accent);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
-.bloomPetal:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -953,11 +879,6 @@
   background-color: var(--i484-grain-outline);
 }
 
-.peelCover:active {
-  background-color: var(--i484-grain-hover);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
 .peelCover:not(.peelCoverPeeled):active {
   transform: translate3d(0, var(--i484-press-y), 0) scale(var(--i484-press-scale));
   transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
@@ -1004,6 +925,7 @@
 }
 
 .confirmSwapBtn {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -1016,21 +938,12 @@
   color: var(--i484-ink);
   touch-action: manipulation;
   cursor: pointer;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
   transition:
     transform var(--i484-dur-settle) var(--i484-ease-settle),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     color var(--i484-dur-fast) var(--i484-ease-glide);
-}
-
-.confirmSwapBtn:active {
-  box-shadow: none;
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .confirmSwapArmed {
@@ -1078,16 +991,6 @@
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
-}
-
-.confirmCancelBtn:active {
-  background-color: var(--i484-well-hover);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
-.confirmCancelBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 /* ============================================================================
@@ -1218,11 +1121,8 @@
   overflow: hidden;
   font-family: var(--i484-font-sans);
   color: var(--i484-ink);
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-bottom: 0;
   border-radius: var(--i484-radius-card) var(--i484-radius-card) 0 0;
-  box-shadow: var(--i484-float-shadow);
   transform: translate3d(0, 0, 0);
   transition: transform var(--i484-dur-panel) var(--i484-ease-glide);
 }
@@ -1269,6 +1169,7 @@
 }
 
 .sheetCloseBtn {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1294,16 +1195,8 @@
   }
 }
 
-.sheetCloseBtn:active {
+.sheetCloseBtn:active:not(:disabled) {
   background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.sheetCloseBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .sheetBody {

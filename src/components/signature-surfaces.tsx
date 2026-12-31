@@ -114,6 +114,8 @@ export function FlipGrainCard({
       <button
         aria-pressed={isFlipped}
         className={cn(styles.flipCardBtn, isFlipped && styles.flipCardFlipped)}
+        data-i484-focus="ring"
+        data-i484-press="grain"
         onClick={toggle}
         type="button"
       >
@@ -466,6 +468,7 @@ export function SwipeDismissCard({
         </div>
         <div
           className={styles.swipeCard}
+          data-i484-surface="grain"
           onPointerCancel={finishPointer}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -476,6 +479,8 @@ export function SwipeDismissCard({
           <button
             aria-label={resolvedDismissLabel}
             className={styles.swipeDismissBtn}
+            data-i484-focus="ring"
+            data-i484-press="grain"
             onClick={(e) => {
               e.stopPropagation();
               runDismiss("button");
@@ -619,6 +624,8 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
         aria-expanded={open}
         aria-label={resolvedAriaLabel}
         className={cn(styles.bloomTrigger, open && styles.bloomTriggerOpen)}
+        data-i484-focus="ring"
+        data-i484-press="grain"
         onClick={() => {
           if (open) {
             closeMenu(false);
@@ -657,6 +664,8 @@ export function ThumbBloomAction({ items, ariaLabel, className }: ThumbBloomActi
                   closing && styles.bloomPetalClosing,
                   origin.reduced && styles.bloomPetalReduced,
                 )}
+                data-i484-focus="ring"
+                data-i484-press="row"
                 disabled={closing}
                 key={item.id}
                 onClick={() => {
@@ -730,6 +739,8 @@ export function PeelRevealCard({
       <button
         aria-expanded={isPeeled}
         className={cn(styles.peelCover, isPeeled && styles.peelCoverPeeled)}
+        data-i484-focus="inset"
+        data-i484-press="row"
         onClick={() => {
           if (suppressClickRef.current) {
             suppressClickRef.current = false;
@@ -1019,7 +1030,12 @@ export function BottomSheet({
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.sheetBackdrop} dir={dir} />
-        <BaseDialog.Popup className={styles.sheetPopup} dir={dir} ref={popupRef}>
+        <BaseDialog.Popup
+          className={styles.sheetPopup}
+          data-i484-surface="float"
+          dir={dir}
+          ref={popupRef}
+        >
           <div
             className={styles.sheetHandleArea}
             onPointerCancel={() => {
@@ -1083,6 +1099,8 @@ export function BottomSheet({
                 <button
                   aria-label={resolvedCloseAriaLabel}
                   className={styles.sheetCloseBtn}
+                  data-i484-focus="ring"
+                  data-i484-press="grain"
                   type="button"
                 >
                   <X aria-hidden="true" size={16} weight="bold" />

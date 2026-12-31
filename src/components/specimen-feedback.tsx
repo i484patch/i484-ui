@@ -22,7 +22,7 @@ import type {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { cn } from "../utils/cn.ts";
-import { prefersReducedMotion } from "../utils/reduced-motion.ts";
+import { useCompletionEcho } from "../utils/completion-echo.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./specimen-feedback.module.css";
@@ -164,6 +164,8 @@ export function MechanicalFlag({
 
       {current ? (
         <button
+          data-i484-press="row"
+          data-i484-focus="ring"
           aria-label={t("flagButtonAria", "現在の状態は {label}（{sublabel}）。押して次の状態へ", {
             label: current.label,
             sublabel,
@@ -191,6 +193,8 @@ export function MechanicalFlag({
           const active = state.id === current?.id;
           return (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-pressed={active}
               className={styles.flagBtn}
               data-active={active ? "true" : "false"}
@@ -366,6 +370,8 @@ export function FocusBracketTracker({
         >
           {resolvedItems.map((tool, index) => (
             <button
+              data-i484-press="row"
+              data-i484-focus="ring"
               aria-pressed={selected === index}
               className={styles.focusTile}
               key={tool.id}
@@ -450,8 +456,8 @@ export function SlideUnlockBar({
   const [value, setValue] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [internalLocked, setInternalLocked] = useState(defaultLocked);
-  const [echoPulse, setEchoPulse] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const { active: echoActive, pulse: echoPulse, trigger: triggerEcho } = useCompletionEcho(rootRef);
   const isLocked = locked ?? internalLocked;
   const lockedRef = useRef(isLocked);
   const previousLockedRef = useRef(isLocked);
@@ -465,11 +471,11 @@ export function SlideUnlockBar({
   useEffect(() => {
     const wasLocked = previousLockedRef.current;
     previousLockedRef.current = isLocked;
-    if (!isLocked || wasLocked || prefersReducedMotion(rootRef.current)) {
+    if (!isLocked || wasLocked) {
       return;
     }
-    setEchoPulse((current) => current + 1);
-  }, [isLocked]);
+    triggerEcho();
+  }, [isLocked, triggerEcho]);
 
   function lockSlide() {
     if (lockedRef.current) {
@@ -612,8 +618,14 @@ export function SlideUnlockBar({
             {isLocked ? <Check size={18} weight="bold" /> : <ArrowRight size={18} weight="bold" />}
           </span>
         </div>
-        {isLocked && echoPulse > 0 ? (
-          <span aria-hidden="true" className={styles.slideEcho} key={`slide-echo-${echoPulse}`} />
+        {isLocked && echoActive ? (
+          <span
+            aria-hidden="true"
+            className={styles.slideEcho}
+            data-i484-echo=""
+            data-i484-echo-tone="accent"
+            key={`slide-echo-${echoPulse}`}
+          />
         ) : null}
       </div>
 
@@ -632,7 +644,15 @@ export function SlideUnlockBar({
             (hint ?? t("slideHint", "右端までドラッグ / End キーで確定"))
           )}
         </span>
-        <button className={styles.fbReset} disabled={!isLocked} onClick={handleReset} type="button">
+        <button
+          data-i484-surface="grain"
+          className={styles.fbReset}
+          data-i484-focus="ring"
+          data-i484-press="grain"
+          disabled={!isLocked}
+          onClick={handleReset}
+          type="button"
+        >
           <ArrowCounterClockwise aria-hidden="true" size={13} weight="bold" />
           {resetLabel ?? t("slideReset", "リセット")}
         </button>
@@ -783,7 +803,9 @@ export function ComboClickCounter({
 
       <div className={styles.comboPanel}>
         <button
-          aria-label={t("comboTapAria", "タップしてコンボを数える")}
+          data-i484-press="key"
+          data-i484-focus="ring"
+          aria-label={`${streak} TAP COMBO — ${t("comboTapAria", "タップしてコンボを数える")}`}
           className={styles.comboTarget}
           onClick={handleTap}
           type="button"
@@ -792,7 +814,7 @@ export function ComboClickCounter({
             <Lightning size={20} weight="bold" />
           </span>
           <span className={styles.comboReadout}>
-            <span className={styles.comboCount}>{streak}</span>
+            <span className={styles.comboCount}>{streak}</span>{" "}
             <span className={styles.comboUnit}>TAP COMBO</span>
           </span>
         </button>
@@ -821,6 +843,9 @@ export function ComboClickCounter({
             })}
           </span>
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
+            data-i484-surface="grain"
             className={styles.fbReset}
             disabled={streak === 0 && total === 0}
             onClick={handleReset}
@@ -858,25 +883,18 @@ export function CornerPulseFrame({
   onPulse,
 }: CornerPulseFrameProps) {
   const t = useI484T();
-  const [echoes, setEchoes] = useState<number[]>([]);
   const [pings, setPings] = useState(0);
-  const idRef = useRef(0);
   const pingsRef = useRef(0);
   const actionRef = useRef<HTMLButtonElement | null>(null);
+  const echo = useCompletionEcho(actionRef, { maxEchoes: 3 });
+  const visibleLabel = actionLabel ?? "PING";
+  const actionAria = ariaLabel ?? t("pulseActionAria", "アクションを実行");
 
   function handlePing() {
-    if (!prefersReducedMotion(actionRef.current)) {
-      idRef.current += 1;
-      const nextId = idRef.current;
-      setEchoes((previous) => [...previous.slice(-2), nextId]);
-    }
+    echo.trigger();
     pingsRef.current += 1;
     setPings(pingsRef.current);
     onPulse?.(pingsRef.current);
-  }
-
-  function handleEchoEnd(id: number) {
-    setEchoes((previous) => previous.filter((item) => item !== id));
   }
 
   return (
@@ -893,17 +911,21 @@ export function CornerPulseFrame({
 
       <div className={styles.cornerStage}>
         <div className={styles.cornerWrap}>
-          {echoes.map((id) => (
+          {echo.echoes.map((id) => (
             <span
               aria-hidden="true"
               className={styles.echoFrame}
+              data-i484-echo=""
+              data-i484-echo-tone="accent"
               key={id}
-              onAnimationEnd={() => handleEchoEnd(id)}
+              onAnimationEnd={() => echo.handleAnimationEnd(id)}
             />
           ))}
           <button
-            aria-label={ariaLabel ?? t("pulseActionAria", "アクションを実行")}
+            aria-label={children ? ariaLabel : `${visibleLabel} — ${actionAria}`}
             className={styles.actionCube}
+            data-i484-focus="ring"
+            data-i484-press="key"
             onClick={handlePing}
             ref={actionRef}
             type="button"
@@ -911,7 +933,7 @@ export function CornerPulseFrame({
             {children ?? (
               <>
                 <Target aria-hidden="true" size={22} weight="bold" />
-                <span className={styles.actionCubeLabel}>{actionLabel ?? "PING"}</span>
+                <span className={styles.actionCubeLabel}>{visibleLabel}</span>
               </>
             )}
           </button>

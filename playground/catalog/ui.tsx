@@ -9,7 +9,7 @@ function cx(...parts: Array<string | false | null | undefined>): string {
 const TOKEN_RE =
   /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:import|from|export|default|function|const|let|return|if|else|for|while|type|interface|extends|as|new|null|undefined|true|false|await|async|typeof|satisfies)\b)|(<\/?[A-Za-z][\w.]*|\/?>)|(\b[a-zA-Z_][\w-]*(?=\s*=))|(\b\d+(?:\.\d+)?\b)/gu;
 
-function highlightCode(code: string): ReactNode[] {
+export function highlightCode(code: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let cursor = 0;
   let key = 0;

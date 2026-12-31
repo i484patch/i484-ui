@@ -1,0 +1,173 @@
+/* --- Monograph Kit: ChapterOpener + Colophon (Proposal B) --- */
+
+.chapterOpener {
+  width: 100%;
+  min-width: 0;
+  color: var(--i484-ink);
+}
+
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--i484-space-8);
+  row-gap: var(--i484-space-6);
+  align-items: end;
+}
+
+.chapterGridSingle {
+  align-items: start;
+}
+
+.chapterCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-space-5);
+  align-items: flex-start;
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+
+.chapterGridSingle .chapterCopy {
+  grid-column: 1 / -1;
+}
+
+.chapterEyebrow {
+  margin: 0;
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-2xs);
+  font-weight: var(--i484-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--i484-muted);
+  letter-spacing: var(--i484-tracking-label);
+  text-transform: uppercase;
+}
+
+.chapterTitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--i484-font-heading);
+  font-size: var(--i484-display-xl);
+  font-weight: var(--i484-weight-bold);
+  line-height: var(--i484-leading-display);
+  color: var(--i484-ink);
+  letter-spacing: var(--i484-tracking-display);
+  text-wrap: balance;
+}
+
+.chapterLead {
+  max-width: 30em;
+  font-size: var(--i484-text-lg);
+  line-height: var(--i484-leading-prose);
+  color: var(--i484-muted);
+}
+
+.chapterLead > :first-child {
+  margin-block-start: 0;
+}
+
+.chapterLead > :last-child {
+  margin-block-end: 0;
+}
+
+.chapterActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--i484-space-3);
+  align-items: center;
+}
+
+.chapterVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 8 / span 5;
+  min-width: 0;
+  min-height: 180px;
+  padding: var(--i484-space-5);
+  border-radius: var(--i484-radius-card);
+}
+
+.chapterVisual > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.colophon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-space-4);
+  width: 100%;
+  min-width: 0;
+  padding-block-start: var(--i484-space-5);
+  color: var(--i484-ink);
+  border-block-start: 1px solid var(--i484-hairline-strong);
+}
+
+.colophonEdition {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.colophonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--i484-space-4) var(--i484-space-6);
+  margin: 0;
+}
+
+.colophonItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--i484-space-1);
+  min-width: 0;
+}
+
+.colophonLabel {
+  font-family: var(--i484-font-mono);
+  font-size: var(--i484-text-2xs);
+  font-weight: var(--i484-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--i484-muted);
+  letter-spacing: var(--i484-tracking-label);
+  text-transform: uppercase;
+}
+
+.colophonValue {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--i484-text-sm);
+  font-weight: var(--i484-weight-semibold);
+  line-height: var(--i484-leading-heading);
+  color: var(--i484-ink);
+}
+
+@media (max-width: 900px) {
+  .chapterGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapterCopy,
+  .chapterVisual {
+    grid-column: 1 / -1;
+  }
+
+  .chapterVisual {
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 720px) {
+  .colophonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .chapterOpener,
+  .colophon {
+    break-inside: avoid;
+  }
+}

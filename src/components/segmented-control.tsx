@@ -1,10 +1,11 @@
 import { m } from "motion/react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
 
 import { I484_SPRING_GLIDE } from "../tokens/motion.ts";
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useInputModality } from "../utils/input-modality.ts";
 
 import styles from "./segmented-control.module.css";
 
@@ -39,8 +40,7 @@ export function SegmentedControl<T extends string = string>({
 }: SegmentedControlProps<T>) {
   const groupId = useId();
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const modalityRef = useRef<"pointer" | "keyboard">("pointer");
-  const [keyboardChange, setKeyboardChange] = useState(false);
+  const { instant, containerProps, markPointer, readModality } = useInputModality();
 
   function moveFocus(currentIndex: number, step: 1 | -1) {
     const total = options.length;
@@ -51,7 +51,6 @@ export function SegmentedControl<T extends string = string>({
       const nextIndex = (currentIndex + step * offset + total) % total;
       const candidate = options[nextIndex];
       if (candidate && !candidate.disabled) {
-        setKeyboardChange(modalityRef.current === "keyboard");
         onValueChange(candidate.value);
         buttonRefs.current[nextIndex]?.focus();
         return;
@@ -60,8 +59,6 @@ export function SegmentedControl<T extends string = string>({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    modalityRef.current = "keyboard";
-    setKeyboardChange(true);
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       moveFocus(index, 1);
@@ -81,10 +78,7 @@ export function SegmentedControl<T extends string = string>({
         className,
       )}
       data-i484-accent={accent}
-      onPointerDownCapture={() => {
-        modalityRef.current = "pointer";
-        setKeyboardChange(false);
-      }}
+      {...containerProps}
     >
       {options.map((opt, idx) => {
         const isActive = opt.value === value;
@@ -93,11 +87,13 @@ export function SegmentedControl<T extends string = string>({
           <button
             aria-pressed={isActive}
             className={cn(styles.option, isActive && styles.optionActive)}
+            data-i484-focus="ring"
+            data-i484-press="row"
             disabled={opt.disabled}
             key={opt.value}
             onClick={() => {
-              if (modalityRef.current !== "keyboard") {
-                setKeyboardChange(false);
+              if (readModality() !== "keyboard") {
+                markPointer();
               }
               if (!(opt.disabled || isActive)) {
                 onValueChange(opt.value);
@@ -114,8 +110,9 @@ export function SegmentedControl<T extends string = string>({
               <m.span
                 aria-hidden="true"
                 className={styles.activeGrain}
+                data-i484-surface="grain"
                 layoutId={`i484-seg-${groupId}`}
-                transition={keyboardChange ? { duration: 0 } : I484_SPRING_GLIDE}
+                transition={instant ? { duration: 0 } : I484_SPRING_GLIDE}
               />
             ) : null}
             <span className={styles.content}>

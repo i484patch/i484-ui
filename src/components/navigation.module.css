@@ -18,6 +18,7 @@
 }
 
 .tabBtn {
+  --i484-press-row-bg: var(--i484-ghost-active-bg);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -32,10 +33,6 @@
   background: transparent;
   border: 0;
   border-radius: var(--i484-radius-sm);
-  transition:
-    color var(--i484-dur-fast) var(--i484-ease-glide),
-    background-color var(--i484-dur-fast) var(--i484-ease-glide),
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -49,11 +46,6 @@
   color: var(--i484-ink);
 }
 
-.tabBtn:active:not([data-disabled]) {
-  background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
 .tabBtn:active .tabActiveBg {
   background-color: var(--i484-grain-hover);
   box-shadow: var(--i484-press-recess-shadow);
@@ -61,18 +53,14 @@
 
 .tabBtn:focus-visible {
   z-index: 2;
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .tabActiveBg {
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-color: var(--i484-grain);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-sm);
-  box-shadow: var(--i484-control-shadow);
   transition:
     background-color calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit),
     box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
@@ -94,12 +82,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   overflow: hidden;
-  background-color: var(--i484-grain);
   background-clip: padding-box;
   border: 0;
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-grain-shadow);
 }
 
 .accRoot::after {
@@ -121,6 +108,7 @@
 }
 
 .accTrigger {
+  --i484-press-row-bg: var(--i484-foot-act-bg);
   display: grid;
   grid-template-columns: 44px 1fr 40px;
   align-items: stretch;
@@ -135,25 +123,12 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  transition:
-    background-color var(--i484-dur-fast) ease,
-    box-shadow calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-exit);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .accTrigger:hover {
     background-color: var(--i484-foot-act-bg);
   }
-}
-
-.accTrigger:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
-.accTrigger:active:not([data-disabled]) {
-  background-color: var(--i484-foot-act-bg);
-  box-shadow: var(--i484-press-recess-shadow);
 }
 
 .accIndex {
@@ -257,6 +232,7 @@
 }
 
 .accDeckTrigger {
+  --i484-press-row-bg: var(--i484-grain-selected);
   position: relative;
   display: flex;
   gap: 8px;
@@ -284,16 +260,6 @@
   }
 }
 
-.accDeckTrigger:active:not([data-disabled]) {
-  background-color: var(--i484-grain-selected);
-  box-shadow: var(--i484-press-recess-shadow);
-}
-
-.accDeckTrigger:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 .accDeckTrigger[data-panel-open] {
   background-color: var(--i484-subtle);
 }
@@ -312,7 +278,7 @@
   justify-content: flex-start;
   width: auto;
   min-width: 18px;
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   letter-spacing: 0.04em;
   background: transparent;
   border: 0;
@@ -340,7 +306,7 @@
 .accMeta {
   flex: 0 0 auto;
   font-family: var(--i484-font-mono);
-  font-size: 8px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-stock-muted);
   text-transform: uppercase;

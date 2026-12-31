@@ -29,6 +29,22 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./specimen": {
+      "types": "./dist/specimen.d.ts",
+      "import": "./dist/specimen.js"
+    },
+    "./structure": {
+      "types": "./dist/structure.d.ts",
+      "import": "./dist/structure.js"
+    },
+    "./portfolio": {
+      "types": "./dist/portfolio.d.ts",
+      "import": "./dist/portfolio.js"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.js"
@@ -38,6 +54,10 @@
       "import": "./dist/motion.js"
     },
     "./styles.css": "./dist/i484-ui.css",
+    "./core.css": "./dist/core.css",
+    "./specimen.css": "./dist/specimen.css",
+    "./structure.css": "./dist/structure.css",
+    "./portfolio.css": "./dist/portfolio.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
     "./tokens.figma.json": "./dist/tokens.figma.json",

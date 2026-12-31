@@ -1313,6 +1313,7 @@ export const I484_JA_MESSAGES = {
   ocProgress: "{done} / {total} 完了",
   ocListAria: "残りのセットアップ",
   ocCompleteAria: "{title} を完了にする",
+  ocCompleteAriaFull: "{title} {detail} {code} を完了にする",
   ocProfileTitle: "プロフィールを設定",
   ocProfileDetail: "表示名とアバターを登録",
   ocPaletteTitle: "配色トークンを選ぶ",
@@ -1337,6 +1338,12 @@ export const I484_JA_MESSAGES = {
   sysAction: "制作を相談する",
   sysConsultOpen: "相談受付可 — そのままご相談いただけます",
   sysSwitchedOpen: "相談受付可に切り替えました",
+  monographChapter: "CHAPTER",
+  monographColophonAria: "書誌情報",
+  monographColophonProject: "Project",
+  monographColophonRole: "Role",
+  monographColophonYear: "Year",
+  monographColophonMedium: "Medium",
 } as const;
 
 export type I484MessageKey = keyof typeof I484_JA_MESSAGES;
@@ -2658,6 +2665,7 @@ export const I484_EN_MESSAGES: Record<I484MessageKey, string> = {
   ocProgress: "{done} / {total} complete",
   ocListAria: "Remaining setup tasks",
   ocCompleteAria: "Mark {title} as complete",
+  ocCompleteAriaFull: "Mark {title} {detail} {code} as complete",
   ocProfileTitle: "Set up your profile",
   ocProfileDetail: "Add display name and avatar",
   ocPaletteTitle: "Choose color tokens",
@@ -2682,6 +2690,12 @@ export const I484_EN_MESSAGES: Record<I484MessageKey, string> = {
   sysAction: "Start an inquiry",
   sysConsultOpen: "Open for inquiries — go ahead and reach out",
   sysSwitchedOpen: "Switched to open for inquiries",
+  monographChapter: "CHAPTER",
+  monographColophonAria: "Colophon",
+  monographColophonProject: "Project",
+  monographColophonRole: "Role",
+  monographColophonYear: "Year",
+  monographColophonMedium: "Medium",
 };
 
 const LOCALE_MESSAGE_BASE: Record<string, I484Messages> = {

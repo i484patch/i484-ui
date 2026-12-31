@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { I484AccentId } from "../tokens/palette.ts";
 import { cn } from "../utils/cn.ts";
+import { useInputModality } from "../utils/input-modality.ts";
 import { useI484T } from "./i18n.tsx";
 
 import styles from "./slide-stage.module.css";
@@ -172,7 +173,13 @@ export function SlideEmbed({
             <div className={cn(styles.embedFallback, styles.embedFallbackError)} role="alert">
               <span aria-hidden="true">!</span>
               <span>{t("embedLoadError", "埋め込みコンテンツを読み込めませんでした")}</span>
-              <button className={styles.embedRetryBtn} onClick={handleRetry} type="button">
+              <button
+                className={styles.embedRetryBtn}
+                data-i484-focus="ring"
+                data-i484-press="row"
+                onClick={handleRetry}
+                type="button"
+              >
                 {t("embedRetry", "再試行")}
               </button>
             </div>
@@ -203,7 +210,13 @@ export function SlideEmbed({
           {totalSlides === undefined ? `SLIDE · ${ratio}` : `SLIDES: ${totalSlides} · ${ratio}`}
         </span>
         {allowFullscreen ? (
-          <button className={styles.fullscreenBtn} onClick={handleFullscreen} type="button">
+          <button
+            className={styles.fullscreenBtn}
+            data-i484-focus="inset"
+            data-i484-press="row"
+            onClick={handleFullscreen}
+            type="button"
+          >
             FULLSCREEN ↗
           </button>
         ) : null}
@@ -273,13 +286,12 @@ export function CameraStage({
   const [uncontrolledIndex, setUncontrolledIndex] = useState(() =>
     clampIndex(defaultIndex, stops.length),
   );
-  const [instantCamera, setInstantCamera] = useState(false);
+  const { instant, containerProps, markKeyboard } = useInputModality();
   const currentIndex = clampIndex(activeIndex ?? uncontrolledIndex, stops.length);
   const currentStop = stops[currentIndex];
 
   const selectIndex = useCallback(
-    (next: number, instant = false) => {
-      setInstantCamera(instant);
+    (next: number) => {
       const clamped = clampIndex(next, stops.length);
       if (activeIndex === undefined) {
         setUncontrolledIndex(clamped);
@@ -300,21 +312,25 @@ export function CameraStage({
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        selectIndex(currentIndex + 1, true);
+        markKeyboard();
+        selectIndex(currentIndex + 1);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        selectIndex(currentIndex - 1, true);
+        markKeyboard();
+        selectIndex(currentIndex - 1);
       } else if (event.key === "Home") {
         event.preventDefault();
-        selectIndex(0, true);
+        markKeyboard();
+        selectIndex(0);
       } else if (event.key === "End") {
         event.preventDefault();
-        selectIndex(stops.length - 1, true);
+        markKeyboard();
+        selectIndex(stops.length - 1);
       }
     }
     stage.addEventListener("keydown", handleKeyDown);
     return () => stage.removeEventListener("keydown", handleKeyDown);
-  }, [currentIndex, selectIndex, stops.length]);
+  }, [currentIndex, markKeyboard, selectIndex, stops.length]);
 
   const stageStyle: CSSProperties = {
     ...style,
@@ -337,10 +353,12 @@ export function CameraStage({
       className={cn(
         styles.cameraStage,
         dotGrid && styles.dotGrid,
-        instantCamera && styles.cameraInstant,
+        instant && styles.cameraInstant,
         className,
       )}
       data-i484-accent={accent}
+      data-i484-focus="ring"
+      {...containerProps}
       ref={stageRef}
       style={stageStyle}
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- stage supports ArrowLeft/ArrowRight keyboard navigation
@@ -361,6 +379,8 @@ export function CameraStage({
                   aria-label={stop.label}
                   aria-selected={active}
                   className={cn(styles.hudDot, active && styles.hudDotActive)}
+                  data-i484-focus="inset"
+                  data-i484-press="row"
                   key={stop.id}
                   onClick={() => selectIndex(idx)}
                   role="tab"
@@ -374,8 +394,10 @@ export function CameraStage({
             <button
               aria-label={t("cameraPrevious", "前の視点 (←)")}
               className={styles.hudBtn}
+              data-i484-focus="inset"
+              data-i484-press="row"
               disabled={currentIndex <= 0}
-              onClick={() => selectIndex(currentIndex - 1, false)}
+              onClick={() => selectIndex(currentIndex - 1)}
               type="button"
             >
               <CaretLeft aria-hidden="true" size={14} weight="bold" />
@@ -383,8 +405,10 @@ export function CameraStage({
             <button
               aria-label={t("cameraNext", "次の視点 (→)")}
               className={styles.hudBtn}
+              data-i484-focus="inset"
+              data-i484-press="row"
               disabled={currentIndex >= stops.length - 1}
-              onClick={() => selectIndex(currentIndex + 1, false)}
+              onClick={() => selectIndex(currentIndex + 1)}
               type="button"
             >
               <CaretRight aria-hidden="true" size={14} weight="bold" />

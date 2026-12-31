@@ -106,16 +106,6 @@
   transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
 
-.undoToastBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
-}
-
-.undoToastBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .undoToastGauge {
   position: absolute;
   inset-inline-end: 0;
@@ -213,11 +203,6 @@
 
 :global([dir="rtl"]) .curtainKnob {
   transform: translate3d(50%, -50%, 0) scale(1);
-}
-
-.curtainKnob:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .curtainKnobDragging {
@@ -390,10 +375,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-radius: var(--i484-radius-card);
-  box-shadow: var(--i484-float-shadow);
 }
 
 .batchTrayFixed {
@@ -447,16 +429,6 @@
   animation-delay: calc(min(var(--i484-i, 0), var(--i484-cascade-max)) * var(--i484-cascade-step));
 }
 
-.batchTrayActionBtn:active {
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition: transform calc(var(--i484-dur-press) * var(--i484-dur-scale)) var(--i484-ease-glide);
-}
-
-.batchTrayActionBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
-}
-
 .batchTrayActionDanger {
   color: var(--i484-status-ink);
   background-color: var(--i484-danger);
@@ -498,11 +470,8 @@
   overflow: hidden;
   font-family: var(--i484-font-sans);
   color: var(--i484-ink);
-  background-color: var(--i484-float);
-  border: 1px solid var(--i484-grain-outline);
   border-bottom: 0;
   border-radius: var(--i484-radius-card) var(--i484-radius-card) 0 0;
-  box-shadow: var(--i484-float-shadow);
   transform: translate3d(0, 40dvh, 0);
   transition: transform var(--i484-dur-settle) var(--i484-ease-settle);
 }
@@ -559,6 +528,7 @@
 }
 
 .snapBtn {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -590,16 +560,8 @@
   }
 }
 
-.snapBtn:active {
+.snapBtn:active:not(:disabled) {
   background-color: var(--i484-ghost-active-bg);
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
-.snapBtn:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: 2px;
 }
 
 .snapBody {

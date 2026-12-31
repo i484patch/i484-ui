@@ -197,6 +197,8 @@ export function MechanicalStepper({
             {...decBind}
             aria-label={resolvedDecrement}
             className={styles.stepperBtn}
+            data-i484-focus="ring"
+            data-i484-press="key"
             data-pressed={pressed === "dec" ? "true" : "false"}
             onClick={() => stepBy(-1)}
             onKeyDown={(event) => {
@@ -223,6 +225,8 @@ export function MechanicalStepper({
             {...incBind}
             aria-label={resolvedIncrement}
             className={styles.stepperBtn}
+            data-i484-focus="ring"
+            data-i484-press="key"
             data-pressed={pressed === "inc" ? "true" : "false"}
             onClick={() => stepBy(1)}
             onKeyDown={(event) => {
@@ -441,6 +445,8 @@ export function TactileNumpad({
                 {...keyBind}
                 aria-label={ariaLabel}
                 className={styles.numKey}
+                data-i484-focus="ring"
+                data-i484-press="key"
                 data-kind={isClear ? "clear" : isSubmit ? "submit" : "digit"}
                 data-pressed={pressed === id ? "true" : "false"}
                 disabled={disabled}
@@ -716,6 +722,9 @@ export function SpecimenMeter({
                 const presetValue = clampMeter(preset.value);
                 return (
                   <button
+                    data-i484-press="grain"
+                    data-i484-focus="ring"
+                    data-i484-surface="grain"
                     aria-pressed={target === presetValue ? "true" : "false"}
                     className={styles.segBtn}
                     key={`${preset.label}-${presetValue}`}
@@ -729,6 +738,9 @@ export function SpecimenMeter({
             </fieldset>
             <div className={styles.meterSteps}>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
+                data-i484-surface="grain"
                 aria-label={t("meterDecrease", "{step} 下げる", { step: 10 })}
                 className={styles.iconBtn}
                 onClick={() => requestValue(target - 10)}
@@ -737,6 +749,9 @@ export function SpecimenMeter({
                 <Minus aria-hidden="true" size={15} weight="bold" />
               </button>
               <button
+                data-i484-press="grain"
+                data-i484-focus="ring"
+                data-i484-surface="grain"
                 aria-label={t("meterIncrease", "{step} 上げる", { step: 10 })}
                 className={styles.iconBtn}
                 onClick={() => requestValue(target + 10)}
@@ -751,6 +766,7 @@ export function SpecimenMeter({
             <input
               aria-label={ariaLabel ?? t("meterValueAria", "標本メータの値")}
               className={styles.meterSlider}
+              data-i484-focus="ring"
               max={100}
               min={0}
               onChange={(event) => requestValue(Number(event.currentTarget.value))}
@@ -905,6 +921,8 @@ export function HairlineSparkline({
                     aria-pressed={index === pinnedIndex ? "true" : "false"}
                     className={styles.sparkCol}
                     data-active={isActive ? "true" : "false"}
+                    data-i484-focus="inset"
+                    data-i484-press="row"
                     key={pointId}
                     onBlur={() => setHoverIndex((current) => (current === index ? null : current))}
                     onClick={() => pin(index)}
@@ -1122,6 +1140,8 @@ export function HeatGrainStrip({
                     row: rowDef.label,
                   })}
                   className={styles.heatCell}
+                  data-i484-focus="ring"
+                  data-i484-press="grain"
                   data-level={level}
                   disabled={!interactive}
                   key={`${rowDef.id ?? rowIndex}-${column}-${String(columnIndex)}`}
@@ -1302,7 +1322,13 @@ export function TypographicStampClock({
       </div>
 
       <div className={styles.stampActions}>
-        <button className={styles.actionBtn} onClick={handleStamp} type="button">
+        <button
+          className={styles.actionBtn}
+          data-i484-focus="ring"
+          data-i484-press="grain"
+          onClick={handleStamp}
+          type="button"
+        >
           <Stamp aria-hidden="true" size={15} weight="bold" />
           {resolvedStampLabel}
         </button>

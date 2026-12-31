@@ -1,12 +1,6 @@
 /* --- CopyButton (width locked to max of idle/copied labels; zero layout shift) --- */
 .copyBtn {
   overflow: visible;
-  transform: scale(1);
-  transition:
-    transform var(--i484-dur-detent) var(--i484-ease-detent),
-    box-shadow var(--i484-dur-detent) var(--i484-ease-detent),
-    background-color var(--i484-dur-detent) var(--i484-ease-detent),
-    color var(--i484-dur-detent) var(--i484-ease-detent);
 }
 
 .copySlot {
@@ -17,15 +11,9 @@
   overflow: clip;
 }
 
-/* ぱつっ: 1px outer hairline echo frame expanding +6px and vanishing at 140ms */
+/* ぱつっ: 1px outer hairline echo frame expanding +6px and vanishing */
 .copyEcho {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px solid var(--i484-accent-ui);
   border-radius: var(--i484-radius-control);
-  animation: global(i484-completion-echo) var(--i484-dur-fast) var(--i484-ease-exit) forwards;
 }
 
 /* ぱつっ: one rigid grain detaching +4px upward and vanishing */
@@ -90,13 +78,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copyBtn,
-  .copyBtnDone,
-  .copyBtnReturn {
-    transition: none;
-  }
-
-  .copyEcho,
   .copyGrain {
     display: none;
     animation: none;

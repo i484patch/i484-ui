@@ -159,6 +159,8 @@ export function MarginaliaDoc({
                 >
                   {entry.passage}
                   <button
+                    data-i484-press="row"
+                    data-i484-focus="ring"
                     aria-label={t("marginaliaCiteAria", "引用 {citation} の欄外注を強調", {
                       citation: entry.citation,
                     })}
@@ -383,6 +385,8 @@ function IndexColumn({ activeIndex, items, no, onSelect, title }: IndexColumnPro
           const isActive = index === activeIndex;
           return (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-pressed={isActive}
               className={cn(styles.indexItem, isActive && styles.indexItemActive)}
               key={item.id}
@@ -637,6 +641,8 @@ export function FoldoutBrochure({
         >
           {([1, 2, 3] as const).map((count) => (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-pressed={resolvedPanes === count}
               className={styles.segBtn}
               key={count}
@@ -652,6 +658,8 @@ export function FoldoutBrochure({
         </span>
         <div className={styles.foldActions}>
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={styles.actionBtn}
             disabled={resolvedPanes === 3}
             onClick={() => changePanes(resolvedPanes + 1)}
@@ -661,6 +669,8 @@ export function FoldoutBrochure({
             {resolvedOpenLabel}
           </button>
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             className={styles.ghostBtn}
             disabled={resolvedPanes === 1}
             onClick={() => changePanes(resolvedPanes - 1)}
@@ -936,6 +946,8 @@ export function DrawerStackLayers({
                 </>
               ) : (
                 <button
+                  data-i484-press="grain"
+                  data-i484-focus="inset"
                   aria-label={t("drawerPullAria", "{no} {title} を引き出す", {
                     no: sheet.no,
                     title: sheet.title,
@@ -1084,6 +1096,8 @@ export function SpotlightCanvas({
         >
           {resolvedQuadrants.map((quadrant) => (
             <button
+              data-i484-press="grain"
+              data-i484-focus="ring"
               aria-label={t("spotlightJumpAria", "{no} {title} を表示", {
                 no: quadrant.no,
                 title: quadrant.title,
@@ -1099,6 +1113,8 @@ export function SpotlightCanvas({
           ))}
         </fieldset>
         <button
+          data-i484-press="grain"
+          data-i484-focus="ring"
           className={styles.actionBtn}
           disabled={focusQuadrant === null}
           onClick={() => selectQuadrant(null)}
@@ -1116,6 +1132,8 @@ export function SpotlightCanvas({
         <div className={styles.spotlightCanvas} style={{ transform: canvasTransform }}>
           {resolvedQuadrants.map((quadrant, index) => (
             <button
+              data-i484-press="row"
+              data-i484-focus="inset"
               aria-label={t("spotlightQuadAria", "{no} {title}（{tag}）を拡大", {
                 no: quadrant.no,
                 title: quadrant.title,
@@ -1405,6 +1423,8 @@ export function SplitTocReader({
         </div>
         <fieldset aria-label={t("readerModeAria", "目次の配置")} className={styles.seg}>
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             aria-pressed={resolvedMode === "rail"}
             className={styles.segBtn}
             onClick={() => changeMode("rail")}
@@ -1413,6 +1433,8 @@ export function SplitTocReader({
             {t("readerModeRail", "左レール")}
           </button>
           <button
+            data-i484-press="grain"
+            data-i484-focus="ring"
             aria-pressed={resolvedMode === "top"}
             className={styles.segBtn}
             onClick={() => changeMode("top")}
@@ -1432,6 +1454,8 @@ export function SplitTocReader({
             const isActive = index === resolvedActiveIndex;
             return (
               <button
+                data-i484-press="row"
+                data-i484-focus="inset"
                 aria-current={isActive ? "true" : undefined}
                 className={cn(styles.tocItem, isActive && styles.tocItemActive)}
                 key={chapter.id}
@@ -1447,7 +1471,7 @@ export function SplitTocReader({
             );
           })}
         </nav>
-        <div className={styles.readerFrame}>
+        <div className={styles.readerFrame} data-i484-surface="grain">
           <section
             aria-label={t("readerBodyAria", "読本の本文")}
             className={styles.readerScroll}
@@ -1721,6 +1745,8 @@ export function SpecimenCatalogSheet({
     const isSelected = item.id === activeItem?.id;
     return (
       <button
+        data-i484-press="grain"
+        data-i484-focus="ring"
         aria-expanded={isSelected}
         className={cn(styles.catalogCard, isSelected && styles.catalogCardSelected)}
         key={item.id}
@@ -1783,6 +1809,8 @@ export function SpecimenCatalogSheet({
                   ))}
                 </dl>
                 <button
+                  data-i484-press="grain"
+                  data-i484-focus="ring"
                   aria-label={closeLabel ?? t("catalogCloseAria", "詳細バンドを閉じる")}
                   className={styles.catalogClose}
                   onClick={() => selectItem(null)}
@@ -2029,6 +2057,8 @@ export function StepFlowPipeline({
                     className={styles.pipeToggles}
                   >
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-pressed={resolvedStatuses[index] === "pass"}
                       className={cn(styles.pipeToggle, styles.pipeTogglePass)}
                       onClick={() => setStageStatus(index, "pass")}
@@ -2038,6 +2068,8 @@ export function StepFlowPipeline({
                       {t("pipelinePass", "合格")}
                     </button>
                     <button
+                      data-i484-press="grain"
+                      data-i484-focus="ring"
                       aria-pressed={resolvedStatuses[index] === "fail"}
                       className={cn(styles.pipeToggle, styles.pipeToggleFail)}
                       onClick={() => setStageStatus(index, "fail")}
@@ -2290,11 +2322,23 @@ export function PinnedSummaryHeader({
             ? t("pinnedMetaCollapsed", "縮約 44px / 1 行")
             : t("pinnedMetaExpanded", "展開 148px / 2 列")}
         </span>
-        <button className={styles.ghostBtn} onClick={scrollDown} type="button">
+        <button
+          data-i484-press="grain"
+          data-i484-focus="ring"
+          className={styles.ghostBtn}
+          onClick={scrollDown}
+          type="button"
+        >
           <ArrowDown aria-hidden="true" size={12} weight="bold" />
           {resolvedScrollDownLabel}
         </button>
-        <button className={styles.ghostBtn} onClick={backToTop} type="button">
+        <button
+          data-i484-press="grain"
+          data-i484-focus="ring"
+          className={styles.ghostBtn}
+          onClick={backToTop}
+          type="button"
+        >
           <ArrowUp aria-hidden="true" size={12} weight="bold" />
           {resolvedBackToTopLabel}
         </button>

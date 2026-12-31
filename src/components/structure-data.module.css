@@ -29,11 +29,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.root button:focus-visible {
-  outline: 2px solid var(--i484-accent-ui);
-  outline-offset: -2px;
-}
-
 .root button:disabled {
   cursor: default;
   opacity: 0.45;
@@ -97,6 +92,7 @@
 }
 
 .toolBtn {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   flex: none;
   gap: 5px;
@@ -111,10 +107,8 @@
   color: var(--i484-ink);
   white-space: nowrap;
   cursor: pointer;
-  background-color: var(--i484-surface);
-  border: 1px solid var(--i484-hairline-strong);
   border-radius: var(--i484-radius-control);
-  box-shadow: var(--i484-control-shadow);
+  --i484-primitive-surface-shadow: var(--i484-control-shadow);
   transition:
     background-color var(--i484-dur-fast) var(--i484-ease-glide),
     border-color var(--i484-dur-fast) var(--i484-ease-glide),
@@ -128,12 +122,6 @@
     background-color: var(--i484-grain-hover);
     border-color: var(--i484-grain-outline);
   }
-}
-
-.toolBtn:active {
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
 }
 
 .toolBtnOn {
@@ -265,13 +253,13 @@
 }
 
 .treeNodePath {
-  background-color: color-mix(in srgb, var(--i484-accent) 6%, var(--i484-surface));
-  box-shadow: inset 3px 0 0 var(--i484-accent-ui);
+  background-color: var(--i484-well);
+  border-color: var(--i484-hairline);
 }
 
 .treeNodeActive {
-  background-color: color-mix(in srgb, var(--i484-accent) 13%, var(--i484-surface));
-  border-color: var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  border-color: var(--i484-accent-ui);
   box-shadow: var(--i484-grain-shadow-selected);
 }
 
@@ -298,7 +286,7 @@
 .treeNodeCode {
   flex: none;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -321,7 +309,7 @@
   height: 18px;
   padding-inline: 4px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   background-color: var(--i484-well);
@@ -389,7 +377,7 @@
   min-height: 28px;
   padding: 2px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -514,7 +502,8 @@
 }
 
 .tlBlockAtCursor:not(.tlBlockSelected) {
-  background-color: color-mix(in srgb, var(--i484-accent) 10%, var(--i484-surface));
+  background-color: var(--i484-grain-selected);
+  border-color: var(--i484-accent-ui);
 }
 
 .tlBlockSelected {
@@ -552,8 +541,8 @@
   position: relative;
   z-index: 3;
   pointer-events: none;
-  background-color: color-mix(in srgb, var(--i484-accent) 8%, transparent);
-  border-inline-start: 2px solid var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
   animation: tlSnap var(--i484-dur-fast) var(--i484-ease-settle) both;
 }
 
@@ -587,7 +576,7 @@
 
 .tlNowLabel {
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -631,8 +620,8 @@
 }
 
 .tlLaneReadoutActive {
-  background-color: color-mix(in srgb, var(--i484-accent) 11%, var(--i484-surface));
-  box-shadow: inset 0 2px 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .tlLaneReadoutName {
@@ -673,7 +662,7 @@
   height: 18px;
   padding-inline: 5px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   line-height: 1;
   letter-spacing: var(--i484-tracking-wide);
@@ -737,7 +726,7 @@
 
 .diffPaneHeadJa {
   font-family: var(--i484-font-sans);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-semibold);
   color: var(--i484-muted);
   letter-spacing: normal;
@@ -750,7 +739,7 @@
   padding-block: 4px;
   padding-inline: 2px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -800,7 +789,7 @@
 .diffCode {
   flex: none;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -813,8 +802,8 @@
 
 .diffCellSelected {
   color: var(--i484-ink);
-  background-color: color-mix(in srgb, var(--i484-accent) 11%, var(--i484-surface));
-  box-shadow: inset 0 0 0 1px var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .diffCellSelected .diffText {
@@ -1011,12 +1000,12 @@
 }
 
 .pvHeadActive {
-  background-color: color-mix(in srgb, var(--i484-accent) 18%, var(--i484-surface));
-  box-shadow: inset 0 2px 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .pvRowHead.pvHeadActive {
-  box-shadow: inset 3px 0 0 var(--i484-accent);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .pvHeadActive .pvHeadSub {
@@ -1036,7 +1025,7 @@
 }
 
 .pvScoreAxis {
-  background-color: color-mix(in srgb, var(--i484-accent) 8%, var(--i484-surface));
+  background-color: var(--i484-well);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1064,7 +1053,7 @@
 }
 
 .pvTotalActive {
-  background-color: color-mix(in srgb, var(--i484-accent) 16%, var(--i484-surface));
+  background-color: var(--i484-grain-selected);
 }
 
 .pvGrandTotal {
@@ -1104,7 +1093,7 @@
 .pvReadoutHint {
   margin-inline-start: auto;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1178,7 +1167,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1229,7 +1218,7 @@
 .kbLaneCount {
   margin-top: 2px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-ink);
   font-variant-numeric: tabular-nums;
@@ -1298,6 +1287,7 @@
 }
 
 .kbAdvance {
+  --i484-press-grain-shadow: var(--i484-press-recess-shadow);
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -1325,12 +1315,6 @@
   }
 }
 
-.kbAdvance:active {
-  box-shadow: var(--i484-press-recess-shadow);
-  transform: translateY(var(--i484-press-y)) scale(var(--i484-press-scale));
-  transition-duration: calc(var(--i484-dur-press) * var(--i484-dur-scale));
-}
-
 .kbCardTitle {
   font-size: 11px;
   font-weight: var(--i484-weight-bold);
@@ -1340,7 +1324,7 @@
 }
 
 .kbCardNote {
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   line-height: 1.25;
   color: var(--i484-muted);
   overflow-wrap: anywhere;
@@ -1361,7 +1345,7 @@
 
 .kbStatusLabel {
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1406,7 +1390,7 @@
   padding-block: 6px;
   padding-inline: 8px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1453,13 +1437,16 @@
 }
 
 .mdRowSelected {
-  background-color: color-mix(in srgb, var(--i484-accent) 11%, var(--i484-surface));
-  box-shadow: inset 3px 0 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mdRowSelected:hover {
-    background-color: color-mix(in srgb, var(--i484-accent) 14%, var(--i484-surface));
+    background-color: var(--i484-grain-selected);
+    box-shadow:
+      inset 0 0 0 1px var(--i484-accent-ui),
+      var(--i484-grain-shadow-selected);
   }
 }
 
@@ -1470,7 +1457,7 @@
 .mdCode {
   overflow: hidden;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1563,7 +1550,7 @@
 
 .mdRailCode {
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1625,7 +1612,7 @@
 }
 
 .mdRailScoreMeta {
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-semibold);
   line-height: 1.35;
   color: var(--i484-muted);
@@ -1659,7 +1646,7 @@
 
 .mdSpecRow dt {
   flex: none;
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-semibold);
   color: var(--i484-muted);
 }
@@ -1701,7 +1688,7 @@
 .ledControlLabel {
   margin-inline-end: 2px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1739,7 +1726,7 @@
 
 .ledChipCode {
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   letter-spacing: var(--i484-tracking-wide);
 }
@@ -1807,7 +1794,7 @@
   z-index: 3;
   min-height: 30px;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);
@@ -1829,8 +1816,8 @@
 }
 
 .ledSpecHeadPinned {
-  background-color: color-mix(in srgb, var(--i484-accent) 12%, var(--i484-well));
-  box-shadow: inset 0 2px 0 var(--i484-accent);
+  background-color: var(--i484-grain-selected);
+  box-shadow: inset 0 0 0 1px var(--i484-accent-ui);
 }
 
 .ledSpecTitle {
@@ -1843,7 +1830,7 @@
 .ledSpecCode {
   flex: none;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
 }
@@ -1922,18 +1909,18 @@
 }
 
 .ledPinnedCell {
-  background-color: color-mix(in srgb, var(--i484-accent) 4%, var(--i484-surface));
+  background-color: var(--i484-well);
 }
 
 .ledDiffCell {
   font-weight: var(--i484-weight-semibold);
-  background-color: color-mix(in srgb, var(--i484-accent) 7%, var(--i484-surface));
+  background-color: var(--i484-grain-selected);
 }
 
 .ledDiffMark {
   flex: none;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   background-color: var(--i484-accent);
 }
 
@@ -1979,7 +1966,7 @@
 .ledReadoutHint {
   margin-inline-start: auto;
   font-family: var(--i484-font-mono);
-  font-size: 9px;
+  font-size: var(--i484-text-2xs);
   font-weight: var(--i484-weight-bold);
   color: var(--i484-muted);
   letter-spacing: var(--i484-tracking-wide);

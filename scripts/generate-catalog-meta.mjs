@@ -16,7 +16,9 @@ const outFile = path.join(root, "playground/catalog/pages-meta.ts");
 
 const MODULE_ORDER = [
   "start",
+  "primitives",
   "layout",
+  "monograph",
   "typography",
   "actions",
   "forms-basic",

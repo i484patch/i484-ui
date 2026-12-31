@@ -42,6 +42,56 @@ const SIGNATURE_GROUPS: readonly SignatureGroup[] = SIGNATURE_GROUP_ORDER.flatMa
   return pages.length > 0 ? [{ group, pages }] : [];
 });
 
+const SERIES_FILTERS = [
+  { id: "all", label: "すべて" },
+  { id: "core", label: "Core" },
+  { id: "specimen", label: "Specimen" },
+  { id: "structure", label: "Structure" },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "ai", label: "AI" },
+] as const;
+
+type GallerySeriesFilter = (typeof SERIES_FILTERS)[number]["id"];
+type GallerySeries = Exclude<GallerySeriesFilter, "all">;
+
+function gallerySeries(page: CatalogPageMeta): GallerySeries {
+  const module = page.module;
+  const slug = page.slug;
+  if (
+    module === "portfolio-ai-flows" ||
+    slug === "prompt-bar" ||
+    slug === "thinking-trace" ||
+    slug === "stream-text-block" ||
+    slug === "citation-chip" ||
+    slug === "approval-gate" ||
+    slug === "shortcut-sheet" ||
+    slug === "onboarding-checklist" ||
+    slug === "system-status-strip"
+  ) {
+    return "ai";
+  }
+  if (
+    module === "portfolio-embeds" ||
+    module === "portfolio-publishing" ||
+    slug === "marquee-ribbon" ||
+    slug === "pricing-ledger" ||
+    slug === "layer-list"
+  ) {
+    return "portfolio";
+  }
+  if (
+    module === "structure-panes" ||
+    module === "structure-data" ||
+    module === "structure-editorial"
+  ) {
+    return "structure";
+  }
+  if (module.startsWith("specimen-") || slug.startsWith("specimen-")) {
+    return "specimen";
+  }
+  return "core";
+}
+
 const GALLERY_DECK_ITEMS = [
   { id: "tokens", category: "基盤", code: "T-01", accent: "ai", title: "トークン" },
   { id: "motion", category: "モーション", code: "M-02", accent: "shu", title: "モーション" },
@@ -189,6 +239,8 @@ function I484ArtGalleryPreview() {
 // Inside the 3-column gallery grid: compact cards span 1 column, medium-wide
 // structures span 2, and multi-pane / table / editorial structures span all 3.
 const GALLERY_SPANS: Readonly<Record<string, 2 | 3>> = {
+  "chapter-opener": 3,
+  colophon: 3,
   "split-hero": 2,
   "card-deck": 2,
   "camera-stage": 3,
@@ -331,7 +383,11 @@ function GalleryCard({
   const Preview = (GALLERY_OVERRIDES[page.slug] ?? example?.render) as ComponentType | undefined;
 
   return (
-    <article className="docs-galleryCard" data-span={gallerySpan(page.slug)}>
+    <article
+      className="docs-galleryCard"
+      data-series={gallerySeries(page)}
+      data-span={gallerySpan(page.slug)}
+    >
       <header className="docs-galleryHead">
         <h2 className="docs-galleryHeadTitle">
           <a className="docs-galleryName" href={pagePath(page)}>
@@ -416,7 +472,13 @@ export function SignatureGallery({
   wrapPreview: (content: ReactNode) => ReactNode;
 }) {
   const [epoch, setEpoch] = useState(0);
+  const [series, setSeries] = useState<GallerySeriesFilter>("all");
   const columnCount = useGalleryColumnCount();
+  const filteredGroups = SIGNATURE_GROUPS.map(({ group, pages }) => ({
+    group,
+    pages: series === "all" ? pages : pages.filter((page) => gallerySeries(page) === series),
+  })).filter(({ pages }) => pages.length > 0);
+  const visibleCount = filteredGroups.reduce((sum, { pages }) => sum + pages.length, 0);
 
   const renderCard = (page: CatalogPageMeta) => (
     <GalleryCard
@@ -431,20 +493,41 @@ export function SignatureGallery({
   return (
     <section aria-label="シグネチャーギャラリー" className="docs-gallery">
       <div className="docs-galleryToolbar">
-        <span className="docs-galleryCount">
-          {SIGNATURE_PAGES.length} components / {SIGNATURE_GROUPS.length} categories
-        </span>
-        <button
-          className="docs-chipBtn docs-galleryReset"
-          onClick={() => setEpoch((value) => value + 1)}
-          type="button"
-        >
-          <ArrowCounterClockwise aria-hidden="true" size={13} weight="bold" />
-          リセット
-        </button>
+        <fieldset aria-label="シリーズで絞り込み" className="docs-galleryFilters">
+          {SERIES_FILTERS.map((filter) => (
+            <button
+              aria-pressed={series === filter.id}
+              className="docs-galleryFilter"
+              data-i484-focus="ring"
+              data-i484-press="row"
+              data-i484-surface="grain"
+              key={filter.id}
+              onClick={() => setSeries(filter.id)}
+              type="button"
+            >
+              {filter.label}
+            </button>
+          ))}
+        </fieldset>
+        <div className="docs-galleryToolbarMeta">
+          <span className="docs-galleryCount">
+            {visibleCount} components / {filteredGroups.length} categories
+          </span>
+          <button
+            className="docs-chipBtn docs-galleryReset"
+            data-i484-focus="ring"
+            data-i484-press="row"
+            data-i484-surface="grain"
+            onClick={() => setEpoch((value) => value + 1)}
+            type="button"
+          >
+            <ArrowCounterClockwise aria-hidden="true" size={13} weight="bold" />
+            リセット
+          </button>
+        </div>
       </div>
       <div className="docs-galleryGroups" key={epoch}>
-        {SIGNATURE_GROUPS.map(({ group, pages }) => {
+        {filteredGroups.map(({ group, pages }) => {
           const headingId = `signature-group-${group.id}`;
           const { compact, pair, full } = splitGalleryPages(pages);
           const columns: CatalogPageMeta[][] = [];

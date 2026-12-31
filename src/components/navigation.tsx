@@ -4,10 +4,11 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { CaretDown } from "@phosphor-icons/react";
 import { m } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useState } from "react";
 
 import { I484_SPRING_GLIDE, I484_TRANSITION_FAST } from "../tokens/motion.ts";
 import { cn } from "../utils/cn.ts";
+import { useInputModality } from "../utils/input-modality.ts";
 import { AutoHeightGrain } from "./signature-surfaces.tsx";
 
 import styles from "./navigation.module.css";
@@ -43,13 +44,10 @@ export function Tabs({
   const layoutGroupId = useId();
   const [internal, setInternal] = useState(defaultValue ?? items[0]?.value ?? "");
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [keyboardChange, setKeyboardChange] = useState(false);
-  const modalityRef = useRef<"pointer" | "keyboard">("pointer");
+  const { instant, containerProps } = useInputModality();
   const active = value ?? internal;
 
   function handleChange(next: string) {
-    const keyboard = modalityRef.current === "keyboard";
-    setKeyboardChange(keyboard);
     const prevIdx = items.findIndex((item) => item.value === active);
     const nextIdx = items.findIndex((item) => item.value === next);
     if (prevIdx !== -1 && nextIdx !== -1 && prevIdx !== nextIdx) {
@@ -64,13 +62,7 @@ export function Tabs({
   return (
     <BaseTabs.Root
       className={cn(styles.tabsRoot, className)}
-      onKeyDownCapture={() => {
-        modalityRef.current = "keyboard";
-      }}
-      onPointerDownCapture={() => {
-        modalityRef.current = "pointer";
-        setKeyboardChange(false);
-      }}
+      {...containerProps}
       onValueChange={(next) => handleChange(String(next))}
       value={active}
     >
@@ -78,13 +70,20 @@ export function Tabs({
         {items.map((item) => {
           const isActive = item.value === active;
           return (
-            <BaseTabs.Tab className={styles.tabBtn} key={item.value} value={item.value}>
+            <BaseTabs.Tab
+              className={styles.tabBtn}
+              data-i484-focus="ring"
+              data-i484-press="row"
+              key={item.value}
+              value={item.value}
+            >
               {isActive ? (
                 <m.span
                   aria-hidden="true"
                   className={styles.tabActiveBg}
+                  data-i484-surface="grain"
                   layoutId={`i484-tab-bg-${layoutGroupId}`}
-                  transition={keyboardChange ? { duration: 0 } : I484_SPRING_GLIDE}
+                  transition={instant ? { duration: 0 } : I484_SPRING_GLIDE}
                 />
               ) : null}
               <span className={styles.tabLabel}>{item.label}</span>
@@ -93,14 +92,14 @@ export function Tabs({
         })}
       </BaseTabs.List>
       {animateHeight ? (
-        <AutoHeightGrain instant={keyboardChange}>
+        <AutoHeightGrain instant={instant}>
           {items.map((item) => (
             <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
               <m.div
                 animate={{ opacity: 1, x: 0 }}
-                initial={keyboardChange ? false : { opacity: 0, x: direction * 8 }}
+                initial={instant ? false : { opacity: 0, x: direction * 8 }}
                 key={active}
-                transition={keyboardChange ? { duration: 0 } : I484_TRANSITION_FAST}
+                transition={instant ? { duration: 0 } : I484_TRANSITION_FAST}
               >
                 {item.content}
               </m.div>
@@ -112,9 +111,9 @@ export function Tabs({
           <BaseTabs.Panel className={styles.tabPanel} key={item.value} value={item.value}>
             <m.div
               animate={{ opacity: 1, x: 0 }}
-              initial={keyboardChange ? false : { opacity: 0, x: direction * 8 }}
+              initial={instant ? false : { opacity: 0, x: direction * 8 }}
               key={active}
-              transition={keyboardChange ? { duration: 0 } : I484_TRANSITION_FAST}
+              transition={instant ? { duration: 0 } : I484_TRANSITION_FAST}
             >
               {item.content}
             </m.div>
@@ -209,6 +208,7 @@ export function Accordion({
   return (
     <BaseAccordion.Root
       className={cn(styles.accRoot, isDeck && styles.accDeckRoot, className)}
+      data-i484-surface="grain"
       defaultValue={defaultValue}
       multiple={resolvedMultiple}
       onValueChange={(next) => onValueChange?.(next)}
@@ -222,7 +222,11 @@ export function Accordion({
           value={item.value}
         >
           <BaseAccordion.Header className={isDeck ? styles.accDeckHeader : styles.accHeader}>
-            <BaseAccordion.Trigger className={isDeck ? styles.accDeckTrigger : styles.accTrigger}>
+            <BaseAccordion.Trigger
+              className={isDeck ? styles.accDeckTrigger : styles.accTrigger}
+              data-i484-focus="inset"
+              data-i484-press="row"
+            >
               <span aria-hidden="true" className={styles.accIndex}>
                 {item.code ?? String(idx + 1).padStart(2, "0")}
               </span>

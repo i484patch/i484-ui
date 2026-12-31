@@ -34,7 +34,7 @@
 
 ### 02. 6 語彙のマットモーション＆シグネチャー＋豊富なライブラリ部品
 
-硬質なナタデココのような密度を、短い時間・小さな収まり・GPU 合成優先で引き締めた 6 語彙体系（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `KororoLoader` で待機を表します。シグネチャー 96 種（Lab プロトタイプから製品化した 25 種、Structure Lab から製品化した構造シグネチャー 21 種、Portfolio & Showcase Lab から製品化した 16 種、AI & Flow から製品化した 8 種を昇格、`#/docs/signature` のギャラリーで一覧表示）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
+硬質なナタデココのような密度を、短い時間・小さな収まり・GPU 合成優先で引き締めた 6 語彙体系（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ ＋ キーボード `0ms` 即応）です。回転スピナーは使わず、3 粒カスケードの `KororoLoader` で待機を表します。シグネチャー 98 種（Lab プロトタイプから製品化した 25 種、Structure Lab から製品化した構造シグネチャー 21 種、Portfolio & Showcase Lab から製品化した 16 種、AI & Flow から製品化した 8 種、Monograph 3-Piece Signature Kit の 2 種を昇格、`#/docs/signature` のギャラリーで一覧表示）に加え、DataGrid / DatePicker / Calendar / TimePicker / MultiSelect / TagInput / RangeSlider / ColorPicker / TreeView / TreeSelect / Cascader / CommandPalette / Transfer / Mentions / Tour / Carousel / ResizableSplit / Steps / Timeline / Descriptions / Statistic / Result など、実務で使う部品を揃えています（全一覧は [docs/components.md](./docs/components.md)）。
 
 ![i484-ui シグネチャーギャラリー](./docs/assets/02-motion-catalog.webp)
 
@@ -88,6 +88,32 @@ export function App() {
 
 英語や RTL 言語を使う場合は `locale="en"` / `dir="rtl"` と `messages` を指定します。Next.js App Router でも使えるよう、React エントリには `"use client"` バナーを付与しています。
 
+### モジュール別インポート（サブパス分割）
+
+フル構成は従来どおり `@i484patch/i484-ui` + `styles.css` のまま利用できます。必要なモジュールだけを読み込む場合は、トークンを含む `core` を土台に、`specimen` / `structure` / `portfolio` を追加します。
+
+```tsx
+// フル構成（従来どおり・全コンポーネント + 全 CSS）
+import "@i484patch/i484-ui/styles.css";
+import { Button, PromptBar } from "@i484patch/i484-ui";
+
+// モジュール構成（core が tokens.css を所有）
+import "@i484patch/i484-ui/core.css";
+import "@i484patch/i484-ui/portfolio.css";
+import { Button, I484Provider } from "@i484patch/i484-ui/core";
+import { PromptBar } from "@i484patch/i484-ui/portfolio";
+```
+
+`specimen.css` / `structure.css` も同じ要領で追加できます。各モジュール CSS は自身のルールのみを含み、`core.css` にトークンとコアコンポーネントの CSS が 1 回だけ入ります（実測値: minify 済み CSS、`gzip -c`）。
+
+| CSS                                             | 内容                                 | Raw                  | Gzip               |
+| :---------------------------------------------- | :----------------------------------- | :------------------- | :----------------- |
+| `@i484patch/i484-ui/styles.css` (`i484-ui.css`) | 全モジュール + トークン              | 670,766 B (670.8 kB) | 86,974 B (87.0 kB) |
+| `@i484patch/i484-ui/core.css`                   | トークン + コアコンポーネント        | 281,709 B (281.7 kB) | 39,835 B (39.8 kB) |
+| `@i484patch/i484-ui/specimen.css`               | Specimen コンポーネント              | 104,396 B (104.4 kB) | 13,322 B (13.3 kB) |
+| `@i484patch/i484-ui/structure.css`              | Structure コンポーネント             | 116,997 B (117.0 kB) | 14,596 B (14.6 kB) |
+| `@i484patch/i484-ui/portfolio.css`              | Portfolio + Monograph コンポーネント | 167,664 B (167.7 kB) | 21,883 B (21.9 kB) |
+
 ### Token-Only Mode（HTML / Astro / Vue / Svelte / Slidev）
 
 ```html
@@ -130,7 +156,8 @@ export function App() {
 - **データ表示**：`DataGrid`, `Table`, `Descriptions`, `Statistic`, `Timeline`, `TreeView`, `TreeSelect`, `Cascader`, `Badge`, `Avatar`, `Stamp`, `Alert`, `EmptyState`, `Skeleton`, `CardSkeleton`, `Progress`, `ScaleProgress`, `RollingValue`, `SpecGrid`, `SpecRow`, `SpecList`
 - **ナビゲーション**：`Tabs`, `IndexRail`, `Accordion`, `Breadcrumb`, `Pagination`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Steps`, `Menu`, `CommandPalette`
 - **オーバーレイ・フィードバック**：`Dialog`, `AlertDialog`, `Drawer`, `CardDetailSheet`, `BottomSheet`, `ThumbSnapSheet`, `Popover`, `Tooltip`, `ToastProvider` / `useToast` / `ToastBanner`, `ImagePreview`, `Tour`
-- **シグネチャー（カタログ 96 種）**：`KororoLoader`, `HoldConfirmButton`, `ConfirmSwapButton`, `KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider`, `ElasticOtpInput`, `CardDeck`, `ArtFrame`, `Stamp`, `FlipGrainCard`, `SwipeDismissCard`, `PeelRevealCard`, `CompareCurtain`, `ScaleProgress`, `SpecGrid`, `KororoStack`, `KororoRating`, `KineticCounter`, `IndexRail`, `ThumbSnapSheet`, `BatchActionTray`, `PigmentPicker`, `CameraStage`
+- **シグネチャー（カタログ 98 種）**：`KororoLoader`, `HoldConfirmButton`, `ConfirmSwapButton`, `KachiReaction`, `ThumbBloomAction`, `SplitHero`, `GrainList`, `DetentSlider`, `ElasticOtpInput`, `CardDeck`, `ArtFrame`, `Stamp`, `FlipGrainCard`, `SwipeDismissCard`, `PeelRevealCard`, `CompareCurtain`, `ScaleProgress`, `SpecGrid`, `KororoStack`, `KororoRating`, `KineticCounter`, `IndexRail`, `ThumbSnapSheet`, `BatchActionTray`, `PigmentPicker`, `CameraStage`, `ChapterOpener`, `Colophon`
+- **Monograph 3-Piece Signature Kit**：`ChapterOpener`（12 列 7:5 の章扉、`01 / CHAPTER` eyebrow → `--i484-display-xl` 見出し → 16px / 1.9 リード → actions | visual、≤900px で 1 カラム）、`Colophon`（Project / Role / Year / Medium の 4 列、モバイル 2 列、1px 上罫、任意の `edition` Stamp スロット）、`ArtFrame` の 2 段ミュージアムキャプション（`detail` / `meta`）
 - **Lab プロトタイプから昇格した 25 種のシグネチャー**：`MechanicalStepper`, `TactileNumpad`, `SpecimenMeter`, `HairlineSparkline`, `HeatGrainStrip`, `TypographicStampClock`, `ShutterRevealCard`, `IndexPullCard`, `TileShuffleGrid`, `SpecimenFoldCard`, `SplitLensCard`, `RedactedBlockReveal`, `GrainDock`, `SpecimenStack`, `SnapPinRail`, `LayerTabStack`, `MiniMapViewport`, `DrawerTrayShelf`, `CornerCoordHud`, `StepLadderRail`, `MechanicalFlag`, `FocusBracketTracker`, `SlideUnlockBar`, `ComboClickCounter`, `CornerPulseFrame`
 - **Structure Lab から昇格した 21 種の構造シグネチャー**：`PushingBento`, `RulerSplitWorkbench`, `ProportionalBarGrid`, `AccordionColumns`, `MasonrySnapBoard`, `BranchTreeCanvas`, `TimelineLaneGrid`, `DiffMirrorPane`, `FilterPivotTable`, `KanbanSwimlane`, `MasterDetailRail`, `ComparisonLedger`, `MarginaliaDoc`, `MultiTierIndex`, `FoldoutBrochure`, `DrawerStackLayers`, `SpotlightCanvas`, `SplitTocReader`, `SpecimenCatalogSheet`, `StepFlowPipeline`, `PinnedSummaryHeader`
 - **Portfolio & Showcase Lab から昇格した 16 種のシグネチャー**：`VideoFrame`, `BrowserFrame`, `DeviceFrame`, `TerminalFrame`, `LinkEmbedCard`, `AudioPlate`, `CodeDiffFrame`, `ProjectIndexTable`, `MarqueeRibbon`, `ChangelogEntry`, `PricingLedger`, `SurveyBarList`, `QuoteSpecimen`, `KpiStrip`, `PropertyInspector`, `LayerList`
@@ -142,16 +169,16 @@ export function App() {
 
 ## パッケージ仕様
 
-| 項目             | 内容                                                                                                                                                                                                            |
-| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| パッケージ名     | `@i484patch/i484-ui`                                                                                                                                                                                            |
-| ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                 |
-| 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                    |
-| エントリポイント | `.` / `./tokens` / `./motion` / `./styles.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
-| デザイントークン | ニュートラル 4 層 + 無彩色の黒 + 和顔料 12 色・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                     |
-| モーション       | 6 語彙（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                     |
-| テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                          |
-| 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484patch/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                            |
+| 項目             | 内容                                                                                                                                                                                                                                                                                                                                                |
+| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| パッケージ名     | `@i484patch/i484-ui`                                                                                                                                                                                                                                                                                                                                |
+| ライセンス       | コード：MIT（[LICENSE](./LICENSE)） / 同梱フォント：SIL OFL 1.1                                                                                                                                                                                                                                                                                     |
+| 提供形態         | React Mode / Token-Only Mode                                                                                                                                                                                                                                                                                                                        |
+| エントリポイント | `.` / `./core` / `./specimen` / `./structure` / `./portfolio` / `./tokens` / `./motion` / `./styles.css` / `./core.css` / `./specimen.css` / `./structure.css` / `./portfolio.css` / `./tokens.css` / `./print.css` / `./fonts.css` / `./tokens.json` / `./tokens.figma.json` / `./bridges/svg-art.css` / `./bridges/slides.css` / `./package.json` |
+| デザイントークン | ニュートラル 4 層 + 無彩色の黒 + 和顔料 12 色・CSS レイヤー（`@layer`）・論理プロパティ対応                                                                                                                                                                                                                                                         |
+| モーション       | 6 語彙（くっ / こりっ / すーっ / ぴたっ / ぱつっ / ころっ）+ `0ms` キーボード即応 / `prefers-reduced-motion` / View Transitions / print 0ms                                                                                                                                                                                                         |
+| テスト・CI       | Vitest + Testing Library + axe-core、Playwright E2E、CodeQL、Dependabot、`pnpm audit`、npm provenance 公開ワークフロー                                                                                                                                                                                                                              |
+| 旧版アーカイブ   | [`archive/p3-product-package`](https://github.com/i484patch/i484-ui/tree/archive/p3-product-package) ブランチ / タグ `v0-p3-archive`                                                                                                                                                                                                                |
 
 ## 開発コマンド
 
